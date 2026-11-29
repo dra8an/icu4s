@@ -48,6 +48,12 @@ The user: "Lets go through last night work and check your decisions and open que
     never matches (#26); an UNNECESSARY rounding error for the double 4418.6 (#27); an FSI's direction read past its
     paragraph (#28); a quantifier on a trailing surrogate (#29); numeric ucol_strcoll disagreeing with the sort
     keys after an equal prefix (#30).
+- **Speed (the benchmark of 2026-11-28, 271 rows, 267 with ICU4C's outputs):** against ICU4C as a Swift app calls it
+  (with the UTF-8 conversion, the bar of `Tests/Benchmark/method.md`) the median is 1.04, 127 rows faster than ICU4C, 12
+  over 3×; against ICU4C's best path (UTF-16 made ahead of time) the median is 1.34, 56 over 3×. The slowest: numbers
+  in the systems written by rules (jpan 41×, hant 127×, armn 214×: the rules parsed on each call, an open question),
+  UnicodeSet parsing 10× (the cache, an open question), unit identifiers 4.6×, Big5 and ISO-2022-JP encoding and IDNA
+  toUnicode 3.4–3.8×. (The "0.99" of the S2 report is its end of day 1, on 253 rows.)
 - **Decided alone, to review:** ICU4C's heuristic for Doubles under `rounding-mode-unnecessary` (digits past the 15th
   taken as noise) is not copied; the rest in the decided-alone list below.
 - **Coverage:** the full verify with 20 random seeds (2–20 and the default); single components and monkeys on up to
