@@ -255,3 +255,9 @@ Left, with the reason:
 - StringPrep nameprep (2.5×): a lookup in each of several structures for each code point, where ICU4C has one trie;
   a hint for the Unicode 3.2 set would save about 13% for a new function in every app with properties: not done.
 - A faster binary search of Core's string lists: 8–11% on zone names for +312 bytes in every app: not kept.
+
+Later on day 5, kept: zone names (z, zzzz, VVVV) 9–18% faster by one search of the zone's canonical identifier and
+the GMT pattern read on bytes (+1.3 KB in apps with zones); ISO-2022-JP decoding 15% faster (no array per
+character). Tried and not kept (no gain in an A/B run back to back): IDNA's ASCII path writing its units in one go;
+the bidi resolver's direct path for a paragraph with one level and no isolates (3%, within the noise: the runs and
+sequences are not where bidi's time goes).
