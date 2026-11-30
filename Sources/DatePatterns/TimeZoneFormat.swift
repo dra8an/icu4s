@@ -75,8 +75,7 @@ struct ZoneNames: Sendable {
     /// The index of a name in the strings of the table (a zone's identifier), or nil.
     func index(_ name: String) -> Int? { strings?.index(of: name) }
 
-    /// The index of a metazone ("+" and its name) in the strings, by a binary search on its bytes without making the
-    /// text "+name" (S2, 2026-11-25).
+    /// The index of a metazone ("+" and its name) in the strings: a binary search for the text "+name", which it makes.
     func metazoneIndex(_ name: Substring) -> Int? { strings?.index(of: "+" + name) }
 
     /// The metazone of a zone at a point in time: "Europe_Central" for "Europe/Berlin". `zone`: its index in the strings.
@@ -102,7 +101,8 @@ struct ZoneNames: Sendable {
                 if any { if field == 0 { from = Double(negative ? -value : value) } else { to = Double(negative ? -value : value) } }
                 field += 1
             }
-            if seconds >= from && seconds < to { return periods[nameStart..<nameEnd] }
+            // An empty period (";;", a ";" at the end) is skipped, as split dropped it (the code review of 2026-11-29).
+            if nameStart != nameEnd, seconds >= from && seconds < to { return periods[nameStart..<nameEnd] }
             // To the next period.
             while i < bytes.endIndex, bytes[i] != UInt8(ascii: ";") { bytes.formIndex(after: &i) }
             if i < bytes.endIndex { bytes.formIndex(after: &i) }

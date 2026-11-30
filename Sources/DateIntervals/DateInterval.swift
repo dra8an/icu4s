@@ -79,7 +79,7 @@ public struct DateIntervalSkeletonFormatter: Sendable {
             return out
         }
 
-        init(_ f: DateIntervalSkeletonFormatter.Partial) {
+        init(_ f: consuming DateIntervalSkeletonFormatter.Partial) {
             func formatter(_ pattern: String) -> DatePatternFormatter {
                 pattern == f.base.pattern ? f.base : f.base.applyingPattern(pattern, gannen: f.gannen)
             }
@@ -91,8 +91,9 @@ public struct DateIntervalSkeletonFormatter: Sendable {
         }
     }
 
-    /// What `Made` is made from.
-    struct Partial {
+    /// What `Made` is made from: only passed into its initializer, so not copyable (no copy code; the code review of
+    /// 2026-11-29).
+    struct Partial: ~Copyable {
         let base: DatePatternFormatter, parts: [Part], datePattern: String?, timePattern: String?, glue: String?, fallback: String, gannen: Digits?
     }
 

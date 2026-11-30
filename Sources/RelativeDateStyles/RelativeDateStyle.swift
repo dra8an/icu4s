@@ -53,6 +53,9 @@ public struct RelativeDateStyleFormatter: Sendable {
         (self.format, self.calendar, self.locale, self.capitalization) = (format, calendar, locale, capitalization)
         dateFormatter = date.flatMap { format.resolve($0, nil, nil, calendar, locale) }
         timeFormatter = time.flatMap { format.resolve(nil, $0, nil, calendar, locale) }
+        // No formatter for a style that was asked for (a calendar with no patterns): no formatter at all, instead of a
+        // trap in `format` (the code review of 2026-11-29).
+        guard date == nil || dateFormatter != nil, time == nil || timeFormatter != nil else { return nil }
         if let date, time != nil {
             // DateTimePatterns 9 to 12 of the Gregorian calendar (set 2 of dates/patterns, calendar 1).
             glue = format.resolve(nil, nil, nil, calendar, locale, choose: { patterns, start, _, _, _ in

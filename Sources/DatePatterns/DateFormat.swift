@@ -245,7 +245,9 @@ public struct DatePatternFormatter: Sendable {
     }
 
     /// The numbering systems of a pattern, from the text that CLDR has for it: "hebr" is for every
-    /// field of the pattern, "M=romanlow" for one letter, "y=jpanyear;d=hanidays" for 2.
+    /// field of the pattern, "M=romanlow" for one letter, "y=jpanyear;d=hanidays" for 2. A numbering for every field of
+    /// a date pattern is also under the key 0, no letter: ICU4C's fDateOverride, which writes a Hebrew year without
+    /// its 5000 (see `year`).
     static func fieldDigits(_ numbers: String, letters: Set<UInt8>, pattern: String, table: NumbersTable, from start: Int?) -> [UInt8: Digits] {
         var result: [UInt8: Digits] = [:]
         for part in numbers.split(separator: ";") {
@@ -254,6 +256,7 @@ public struct DatePatternFormatter: Sendable {
                 result[letter] = table.digits(of: sides[1], from: start)
             } else if sides.count == 1 {
                 for case .field(let letter, _) in DatePattern.parse(pattern) where letters.contains(letter) { result[letter] = table.digits(of: sides[0], from: start) }
+                if letters.contains(UInt8(ascii: "y")) { result[0] = table.digits(of: sides[0], from: start) }
             }
         }
         return result
@@ -299,7 +302,9 @@ public struct DatePatternFormatter: Sendable {
         return seconds.isNaN ? 0 : min(max(seconds, low), high)
     }
 
-    /// The text of the fields of a date. A time zone field of the pattern is the offset of the fields.
+    /// The text of the fields of a date. A time zone field of the pattern is the offset of the fields. The fields have
+    /// no point in time, so the letter g (the Julian day) is not written right here: it gives the day of 1970-01-01
+    /// (2440588); `format(secondsSince1970:in:)` writes it from the time.
     public func format(_ fields: DateFields) -> String {
         format(fields, ZoneContext(zone: nil, seconds: 0, offset: fields.offset, daylight: 0))
     }
@@ -411,6 +416,14 @@ public struct DatePatternFormatter: Sendable {
     /// A year (y) or a year of the week (Y). 2 letters: the last 2 digits; a year below 0 keeps its sign, as in ICU4C
     /// (-1 is "-01"). Numbers by a rule (roman) have no maximum of digits in ICU4C, so they show the whole year.
     private func year(_ value: Int, _ count: Int, _ digits: Digits) -> String {
+        var value = value
+        // When the whole date pattern is in Hebrew letters, a year of the current thousand is written without the 5000,
+        // for y and Y, as ICU4C does (its fDateOverride); not for "y=hebr" or the locale's keyword nu=hebr, which keep it
+        // (ICU4C 80, the code review of 2026-11-29: Y kept the 5000, and the check was on the field's digits).
+        if fieldDigits[0]?.system == "hebr", value > 5000, value < 6000 {
+            value -= 5000
+            if !digits.isPositional { return digits.text(value) }
+        }
         if count == 2, digits.isPositional { return (value < 0 ? digits.minusSign : "") + digits.text(abs(value) % 100, minimum: 2) }
         return digits.signed(value, minimum: min(count, 10))
     }
@@ -438,8 +451,6 @@ public struct DatePatternFormatter: Sendable {
             if let name = names.name(names.calendarCode << 8 | 40, fields.year - 1) { return name }
             return text(of: UInt8(ascii: "y"), count, fields)
         case UInt8(ascii: "y"):
-            // In Hebrew letters, a year of the current thousand is written without the 5000, as ICU4C does.
-            if digits.system == "hebr", fields.year > 5000, fields.year < 6000 { return digits.text(fields.year - 5000) }
             return year(fields.year, count, digits)
         case UInt8(ascii: "u"):
             return digits.signed(fields.extendedYear, minimum: min(count, 10))
