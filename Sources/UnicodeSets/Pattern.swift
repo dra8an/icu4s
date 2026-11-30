@@ -573,6 +573,9 @@ struct PatternParser {
             exteriorlyNegated = true
             expressionStart = j
         }
+        // The scan starts at the name's first character in each form ("[:" without "^" had already passed it, so a name
+        // of one character before "=" was read whole: the code review of 2026-11-29).
+        j = expressionStart
         guard j < text.count else { return failed("a property query without its end", j) }
         var penultimatePosition = j
         var penultimate = Int64(text[j].value)
