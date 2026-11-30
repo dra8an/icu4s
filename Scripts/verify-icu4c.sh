@@ -588,13 +588,13 @@ echo "== unit monkey: $(wc -l < Verification/units-monkey-skeletons.txt | tr -d 
 python3 -I -B Verification/units_monkey_skeletons.py work/cldr/common/main/en.xml 1500 > Verification/units-monkey-skeletons.txt
 printf "en\nde\nar\nhi\nja\nfr\n" | $VERIFY numbers Verification/units-monkey-skeletons.txt Verification/units-monkey-numbers.txt > $W/units-monkey-swift.txt
 printf "en\nde\nar\nhi\nja\nfr\n" | icu $W/icu_numbers Verification/units-monkey-skeletons.txt Verification/units-monkey-numbers.txt > $W/units-monkey-icu.txt
-python3 -I -B Verification/compare_lines.py $W/units-monkey-swift.txt $W/units-monkey-icu.txt | head -2 | cut -c1-300
+python3 -I -B Verification/compare_lines.py $W/units-monkey-swift.txt $W/units-monkey-icu.txt --icu4c-32 work/cldr/common/main/en.xml | head -2 | cut -c1-300
 echo
 echo "== usage monkey: $(wc -l < Verification/usage-monkey-skeletons.txt | tr -d ' ') random skeletons with a usage (Verification/usage_monkey_skeletons.py: units of each category of CLDR's preferences, its usages and others) × $(wc -l < Verification/usage-monkey-numbers.txt | tr -d ' ') numbers × $(wc -l < Verification/usage-monkey-locales.txt | tr -d ' ') locales (known: masses beyond 64 bits in stones, known-differences.md) =="
 python3 -I -B Verification/usage_monkey_skeletons.py work/cldr/common/supplemental/units.xml 400 Verification/usage-monkey-skeletons.txt Verification/usage-monkey-numbers.txt
 $VERIFY numbers Verification/usage-monkey-skeletons.txt Verification/usage-monkey-numbers.txt < Verification/usage-monkey-locales.txt > $W/usage-monkey-swift.txt
 icu $W/icu_numbers Verification/usage-monkey-skeletons.txt Verification/usage-monkey-numbers.txt < Verification/usage-monkey-locales.txt > $W/usage-monkey-icu.txt
-python3 -I -B Verification/compare_lines.py $W/usage-monkey-swift.txt $W/usage-monkey-icu.txt | head -2 | cut -c1-300
+python3 -I -B Verification/compare_lines.py $W/usage-monkey-swift.txt $W/usage-monkey-icu.txt --icu4c-32 work/cldr/common/main/en.xml | head -2 | cut -c1-300
 echo
 echo "== number monkey: $(wc -l < Verification/number-monkey-skeletons.txt | tr -d ' ') random skeletons (Verification/number_monkey_skeletons.py) × $(wc -l < Verification/number-monkey-numbers.txt | tr -d ' ') numbers, en de ar hi ja fr =="
 python3 -I -B Verification/number_monkey_skeletons.py 1000 > Verification/number-monkey-skeletons.txt
