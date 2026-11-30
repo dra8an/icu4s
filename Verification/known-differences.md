@@ -233,6 +233,13 @@ normalization on. 29 of 1,500 random strings were such texts; the comparison wri
 
 The likely scripts in the data have the languages of the Latin script only when CLDR has their locale or an identifier names them; ICU4C knows all of CLDR's likely subtags. A spec of another such language ("xx-Latin") then has no script in icu4s, and the Latin script in ICU4C.
 
+## The simple formatter in the core (found 2026-11-29 by the code review)
+
+- **A doubled apostrophe inside quoted text** (`'{''}'`): ICU4C's SimpleFormatter reads `''` as one apostrophe inside
+  a quote too ("{'}"); `icuSimpleFormat` ends the quote there ("{}"). Not changed: no pattern of CLDR 49 with a place
+  has a doubled apostrophe, and no public API gives the function a pattern of the app's own (its 32 callers format the
+  data's patterns), so no output can differ; the change was +208 bytes in every app (`app-size-review-simpleformat-*.txt`).
+
 ## Character names (decision 177; found 2026-11-29 by the code review)
 
 - **A label "<category-HHHH>" of a code point that has a name** (`CharacterNames.scalar(named:)`, `\N{<...>}` in a
