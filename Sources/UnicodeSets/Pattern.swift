@@ -65,7 +65,10 @@ extension UnicodeSet {
         if let root = reader.locales.locale("und".utf8), let reference = reader.reference(locale: root, key: TableReader.nameKey(pattern)) {
             let value = String(decoding: reader.largeValue(reference), as: UTF8.self)
             let fields = value.split(separator: "\t", maxSplits: 1, omittingEmptySubsequences: false)
-            if fields.count == 2, fields[0] == pattern, let set = try? UnicodeSet(pattern: String(fields[1]), properties: PropertySource([])) {
+            // The pattern itself, by its bytes: patterns that differ only by normalization are other sets (code review,
+            // 2026-11-29: String's == is canonical equivalence).
+            if fields.count == 2, fields[0].utf8.elementsEqual(pattern.utf8),
+               let set = try? UnicodeSet(pattern: String(fields[1]), properties: PropertySource([])) {
                 self = set
                 return
             }

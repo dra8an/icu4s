@@ -21,6 +21,22 @@ public struct UnicodeSet: Sendable, Hashable {
 
     package init(list: [UInt32], strings: [String] = []) { (self.list, self.strings) = (list, strings) }
 
+    // The strings are compared and hashed by their scalars, as ICU4C compares code units (code review, 2026-11-29: the
+    // synthesized members compared them with String's ==, canonical equivalence, so "[{ae\u{301}}]" == "[{a\u{E1}}]").
+    public static func == (lhs: UnicodeSet, rhs: UnicodeSet) -> Bool {
+        lhs.list == rhs.list && lhs.strings.count == rhs.strings.count
+            && zip(lhs.strings, rhs.strings).allSatisfy { $0.unicodeScalars.elementsEqual($1.unicodeScalars) }
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(list)
+        hasher.combine(strings.count)
+        for string in strings {
+            for scalar in string.unicodeScalars { hasher.combine(scalar.value) }
+            hasher.combine(0xFFFF_FFFF as UInt32)   // the end of a string
+        }
+    }
+
     // ------------------------------------------------------------------------------------------------ queries
 
     /// True when the set has no code point and no string.
