@@ -233,6 +233,16 @@ normalization on. 29 of 1,500 random strings were such texts; the comparison wri
 
 The likely scripts in the data have the languages of the Latin script only when CLDR has their locale or an identifier names them; ICU4C knows all of CLDR's likely subtags. A spec of another such language ("xx-Latin") then has no script in icu4s, and the Latin script in ICU4C.
 
+## Character names (decision 177; found 2026-11-29 by the code review)
+
+- **A label "<category-HHHH>" of a code point that has a name** (`CharacterNames.scalar(named:)`, `\N{<...>}` in a
+  pattern made at run time, Name-Any): ICU4C's u_charFromName takes it when the category is the code point's general
+  category ("<uppercase letter-0041>" is "A"); the library refuses every label of a named code point, as the names data
+  has the categories of the code points with no name only (a general category for all would be about 40 KB more names
+  data, or the general category's data in every app with names). ICU4C writes labels only for code points with no name,
+  and those are read as in ICU4C ("<unassigned-0378>", "<control-0009>"), so a name written by `extendedName(of:)` is
+  always read back. Before the review, a wrong label of a named code point was taken ("<unassigned-0041>" was "A").
+
 ## 3. Not yet done
 
 | What | Why |

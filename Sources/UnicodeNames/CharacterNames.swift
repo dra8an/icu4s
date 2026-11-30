@@ -224,6 +224,10 @@ public struct CharacterNames: @unchecked Sendable {
                 value = value << 4 | digit
                 guard value <= 0x10FFFF else { return nil }
             }
+            // A label is of a code point with no name: for one with a name, ICU4C checks the label against its general
+            // category, which this data does not have, so it is refused (code review, 2026-11-29: `category` gave
+            // "unassigned" for every named code point, so "<unassigned-0041>" was "A"; known-differences.md).
+            guard self.name(of: value) == nil else { return nil }
             let label = String(decoding: lower[1..<dash], as: UTF8.self)
             return category(value) == label ? value : nil
         }

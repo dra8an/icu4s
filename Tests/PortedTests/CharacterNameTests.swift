@@ -31,6 +31,20 @@ struct CharacterNameTests {
         #expect(names.scalar(named: "NO SUCH NAME") == nil)
     }
 
+    /// A label "<category-HHHH>" names a code point with no name (the code review of 2026-11-29). ICU4C 80's
+    /// u_charFromName (checked with its API): "<unassigned-0378>", "<noncharacter-FFFF>", "<lead surrogate-D800>" are
+    /// those code points; "<unassigned-0041>" and "<unassigned-4E00>" are errors. ICU4C also takes the label of a named
+    /// code point with its general category ("<uppercase letter-0041>" is "A"); the library refuses every label of a
+    /// named code point, as it has no general category in the names data (known-differences.md).
+    @Test func labels() {
+        #expect(names.codePoint(named: "<unassigned-0378>") == 0x378)
+        #expect(names.codePoint(named: "<noncharacter-FFFF>") == 0xFFFF)
+        #expect(names.codePoint(named: "<lead surrogate-D800>") == 0xD800)
+        #expect(names.scalar(named: "<unassigned-0041>") == nil)
+        #expect(names.scalar(named: "<unassigned-4E00>") == nil)
+        #expect(names.scalar(named: "<uppercase letter-0041>") == nil)
+    }
+
     /// With the names installed (TestSupport installs those of the full data): \N{...} in a pattern made at run time, and
     /// the transliterators.
     @Test func patternsAndTransliterators() throws {
