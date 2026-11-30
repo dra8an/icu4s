@@ -288,8 +288,8 @@ paragraph types (6% for 2.4 KB, 2.5% for 1.9 KB), the runs joined in place (1% f
 ## Day 7, evening (2026-11-29): after the code review
 
 Nanoseconds for one operation; the bar is ICU4C as a Swift app calls it (with the conversion). "Before": the benchmark
-of bf9ea29 (`speed-icu4c.txt` this afternoon); "after": the A/B runs of the evening (the same output hashes), against
-the bar of the same file.
+of bf9ea29 (this afternoon) for StringPrep, of 4438e80 (after StringPrep, before the IDNA steps) for IDNA; "after": the
+A/B runs of the evening (the same output hashes), against the bar of the same file.
 
 | row | before | after | bar | icu4s/bar |
 |---|---:|---:|---:|---|
