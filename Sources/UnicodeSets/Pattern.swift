@@ -39,7 +39,10 @@ package struct PatternFailure: Error {
     package let offset: Int
 }
 
-/// The inversion list of an enumerated property's value, made once (see `PatternParser.values`).
+/// The inversion list of an enumerated property's value, made once (see `PatternParser.values`). Found by the address
+/// of the property's data: the library's data stays where it is for the life of the program (the app's data symbols, and
+/// TestSupport's LoadedData, which never frees its copies), as every value of the library that points into it assumes,
+/// so an address is never another data's (the code review of 2026-11-29 asked).
 final class KeptList: Sendable {
     let data: Int, property: Int, value: Int
     let list: [UInt32]
