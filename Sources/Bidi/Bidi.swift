@@ -82,7 +82,7 @@ public struct BidiResolver: Sendable {
         let level: UInt8? = direction == .leftToRight ? 0 : direction == .rightToLeft ? 1 : nil
         let resolved = resolveBidi(classes, brackets: BidiBrackets(types: types, values: values, properties: properties), paragraphLevel: level, carriageReturnsBeforeLineFeeds: crlf)
         return BidiText(text: text, utf8Offsets: utf8Offsets, values: values, classes: classes, levels: resolved.levels,
-                        paragraphs: resolved.paragraphs.map { ($0.start..<$0.end, $0.level) }, properties: properties)
+                        paragraphs: resolved.paragraphs.map { (range: $0.start..<$0.end, level: $0.level) }, properties: properties)
     }
 }
 
@@ -126,8 +126,11 @@ extension BidiResolver {
 public final class BidiText: Sendable {
     /// The text that was resolved.
     public let text: String
-    /// The paragraphs of the text, in order.
-    public let paragraphs: [BidiParagraph]
+    /// The paragraphs of the text, in order. Made when asked for (S2, 2026-11-29: they were made for every text,
+    /// as most callers do not read them).
+    public var paragraphs: [BidiParagraph] {
+        paragraphOffsets.map { BidiParagraph(range: index($0.range.lowerBound)..<index($0.range.upperBound), level: $0.level) }
+    }
     /// The UTF-8 offset of each Unicode scalar, and of the end of the text.
     let utf8Offsets: [Int32]
     /// The code point of each Unicode scalar.
@@ -139,13 +142,10 @@ public final class BidiText: Sendable {
     /// The paragraphs as offsets of Unicode scalars.
     package let paragraphOffsets: [(range: Range<Int>, level: UInt8)]
 
-    init(text: String, utf8Offsets: [Int32], values: [UInt32], classes: [BidiClass], levels: [UInt8], paragraphs: [(Range<Int>, UInt8)],
-         properties: BidiProperties) {
+    init(text: String, utf8Offsets: [Int32], values: [UInt32], classes: [BidiClass], levels: [UInt8],
+         paragraphs: [(range: Range<Int>, level: UInt8)], properties: BidiProperties) {
         (self.text, self.utf8Offsets, self.values, self.classes, self.levels, self.properties) = (text, utf8Offsets, values, classes, levels, properties)
-        paragraphOffsets = paragraphs.map { (range: $0.0, level: $0.1) }
-        let utf8 = text.utf8
-        func index(_ i: Int) -> String.Index { utf8.index(utf8.startIndex, offsetBy: Int(utf8Offsets[i])) }
-        self.paragraphs = paragraphs.map { BidiParagraph(range: index($0.0.lowerBound)..<index($0.0.upperBound), level: $0.1) }
+        paragraphOffsets = paragraphs
     }
 
     /// The index of the Unicode scalar at an offset (the end of the text for `count`).
