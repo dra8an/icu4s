@@ -6,16 +6,17 @@
 // A product of its own (decision 91): the data of an app that has such a system refers to `icu4s_rule_numbers_format`,
 // and the library calls it through `icu4s_rule_numbers_hook`. An app with no such system does not carry this code.
 
-/// Formats a number with the rules of a numbering system (the C function that the library calls through the hook).
-/// `rules`: the text of the rules (UTF-8, ends with 0). `symbols`: the decimal separator, the group separator and the
-/// minus sign, with a tab between them. Writes the text and a 0 into `out` when it has room; returns the length of
-/// the text in bytes, or -1 for rules that cannot be read.
 internal import Synchronization
 #if canImport(Darwin)
 import Darwin
 #elseif canImport(Glibc)
 import Glibc
 #endif
+
+/// Formats a number with the rules of a numbering system (the C function that the library calls through the hook).
+/// `rules`: the text of the rules (UTF-8, ends with 0). `symbols`: the decimal separator, the group separator and the
+/// minus sign, with a tab between them. Writes the text and a 0 into `out` when it has room, else only a 0 (an empty
+/// text); returns the length of the text in bytes, or -1 for rules that cannot be read.
 
 @_cdecl("icu4s_rule_numbers_format")
 @_spi(DataHooks) public func icu4sRuleNumbersFormat(_ rules: UnsafePointer<CChar>, _ symbols: UnsafePointer<CChar>, _ value: Double,
@@ -29,7 +30,9 @@ import Glibc
             count += 1
         }
     }
-    if let out, count < Int(capacity) { out[count] = 0 }
+    // The text and its 0; when they do not fit, an empty text instead of its first bytes (the code review of
+    // 2026-11-29: a C caller could read a text cut short, with no 0).
+    if let out, capacity > 0 { out[count < Int(capacity) ? count : 0] = 0 }
     return Int32(count)
 }
 

@@ -28,8 +28,10 @@ public enum RoundingMode: Sendable {
     case halfCeiling
     /// To the nearest number; a half goes toward negative infinity.
     case halfFloor
-    /// No rounding: a number that would have to be rounded is not written (the formatter returns nil), as ICU4C's
-    /// UNUM_ROUND_UNNECESSARY. A number with no more digits than the precision allows is written as it is.
+    /// No rounding: a number that would have to be rounded is not written (the formatter gives no text: an empty
+    /// String, nil from `format(decimal:)`), as ICU4C's UNUM_ROUND_UNNECESSARY. A number with no more digits than the
+    /// precision allows is written as it is. `DecimalNumber.round(at:mode:increment:)` leaves such a number as it is
+    /// and returns false.
     case unnecessary
 }
 

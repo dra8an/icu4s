@@ -140,19 +140,31 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
 
     /// Rounds the number at a position, and shows the zeros down to it (and up to it): 1.25 at -1 is "1.2" (half to
     /// even), 1 at -2 is "1.00", 99.999 truncated at 4 is "0000". `increment`: the digit at the position is a multiple of it (5: 1.27 at -1 is "1.5").
-    public mutating func round(at position: Int, mode: RoundingMode = .halfEven, increment: RoundingIncrement = .multiplesOf1) {
+    /// Returns false, and leaves the number as it is, when the mode is `.unnecessary` and the number would have to
+    /// be rounded (1.25 at -1); else true.
+    @discardableResult
+    public mutating func round(at position: Int, mode: RoundingMode = .halfEven, increment: RoundingIncrement = .multiplesOf1) -> Bool {
+        // .unnecessary marks the quantity inexact where it would round, for the formatter, which then writes no text;
+        // a number keeps no such mark (the code review of 2026-11-29: it stuck, and no formatter wrote the number).
+        let before = mode == .unnecessary ? quantity : nil
         switch increment {
         case .multiplesOf1: quantity.round(toMagnitude: position, mode)
         case .multiplesOf5: quantity.round(toMagnitude: position, mode, nickel: true)
         case .multiplesOf2: quantity.round(toIncrement: 2, magnitude: position, mode)
         case .multiplesOf25: quantity.round(toIncrement: 25, magnitude: position, mode)
         }
+        if let before, quantity.isInexact {
+            quantity = before
+            return false
+        }
         quantity.minFraction = Swift.max(0, -position)
         // As ICU4X: the number shows the digits up to the position (-99.999 rounded up at 4 is "-0000").
         quantity.minInteger = Swift.max(quantity.minInteger, position)
+        return true
     }
 
-    /// The number rounded at a position (see `round(at:mode:increment:)`).
+    /// The number rounded at a position (see `round(at:mode:increment:)`); with `.unnecessary`, the number as it is
+    /// when it would have to be rounded.
     public func rounded(at position: Int, mode: RoundingMode = .halfEven, increment: RoundingIncrement = .multiplesOf1) -> DecimalNumber {
         var copy = self
         copy.round(at: position, mode: mode, increment: increment)
