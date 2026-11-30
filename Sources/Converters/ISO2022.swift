@@ -3,8 +3,9 @@
 // come from the tables of other converters (`ISO2022Setup`), which an app with ISO-2022 gets with it.
 
 /// The tables of an ISO-2022 converter by ICU4C's numbers of its character sets, in an array (S2, 2026-11-24: a
-/// dictionary was hashed for each character); nil for a number that has none, as the dictionary gave.
-struct CharsetTables: Sendable {
+/// dictionary was hashed for each character); nil for a number that has none, as the dictionary gave. Made once, then
+/// only read: a final class with only constants (the project's rule; it was a struct of an array).
+final class CharsetTables: Sendable {
     private let list: [MBCSTable?]
 
     init(_ tables: [Int: MBCSTable]) {

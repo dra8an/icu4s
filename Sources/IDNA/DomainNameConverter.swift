@@ -46,18 +46,19 @@ public struct DomainNameErrors: OptionSet, Sendable, Hashable {
     public static let contextODigits = DomainNameErrors(rawValue: 0x4000)
 }
 
-/// The code points of valid UTF-16 (a pair is one code point), for the quick check of NFC without an array.
+/// The code points of valid UTF-16 (a pair is one code point), for the quick check of NFC without an array. Made on
+/// each call: plain values over memory the caller lends (the project's rule; it held an ArraySlice).
 struct UTF16CodePoints: Sequence, IteratorProtocol {
-    let units: ArraySlice<UInt16>
-    var at: Int
+    let units: UnsafeBufferPointer<UInt16>
+    var at = 0
 
-    init(units: ArraySlice<UInt16>) { (self.units, at) = (units, units.startIndex) }
+    init(_ units: UnsafeBufferPointer<UInt16>) { self.units = units }
 
     mutating func next() -> UInt32? {
-        guard at < units.endIndex else { return nil }
+        guard at < units.count else { return nil }
         var c = UInt32(units[at])
         at += 1
-        if c & 0xFC00 == 0xD800, at < units.endIndex, units[at] & 0xFC00 == 0xDC00 {
+        if c & 0xFC00 == 0xD800, at < units.count, units[at] & 0xFC00 == 0xDC00 {
             c = 0x10000 + ((c - 0xD800) << 10) + UInt32(units[at] - 0xDC00)
             at += 1
         }
@@ -186,7 +187,7 @@ public struct DomainNameConverter: Sendable {
             }
             if data.mapping.value(c) & 1 != 0 { keeps = false; break }
         }
-        if keeps, nfc.checkScalars(UTF16CodePoints(units: units), stopAtMaybe: true) == .yes { return Array(units) }
+        if keeps, units.withUnsafeBufferPointer({ nfc.checkScalars(UTF16CodePoints($0), stopAtMaybe: true) }) == .yes { return Array(units) }
         // The code points, then the String in one pass (S2: appending to a UnicodeScalarView one at a time is slow).
         var mapped: [UInt32] = []
         mapped.reserveCapacity(units.count)

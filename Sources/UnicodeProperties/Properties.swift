@@ -9,8 +9,9 @@ internal import Synchronization
 
 // Decision 177.
 /// The character names for UnicodeSets and Transliteration, set by UnicodeNames' `CharacterNames.install()`:
-/// closures, so that a module that reads names through them does not carry the names' code.
-package struct CharacterNameHooks: Sendable {
+/// closures, so that a module that reads names through them does not carry the names' code. Made once, then only read:
+/// a final class with only constants (the project's rule; it was a struct of closures).
+package final class CharacterNameHooks: Sendable {
     package let codePoint: @Sendable (String) -> UInt32?
     package let codePointOfExtendedName: @Sendable (String) -> UInt32?
     package let extendedName: @Sendable (UInt32) -> String
