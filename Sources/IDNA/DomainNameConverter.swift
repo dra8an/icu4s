@@ -172,22 +172,9 @@ public struct DomainNameConverter: Sendable {
         // ASCII: the mapping lowercases A to Z and keeps the rest (IDNATests checks it against the data), and ASCII is in
         // NFC (S2, 2026-11-28: the "xn--" labels of toUnicode went through the trie and the quick check).
         if !units.contains(where: { $0 >= 0x80 }) { return units.map { $0 >= 0x41 && $0 <= 0x5A ? $0 + 0x20 : $0 } }
-        // Code points that the mapping keeps (no lone surrogate, which becomes U+FFFD), in NFC by the quick check, as most
-        // labels: the units as they are, with no array of code points and no new UTF-16 (S2, 2026-11-29). Else the
-        // mapping below.
-        var keeps = true
-        var k = units.startIndex
-        while k < units.endIndex {
-            var c = UInt32(units[k])
-            k += 1
-            if c & 0xF800 == 0xD800 {
-                guard c & 0x400 == 0, k < units.endIndex, units[k] & 0xFC00 == 0xDC00 else { keeps = false; break }
-                c = 0x10000 + ((c - 0xD800) << 10) + UInt32(units[k] - 0xDC00)
-                k += 1
-            }
-            if data.mapping.value(c) & 1 != 0 { keeps = false; break }
-        }
-        if keeps, units.withUnsafeBufferPointer({ nfc.checkScalars(UTF16CodePoints($0), stopAtMaybe: true) }) == .yes { return Array(units) }
+        // Code points that the mapping keeps, in NFC by the quick check, as most labels: the units as they are, with no
+        // array of code points and no new UTF-16 (S2, 2026-11-29). Else the mapping below.
+        if keepsInNFC(units) { return Array(units) }
         // The code points, then the String in one pass (S2: appending to a UnicodeScalarView one at a time is slow).
         var mapped: [UInt32] = []
         mapped.reserveCapacity(units.count)
@@ -226,27 +213,28 @@ public struct DomainNameConverter: Sendable {
         return utf16Units(of: nfc.normalize(string(fromScalars: mapped)))
     }
 
-    func isNormalized(_ units: [UInt16]) -> Bool {
-        // When the mapping keeps every code point, `normalize` is NFC of the text itself: it is normalized when it is in
-        // NFC, which the quick check says without the round trip through strings (S2, 2026-11-24). A surrogate alone,
-        // or a code point that the mapping changes: the round trip.
-        var i = 0
-        var points: [UInt32] = []
-        points.reserveCapacity(units.count)
-        while i < units.count {
-            var c = UInt32(units[i])
-            i += 1
+    /// Whether the mapping keeps every code point of the units (no lone surrogate, which becomes U+FFFD) and the quick
+    /// check says they are in NFC: then `normalize` gives the units as they are.
+    func keepsInNFC(_ units: ArraySlice<UInt16>) -> Bool {
+        var k = units.startIndex
+        while k < units.endIndex {
+            var c = UInt32(units[k])
+            k += 1
             if c & 0xF800 == 0xD800 {
-                guard c <= 0xDBFF, i < units.count, units[i] & 0xFC00 == 0xDC00 else { return normalize(units[...]) == units }
-                c = 0x10000 + ((c - 0xD800) << 10) + UInt32(units[i] - 0xDC00)
-                i += 1
+                guard c & 0x400 == 0, k < units.endIndex, units[k] & 0xFC00 == 0xDC00 else { return false }
+                c = 0x10000 + ((c - 0xD800) << 10) + UInt32(units[k] - 0xDC00)
+                k += 1
             }
-            if data.mapping.value(c) & 1 != 0 { return normalize(units[...]) == units }
-            points.append(c)
+            if data.mapping.value(c) & 1 != 0 { return false }
         }
-        // The quick check's yes is NFC (most labels), without the String (S2, 2026-11-28); else the full check.
-        if nfc.checkScalars(points, stopAtMaybe: true) == .yes { return true }
-        return nfc.isNormalized(string(fromUTF16: units))
+        return units.withUnsafeBufferPointer({ nfc.checkScalars(UTF16CodePoints($0), stopAtMaybe: true) }) == .yes
+    }
+
+    func isNormalized(_ units: [UInt16]) -> Bool {
+        // The pre-pass of `normalize` (most labels), with no array of code points (S2, 2026-11-29); else, for a code
+        // point that the mapping changes, a lone surrogate or a quick check's maybe, the round trip.
+        if keepsInNFC(units[...]) { return true }
+        return normalize(units[...]) == units
     }
 
     /// The ASCII fast path of UTS46::processUnicode on code units (UTF-16, or the UTF-8 bytes of an ASCII text): the
