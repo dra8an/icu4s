@@ -395,13 +395,18 @@ struct PatternParser {
                 sets.append(value)
                 return Token(kind: .set, value: UInt32(sets.count - 1), start: start, end: end, sourceLength: source.0, sourceKind: source.1)
             } catch {
-                return failed((error as? PatternFailure) ?? self.error("$\(name)", at: start), start: start, end: end)
+                // A failure inside the variable's own text is placed at the variable here: its offset counts in that
+                // text, not in this pattern (code review, 2026-11-29: "$v = '['; abc [$v] > q;" pointed into "$v =").
+                let message = (error as? PatternFailure)?.message ?? "$\(name)"
+                return failed(PatternFailure(message: message, offset: start), start: start, end: end)
             }
         }
         inner.advance()
         inner.skipWhiteSpace()
         guard inner.at == expression.count, first.failure == 0 else {
-            return failed(first.failure > 0 ? inner.failures[first.failure - 1] : error("a variable that is not one element: $\(name)", at: start), start: start, end: end)
+            // As above: the inner failure's message at the place of the variable.
+            let message = first.failure > 0 ? inner.failures[first.failure - 1].message : "a variable that is not one element: $\(name)"
+            return failed(PatternFailure(message: message, offset: start), start: start, end: end)
         }
         // The same element, at the place of the variable; its source is the variable's.
         var token = Token(kind: first.kind, value: first.value, start: start, end: end, sourceLength: source.0, sourceKind: source.1)
