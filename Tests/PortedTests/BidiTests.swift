@@ -117,6 +117,9 @@ private func expected(_ levels: [UInt8], _ order: [Int], _ removed: [Bool]) -> (
         #expect(string.utf16.distance(from: string.startIndex, to: hebrew.lowerBound) == 3)
         #expect(string.utf16.distance(from: string.startIndex, to: hebrew.upperBound) == 6)
         #expect(text.level(at: hebrew.lowerBound) == 1 && text.level(at: string.startIndex) == 0)
+        // The end of the text gives 0, as ubidi_getLevelAt outside the text (it was a trap: the code review of 2026-11-29).
+        #expect(text.level(at: string.endIndex) == 0)
+        #expect(resolver.resolve("").level(at: "".startIndex) == 0)
         // The visual order: the Hebrew letters reversed, the point after its letter in memory, before it on screen.
         let order = text.visualOrder(all).map { string.unicodeScalars[$0].value }
         #expect(Array(order[3..<6]) == [0x5D1, 0x5B7, 0x5D0])

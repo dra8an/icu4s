@@ -152,7 +152,12 @@ public final class BidiText: Sendable {
     func index(_ i: Int) -> String.Index { text.utf8.index(text.utf8.startIndex, offsetBy: Int(utf8Offsets[i])) }
 
     /// The level of the Unicode scalar at an index, before the line rules (as ICU4C's ubidi_getLevelAt on a paragraph).
-    public func level(at index: String.Index) -> UInt8 { levels[offset(index)] }
+    /// The end of the text, which is no scalar, gives 0, as ubidi_getLevelAt gives for an index outside the text.
+    public func level(at index: String.Index) -> UInt8 {
+        // The end gave a trap: `offset` is the count of scalars there (code review, 2026-11-29).
+        let i = offset(index)
+        return i < levels.count ? levels[i] : 0
+    }
 
     /// The indices of the Unicode scalars of a line in visual order, from left to right (rule L2). Each paragraph of
     /// the line is ordered by itself; paragraphs keep their order.
