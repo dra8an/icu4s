@@ -284,3 +284,33 @@ demand, the reordered line written as UTF-8, the paragraphs made when read (+1.6
 lookup emitted into its callers (IDNA 3–5% for 3.5 KB; bidi no gain), temporary memory for bidi's line levels and
 paragraph types (6% for 2.4 KB, 2.5% for 1.9 KB), the runs joined in place (1% for 2 KB), types in the levels' bytes
 (2–3% for 368 bytes).
+
+## Day 7, evening (2026-11-29): after the code review
+
+Nanoseconds for one operation; the bar is ICU4C as a Swift app calls it (with the conversion). "Before": the benchmark
+of bf9ea29 (`speed-icu4c.txt` this afternoon); "after": the A/B runs of the evening (the same output hashes), against
+the bar of the same file.
+
+| row | before | after | bar | icu4s/bar |
+|---|---:|---:|---:|---|
+| stringprep.nameprep.de | 281 | 149 | 144 | 1.95× → 1.03× |
+| stringprep.nameprep.ru | 392 | 266 | 156 | 2.51× → 1.71× |
+| stringprep.nameprep.ja | 285 | 223 | 145 | 1.98× → 1.54× |
+| idna.tounicode.ru | 674 | 603 | 255 | 2.64× → 2.36× |
+| idna.tounicode.ar | 696 | 614 | 268 | 2.59× → 2.29× |
+| idna.tounicode.ja | 618 | 560 | 248 | 2.49× → 2.26× |
+
+Kept: StringPrep reads the Unicode 3.2 ranges itself, with the range of the last code point kept (+576 bytes in
+StringPrep apps; in UnicodeProperties it would be in every app with properties), and reads bidi classes only for a text
+with a code point that can be R or AL (+460 bytes; the ranges are checked against the data by a test); IDNA's label
+check shares `normalize`'s pre-pass (−1,508 bytes), and Punycode decodes into a buffer on the stack (−198 bytes). Not
+kept: decoding an "xn--" label from `dest` without a copy (toUnicode 2–4%, toASCII 2–4% slower).
+
+The benchmark at 4438e80 (`speed-icu4c.txt`, before the IDNA steps): 271 rows, all with ICU4C's outputs the same; median
+1.04, 130 at or below ICU4C, 15 over 2×, 1 over 3× (ISO-2022-JP encoding).
+
+What is left over 2× needs a decision of the user: one trie for IDNA's mapping and NFC check (a data change, QUESTIONS
+R2); the converters' machines (ISO-2022-JP); for normalization (NFC of decomposed Vietnamese 1.96×, NFKC 2.05×), a
+composition search per starter, as ICU4C's lists, or a small cache: more data or more code in every app with
+normalization; case mapping (lowercase ru 2.06×) has 14% in the String's own UTF-8 check, which no public initializer of
+String skips.
