@@ -282,25 +282,36 @@ extension MeasureUnitImpl {
             // have at most `MeasureUnitImpl.dashesInNames` dashes, so only the ends up to the one after that many are tried
             // (S2, 2026-11-28: every "-" of the rest was tried, two lookups each, 4.6× ICU4C, which has one trie).
             // No name starts with "-" (MeasureUnitTests checks it): at a "-" only the fixed tokens are tried.
-            var ends: [Int] = []
-            var dashes = 0
-            var place = start + 1
-            while place < source.count, source[start] != 45, dashes <= MeasureUnitImpl.dashesInNames {
-                if source[place] == 45 { ends.append(place); dashes += 1 }
-                place += 1
-            }
-            if place == source.count, start < source.count, source[start] != 45, dashes <= MeasureUnitImpl.dashesInNames { ends.append(source.count) }
-            for end in ends.reversed() where end - start > (best?.length ?? 0) {
-                let name = source[start..<end]
-                let number = UnitData.number(bytes: name)
-                if let found = data.text(UnitData.key(number, 1, UnitData.simple)), let (quantity, place) = UnitData.simpleFields(found, name: name) {
-                    best = (end - start, .simple(name: String(decoding: name, as: UTF8.self), quantity: quantity, index: place))
-                    break
+            // The ends in a buffer on the stack: at most one for each dash and the end (S2, 2026-11-29: an array for each
+            // token).
+            best = withUnsafeTemporaryAllocation(of: Int.self, capacity: MeasureUnitImpl.dashesInNames + 2) { ends -> (length: Int, token: Token)? in
+                var best = best, count = 0, dashes = 0
+                var place = start + 1
+                while place < source.count, source[start] != 45, dashes <= MeasureUnitImpl.dashesInNames {
+                    if source[place] == 45 { ends[count] = place; count += 1; dashes += 1 }
+                    place += 1
                 }
-                if let found = data.text(UnitData.key(number, 1, UnitData.oldName)), let replacement = UnitData.oldNameReplacement(found, name: name) {
-                    best = (end - start, .oldName(replacement: replacement))
-                    break
+                if place == source.count, start < source.count, source[start] != 45, dashes <= MeasureUnitImpl.dashesInNames {
+                    ends[count] = source.count
+                    count += 1
                 }
+                var k = count
+                while k > 0 {
+                    k -= 1
+                    let end = ends[k]
+                    guard end - start > (best?.length ?? 0) else { continue }
+                    let name = source[start..<end]
+                    let number = UnitData.number(bytes: name)
+                    if let found = data.text(UnitData.key(number, 1, UnitData.simple)), let (quantity, place) = UnitData.simpleFields(found, name: name) {
+                        best = (end - start, .simple(name: String(decoding: name, as: UTF8.self), quantity: quantity, index: place))
+                        break
+                    }
+                    if let found = data.text(UnitData.key(number, 1, UnitData.oldName)), let replacement = UnitData.oldNameReplacement(found, name: name) {
+                        best = (end - start, .oldName(replacement: replacement))
+                        break
+                    }
+                }
+                return best
             }
             if let best {
                 index = start + best.length
