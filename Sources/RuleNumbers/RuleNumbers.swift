@@ -516,7 +516,7 @@ final class RuleNumbers: Sendable {
         if fractionDigits == 0, number == number.rounded(.down), abs(number) < 9_007_199_254_740_992 {
             digits = Array(String(Int64(abs(number))).utf8)
         } else {
-            digits = Array(RuleNumbers.scaledDigits(number, fraction: fractionDigits).utf8)
+            digits = RuleNumbers.scaledDigits(number, fraction: fractionDigits)
         }
         if digits.count <= fractionDigits { digits = Array(repeating: UInt8(ascii: "0"), count: fractionDigits - digits.count + 1) + digits }
         if number < 0 { out.append(contentsOf: symbols.minus.unicodeScalars) }
@@ -537,20 +537,30 @@ final class RuleNumbers: Sendable {
     /// The digits of |number| × 10^fraction, rounded half to even, as ICU4C's DecimalFormat rounds: on the shortest
     /// decimal digits that give the Double back, not in binary (found 2026-11-25 by the rule number monkey with another
     /// seed: 65538.275 is "65,538.28", 39.005 is "39.00"; and above 2^53 "…712,830" for 147453316292712832, not "…832").
-    static func scaledDigits(_ number: Double, fraction: Int) -> String {
+    /// On the UTF-8 bytes of the shortest form, which are the result (S2, 2026-11-29: splits, Substrings and Strings
+    /// of it were a fifth of an Armenian number).
+    static func scaledDigits(_ number: Double, fraction: Int) -> [UInt8] {
         let value = abs(number)
-        guard value.isFinite, value > 0 else { return "0" }
-        var text = "\(value)"
-        var exponent = 0
-        if let e = text.firstIndex(where: { $0 == "e" || $0 == "E" }) {
-            exponent = Int(text[text.index(after: e)...]) ?? 0
-            text = String(text[..<e])
+        guard value.isFinite, value > 0 else { return [UInt8(ascii: "0")] }
+        let text = Array("\(value)".utf8)
+        // "1.5e-07": the digits before "e" without the point, the place of the point, the exponent.
+        var end = text.count, exponent = 0
+        if let e = text.firstIndex(where: { $0 == UInt8(ascii: "e") || $0 == UInt8(ascii: "E") }) {
+            end = e
+            var k = e + 1, negative = false
+            if k < text.count, text[k] == UInt8(ascii: "-") || text[k] == UInt8(ascii: "+") { negative = text[k] == UInt8(ascii: "-"); k += 1 }
+            while k < text.count { exponent = exponent * 10 + Int(text[k] - UInt8(ascii: "0")); k += 1 }
+            if negative { exponent = -exponent }
         }
-        let parts = text.split(separator: ".", omittingEmptySubsequences: false)
-        var digits = Array((String(parts[0]) + (parts.count > 1 ? String(parts[1]) : "")).utf8)
+        var digits: [UInt8] = []
+        digits.reserveCapacity(end)
+        var integerCount = end
+        for k in 0..<end {
+            if text[k] == UInt8(ascii: ".") { integerCount = k } else { digits.append(text[k]) }
+        }
         // The number of digits before the point of the scaled value.
-        let point = parts[0].count + exponent + fraction
-        guard point >= 0 else { return "0" }
+        let point = integerCount + exponent + fraction
+        guard point >= 0 else { return [UInt8(ascii: "0")] }
         if digits.count < point { digits += Array(repeating: UInt8(ascii: "0"), count: point - digits.count) }
         var kept = Array(digits[..<point])
         let rest = digits[point...]
@@ -564,8 +574,8 @@ final class RuleNumbers: Sendable {
                 if index >= 0 { kept[index] += 1 } else { kept.insert(UInt8(ascii: "1"), at: 0) }
             }
         }
-        let result = String(decoding: kept.drop { $0 == UInt8(ascii: "0") }, as: UTF8.self)
-        return result.isEmpty ? "0" : result
+        let start = kept.firstIndex { $0 != UInt8(ascii: "0") } ?? kept.count
+        return start == kept.count ? [UInt8(ascii: "0")] : Array(kept[start...])
     }
 }
 

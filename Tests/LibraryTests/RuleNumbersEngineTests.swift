@@ -17,18 +17,23 @@ import Testing
     /// The digits of a whole Double for a decimal fallback: above 2^53 the shortest digits that give it back, as ICU4C's
     /// DecimalFormat (found 2026-11-25 by the rule number monkey: armn's fallback beyond its range).
     @Test func wholeDigitsOfLargeDoubles() {
-        #expect(RuleNumbers.scaledDigits(147_453_316_292_712_823, fraction: 0) == "147453316292712830")
-        #expect(RuleNumbers.scaledDigits(9_007_199_254_740_991, fraction: 0) == "9007199254740991")
-        #expect(RuleNumbers.scaledDigits(1e20, fraction: 0) == "100000000000000000000")
+        #expect(scaled(147_453_316_292_712_823, fraction: 0) == "147453316292712830")
+        #expect(scaled(9_007_199_254_740_991, fraction: 0) == "9007199254740991")
+        #expect(scaled(1e20, fraction: 0) == "100000000000000000000")
     }
 
     /// Rounding to the pattern's fraction digits, half to even on the decimal digits, as ICU4C (the rule number monkey,
     /// another seed, 2026-11-25).
     @Test func roundingOnDecimalDigits() {
-        #expect(RuleNumbers.scaledDigits(65538.275, fraction: 2) == "6553828")
-        #expect(RuleNumbers.scaledDigits(39.005, fraction: 2) == "3900")
-        #expect(RuleNumbers.scaledDigits(0.5, fraction: 0) == "0" && RuleNumbers.scaledDigits(1.5, fraction: 0) == "2")
-        #expect(RuleNumbers.scaledDigits(9.995, fraction: 2) == "1000" && RuleNumbers.scaledDigits(0.004, fraction: 2) == "0")
-        #expect(RuleNumbers.scaledDigits(-2.25, fraction: 1) == "22" && RuleNumbers.scaledDigits(1e-7, fraction: 2) == "0")
+        #expect(scaled(65538.275, fraction: 2) == "6553828")
+        #expect(scaled(39.005, fraction: 2) == "3900")
+        #expect(scaled(0.5, fraction: 0) == "0" && scaled(1.5, fraction: 0) == "2")
+        #expect(scaled(9.995, fraction: 2) == "1000" && scaled(0.004, fraction: 2) == "0")
+        #expect(scaled(-2.25, fraction: 1) == "22" && scaled(1e-7, fraction: 2) == "0")
     }
+}
+
+/// The digits of `RuleNumbers.scaledDigits` as a text.
+private func scaled(_ number: Double, fraction: Int) -> String {
+    String(decoding: RuleNumbers.scaledDigits(number, fraction: fraction), as: UTF8.self)
 }
