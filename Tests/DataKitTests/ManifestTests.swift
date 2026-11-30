@@ -178,6 +178,7 @@ struct Random {
         #expect(Tool.moduleOfObject(".build/out/Intermediates.noindex/icu4s.build/Debug/Bidi-t.build/Objects-normal/arm64/BidiAlgorithm.o") == "Bidi")
         #expect(Tool.moduleOfObject(".build/arm64-apple-macosx/debug/Core.build/Table.swift.o") == "Core")
         #expect(Tool.moduleOfObject(".build/out/Products/Debug/Core.o") == nil)
+        #expect(Tool.moduleOfObject(".build/out/Intermediates.noindex/x.build/Debug/Bidi-p.build/Objects-normal/arm64/Bidi.o") == "Bidi")
         #expect(Tool.moduleOfObject("main.o") == nil)
     }
 

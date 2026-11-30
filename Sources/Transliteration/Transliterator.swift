@@ -105,8 +105,11 @@ public struct Transliterator: Sendable {
 extension Transliterator {
     // Decision 147.
     /// The transliterators of identifiers, joined as a compound (ICU4C's "A;B"), from this data: the entry of the typed
-    /// identifiers, which the data tool tells apart from identifiers made of strings at run time.
-    public init(identifiers: [String], direction: TransliterationDirection = .forward, data: TransliterationData,
+    /// identifiers, which the data tool tells apart from identifiers made of strings at run time. Not public (the code
+    /// review of 2026-11-29): an app that called it with strings made at run time got no transliterators from the data
+    /// tool; strings go to `init(_:direction:data:properties:)` ("A;B" for a compound).
+    @usableFromInline
+    package init(identifiers: [String], direction: TransliterationDirection = .forward, data: TransliterationData,
                 properties: PropertySource) throws {
         try self.init(identifiers.joined(separator: ";"), direction: direction, data: data, properties: properties)
     }

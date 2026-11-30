@@ -266,9 +266,6 @@ public struct Table: Equatable, Sendable {
     }
 
     // Decision 168.
-    /// regions/preferences: the table with these regions and the world (001), and the regions valid for rg (key 0).
-    /// With no region at all, the table is empty: the keyword rg then changes nothing.
-    /// collation/types: the table with only these collation types (ICU4C's names). The same as cut_collation_types.
     /// collation: the table with another root (key 0 of und): the tailorings are the same.
     public func withCollationRoot(_ root: [UInt8]) -> Table {
         var result = self
@@ -276,6 +273,7 @@ public struct Table: Equatable, Sendable {
         return result
     }
 
+    /// collation/types: the table with only these collation types (ICU4C's names). The same as cut_collation_types.
     public func cutCollationTypes(_ asked: [String]) -> Table {
         let keep = Set(asked.compactMap { Registry.collationTypes.firstIndex(of: $0) })
         var result = Table(kind: kind)
@@ -322,6 +320,8 @@ public struct Table: Equatable, Sendable {
         return fields.count > 3 ? fields[3].split(separator: " ").map(String.init) : []
     }
 
+    /// regions/preferences: the table with these regions and the world (001), and the regions valid for rg (key 0).
+    /// With no region at all, the table is empty: the keyword rg then changes nothing.
     public func cutRegions(_ regions: [String]) -> Table {
         guard !regions.isEmpty else { return Table(kind: kind) }
         let keep = Set(regions.compactMap(Registry.regionNumber)).union([Registry.regionNumber("001")!, 0])
@@ -746,7 +746,9 @@ public struct DataSet: Sendable {
                 if kind == "zones/rules", let names = requests["zones/names"] { zones += referenceZones(zones, locales: names.locales) }
                 table = table.cutZones(zones, recent: kind == "zones/rules" ? request.recentZones : nil)
             }
-            if request.collationRoot == "implicithan", kind == "collation", let root = tables["collation/implicithan"]?.entries["und"]?[0] {
+            if request.collationRoot == "implicithan", kind == "collation" {
+                // As the Python cut (a KeyError): never the default root in its place (`Tool.cut` checks first).
+                guard let root = tables["collation/implicithan"]?.entries["und"]?[0] else { preconditionFailure("the pack has no root implicithan") }
                 table = table.withCollationRoot(root)
             }
             if let types = request.collationTypes, kind == "collation/types" { table = table.cutCollationTypes(types) }

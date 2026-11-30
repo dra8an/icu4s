@@ -73,9 +73,9 @@ public enum Registry {
     /// The kinds that a cut can limit to some converters.
     public static let converterKinds: Set<String> = ["converters"]
     // Decision 144.
-    /// The kinds whose values have a length of 32 bits, not 16 (a converter can be more than 64 KB).
     /// The kind of the sets of an app's literal patterns, which the data tool computes.
     public static let patternKind = "unicodeset/patterns"
+    /// The kinds whose values have a length of 32 bits, not 16 (a converter can be more than 64 KB).
     public static let largeValueKinds: Set<String> = Set(["converters", "converters/names", "normalization", "normalization/compat", "segmentation/grapheme", "segmentation/word", "segmentation/sentence", "casemap", "casemap/title", "segmentation/line", "segmentation/line/styles", "collation", "collation/implicithan", "collation/types", "bidi", "idna", "spoof", "alphaindex", "alphaindex/english", "charsetdetection", "stringprep/rfc3491", "stringprep/rfc3530cs", "stringprep/rfc3530csci", "stringprep/rfc3530mixp", "stringprep/rfc3722", "stringprep/rfc3920node", "stringprep/rfc3920res", "stringprep/rfc4011", "stringprep/rfc4013", "stringprep/rfc4505", "stringprep/rfc4518", "stringprep/rfc4518ci", "stringprep/unicode32", "transliteration", "unicodeset/patterns"]).union(propertyKindSet)
 
     /// The canonical name of the converter that a name opens, in ICU4C's alias table (findConverter of ucnv_io.cpp; the
@@ -233,6 +233,7 @@ public enum Registry {
     /// The anchor of a transliterator: the prefix and the 8 hexadecimal digits of the key of its identifier
     /// in lower case (`transliterationKey`), as DataBuild/build.py writes the header.
     public static let transliteratorSymbolPrefix = "icu4s_translit_"
+    /// The anchor of a transliterator's identifier: "icu4s_translit_" and 8 hexadecimal digits.
     public static func transliteratorSymbol(_ identifier: String) -> String {
         let hex = String(transliterationKey(identifier.lowercased()), radix: 16)
         return transliteratorSymbolPrefix + String(repeating: "0", count: max(0, 8 - hex.count)) + hex

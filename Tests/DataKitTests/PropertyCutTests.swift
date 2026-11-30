@@ -66,11 +66,26 @@ import UnicodeProperties
         let file = folder + "/Sources/App/main.swift"
         try #"let a = try UnicodeSet(pattern: "[:Lu:]")\nlet b = try! UnicodeSet( pattern: "[[:L:]&[:Greek:]]" )\n"#
             .replacingOccurrences(of: "\\n", with: "\n").write(toFile: file, atomically: true, encoding: .utf8)
-        var scan = try Tool.patternLiterals(in: folder, dataTarget: "AppData")
+        var scan = try Tool.patternLiterals(in: [folder + "/Sources/App"], dataTarget: "AppData")
         #expect(scan.patterns == ["[:Lu:]", "[[:L:]&[:Greek:]]"] && scan.allLiteral)
         // One pattern made at run time: all properties.
         try "let c = try UnicodeSet(pattern: CommandLine.arguments[1])\n".write(toFile: folder + "/Sources/App/more.swift", atomically: true, encoding: .utf8)
-        scan = try Tool.patternLiterals(in: folder, dataTarget: "AppData")
+        scan = try Tool.patternLiterals(in: [folder + "/Sources/App"], dataTarget: "AppData")
+        #expect(!scan.allLiteral)
+        // An emoji and CRLF line endings before the call: the match's UTF-16 range, converted (the code review of
+        // 2026-11-29: counted as Characters, the start moved past the quote).
+        try FileManager.default.removeItem(atPath: folder + "/Sources/App/more.swift")
+        try "// 😀 a comment\r\nlet d = try UnicodeSet(pattern: \"[:Greek:]\")\r\n".write(toFile: folder + "/Sources/App/more.swift", atomically: true, encoding: .utf8)
+        scan = try Tool.patternLiterals(in: [folder + "/Sources/App"], dataTarget: "AppData")
+        #expect(scan.patterns == ["[:Lu:]", "[[:L:]&[:Greek:]]", "[:Greek:]"] && scan.allLiteral)
+        // A target with a folder of its own, outside Sources, is read too; the data target's folder is not.
+        try FileManager.default.createDirectory(atPath: folder + "/App2", withIntermediateDirectories: true)
+        try "let e = try UnicodeSet(pattern: name)\n".write(toFile: folder + "/App2/main.swift", atomically: true, encoding: .utf8)
+        try FileManager.default.createDirectory(atPath: folder + "/Sources/AppData", withIntermediateDirectories: true)
+        try "let f = try UnicodeSet(pattern: other)\n".write(toFile: folder + "/Sources/AppData/x.swift", atomically: true, encoding: .utf8)
+        scan = try Tool.patternLiterals(in: [folder + "/Sources/App", folder + "/Sources/AppData"], dataTarget: "AppData")
+        #expect(scan.allLiteral)
+        scan = try Tool.patternLiterals(in: [folder + "/App2", folder + "/Sources/App"], dataTarget: "AppData")
         #expect(!scan.allLiteral)
     }
 

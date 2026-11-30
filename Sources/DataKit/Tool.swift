@@ -148,7 +148,7 @@ public struct Tool {
 
     /// Compiles the package. A failure of the link is not an error here: the objects are what we read.
     /// The objects of the app's targets, all objects of the build, and the products each target lists.
-    func compileApp(_ scanPath: String) throws -> (app: [String], all: [String], products: [String: [String]]) {
+    func compileApp(_ scanPath: String) throws -> (app: [String], all: [String], products: [String: [String]], folders: [String]) {
         let result = try Tool.run(["swift", "build", "--build-path", scanPath], directory: package)
         let output = Tool.plain(result.output)
         if result.code != 0 {
@@ -180,7 +180,7 @@ public struct Tool {
         if !described.targets.subtracting(compiled).isEmpty { all = Tool.objectFiles(under: scanPath) }
         let objects = appObjects(all, targets: described.targets)
         if objects.isEmpty { throw Stop("the build made no object files of the app's targets") }
-        return (objects, all, described.products)
+        return (objects, all, described.products, described.folders)
     }
 
     /// The lines of a build's output that are errors of the compiler, not of the link.
@@ -208,31 +208,36 @@ public struct Tool {
 
     func appTargets() throws -> Set<String> { try describe().targets }
 
-    /// The names of the targets of the app's package, and the products of other packages that each target lists
+    /// The names of the targets of the app's package that are the app's code (executables and libraries: not tests,
+    /// plugins, binaries or system libraries, which a plain `swift build` does not compile into the app; the code
+    /// review of 2026-11-29), the products of other packages that each target lists, and the folders of their sources
     /// (`swift package describe`).
-    func describe() throws -> (targets: Set<String>, products: [String: [String]]) {
+    func describe() throws -> (targets: Set<String>, products: [String: [String]], folders: [String]) {
         let result = try Tool.run(["swift", "package", "describe", "--type", "json"], directory: package)
         guard result.code == 0, let start = result.output.firstIndex(of: "{") else { throw Stop("swift package describe failed:\n" + result.output.suffix(500)) }
         guard case .object(let root) = try JSON.parse(String(result.output[start...])), case .array(let targets)? = root["targets"] else {
             throw Stop("swift package describe: no targets")
         }
-        var names: Set<String> = [], products: [String: [String]] = [:]
+        var names: Set<String> = [], products: [String: [String]] = [:], folders: [String] = []
         for target in targets {
             guard case .object(let fields) = target, case .string(let name)? = fields["name"] else { continue }
+            if case .string(let type)? = fields["type"], type != "executable" && type != "library" { continue }
             names.insert(name)
+            if case .string(let path)? = fields["path"] { folders.append(path.hasPrefix("/") ? path : package + "/" + path) }
             if case .array(let listed)? = fields["product_dependencies"] {
                 products[name] = listed.compactMap { if case .string(let product) = $0 { return product }; return nil }
             }
         }
-        return (names, products)
+        return (names, products, folders.sorted())
     }
 
-    /// The module of a library's object file: the last folder `<Module>-t.build` (or `<Module>.build`) in its path.
+    /// The module of a library's object file: the last folder `<Module>-t.build` (or `-p.build`, `.build`) in its path.
     static func moduleOfObject(_ path: String) -> String? {
         let parts = path.split(separator: "/").map(String.init)
         if parts.contains("Products") { return nil }   // the objects of whole modules repeat the files' objects
         guard let folder = parts.last(where: { $0.hasSuffix(".build") && $0 != ".build" }) else { return nil }
-        let module = folder.hasSuffix("-t.build") ? String(folder.dropLast(8)) : String(folder.dropLast(6))
+        // "-t.build", "-p.build" (as `appObjects` takes) or ".build" (the code review of 2026-11-29: "-p" stayed).
+        let module = folder.hasSuffix("-t.build") || folder.hasSuffix("-p.build") ? String(folder.dropLast(8)) : String(folder.dropLast(6))
         return module.isEmpty ? nil : module
     }
 
@@ -260,7 +265,9 @@ public struct Tool {
     /// swiftc marks every public symbol of a module "no dead strip", so an app keeps all public code of each module it
     /// links, called or not: a product listed and not used costs the app the whole public code of its module.
     /// Used: its module is reached (it defines a symbol that the app's code names, or that a reached module names), or
-    /// the app's code names a symbol of a module that the product re-exports.
+    /// the app's code names a symbol of a module that the product re-exports. Code of the module that is all inlined
+    /// into the app (@_alwaysEmitIntoClient, calling only into other modules) names none of its symbols: the note says
+    /// to check that the app still builds (the code review of 2026-11-29).
     func unusedProducts(appObjects: [String], libraryObjects: [String], products: [String: [String]]) throws -> [String] {
         let byModule = Dictionary(grouping: libraryObjects.compactMap { path in Tool.moduleOfObject(path).map { ($0, path) } }, by: { $0.0 })
             .mapValues { $0.map { $0.1 } }
@@ -293,7 +300,8 @@ public struct Tool {
             if unused.isEmpty { continue }
             notes.append("the target \(target) lists the product\(unused.count == 1 ? "" : "s") \(unused.joined(separator: ", ")), and nothing in the app "
                 + "calls into \(unused.count == 1 ? "that module" : "those modules"): an app keeps all public code of each module it links, "
-                + "used or not; remove \(unused.count == 1 ? "it" : "them") from the target's dependencies (and the import)")
+                + "used or not; remove \(unused.count == 1 ? "it" : "them") from the target's dependencies (and the import), "
+                + "and keep \(unused.count == 1 ? "it" : "them") if the app then does not build (code of a module that is all inlined into the app names none of its symbols)")
         }
         return notes
     }
@@ -308,20 +316,27 @@ public struct Tool {
         // Source 1: the code.
         let objects: [String]
         var libraryObjects: [String] = [], products: [String: [String]] = [:]
+        // The folders of the app's sources, for the literal patterns.
+        let sourceFolders: [String]
         if let folder = self.objects {
             // The targets from the folders of Sources: the plugin holds the package's lock, so `swift package describe`
             // would wait for it forever. (So the plugin does not check for unused products either.)
             objects = appObjects(Tool.objectFiles(under: folder), targets: sourceTargets())
             if objects.isEmpty { throw Stop("no object files of the app's targets in \(folder)") }
+            sourceFolders = [package + "/Sources"]
         } else {
             let built = try compileApp(package + "/.build/icu-data-scan")
             objects = built.app
             libraryObjects = built.all.filter { !built.app.contains($0) }
             products = built.products
+            sourceFolders = built.folders
         }
         // Not the objects of the data target itself: its hook of the properties names the property tables of the last
         // update (decision 144), which are not a need of the code.
-        let ownData = objects.filter { $0.contains("/\(dataTarget)-t.build/") || $0.hasSuffix("/\(dataTarget).o") }
+        // In each layout that `appObjects` takes (the code review of 2026-11-29: the native "<Target>.build/" was missed).
+        let ownData = objects.filter { path in
+            ["-t.build/", "-p.build/", ".build/"].contains { path.contains("/" + dataTarget + $0) } || path.hasSuffix("/\(dataTarget).o")
+        }
         let listing = try Tool.run(["nm", "-u"] + objects.filter { !ownData.contains($0) }).output
         var symbols: Set<String> = []
         for line in listing.split(separator: "\n") {
@@ -596,7 +611,7 @@ public struct Tool {
             var known = all
             if used.contains(where: { $0.contains(Tool.runTimePattern) }) {
                 known = true
-                let (patterns, allLiteral) = try Tool.patternLiterals(in: package, dataTarget: dataTarget)
+                let (patterns, allLiteral) = try Tool.patternLiterals(in: sourceFolders, dataTarget: dataTarget)
                 if allLiteral, result.kinds[Registry.patternKind] != nil {
                     var keys = result.kinds[Registry.patternKind]!.keys ?? [:]
                     keys["pattern"] = Set(patterns).sorted(by: byBytes)
@@ -675,6 +690,11 @@ public struct Tool {
                 guard roots.count == 1, roots[0] == "implicithan" || roots[0] == "unihan" else {
                     throw Stop("the key root of collation is \"implicithan\" or \"unihan\" (the default), not \(roots.joined(separator: ", "))")
                 }
+                // A pack without the other root stops here, as the Python cut fails (the code review of 2026-11-29: the cut
+                // went on with the default root of 601 KB, without a word).
+                if roots[0] == "implicithan", full.tables["collation/implicithan"]?.entries["und"]?[0] == nil {
+                    throw Stop("the pack has no root implicithan (the kind collation/implicithan): build it with ucadata-implicithan.icu")
+                }
                 request.collationRoot = roots[0] == "implicithan" ? "implicithan" : nil
             }
             if kind == Registry.patternKind { request.patterns = entry.keys?["pattern"] ?? [] }
@@ -702,21 +722,26 @@ public struct Tool {
     /// The patterns of the app's calls `UnicodeSet(pattern: "...")` written as string literals, and whether
     /// every such call in the app's Swift files has one. A pattern made at run time, an interpolation, a multi-line or a
     /// raw string with escapes, or a call as ".init(pattern:" is not a literal that this tool reads.
-    static func patternLiterals(in package: String, dataTarget: String) throws -> (patterns: [String], allLiteral: Bool) {
+    /// `folders`: the folders of the app's targets' sources (a target can have a `path:` of its own, outside Sources:
+    /// the code review of 2026-11-29); the folder of the data target is left out.
+    static func patternLiterals(in folders: [String], dataTarget: String) throws -> (patterns: [String], allLiteral: Bool) {
         var patterns: [String] = []
         var allLiteral = true
-        let sources = package + "/Sources"
-        let files = (FileManager.default.enumerator(atPath: sources)?.compactMap { $0 as? String } ?? [])
-            .filter { $0.hasSuffix(".swift") && !$0.hasPrefix(dataTarget + "/") }
+        let files = folders.filter { ($0 as NSString).lastPathComponent != dataTarget }.flatMap { folder in
+            (FileManager.default.enumerator(atPath: folder)?.compactMap { $0 as? String } ?? [])
+                .filter { $0.hasSuffix(".swift") && !$0.hasPrefix(dataTarget + "/") }.map { folder + "/" + $0 }
+        }
         let call = try NSRegularExpression(pattern: #"\bUnicodeSet\s*\(\s*pattern\s*:\s*"#)
         let initCall = try NSRegularExpression(pattern: #"\.init\s*\(\s*pattern\s*:"#)
         for file in files.sorted() {
-            guard let text = try? String(contentsOfFile: sources + "/" + file, encoding: .utf8) else { continue }
+            guard let text = try? String(contentsOfFile: file, encoding: .utf8) else { continue }
             let range = NSRange(text.startIndex..., in: text)
             if initCall.firstMatch(in: text, range: range) != nil { allLiteral = false }
             for match in call.matches(in: text, range: range) {
-                let start = text.index(text.startIndex, offsetBy: match.range.location + match.range.length)
-                if let literal = Tool.stringLiteral(text[start...]) { patterns.append(literal) } else { allLiteral = false }
+                // The match's range is in UTF-16 units: converted, not counted as Characters (the code review of 2026-11-29:
+                // an emoji or a CRLF before the call moved the start past the quote).
+                guard let matched = Range(match.range, in: text) else { allLiteral = false; continue }
+                if let literal = Tool.stringLiteral(text[matched.upperBound...]) { patterns.append(literal) } else { allLiteral = false }
             }
         }
         return (patterns, allLiteral && !patterns.isEmpty)

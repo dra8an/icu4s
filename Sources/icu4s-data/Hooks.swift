@@ -3,10 +3,12 @@
 
 import CData
 
+/// The hook of the rule-based numbering systems, for the tool: none.
 @_cdecl("icu4s_rule_numbers_hook")
 public func icu4sRuleNumbersHook() -> icu4s_rule_numbers_function? { nil }
 
 nonisolated(unsafe) private let noLocales = UnsafeMutablePointer<UInt8>.allocate(capacity: 1)
 
+/// The hook of the shipped properties, for the tool: none, with an empty list of locales.
 @_cdecl("icu4s_property_source_hook")
 public func icu4sPropertySourceHook() -> icu4s_property_list { icu4s_property_list(count: 0, tables: nil, locales: noLocales) }
