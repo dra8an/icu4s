@@ -112,6 +112,13 @@ Mixed units and the unit of a region for a usage: 38 number skeletons with 13 nu
 
 **`unit/generic` in a skeleton** (found 2026-11-25 by the unit monkey, `Verification/units_monkey_skeletons.py`): CLDR's unit temperature-generic ("°") is the one unit with names that is not in the conversion table of units.xml, so ICU4C's identifier parser (MeasureUnit::forIdentifier) does not know "generic" and rejects `unit/generic` (`measure-unit/temperature-generic` works). The library finds a unit by its names as well, so `unit/generic` writes "1°". The unit monkey's other 62,916 of 63,000 lines are the same; these 84 (14 per locale) are the only difference. Not changed: rejecting it would take a path that knows where a unit came from, for no gain to an app.
 
+**A unit's suffix inside the next subtag** (found 2026-11-29 by the unit skeleton monkey with the seed 98:
+`unit/petajo-jp-kilocalorie-item-per-millibar`, 42 lines): ICU4C refuses `calorie-item`, `kilocalorie-item` and
+`british-thermal-unit-item` (a syntax error): its tokenizer takes the longest unit by characters, `calorie-it`, and then
+fails on "em". UTS #35 makes a suffix component (`it`) a whole subtag, so these are calorie × item; ICU4C's own
+normalized identifier of `item-calorie` is `calorie-item`, which it then refuses. The library parses them by subtags:
+not copied (ICU4C bug #32, `~/Projects/dra8an/Docs/ICU4C-bugs/numbers/Unit-identifier-suffix-matched-inside-a-subtag.md`).
+
 ## Display names: the data
 
 The kinds `names/languages`, `names/scripts`, `names/regions` and `names/locales`, compared value by value with ICU4C's data files (`lang/*.txt`, `region/*.txt`, the context transforms of `locales/*.txt`): 897,566 values the same for the 960 identifiers. 2 values are in ICU4C's data and not in the pack: the short name of Hong Kong in `oc-ES` and of the United States in `sw-KE`. Both are the same as the plain name of the region there, so a text is the same with or without them.
