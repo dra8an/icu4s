@@ -795,50 +795,58 @@ enum Punycode {
             if src[j] == 0x2D { break }
         }
         let basicLength = j
-        // Reserved (S2, 2026-11-24): at most one code point for each unit of the label.
-        var output: [Int] = []
-        output.reserveCapacity(src.count)
-        for k in 0..<basicLength {
-            guard src[k] < 0x80 else { return nil }
-            output.append(Int(src[k]))
-        }
-        var n = initialN, i = 0, bias = initialBias
-        var at = basicLength > 0 ? basicLength + 1 : 0
-        while at < src.count {
-            let oldi = i
-            var w = 1
-            var k = base
-            while true {
-                guard at < src.count else { return nil }
-                let digit = decodeDigit(src[at])
-                at += 1
-                guard digit >= 0, digit <= (0x7FFFFFFF - i) / w else { return nil }
-                i += digit * w
-                var t = k - bias
-                if t < tMin { t = tMin } else if k >= bias + tMax { t = tMax }
-                if digit < t { break }
-                guard w <= 0x7FFFFFFF / (base - t) else { return nil }
-                w *= base - t
-                k += base
+        // The code points in a buffer on the stack, inserted with a move of the ones after (S2, 2026-11-29: an [Int] and
+        // its insert were about 7% of toUnicode). At most one code point for each unit of the label: the basic ones are
+        // before the last "-", and each inserted one takes at least one unit after it.
+        return withUnsafeTemporaryAllocation(of: UInt32.self, capacity: max(src.count, 1)) { output -> [UInt16]? in
+            guard let base0 = output.baseAddress else { return nil }
+            var count = 0
+            for k in 0..<basicLength {
+                guard src[k] < 0x80 else { return nil }
+                output[count] = UInt32(src[k])
+                count += 1
             }
-            let count = output.count + 1
-            bias = adaptBias(i - oldi, count, oldi == 0)
-            guard i / count <= 0x7FFFFFFF - n else { return nil }
-            n += i / count
-            i %= count
-            guard n <= 0x10FFFF, !(0xD800...0xDFFF).contains(n) else { return nil }
-            output.insert(n, at: i)
-            i += 1
-        }
-        var units: [UInt16] = []
-        units.reserveCapacity(2 * output.count)
-        for c in output {
-            if c < 0x10000 { units.append(UInt16(c)) } else {
-                units.append(UInt16(0xD800 + ((c - 0x10000) >> 10)))
-                units.append(UInt16(0xDC00 + ((c - 0x10000) & 0x3FF)))
+            var n = initialN, i = 0, bias = initialBias
+            var at = basicLength > 0 ? basicLength + 1 : 0
+            while at < src.count {
+                let oldi = i
+                var w = 1
+                var k = base
+                while true {
+                    guard at < src.count else { return nil }
+                    let digit = decodeDigit(src[at])
+                    at += 1
+                    guard digit >= 0, digit <= (0x7FFFFFFF - i) / w else { return nil }
+                    i += digit * w
+                    var t = k - bias
+                    if t < tMin { t = tMin } else if k >= bias + tMax { t = tMax }
+                    if digit < t { break }
+                    guard w <= 0x7FFFFFFF / (base - t) else { return nil }
+                    w *= base - t
+                    k += base
+                }
+                let newCount = count + 1
+                bias = adaptBias(i - oldi, newCount, oldi == 0)
+                guard i / newCount <= 0x7FFFFFFF - n else { return nil }
+                n += i / newCount
+                i %= newCount
+                guard n <= 0x10FFFF, !(0xD800...0xDFFF).contains(n), count < output.count else { return nil }
+                // The regions overlap: update(from:count:) moves as memmove does.
+                (base0 + i + 1).update(from: base0 + i, count: count - i)
+                output[i] = UInt32(n)
+                count = newCount
+                i += 1
             }
+            var units: [UInt16] = []
+            units.reserveCapacity(2 * count)
+            for c in output[..<count] {
+                if c < 0x10000 { units.append(UInt16(c)) } else {
+                    units.append(UInt16(0xD800 + ((c - 0x10000) >> 10)))
+                    units.append(UInt16(0xDC00 + ((c - 0x10000) & 0x3FF)))
+                }
+            }
+            return units
         }
-        return units
     }
 }
 
