@@ -105,26 +105,37 @@ public struct ListPatternFormatter: Sendable {
         // literals refuse noncharacters, so they are made from their values).
         let first = Unicode.Scalar(UInt32(0xFDD0))!, second = Unicode.Scalar(UInt32(0xFDD1))!
         let scalars = Array(icuSimpleFormat(pattern, [String(first), String(second)]).unicodeScalars)
-        guard let zero = scalars.firstIndex(of: first), let one = scalars.firstIndex(of: second) else {
-            text = icuSimpleFormat(pattern, [text, item])
-            return
+        // The pattern's pieces and its places in their order: at {0} the text so far, whose items move by what comes
+        // before it; at {1} the item. A place the pattern does not have gives empty ranges, so that there is always one
+        // range for each item (code review, 2026-11-29: with {1} before {0} the new item's range moved with the others,
+        // and a pattern without a place lost ranges).
+        let places = scalars.indices.filter { scalars[$0] == first || scalars[$0] == second }
+        var result = ""
+        var pieceStart = 0, sawText = false, sawItem = false
+        var itemRange = 0..<0
+        func append(_ range: Range<Int>) { result += String(String.UnicodeScalarView(scalars[range])) }
+        for place in places {
+            append(pieceStart..<place)
+            // A place written twice is the text twice, as `format` writes it; the ranges are of the first.
+            if scalars[place] == first {
+                if !sawText {
+                    let shift = result.utf8.count
+                    offsets = offsets.map { ($0.lowerBound + shift)..<($0.upperBound + shift) }
+                    sawText = true
+                }
+                result += text
+            } else {
+                if !sawItem {
+                    itemRange = result.utf8.count..<(result.utf8.count + item.utf8.count)
+                    sawItem = true
+                }
+                result += item
+            }
+            pieceStart = place + 1
         }
-        func piece(_ range: Range<Int>) -> String { String(String.UnicodeScalarView(scalars[range])) }
-        var result = piece(0..<min(zero, one))
-        if zero < one {
-            let shift = result.utf8.count
-            offsets = offsets.map { ($0.lowerBound + shift)..<($0.upperBound + shift) }
-            result += text + piece((zero + 1)..<one)
-            offsets.append(result.utf8.count..<(result.utf8.count + item.utf8.count))
-            result += item
-        } else {
-            offsets.append(result.utf8.count..<(result.utf8.count + item.utf8.count))
-            result += item + piece((one + 1)..<zero)
-            let shift = result.utf8.count
-            offsets = offsets.map { ($0.lowerBound + shift)..<($0.upperBound + shift) }
-            result += text
-        }
-        result += piece((max(zero, one) + 1)..<scalars.count)
+        append(pieceStart..<scalars.count)
+        if !sawText { offsets = offsets.map { _ in 0..<0 } }
+        offsets.append(itemRange)
         text = result
     }
 
