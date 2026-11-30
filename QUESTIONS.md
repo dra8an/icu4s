@@ -69,6 +69,19 @@ The user: "Lets go through last night work and check your decisions and open que
   patterns); CLDR's own test data (transforms 280,352 cases, decimals, datetime skeletons, display names: all as ICU4C
   but known differences); more ICU4X tests ported; the day-3 cycle (tests, verify, benchmarks) as before. A full verify
   run takes ~45 minutes.
+- **The code review of 2026-11-29 (the user's instruction, Sunday afternoon to evening):** the whole branch against
+  `origin/main`, in 6 reviews: a first one that sampled the library, then 5 that read every hand-written file (IDNA,
+  sets, converters, bidi and the other text modules; dates; numbers and units; search, transliteration, lists,
+  messages; Core, the data tool and the Python build): 38 findings, each fixed (with a test where the behaviour changed,
+  most checked against ICU4C 80's answers) or answered in a comment where no change was needed, and 1 to the user
+  (**R1** under "Open": whether `DateFields` stays public). The ones that mattered
+  most: the data tool's scan of the app (a CRLF or an emoji before `UnicodeSet(pattern:)` moved its start; targets with
+  a `path:` of their own unread; test targets read as the app's code; the data target's own objects read as needs in
+  SwiftPM's native layout); `DecimalNumber.round(…, mode: .unnecessary)` making a number no formatter writes; the
+  Hebrew year without 5000 (ICU4C drops it only for a whole pattern in Hebrew letters, for y and Y alike); collation
+  search finding "\n" inside CR LF and missing an ignorable pattern in `contains`; `UnicodeSet` equality by canonical
+  equivalence; traps in `BidiText.level(at:)` and the relative date style. Decided alone: the rows "Review 1" to
+  "Review 6" of the run summary. A full `swift test` and `Scripts/verify-icu4c.sh` after it: see the last row.
 - **Waiting on the user:** the questions found during S2 (a rule for small size-for-speed trades; the UnicodeSet cache;
   rule numbers' prepared engines; NFC_QC in the normalization data); the decided-alone list below.
 
