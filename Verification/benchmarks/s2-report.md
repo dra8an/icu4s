@@ -314,3 +314,9 @@ R2); the converters' machines (ISO-2022-JP); for normalization (NFC of decompose
 composition search per starter, as ICU4C's lists, or a small cache: more data or more code in every app with
 normalization; case mapping (lowercase ru 2.06×) has 14% in the String's own UTF-8 check, which no public initializer of
 String skips.
+
+Later in the evening, in modules of their own (A/B, the same hashes): the bidi skeleton's resolver and categories made
+once (he −10%, ar −7.5%; +1,104 bytes in its apps); the decimal digits of rule numbers on bytes (Armenian −35%, 830 →
+539 ns; −284 bytes); the candidate ends of a unit identifier on the stack (−8.5%; +164 bytes in unit apps). The
+benchmark at the end of the day (`speed-icu4c.txt`): 271 rows, all 267 with ICU4C's outputs the same; median 1.02, 132
+at or below ICU4C, 12 over 2× (18 this afternoon), 1 over 3× (ISO-2022-JP encoding).
