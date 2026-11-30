@@ -6,6 +6,7 @@ import Foundation
 import Testing
 import Core
 import StringPrep
+import UnicodeProperties
 import TestSupport
 
 @Suite struct StringPrepTest {
@@ -193,5 +194,19 @@ private func errorName(_ error: StringPrepError?) -> String? {
             #expect(failure(prefixes, String(parts[0])) == nil, "\(item)")
             if parts.count > 1, !parts[1].isEmpty { #expect(failure(suffixes, String(parts[1])) == nil, "\(item)") }
         }
+    }
+}
+
+/// The bidi check reads the bidi classes only for a text with a code point of `mayBeRightToLeft` (S2, 2026-11-29): every
+/// code point of the data with the class R or AL must be in its ranges.
+@Suite struct StringPrepRightToLeftRangesTests {
+    @Test func everyRightToLeftCodePointIsInTheRanges() {
+        let (table, locales) = full.table("properties/bc")
+        let classes = CodePointMap(table, locales, kind: 176, name: "properties/bc", property: 0x1000)
+        var outside: [UInt32] = []
+        for c in UInt32(0)...0x10FFFF where (classes.value(c) == 1 || classes.value(c) == 13) && !StringPrepProfile.mayBeRightToLeft(c) {
+            outside.append(c)
+        }
+        #expect(outside.isEmpty, "\(outside.prefix(10).map { String($0, radix: 16) })")
     }
 }

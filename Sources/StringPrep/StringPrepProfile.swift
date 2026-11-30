@@ -107,6 +107,13 @@ public struct StringPrepProfile: @unchecked Sendable {
         nfkc = CompatibilityNormalization(canonical: canonical, compat: compat, locales: locales).composingNormalizer()
     }
 
+    /// Whether a code point can have the bidi class R or AL: every such code point of ICU4C 80's data is in these
+    /// ranges (`StringPrepTests` checks it against the data).
+    @inline(__always)
+    package static func mayBeRightToLeft(_ c: UInt32) -> Bool {
+        c >= 0x590 && (c <= 0x8FF || c == 0x200F || (c >= 0xFB1D && c <= 0xFEFF) || (c >= 0x10800 && c <= 0x10FFF) || (c >= 0x1E800 && c <= 0x1EFFF))
+    }
+
     /// usprep_prepare: the prepared text, or the error. allowUnassigned: ICU4C's USPREP_ALLOW_UNASSIGNED.
     public func prepare(_ text: String, allowUnassigned: Bool = false) throws(StringPrepError) -> String {
         do {
@@ -164,26 +171,32 @@ public struct StringPrepProfile: @unchecked Sendable {
             flush()
             result = string(fromUTF16: normalized)
         }
-        // The prohibited code points and the bidi check (RFC 3454 section 6).
-        var firstDirection = -1, direction = -1, leftToRight = false, rightToLeft = false, rtlPosition = -1, ltrPosition = -1
-        var index = 0
+        // The prohibited code points, then the bidi check (RFC 3454 section 6). The check fails only for a text with an R or
+        // AL character, which can only be in the ranges of `mayBeRightToLeft`: the bidi classes are read only for such
+        // a text (S2, 2026-11-29: 12% of nameprep). The errors come as before: a prohibited one in the loop, the bidi
+        // one after it.
+        var index = 0, anyRightToLeft = false
         for scalar in result.unicodeScalars {
             let c = scalar.value
             index += scalar.utf16.count
             let value = trie.value(c)
             if value & 3 == 2 || (value & 3 == 3 && value & 4 != 0) { throw StringPrepFailure(error: .prohibited(scalar), offset: index - scalar.utf16.count) }
-            if flags & 2 != 0 {
-                direction = bidi.value(c)
-                if firstDirection < 0 { firstDirection = direction }
-                if direction == 0 { leftToRight = true; ltrPosition = index - 1 }
-                if direction == 1 || direction == 13 { rightToLeft = true; rtlPosition = index - 1 }
-            }
+            if StringPrepProfile.mayBeRightToLeft(c) { anyRightToLeft = true }
         }
-        if flags & 2 != 0 {
-            if leftToRight && rightToLeft { throw StringPrepFailure(error: .bidi, offset: max(rtlPosition, ltrPosition)) }
-            if rightToLeft && !((firstDirection == 1 || firstDirection == 13) && (direction == 1 || direction == 13)) {
-                throw StringPrepFailure(error: .bidi, offset: rtlPosition)
-            }
+        guard flags & 2 != 0, anyRightToLeft else { return result }
+        var firstDirection = -1, direction = -1, leftToRight = false, rightToLeft = false, rtlPosition = -1, ltrPosition = -1
+        index = 0
+        for scalar in result.unicodeScalars {
+            let c = scalar.value
+            index += scalar.utf16.count
+            direction = bidi.value(c)
+            if firstDirection < 0 { firstDirection = direction }
+            if direction == 0 { leftToRight = true; ltrPosition = index - 1 }
+            if direction == 1 || direction == 13 { rightToLeft = true; rtlPosition = index - 1 }
+        }
+        if leftToRight && rightToLeft { throw StringPrepFailure(error: .bidi, offset: max(rtlPosition, ltrPosition)) }
+        if rightToLeft && !((firstDirection == 1 || firstDirection == 13) && (direction == 1 || direction == 13)) {
+            throw StringPrepFailure(error: .bidi, offset: rtlPosition)
         }
         return result
     }
