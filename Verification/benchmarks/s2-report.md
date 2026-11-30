@@ -261,3 +261,26 @@ the GMT pattern read on bytes (+1.3 KB in apps with zones); ISO-2022-JP decoding
 character). Tried and not kept (no gain in an A/B run back to back): IDNA's ASCII path writing its units in one go;
 the bidi resolver's direct path for a paragraph with one level and no isolates (3%, within the noise: the runs and
 sequences are not where bidi's time goes).
+
+## Day 7 (2026-11-29): IDNA and bidi, on the user's instruction
+
+The user: IDNA "wins without adding the code to every app" (an inlinable trie lookup in Core is out); bidi "worth
+trying several approaches to see if we can close the gap". Each approach measured by an A/B run and for size; the
+ones that cost more bytes than they gave were not kept (rows of QUESTIONS.md, 2026-11-29).
+
+| Row | Before | After | ICU4C | Ratio before → after |
+|---|---:|---:|---:|---|
+| idna.toascii.de | 135 | 92 | 40 | 3.1× → 2.3× |
+| idna.toascii.ru | 710 | 596 | 256 | 2.7× → 2.3× |
+| idna.toascii.ja | 608 | 507 | 210 | 2.8× → 2.4× |
+| idna.tounicode.de | 129 | 79 | 41 | 2.9× → 1.9× |
+| bidi.reorder.he | ~1,090 | ~750 | 388 | 2.65× → 1.9× |
+| bidi.reorder.ar | 1,146 | 825 | 440 | 2.5× → 1.9× |
+
+Kept: IDNA's ASCII path with no array (the name written into the String, or returned as it is), a kept NFC label
+returned without its arrays, Punycode's prefix and code points (+3.2 KB in IDNA apps only); bidi's UTF-8 decoded once
+with values and offsets kept, the rules on a contiguous buffer and left out without their classes, bracket keys made on
+demand, the reordered line written as UTF-8, the paragraphs made when read (+1.6 KB in bidi apps). Not kept: the trie
+lookup emitted into its callers (IDNA 3–5% for 3.5 KB; bidi no gain), temporary memory for bidi's line levels and
+paragraph types (6% for 2.4 KB, 2.5% for 1.9 KB), the runs joined in place (1% for 2 KB), types in the levels' bytes
+(2–3% for 368 bytes).
