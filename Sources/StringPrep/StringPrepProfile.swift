@@ -37,11 +37,63 @@ package struct StringPrepFailure: Error {
     package let offset: Int
 }
 
+/// The code points of Unicode 3.2 (the kind stringprep/unicode32: a count, then the boundaries of the ranges, as
+/// CodePointSet reads them), searched here with the range of the last code point kept: a text's code points are in a
+/// few ranges (S2, 2026-11-29: 18% of nameprep was the set's search for each code point). Here, not in
+/// UnicodeProperties, so that only an app with StringPrep has it.
+struct Unicode32Ranges {
+    let bounds: UnsafeRawPointer
+    let count: Int
+
+    // Not inlined: each profile's constructor would have its own copy of the lookup (+80 bytes each of 13).
+    @inline(never)
+    init(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>) {
+        let bytes = rootBytes(table, locales, kind: 50, name: "stringprep/unicode32")
+        bounds = bytes.baseAddress! + 4
+        count = Int(UInt32(littleEndian: bytes.loadUnaligned(as: UInt32.self)))
+    }
+
+    @inline(__always)
+    func bound(_ i: Int) -> UInt32 { UInt32(littleEndian: bounds.loadUnaligned(fromByteOffset: 4 * i, as: UInt32.self)) }
+
+    /// The index of the last boundary at or below the code point, -1 for none: inside a range when it is even.
+    func last(atOrBelow c: UInt32) -> Int {
+        guard count > 0 else { return -1 }
+        var low = 0, n = count
+        while n > 1 {
+            let half = n / 2
+            low = bound(low + half) <= c ? low + half : low
+            n -= half
+        }
+        return bound(low) <= c ? low : -1
+    }
+
+    func contains(_ c: UInt32) -> Bool {
+        let i = last(atOrBelow: c)
+        return i >= 0 && i & 1 == 0
+    }
+
+    /// Whether every code point is of Unicode 3.2.
+    func containsAll(_ codePoints: [UInt32]) -> Bool {
+        var low: UInt32 = 1, high: UInt32 = 0, inside = false   // no range yet
+        for c in codePoints {
+            if c < low || c >= high {
+                let i = last(atOrBelow: c)
+                low = i < 0 ? 0 : bound(i)
+                high = i + 1 < count ? bound(i + 1) : 0x110000
+                inside = i >= 0 && i & 1 == 0
+            }
+            if !inside { return false }
+        }
+        return true
+    }
+}
+
 /// A StringPrep profile (ICU4C's UStringPrepProfile).
 public struct StringPrepProfile: @unchecked Sendable {
     let flags: UInt32
     let trie: CompactTrie
-    let unicode32: CodePointSet
+    let unicode32: Unicode32Ranges
     let bidi: CodePointMap
     let nfkc: ComposingNormalizer
 
@@ -50,7 +102,7 @@ public struct StringPrepProfile: @unchecked Sendable {
         let bytes = rootBytes(profile, locales, kind: kind, name: name)
         flags = UInt32(littleEndian: bytes.loadUnaligned(as: UInt32.self))
         trie = CompactTrie(UnsafeRawBufferPointer(rebasing: bytes[4...]))
-        self.unicode32 = CodePointSet(unicode32, locales, kind: 50, name: "stringprep/unicode32", property: -1)
+        self.unicode32 = Unicode32Ranges(unicode32, locales)
         self.bidi = CodePointMap(bidi, locales, kind: 176, name: "properties/bc", property: 0x1000)
         nfkc = CompatibilityNormalization(canonical: canonical, compat: compat, locales: locales).composingNormalizer()
     }
@@ -94,7 +146,7 @@ public struct StringPrepProfile: @unchecked Sendable {
         let result: String
         if flags & 1 == 0 {
             result = mappedText
-        } else if mapped.allSatisfy({ unicode32.contains($0) }) {
+        } else if unicode32.containsAll(mapped) {
             result = nfkc.normalize(mappedText)
         } else {
             var normalized: [UInt16] = []
