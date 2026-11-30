@@ -60,6 +60,10 @@ extension SpoofBidiData {
     var generalCategories: CompactTrie {
         let reader = TableReader(table: generalCategory, locales: locales, kind: 181, name: "properties/gc")
         guard let root = reader.locales.locale("und".utf8), let reference = reader.reference(locale: root, key: 0) else { preconditionFailure("no general category data") }
-        return CompactTrie(reader.largeValue(reference))
+        // A trie: the data build never stores gc as a list of ranges (TRIE_ONLY in DataBuild/kind_properties.py), which
+        // only UnicodeProperties' CodePointMap reads (code review, 2026-11-29); a list would start with FFFFFFFF.
+        let bytes = reader.largeValue(reference)
+        precondition(bytes.count >= 4 && bytes.loadUnaligned(as: UInt32.self) != 0xFFFF_FFFF, "properties/gc is a list of ranges, not a trie")
+        return CompactTrie(bytes)
     }
 }

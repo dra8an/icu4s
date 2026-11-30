@@ -207,7 +207,13 @@ def best_trie(values, buffer=()):
                 for top in (9, 10, 11, 12) for data in (3, 4, 5, 6) if data < top), key=len)
 
 
-def value_bytes(type_, payload):
+# Properties whose value is always a trie, never a list of ranges: SpoofBidi reads properties/gc as a trie
+# (BidiSkeleton.generalCategories), as it does not link UnicodeProperties, whose CodePointMap reads both forms (the code
+# review of 2026-11-29; with CLDR 49 gc is a trie anyway).
+TRIE_ONLY = {"properties/gc"}
+
+
+def value_bytes(type_, payload, kind=None):
     if type_ == "binary":
         code_points, strings = payload.split("\t")
         bounds = []
@@ -253,7 +259,7 @@ def value_bytes(type_, payload):
                 merged.append((start, value))
         assert all(value < 2048 for _, value in merged)
         listed = struct.pack("<2I", 0xFFFFFFFF, len(merged)) + b"".join(struct.pack("<I", start << 11 | value) for start, value in merged)
-        return listed if 2 * len(listed) <= len(trie) else trie
+        return listed if 2 * len(listed) <= len(trie) and kind not in TRIE_ONLY else trie
     if type_ == "numeric":
         table, values = [], {}
         for start, end, value in ranges(payload):
@@ -296,7 +302,7 @@ class Property:
             Property._export = read_export()
         type_, number, aliases, payload = Property._export[self.kind]
         table = tables.Table(self.kind)
-        table.entries = {"und": {0: value_bytes(type_, payload)}}
+        table.entries = {"und": {0: value_bytes(type_, payload, self.kind)}}
         return table
 
 
@@ -517,7 +523,7 @@ def main():
         export = read_export()
         total = 0
         for kind, (type_, _, _, payload) in export.items():
-            size = len(value_bytes(type_, payload))
+            size = len(value_bytes(type_, payload, kind))
             total += size
             print("%7d  %s" % (size, kind))
         print("%7d  in total" % total)
