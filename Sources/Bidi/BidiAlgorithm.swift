@@ -33,11 +33,25 @@ let maxDepth: UInt8 = 125
 /// with U+2329 and U+232A as their canonical equivalents U+3008 and U+3009).
 package struct BidiBrackets {
     package let types: [UInt8]
-    package let keys: [UInt32]
+    /// The code points, whose keys are made when a bracket is met (S2, 2026-11-29: an array of the keys of all
+    /// characters was made for every text); empty: no brackets are paired.
+    let values: [UInt32]
+    let properties: BidiProperties?
 
-    package init(types: [UInt8], keys: [UInt32]) { (self.types, self.keys) = (types, keys) }
+    package init(types: [UInt8], values: [UInt32], properties: BidiProperties?) {
+        (self.types, self.values, self.properties) = (types, values, properties)
+    }
 
-    package static func none(_ count: Int) -> BidiBrackets { BidiBrackets(types: filledArray(UInt8(0), count: count), keys: []) }
+    package static func none(_ count: Int) -> BidiBrackets { BidiBrackets(types: filledArray(UInt8(0), count: count), values: [], properties: nil) }
+
+    /// The key of the bracket at a place: for an opening bracket its closing bracket (Bidi_Paired_Bracket, which the data
+    /// gives as the mirror), with U+2329 and U+232A as their canonical equivalents U+3008 and U+3009.
+    @inline(__always)
+    func key(_ i: Int) -> UInt32 {
+        var key = types[i] == 1 ? properties?.mirror(values[i]) ?? values[i] : values[i]
+        if key == 0x2329 { key = 0x3008 } else if key == 0x232A { key = 0x3009 }
+        return key
+    }
 }
 
 /// The resolved levels of a text and its paragraphs (start, end, level).
@@ -98,7 +112,7 @@ private func resolveParagraph(_ original: [BidiClass], _ brackets: BidiBrackets,
     // 2026-11-24).
     if !original[start..<end].contains(where: { $0.isRemovedByX9 || $0.isIsolateInitiator || $0 == .PDI }) {
         let edge: BidiClass = paragraphLevel & 1 == 1 ? .R : .L
-        resolveSequence(Array(0..<count), level: paragraphLevel, sos: edge, eos: edge, &types, orig, brackets, start)
+        types.withUnsafeMutableBufferPointer { resolveTypes($0, nil, level: paragraphLevel, sos: edge, eos: edge, orig, brackets, start) }
         for i in 0..<count { levels[start + i] = implicitLevel(types[i], paragraphLevel) }
         return
     }
@@ -258,60 +272,93 @@ private func implicitLevel(_ t: BidiClass, _ level: UInt8) -> UInt8 {
     return t == .L || t == .EN || t == .AN ? level + 1 : level
 }
 
-/// W1-W7, N0-N2 on an isolating run sequence (indices into the paragraph).
+/// W1-W7, N0-N2 on an isolating run sequence (indices into the paragraph): its types gathered into one buffer, the
+/// rules applied there, and written back (S2, 2026-11-29: each rule read and wrote `types[sequence[k]]`, two checked
+/// accesses for each step of nine passes).
 private func resolveSequence(_ sequence: [Int], level: UInt8, sos: BidiClass, eos: BidiClass, _ types: inout [BidiClass],
                              _ orig: (Int) -> BidiClass, _ brackets: BidiBrackets, _ paragraphStart: Int) {
-    let n = sequence.count
+    var local = sequence.map { types[$0] }
+    sequence.withUnsafeBufferPointer { order in
+        local.withUnsafeMutableBufferPointer { resolveTypes($0, order, level: level, sos: sos, eos: eos, orig, brackets, paragraphStart) }
+    }
+    for (k, i) in sequence.enumerated() { types[i] = local[k] }
+}
+
+/// The rules of `resolveSequence` on the sequence's types `buf`; `sequence` gives each one's index in the paragraph (for
+/// the bracket data and the original classes), nil when it is the index itself (a paragraph that is one sequence).
+private func resolveTypes(_ buf: UnsafeMutableBufferPointer<BidiClass>, _ sequence: UnsafeBufferPointer<Int>?, level: UInt8,
+                          sos: BidiClass, eos: BidiClass, _ orig: (Int) -> BidiClass, _ brackets: BidiBrackets, _ paragraphStart: Int) {
+    let n = buf.count
+    @inline(__always) func at(_ k: Int) -> Int { sequence?[k] ?? k }
+    // The classes of the sequence (and sos), and whether it has a paired-bracket character: a rule that changes only
+    // classes it does not have is left out (S2, 2026-11-29: nine passes for every sequence). The rules make no class but
+    // ON, R, AN (from EN after AL), EN (from ES, CS, ET next to EN) and the copies of W1, so the classes at the start
+    // decide each rule.
+    var present: UInt32 = 1 << UInt32(sos.rawValue)
+    var hasBracket = false
+    for k in 0..<n {
+        present |= 1 << UInt32(buf[k].rawValue)
+        if !brackets.types.isEmpty && brackets.types[paragraphStart + at(k)] != 0 { hasBracket = true }
+    }
+    @inline(__always) func has(_ c: BidiClass) -> Bool { present & (1 << UInt32(c.rawValue)) != 0 }
     // W1.
-    for k in 0..<n where types[sequence[k]] == .NSM {
-        if k == 0 {
-            types[sequence[k]] = sos
-        } else {
-            let previous = types[sequence[k - 1]]
-            types[sequence[k]] = previous == .LRI || previous == .RLI || previous == .FSI || previous == .PDI ? .ON : previous
+    if has(.NSM) {
+        for k in 0..<n where buf[k] == .NSM {
+            if k == 0 {
+                buf[k] = sos
+            } else {
+                let previous = buf[k - 1]
+                buf[k] = previous == .LRI || previous == .RLI || previous == .FSI || previous == .PDI ? .ON : previous
+            }
         }
     }
     // W2, W3.
     var strong = sos
-    for k in 0..<n {
-        let t = types[sequence[k]]
-        if t == .L || t == .R || t == .AL { strong = t }
-        if t == .EN && strong == .AL { types[sequence[k]] = .AN }
+    if has(.AL) {
+        for k in 0..<n {
+            let t = buf[k]
+            if t == .L || t == .R || t == .AL { strong = t }
+            if t == .EN && strong == .AL { buf[k] = .AN }
+        }
+        for k in 0..<n where buf[k] == .AL { buf[k] = .R }
     }
-    for k in 0..<n where types[sequence[k]] == .AL { types[sequence[k]] = .R }
     // W4.
-    if n >= 3 {
+    if n >= 3 && (has(.ES) || has(.CS)) && (has(.EN) || has(.AN)) {
         for k in 1..<(n - 1) {
-            let t = types[sequence[k]], before = types[sequence[k - 1]], after = types[sequence[k + 1]]
-            if t == .ES && before == .EN && after == .EN { types[sequence[k]] = .EN }
-            else if t == .CS && before == .EN && after == .EN { types[sequence[k]] = .EN }
-            else if t == .CS && before == .AN && after == .AN { types[sequence[k]] = .AN }
+            let t = buf[k], before = buf[k - 1], after = buf[k + 1]
+            if t == .ES && before == .EN && after == .EN { buf[k] = .EN }
+            else if t == .CS && before == .EN && after == .EN { buf[k] = .EN }
+            else if t == .CS && before == .AN && after == .AN { buf[k] = .AN }
         }
     }
     // W5.
     var k = 0
-    while k < n {
-        if types[sequence[k]] == .ET {
+    while has(.ET) && has(.EN) && k < n {
+        if buf[k] == .ET {
             let runStart = k
-            while k < n && types[sequence[k]] == .ET { k += 1 }
-            if (runStart > 0 && types[sequence[runStart - 1]] == .EN) || (k < n && types[sequence[k]] == .EN) {
-                for j in runStart..<k { types[sequence[j]] = .EN }
+            while k < n && buf[k] == .ET { k += 1 }
+            if (runStart > 0 && buf[runStart - 1] == .EN) || (k < n && buf[k] == .EN) {
+                for j in runStart..<k { buf[j] = .EN }
             }
         } else {
             k += 1
         }
     }
     // W6.
-    for k in 0..<n {
-        let t = types[sequence[k]]
-        if t == .ES || t == .ET || t == .CS { types[sequence[k]] = .ON }
+    if has(.ES) || has(.ET) || has(.CS) {
+        for k in 0..<n {
+            let t = buf[k]
+            if t == .ES || t == .ET || t == .CS { buf[k] = .ON }
+        }
     }
     // W7.
     strong = sos
-    for k in 0..<n {
-        let t = types[sequence[k]]
-        if t == .L || t == .R { strong = t }
-        if t == .EN && strong == .L { types[sequence[k]] = .L }
+    if has(.EN) {
+        for k in 0..<n {
+            let t = buf[k]
+            if t == .L || t == .R { strong = t }
+            if t == .EN && strong == .L { buf[k] = .L }
+        }
     }
 
     let embedding: BidiClass = level & 1 == 1 ? .R : .L
@@ -324,18 +371,18 @@ private func resolveSequence(_ sequence: [Int], level: UInt8, sos: BidiClass, eo
     }
 
     // N0: the paired brackets (BD16), in the order of their opening brackets.
-    if !brackets.keys.isEmpty {
+    if !brackets.values.isEmpty && hasBracket {
         var pairs: [(open: Int, close: Int)] = []
         var stack: [(key: UInt32, position: Int)] = []
         scan: for k in 0..<n {
-            let i = sequence[k]
-            guard types[i] == .ON else { continue }
+            let i = at(k)
+            guard buf[k] == .ON else { continue }
             switch brackets.types[paragraphStart + i] {
             case 1:
                 if stack.count == 63 { break scan }
-                stack.append((brackets.keys[paragraphStart + i], k))
+                stack.append((brackets.key(paragraphStart + i), k))
             case 2:
-                let key = brackets.keys[paragraphStart + i]
+                let key = brackets.key(paragraphStart + i)
                 if let found = stack.lastIndex(where: { $0.key == key }) {
                     pairs.append((stack[found].position, k))
                     stack.removeSubrange(found...)
@@ -347,7 +394,7 @@ private func resolveSequence(_ sequence: [Int], level: UInt8, sos: BidiClass, eo
         for pair in pairs {
             var foundEmbedding = false, foundOpposite = false
             for k in (pair.open + 1)..<pair.close {
-                if let s = strongType(types[sequence[k]]) {
+                if let s = strongType(buf[k]) {
                     if s == embedding { foundEmbedding = true; break }
                     foundOpposite = true
                 }
@@ -359,18 +406,18 @@ private func resolveSequence(_ sequence: [Int], level: UInt8, sos: BidiClass, eo
                 var context = sos
                 var k = pair.open - 1
                 while k >= 0 {
-                    if let s = strongType(types[sequence[k]]) { context = s; break }
+                    if let s = strongType(buf[k]) { context = s; break }
                     k -= 1
                 }
                 resolved = context != embedding ? context : embedding
             }
             if let resolved {
                 for position in [pair.open, pair.close] {
-                    types[sequence[position]] = resolved
+                    buf[position] = resolved
                     // The characters that were NSM before W1 and follow the bracket take its type.
                     var k = position + 1
-                    while k < n && orig(sequence[k]) == .NSM {
-                        types[sequence[k]] = resolved
+                    while k < n && orig(at(k)) == .NSM {
+                        buf[k] = resolved
                         k += 1
                     }
                 }
@@ -387,13 +434,13 @@ private func resolveSequence(_ sequence: [Int], level: UInt8, sos: BidiClass, eo
     }
     k = 0
     while k < n {
-        if isNeutral(types[sequence[k]]) {
+        if isNeutral(buf[k]) {
             let runStart = k
-            while k < n && isNeutral(types[sequence[k]]) { k += 1 }
-            let leading = runStart == 0 ? sos : strongType(types[sequence[runStart - 1]]) ?? embedding
-            let trailing = k == n ? eos : strongType(types[sequence[k]]) ?? embedding
+            while k < n && isNeutral(buf[k]) { k += 1 }
+            let leading = runStart == 0 ? sos : strongType(buf[runStart - 1]) ?? embedding
+            let trailing = k == n ? eos : strongType(buf[k]) ?? embedding
             let resolved = leading == trailing ? leading : embedding
-            for j in runStart..<k { types[sequence[j]] = resolved }
+            for j in runStart..<k { buf[j] = resolved }
         } else {
             k += 1
         }

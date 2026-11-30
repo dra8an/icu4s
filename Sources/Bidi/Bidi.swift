@@ -74,40 +74,47 @@ public struct BidiResolver: Sendable {
 
     /// The levels of a text and its paragraphs (rules P1 to I2).
     public func resolve(_ text: String, direction: BidiDirection = .auto) -> BidiText {
-        var starts: [String.Index] = []
+        // On the text's UTF-8, decoded once: the code points and the offsets where they start (S2, 2026-11-29: the
+        // scalars were read by String.Index, checked at each step, and decoded again to reorder them). A string whose
+        // UTF-8 is not contiguous (bridged): a copy of it.
+        let scanned = text.utf8.withContiguousStorageIfAvailable { scan($0) } ?? Array(text.utf8).withUnsafeBufferPointer { scan($0) }
+        let (utf8Offsets, values, classes, types, crlf) = scanned
+        let level: UInt8? = direction == .leftToRight ? 0 : direction == .rightToLeft ? 1 : nil
+        let resolved = resolveBidi(classes, brackets: BidiBrackets(types: types, values: values, properties: properties), paragraphLevel: level, carriageReturnsBeforeLineFeeds: crlf)
+        return BidiText(text: text, utf8Offsets: utf8Offsets, values: values, classes: classes, levels: resolved.levels,
+                        paragraphs: resolved.paragraphs.map { ($0.start..<$0.end, $0.level) }, properties: properties)
+    }
+}
+
+extension BidiResolver {
+    /// The code points of UTF-8 with their offsets (and the end's), their classes and paired-bracket types, and the
+    /// places of CR before LF. The arrays are local here, so that their appends need no check of uniqueness.
+    func scan(_ bytes: UnsafeBufferPointer<UInt8>)
+        -> (utf8Offsets: [Int32], values: [UInt32], classes: [BidiClass], types: [UInt8], crlf: [Int]) {
+        var utf8Offsets: [Int32] = [], values: [UInt32] = []
         var classes: [BidiClass] = []
         var types: [UInt8] = []
-        var keys: [UInt32] = []
+        var crlf: [Int] = []
         // At most one scalar for each byte of UTF-8: the arrays do not grow on the way (S2).
-        let bound = text.utf8.count
-        starts.reserveCapacity(bound + 1)
-        classes.reserveCapacity(bound)
-        types.reserveCapacity(bound)
-        keys.reserveCapacity(bound)
-        let scalars = text.unicodeScalars
-        var i = scalars.startIndex
-        var crlf: [Int] = [], previous: UInt32 = 0
-        while i < scalars.endIndex {
-            starts.append(i)
-            let c = scalars[i].value
-            if c == 0x0A && previous == 0x0D { crlf.append(starts.count - 2) }
+        utf8Offsets.reserveCapacity(bytes.count + 1)
+        values.reserveCapacity(bytes.count)
+        classes.reserveCapacity(bytes.count)
+        types.reserveCapacity(bytes.count)
+        var i = 0, previous: UInt32 = 0
+        while i < bytes.count {
+            let (c, length) = decodeValidUTF8(bytes, i)
+            utf8Offsets.append(Int32(i))
+            values.append(c)
+            if c == 0x0A && previous == 0x0D { crlf.append(values.count - 2) }
             previous = c
-            // The class, the paired-bracket type and the mirror from one lookup (S2, 2026-11-24: up to three of the
-            // same value).
-            let (bidiClass, type, mirrored) = properties.classBracketTypeAndMirror(c)
+            // The class and the paired-bracket type from one lookup (S2, 2026-11-24: two of the same value).
+            let (bidiClass, type, _) = properties.classBracketTypeAndMirror(c)
             classes.append(bidiClass)
             types.append(type)
-            // The key of a pair: the closing bracket, with U+2329, U+232A as U+3008, U+3009 (their canonical equivalents).
-            var key = type == 1 ? mirrored : c
-            if key == 0x2329 { key = 0x3008 } else if key == 0x232A { key = 0x3009 }
-            keys.append(key)
-            scalars.formIndex(after: &i)
+            i += length
         }
-        starts.append(scalars.endIndex)
-        let level: UInt8? = direction == .leftToRight ? 0 : direction == .rightToLeft ? 1 : nil
-        let resolved = resolveBidi(classes, brackets: BidiBrackets(types: types, keys: keys), paragraphLevel: level, carriageReturnsBeforeLineFeeds: crlf)
-        return BidiText(text: text, starts: starts, classes: classes, levels: resolved.levels,
-                        paragraphs: resolved.paragraphs.map { ($0.start..<$0.end, $0.level) }, properties: properties)
+        utf8Offsets.append(Int32(bytes.count))
+        return (utf8Offsets, values, classes, types, crlf)
     }
 }
 
@@ -121,8 +128,10 @@ public final class BidiText: Sendable {
     public let text: String
     /// The paragraphs of the text, in order.
     public let paragraphs: [BidiParagraph]
-    /// The start of each Unicode scalar, and the end of the text.
-    let starts: [String.Index]
+    /// The UTF-8 offset of each Unicode scalar, and of the end of the text.
+    let utf8Offsets: [Int32]
+    /// The code point of each Unicode scalar.
+    let values: [UInt32]
     let classes: [BidiClass]
     let properties: BidiProperties
     /// The level of each Unicode scalar (before the line rules L1, L2).
@@ -130,23 +139,28 @@ public final class BidiText: Sendable {
     /// The paragraphs as offsets of Unicode scalars.
     package let paragraphOffsets: [(range: Range<Int>, level: UInt8)]
 
-    init(text: String, starts: [String.Index], classes: [BidiClass], levels: [UInt8], paragraphs: [(Range<Int>, UInt8)],
+    init(text: String, utf8Offsets: [Int32], values: [UInt32], classes: [BidiClass], levels: [UInt8], paragraphs: [(Range<Int>, UInt8)],
          properties: BidiProperties) {
-        (self.text, self.starts, self.classes, self.levels, self.properties) = (text, starts, classes, levels, properties)
+        (self.text, self.utf8Offsets, self.values, self.classes, self.levels, self.properties) = (text, utf8Offsets, values, classes, levels, properties)
         paragraphOffsets = paragraphs.map { (range: $0.0, level: $0.1) }
-        self.paragraphs = paragraphs.map { BidiParagraph(range: starts[$0.0.lowerBound]..<starts[$0.0.upperBound], level: $0.1) }
+        let utf8 = text.utf8
+        func index(_ i: Int) -> String.Index { utf8.index(utf8.startIndex, offsetBy: Int(utf8Offsets[i])) }
+        self.paragraphs = paragraphs.map { BidiParagraph(range: index($0.0.lowerBound)..<index($0.0.upperBound), level: $0.1) }
     }
+
+    /// The index of the Unicode scalar at an offset (the end of the text for `count`).
+    func index(_ i: Int) -> String.Index { text.utf8.index(text.utf8.startIndex, offsetBy: Int(utf8Offsets[i])) }
 
     /// The level of the Unicode scalar at an index, before the line rules (as ICU4C's ubidi_getLevelAt on a paragraph).
     public func level(at index: String.Index) -> UInt8 { levels[offset(index)] }
 
     /// The indices of the Unicode scalars of a line in visual order, from left to right (rule L2). Each paragraph of
     /// the line is ordered by itself; paragraphs keep their order.
-    public func visualOrder(_ line: Range<String.Index>) -> [String.Index] { visualOrder(offsets(line)).map { starts[$0] } }
+    public func visualOrder(_ line: Range<String.Index>) -> [String.Index] { visualOrder(offsets(line)).map { index($0) } }
 
     /// The runs of a line in visual order, from left to right, with their levels after rule L1.
     public func runs(_ line: Range<String.Index>) -> [BidiRun] {
-        runOffsets(offsets(line)).map { BidiRun(range: starts[$0.range.lowerBound]..<starts[$0.range.upperBound], level: $0.level) }
+        runOffsets(offsets(line)).map { BidiRun(range: index($0.range.lowerBound)..<index($0.range.upperBound), level: $0.level) }
     }
 
     /// The text of a line in visual order; with mirroring, the characters at odd levels that have a mirror image are
@@ -158,15 +172,17 @@ public final class BidiText: Sendable {
     // The same on offsets of Unicode scalars: the conformance tests and the comparison with ICU4C.
 
     /// The number of Unicode scalars of the text.
-    package var count: Int { starts.count - 1 }
+    package var count: Int { values.count }
 
     /// The offset of the Unicode scalar that contains an index (the number of scalars for the end of the text).
     package func offset(_ index: String.Index) -> Int {
-        // The last start at or before the index.
-        var low = 0, high = starts.count - 1
+        // The last start at or before the index, by UTF-8 offsets (an index inside a scalar has the offset of a byte of
+        // it, or of its start when it is in the middle of a UTF-16 pair).
+        let at = text.utf8.distance(from: text.utf8.startIndex, to: index)
+        var low = 0, high = utf8Offsets.count - 1
         while low < high {
             let middle = (low + high + 1) / 2
-            if starts[middle] <= index { low = middle } else { high = middle - 1 }
+            if Int(utf8Offsets[middle]) <= at { low = middle } else { high = middle - 1 }
         }
         return low
     }
@@ -188,6 +204,7 @@ public final class BidiText: Sendable {
     /// (ICU4C's runs of a paragraph object of several paragraphs); else each paragraph by itself.
     package func runOffsets(_ line: Range<Int>, acrossParagraphs: Bool = false) -> [(range: Range<Int>, level: UInt8)] {
         var visual: [(range: Range<Int>, level: UInt8)] = []
+        visual.reserveCapacity(8)   // a few runs: no regrowing on the way (S2, 2026-11-29)
         if acrossParagraphs {
             visualRuns(lineLevels(line)[...], offset: line.lowerBound, into: &visual)
         } else {
@@ -219,10 +236,6 @@ public final class BidiText: Sendable {
     /// skeleton of spoof checking.
     package func reordered(_ line: Range<Int>, mirroring: Bool, isCombining: ((UInt32) -> Bool)? = nil,
                            acrossParagraphs: Bool = false) -> String {
-        let scalars = text.unicodeScalars
-        // The code points, then the String in one pass (S2: appending to a UnicodeScalarView one at a time is slow).
-        var out: [UInt32] = []
-        out.reserveCapacity(line.count)
         // As ICU4C: when all levels of the line have the same parity, its direction is plain LTR or RTL and the line is
         // one run (the visual order is the same), so a combining character at the start of a higher run keeps its base
         // in the run before it ("\u{2068}\u{308}..." right to left, found 2026-11-26 by the spoof monkey with other seeds).
@@ -233,27 +246,46 @@ public final class BidiText: Sendable {
             for run in runs where run.level & 1 != parity { same = false }
             if same { runs = [(line, parity)] }
         }
-        for run in runs {
-            if run.level & 1 == 0 {
-                for i in run.range { out.append(scalars[starts[i]].value) }
-                continue
-            }
-            var end = run.range.upperBound
-            while end > run.range.lowerBound {
-                // A base character and the combining characters after it (one character without isCombining).
-                var start = end - 1
-                if let isCombining {
-                    while start > run.range.lowerBound && isCombining(scalars[starts[start]].value) { start -= 1 }
+        // The UTF-8 of the line written into the String: a run at an even level is its bytes of the text, copied at once;
+        // a reversed run character by character (S2, 2026-11-29: the code points were collected in an array, read from
+        // the text again by String.Index). A text whose UTF-8 is not contiguous (bridged): from the code points.
+        func write(_ bytes: UnsafeBufferPointer<UInt8>?) -> String {
+            String(unsafeUninitializedCapacity: max(1, 4 * line.count)) { buffer in
+                let out = buffer.baseAddress!
+                var n = 0
+                for run in runs {
+                    if run.level & 1 == 0 {
+                        let from = Int(utf8Offsets[run.range.lowerBound]), to = Int(utf8Offsets[run.range.upperBound])
+                        if let bytes, to > from {
+                            (out + n).update(from: bytes.baseAddress! + from, count: to - from)
+                            n += to - from
+                        } else {
+                            for i in run.range { n = encodeUTF8(values[i], out, n) }
+                        }
+                        continue
+                    }
+                    var end = run.range.upperBound
+                    while end > run.range.lowerBound {
+                        // A base character and the combining characters after it (one character without isCombining).
+                        var start = end - 1
+                        if let isCombining {
+                            while start > run.range.lowerBound && isCombining(values[start]) { start -= 1 }
+                        }
+                        for i in start..<end {
+                            var c = values[i]
+                            if mirroring && i == start {
+                                let mirrored = properties.mirror(c)
+                                if Unicode.Scalar(mirrored) != nil { c = mirrored }
+                            }
+                            n = encodeUTF8(c, out, n)
+                        }
+                        end = start
+                    }
                 }
-                for i in start..<end {
-                    var scalar = scalars[starts[i]]
-                    if mirroring && i == start, let mirrored = Unicode.Scalar(properties.mirror(scalar.value)) { scalar = mirrored }
-                    out.append(scalar.value)
-                }
-                end = start
+                return n
             }
         }
-        return string(fromScalars: out)
+        return text.utf8.withContiguousStorageIfAvailable { write($0) } ?? write(nil)
     }
 
     /// The offsets of the Unicode scalars of a line in visual order.
