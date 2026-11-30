@@ -1,0 +1,4 @@
+# Scripts/app-size.py at 6b09960
+# case	stripped	over reference	content	content over reference	data bytes	property kinds (bytes)
+reference	96528	+0	47945	+0	5986	0 kinds, 0 bytes
+spoof-bidi	396496	+299968	331414	+283469	181942	1 kinds, 22784 bytes

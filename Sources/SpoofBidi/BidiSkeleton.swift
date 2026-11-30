@@ -9,6 +9,7 @@
 import Core
 import Bidi
 import Spoof
+internal import Synchronization
 
 extension SpoofBidiData: @unchecked @retroactive Sendable {}
 
@@ -35,12 +36,39 @@ extension SpoofChecker {
     }
 }
 
+/// The resolver and the general categories of the data, made once: both were made for each skeleton, each with a search
+/// of the root locale in the list of locales (S2, 2026-11-29: 6% of a bidi skeleton). Kept for the last data used, found
+/// by the address of its bidi table (the library's data stays where it is for the life of the program).
+final class PreparedBidiSkeleton: Sendable {
+    let data: Int
+    let resolver: BidiResolver
+    let categories: CompactTrie
+
+    init(data: Int, resolver: BidiResolver, categories: CompactTrie) {
+        (self.data, self.resolver, self.categories) = (data, resolver, categories)
+    }
+
+    static let last = Mutex<PreparedBidiSkeleton?>(nil)
+}
+
 extension SpoofBidiData {
+    /// The prepared resolver and categories of this data.
+    var prepared: PreparedBidiSkeleton {
+        let key = Int(bitPattern: UnsafeRawPointer(bidi))
+        return PreparedBidiSkeleton.last.withLock { last in
+            if let last, last.data == key { return last }
+            let made = PreparedBidiSkeleton(data: key, resolver: BidiResolver(properties: BidiProperties(table: bidi, locales: locales)),
+                                            categories: generalCategories)
+            last = made
+            return made
+        }
+    }
+
     /// The bidi skeleton of an identifier, with a checker's confusable data (uspoof_getBidiSkeleton).
     public func bidiSkeleton(_ id: String, direction: SpoofChecker.ParagraphDirection, checker: SpoofChecker) -> String {
-        let text = BidiResolver(properties: BidiProperties(table: bidi, locales: locales))
-            .resolve(id, direction: direction == .leftToRight ? .leftToRight : .rightToLeft)
-        let categories = generalCategories
+        let prepared = self.prepared
+        let text = prepared.resolver.resolve(id, direction: direction == .leftToRight ? .leftToRight : .rightToLeft)
+        let categories = prepared.categories
         // ICU4C's IS_COMBINING: Mn, Me, Mc (U_NON_SPACING_MARK 6, U_ENCLOSING_MARK 7, U_COMBINING_SPACING_MARK 8).
         // As ICU4C: the whole identifier as one line, also when it has paragraph separators.
         let visual = text.reordered(0..<text.count, mirroring: true, isCombining: { (6...8).contains(categories.value($0)) },
