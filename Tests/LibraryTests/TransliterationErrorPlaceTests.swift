@@ -5,7 +5,9 @@
 
 import Testing
 import Transliteration
+import UnicodeProperties
 import TestSupport
+import DataKit
 
 @Suite struct TransliterationErrorPlaceTests {
     func place(_ rules: String) -> Int? {
@@ -24,5 +26,25 @@ import TestSupport
         #expect(place("$v = '[' a; abc [$v] > q;") == 17)
         // A set that fails in its definition is placed there, as before (ICU4C: the definition too).
         #expect(place("$v = [z-a]; xyz [$v] > q;").map { $0 < 11 } == true)
+    }
+
+    /// The set of "." with no properties and no names of them: an error of the transliterator, which an app catches as
+    /// TransliterationError, never the package's PatternFailure (the code review of 2026-11-29).
+    @Test func dotWithoutProperties() throws {
+        // Data whose rules never needed the set of ".": a cut to Latin-ASCII (the full data has it resolved).
+        var request = CutRequest()
+        request.transliterators = ["Latin-ASCII"]
+        var requests = Dictionary(uniqueKeysWithValues: ["normalization", "normalization/compat", "casemap", "casemap/title", "segmentation/word"].map { ($0, CutRequest()) })
+        requests["transliteration"] = request
+        let cut = try LoadedData(full.data.cut(requests).data)
+        var caught = "none"
+        do {
+            _ = try Transliterator(rules: "a . > x;", data: cut.transliterationData, properties: PropertySource([]))
+        } catch let error as TransliterationError {
+            caught = "TransliterationError: " + error.message
+        } catch {
+            caught = "other: \(error)"
+        }
+        #expect(caught.hasPrefix("TransliterationError: a malformed set"), "\(caught)")
     }
 }

@@ -117,6 +117,11 @@ print((try? StringPrepProfile.saslprep.prepare("I\\u{AD}X")) ?? "error")
     "collation": (["Collation"], '''import Collation
 print(Collator(locale: "de").compare("Äpfel", "Apfel"))
 ''', []),
+    "collation-search": (["Collation", "CollationSearch"], '''import Collation
+import CollationSearch
+let collator = Collator(locale: "de")
+print(collator.firstRange(of: "apfel", in: "Ein Äpfel und ein Apfel") != nil, collator.contains("APFEL", in: "Äpfel"))
+''', []),
     "nfc": (["Normalization"], '''import Normalization
 print(ComposingNormalizer.nfc().normalize("Cafe\\u{301}"))
 ''', None),

@@ -199,7 +199,14 @@ final class RuleParser: UnicodeSetSymbols {
         var at = 0
         // ICU4C's DOT_SET: the escapes \r and \n (a backslash and a letter), not the characters, which a set pattern skips
         // as white space.
-        let set = try UnicodeSet(pattern: Array("[^[:Zp:][:Zl:]\\r\\n$]".unicodeScalars), at: &at, properties: engine.properties, symbols: nil, resolver: engine.resolvedSet)
+        // A failure (no properties and no resolved set for it) is the transliterator's error, as in `parseSection` (the
+        // code review of 2026-11-29: the package's PatternFailure came out of the public initializers).
+        let set: UnicodeSet
+        do {
+            set = try UnicodeSet(pattern: Array("[^[:Zp:][:Zl:]\\r\\n$]".unicodeScalars), at: &at, properties: engine.properties, symbols: nil, resolver: engine.resolvedSet)
+        } catch let e as PatternFailure {
+            throw error("a malformed set: \(e.message)")
+        }
         let c = try generateStandIn(.set(SetMatcher(set)))
         dotStandIn = c
         return c

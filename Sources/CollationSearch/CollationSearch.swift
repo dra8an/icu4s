@@ -100,7 +100,11 @@ struct CollationSearch {
     /// True when the CE has a primary weight (ICU4C: the processed CE's top 16 bits are not 0): not the end, not a
     /// variable CE kept as a quaternary weight.
     @inline(__always)
-    private static func hasPrimary(_ ce: Int64) -> Bool { ce != endCE && ce >> 32 > 1 }
+    private static func hasPrimary(_ ce: Int64) -> Bool {
+        // Unsigned: a primary from 0x80000000 on makes the CE negative (the code review of 2026-11-29: Han and other
+        // scripts with such primaries had "no primary", so the end inside a cluster of ICU-11750 was refused).
+        ce != endCE && UInt64(bitPattern: ce) >> 32 > 1
+    }
 
     // Decision 169.
     /// The CE as the last of a match. ICU4C's search splits a 64-bit CE into two 32-bit ones (CollationElementIterator); the
@@ -131,7 +135,7 @@ struct CollationSearch {
     /// pattern with no CEs at this strength (only ignorable characters) matches with length 0 at each scalar, as ICU4C's.
     func match(
         _ pattern: String, in text: String, from: Int, backwards: Bool, scratch: ScratchBuffers,
-        boundaries: inout TextBoundaries
+        boundaries: TextBoundaries
     ) -> Range<Int>? {
         let scalarCount = text.unicodeScalars.count
         if scalarCount == 0 || from >= scalarCount { return nil }
@@ -155,7 +159,7 @@ struct CollationSearch {
         let source = from == 0 ? text : String(text.unicodeScalars[text.unicodeScalars.index(text.unicodeScalars.startIndex, offsetBy: from)...])
         return matchCEs(
             pattern: pattern, text: text, source: source, base: from, scalarCount: scalarCount, backwards: backwards, mask: mask,
-            iter: &scratch.left.pointee, buffers: &scratch.search, boundaries: &boundaries)
+            iter: &scratch.left.pointee, buffers: &scratch.search, boundaries: boundaries)
     }
 
     /// Returns true if `pattern` appears anywhere in `text` (ICU4C's usearch_first finds a match). The scan in CE space
@@ -172,10 +176,11 @@ struct CollationSearch {
                 pattern: pattern, in: text, mask: mask, patternBytes: patternBytes, textBytes: textBytes,
                 iter: &scratch.left.pointee, buffers: &scratch.search)
         }
-        // No CEs in the pattern: ICU4C's match of length 0.
-        if !candidate && !patternIsIgnorable(masked: scratch.search.patternCEs, raw: scratch.left.pointee.ces) { return false }
-        var boundaries = TextBoundaries()
-        return match(pattern, in: text, from: 0, backwards: false, scratch: scratch, boundaries: &boundaries) != nil
+        // No CEs in the pattern (masked empty): ICU4C's match of length 0, which `match` gives. A pattern that is ignorable
+        // otherwise is a candidate from `containsFused`.
+        if !candidate && !scratch.search.patternCEs.isEmpty { return false }
+        let boundaries = TextBoundaries()
+        return match(pattern, in: text, from: 0, backwards: false, scratch: scratch, boundaries: boundaries) != nil
     }
 
     /// Runs `body` with the pinned UTF-8 bytes of both strings when both are contiguous, else with (nil, nil): the scans then read their input through a bytes ScalarSource instead of a String iterator, which retains its string and costs a branch per scalar in the fallback.
@@ -258,8 +263,10 @@ struct CollationSearch {
 
     /// True for ASCII bytes that are guaranteed a nonzero collation element at tertiary strength with alternate=nonIgnorable: printable ASCII plus the TAB..CR whitespace controls. The other C0 controls and DEL are completely ignorable in the CLDR root (they produce no CE at all), so no byte-level conclusion is sound in their vicinity — "ab" collation- matches "a\u{01}b" even though the bytes differ.
     @inline(__always)
+    /// Not CR and LF: CR LF is one grapheme cluster, so a match next to one of them can split it, which ICU4C's search
+    /// does not allow (the code review of 2026-11-29: "\n" was found in "a\r\nb").
     private func isCleanASCIIByte(_ b: UInt8) -> Bool {
-        (b >= 0x20 && b <= 0x7E) || (b >= 0x09 && b <= 0x0D)
+        (b >= 0x20 && b <= 0x7E) || b == 0x09 || b == 0x0B || b == 0x0C
     }
 
     /// Direct UTF-8 byte scan (see `byteScanEligible` for the option gates). Within a clean-ASCII region, byte equality is equivalent to collation equality (each clean byte maps to exactly one nonzero CE), so:
@@ -362,7 +369,7 @@ struct CollationSearch {
     /// AnnotatedCE, nfdStart and nfdEnd hold low and high, in scalar offsets of the whole text.
     private func matchCEs(
         pattern: String, text: String, source: String, base: Int, scalarCount: Int, backwards: Bool, mask: Int64,
-        iter: inout CEIterator, buffers: inout ScratchBuffers.SearchBuffers, boundaries: inout TextBoundaries
+        iter: inout CEIterator, buffers: inout ScratchBuffers.SearchBuffers, boundaries: TextBoundaries
     ) -> Range<Int>? {
         let patternCEs = buffers.patternCEs, patCount = patternCEs.count
         iter.reset(numeric: numeric, scalars: source.unicodeScalars)
@@ -513,6 +520,9 @@ struct CollationSearch {
     ) -> Bool {
         produceMaskedCEs(for: pattern, bytes: patternBytes, mask: mask, iter: &iter, into: &buffers.patternCEs)
         if buffers.patternCEs.isEmpty { return false }
+        // Ignorable by ICU4C's test, with the pattern's own CEs, which the scan replaces with the text's (the code review
+        // of 2026-11-29: the test read the text's after the scan): a candidate, which `match` confirms with length 0.
+        if patternIsIgnorable(masked: buffers.patternCEs, raw: iter.ces) { return true }
 
         return containsScan(
             pattern: pattern, in: text, textBytes: textBytes, mask: mask,
@@ -605,7 +615,9 @@ extension NormalizationData {
 
 // The grapheme cluster boundaries of a text (ICU4C's search uses its character break iterator), with its scalars: found
 // as far into the text as a match needs, from its first candidate match on.
-package struct TextBoundaries {
+// A class, made once for each search call (the project's rule: a struct with arrays gets copy code; the code review of
+// 2026-11-29).
+package final class TextBoundaries {
     package init() {}
     private(set) var scalars: [UInt32] = []
     private var marks: [Bool] = []
@@ -613,7 +625,7 @@ package struct TextBoundaries {
     private var complete = false
 
     /// Finds the boundaries up to the scalar offset (and the boundary at the end of its grapheme cluster).
-    mutating func prepare(_ text: String, through offset: Int) {
+    func prepare(_ text: String, through offset: Int) {
         if characters == nil { characters = text.startIndex }
         while !complete && marks.count <= offset {
             guard let index = characters, index < text.endIndex else {
@@ -633,14 +645,14 @@ package struct TextBoundaries {
     }
 
     /// ICU4C's isBreakBoundary (after prepare through the offset).
-    mutating func isBoundary(_ offset: Int, in text: String) -> Bool {
+    func isBoundary(_ offset: Int, in text: String) -> Bool {
         guard offset >= 0 else { return false }
         prepare(text, through: offset)
         return offset < marks.count && marks[offset]
     }
 
     /// ICU4C's ubrk_following: the first boundary after the offset; -1 when there is none.
-    mutating func following(_ offset: Int, in text: String) -> Int {
+    func following(_ offset: Int, in text: String) -> Int {
         var next = max(offset + 1, 0)
         while true {
             prepare(text, through: next)
@@ -651,7 +663,7 @@ package struct TextBoundaries {
     }
 
     /// The scalar at the offset.
-    mutating func scalar(_ offset: Int, in text: String) -> UInt32 {
+    func scalar(_ offset: Int, in text: String) -> UInt32 {
         prepare(text, through: offset)
         return scalars[offset]
     }
@@ -663,26 +675,26 @@ extension RootCollator {
     /// The first match at or after the scalar offset `from`, or the last match: scalar offsets (see CollationSearch.match).
     package func match(
         _ pattern: String, in text: String, from: Int = 0, backwards: Bool = false, options: CollationOptions,
-        boundaries: inout TextBoundaries
+        boundaries: TextBoundaries
     ) -> Range<Int>? {
         let scratch = takeScratch()
         defer { giveScratch(scratch) }
         let searcher = CollationSearch(storage: storage, options: options, variableTopValue: variableTopValue(options))
-        return searcher.match(pattern, in: text, from: from, backwards: backwards, scratch: scratch, boundaries: &boundaries)
+        return searcher.match(pattern, in: text, from: from, backwards: backwards, scratch: scratch, boundaries: boundaries)
     }
 
     /// Searches for `pattern` in `text`. Returns the range of the first match, or nil if not found.
     package func search(for pattern: String, in text: String, options: CollationOptions) -> Range<String.Index>? {
         if pattern.isEmpty { return text.startIndex..<text.startIndex }
-        var boundaries = TextBoundaries()
-        return match(pattern, in: text, options: options, boundaries: &boundaries).map { text.scalarRange($0) }
+        let boundaries = TextBoundaries()
+        return match(pattern, in: text, options: options, boundaries: boundaries).map { text.scalarRange($0) }
     }
 
     /// Searches backwards for `pattern` in `text`. Returns the range of the last match, or nil if not found.
     package func searchBackwards(for pattern: String, in text: String, options: CollationOptions) -> Range<String.Index>? {
         if pattern.isEmpty { return text.startIndex..<text.startIndex }
-        var boundaries = TextBoundaries()
-        return match(pattern, in: text, backwards: true, options: options, boundaries: &boundaries).map { text.scalarRange($0) }
+        let boundaries = TextBoundaries()
+        return match(pattern, in: text, backwards: true, options: options, boundaries: boundaries).map { text.scalarRange($0) }
     }
 
     /// Returns true if `text` contains `pattern` at the given collation strength.
@@ -730,9 +742,9 @@ extension Collator {
     public func ranges(of pattern: String, in text: String) -> [Range<String.Index>] {
         guard !pattern.isEmpty else { return [] }
         var result: [Range<Int>] = []
-        var boundaries = TextBoundaries()
+        let boundaries = TextBoundaries()
         var from = 0
-        while let found = engine.match(pattern, in: text, from: from, options: options, boundaries: &boundaries) {
+        while let found = engine.match(pattern, in: text, from: from, options: options, boundaries: boundaries) {
             result.append(found)
             // The next search starts at the end of this match (a match of length 0, of a pattern of ignorable
             // characters only: at the next scalar).
