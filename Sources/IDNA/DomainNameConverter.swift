@@ -46,8 +46,6 @@ public struct DomainNameErrors: OptionSet, Sendable, Hashable {
     public static let contextODigits = DomainNameErrors(rawValue: 0x4000)
 }
 
-/// The result of an IDNA conversion: the text, the errors, and whether transitional processing would give another text
-/// (ICU4C's IDNAInfo).
 /// The code points of valid UTF-16 (a pair is one code point), for the quick check of NFC without an array.
 struct UTF16CodePoints: Sequence, IteratorProtocol {
     let units: ArraySlice<UInt16>
@@ -67,6 +65,8 @@ struct UTF16CodePoints: Sequence, IteratorProtocol {
     }
 }
 
+/// The result of an IDNA conversion: the text, the errors, and whether transitional processing would give another text
+/// (ICU4C's IDNAInfo).
 public struct DomainNameResult: Sendable, Hashable {
     /// The converted name; with errors, the text that ICU4C gives too.
     public let text: String

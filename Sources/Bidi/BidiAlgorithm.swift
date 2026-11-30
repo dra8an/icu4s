@@ -468,7 +468,6 @@ package func lineLevels(_ levels: ArraySlice<UInt8>, _ classes: ArraySlice<BidiC
     return result
 }
 
-/// L2: the logical indices of a line in visual order, from its levels.
 /// The runs of a line's levels in visual order, appended to `runs`: rule L2 on the runs of one level, as ICU4C's
 /// ubidi_getRuns (S2, 2026-11-24: the visual order of every offset was made, and the runs found again in it). Each run is
 /// a range of offsets (from `offset`) and its level; a run at an odd level is read backwards.
@@ -507,6 +506,7 @@ package func visualRuns(_ levels: ArraySlice<UInt8>, offset: Int, into runs: ino
     }
 }
 
+/// L2: the logical indices of a line in visual order, from its levels.
 package func visualOrder(_ levels: [UInt8]) -> [Int] {
     var order = Array(0..<levels.count)
     guard let highest = levels.max() else { return order }

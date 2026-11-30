@@ -2,7 +2,6 @@
 // common/ucnv2022.cpp, without its generic ISO-2022, which ICU4C builds without too. The double-byte character sets
 // come from the tables of other converters (`ISO2022Setup`), which an app with ISO-2022 gets with it.
 
-/// ICU4C's numbers of the character sets (StateEnum).
 /// The tables of an ISO-2022 converter by ICU4C's numbers of its character sets, in an array (S2, 2026-11-24: a
 /// dictionary was hashed for each character); nil for a number that has none, as the dictionary gave.
 struct CharsetTables: Sendable {
@@ -37,6 +36,7 @@ struct CharsetChoices {
     subscript(_ index: Int) -> Int { Int((bits >> UInt64(6 * index)) & 0x3F) }
 }
 
+/// ICU4C's numbers of the character sets (StateEnum).
 enum CS {
     static let ascii = 0, iso88591 = 1, iso88597 = 2, jisx201 = 3, jisx208 = 4, jisx212 = 5, gb2312 = 6, ksc5601 = 7, hwkana7bit = 8
     static let gb2312_1 = 1, isoIR165 = 2, cns11643 = 3, cns11643_0 = 0x20, cns11643_1 = 0x21, cns11643_2 = 0x22

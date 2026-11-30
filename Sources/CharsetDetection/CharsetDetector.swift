@@ -13,9 +13,11 @@ import Glibc
 extension CharsetDetectionData: @unchecked @retroactive Sendable {}
 
 // Decision 172.
-/// A charset that the detector knows (ICU4C's recognizers). `name` is ICU4C's name of it, which the
-/// module Converters opens (`Converter(named:)`): all but the 4 IBM420 and IBM424 names, which ICU4C does not open either
-/// (Verification/charset-converters.txt). The raw values are the order of ICU4C's recognizers, 0 to 32.
+/// A charset that the detector reports (the names of ICU4C's 28 recognizers, with the windows-125x names that the
+/// ISO-8859 recognizers report by themselves). `name` is ICU4C's name of it, which the module Converters opens
+/// (`Converter(named:)`): all but the 4 IBM420 and IBM424 names, which ICU4C does not open either
+/// (Verification/charset-converters.txt). The raw values, 0 to 32, are the order of these names, not ICU4C's indices of
+/// its recognizers.
 public enum DetectedCharset: UInt8, Sendable, Hashable {
     /// UTF-8
     case utf8

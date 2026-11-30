@@ -8,7 +8,6 @@ import Core
 internal import Synchronization
 
 // Decision 177.
-/// The bytes of the root value of a property kind.
 /// The character names for UnicodeSets and Transliteration, set by UnicodeNames' `CharacterNames.install()`:
 /// closures, so that a module that reads names through them does not carry the names' code.
 package struct CharacterNameHooks: Sendable {
@@ -36,6 +35,7 @@ package func propertyValue(_ table: UnsafePointer<UInt8>, _ locales: UnsafePoint
     rootValue(table, locales, kind: kind, name: name)
 }
 
+/// The bytes of the root value of a property kind.
 func rootValue(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, kind: Int, name: String) -> UnsafeRawBufferPointer {
     let reader = TableReader(table: table, locales: locales, kind: kind, name: name)
     guard let root = reader.locales.locale("und".utf8), let reference = reader.reference(locale: root, key: 0) else {
