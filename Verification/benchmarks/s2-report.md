@@ -320,3 +320,8 @@ once (he −10%, ar −7.5%; +1,104 bytes in its apps); the decimal digits of ru
 539 ns; −284 bytes); the candidate ends of a unit identifier on the stack (−8.5%; +164 bytes in unit apps). The
 benchmark at the end of the day (`speed-icu4c.txt`): 271 rows, all 267 with ICU4C's outputs the same; median 1.02, 132
 at or below ICU4C, 12 over 2× (18 this afternoon), 1 over 3× (ISO-2022-JP encoding).
+
+Looked at and not changed: Greek uppercase (the outputs moved from a String's scalars to an array: no gain, reverted);
+the alphabetic index's bucket (1.82×: a whole sort key for each name, where ICU4C's compare stops at the first
+difference; `Collator.compare` stops early too, but the data has the boundaries only as keys, so it would need a data
+change).
