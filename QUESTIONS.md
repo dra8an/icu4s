@@ -88,8 +88,7 @@ The user: "Lets go through last night work and check your decisions and open que
   (18 in the afternoon), 1 over 3× (ISO-2022-JP encoding), median 1.02. ICU4C bug #32 (a unit's suffix matched inside
   the next subtag: "calorie-item" refused) found from seed 98, not copied, its patch tested on a full ICU4C build with
   intltest. Two new questions: **R1** (answered 2026-12-01, decision 189), **R2** (deferred 2026-12-01).
-- **Waiting on the user:** the questions found during S2 (a rule for small size-for-speed trades; the UnicodeSet cache;
-  rule numbers' prepared engines; NFC_QC in the normalization data); the decided-alone list below.
+- **Waiting on the user:** the questions found during S2 (questions 42–47 under "Open"); the decided-alone list below.
 
 ## Run summary: 2026-11-24 (15:54) to Monday 2026-11-30 (kept current; newest last)
 
@@ -564,31 +563,7 @@ Decided alone during the run (for the user's review):
 - H2: percent stays in Numbers; the currency information functions stay (decision 186).
 - H1: the locale identifiers, keywords and canonicalization stay in Core (H0 measured 2.2 KB of them never called; every module reads identifiers) — decision 185.
 
-Questions found during S2 (choices for the user, not made alone):
-- A rule for small trades of size for speed (2026-11-25): the run dropped changes of about 0.5 KB in the apps that use
-  them for 15–20% (zone names: the city of a zone +600 bytes for 18%, week steps +568 bytes for 17%; the "+metazone"
-  search +624 bytes for 5%) and kept ones of 0.6–2 KB for 1.5–3× (zone names +2.0 KB, generic names +580 bytes). Is a
-  rule wanted, e.g. "keep when the gain is at least X% per KB in the apps that use it", or each case by the user?
-- UnicodeSet patterns: ICU4C caches the set of each property after its first use (a pattern 12 µs; icu4s 135 µs, as it
-  makes the set from the trie each time). A cache is state shared between threads, with a lock (the Synchronization
-  module's `Mutex`, macOS 15). Wanted?
-- `NumberOptionsFormatter` and `DatePatternFormatter` are large structs: read from a class from outside, they are
-  copied (fixed where they are read, by calling them from methods of the class). Their state as one final class (the
-  rule on types in CLAUDE.md) would end the copies everywhere; a refactor of NumberSkeletons and DatePatterns (about 20
-  fields and 20 places that change a copy each). Do it, in an unattended session?
-- Converters: a conversion holds its machine as an existential (`any FromUnicodeMachine`), boxed for each call: the
-  cost left in the stateful encodings (Big5 with substitutions, ISO-2022-JP 3.4–3.8×). Generic conversions would end it
-  but add code for each machine type (size). Leave as is?
-- Normalization data (2026-11-25): the quick check reads up to three structures for a code point from U+0300 (the
-  trie's class and decomposition, the compatibility trie, the NFC_QC lists); ICU4C has one 16-bit norm16 that says all
-  of it. Hindi NFC is 1.8×, NFKC 2.0× ICU4C, StringPrep and IDNA spend a quarter of their time there. Flags of NFC_QC
-  in the trie's value would make it one lookup; a change of the normalization data format (DataBuild, the pack, both
-  tools' cut). Do it, in an unattended session?
-- Numbers written by rules (2026-11-25, found by new benchmark rows): `NumberOptionsFormatter(style: .decimal, locale:
-  "zh-u-nu-hant")` is 129× ICU4C (96 µs a number), armn 209×, jpan 41×; the outputs agree. The C hook of RuleNumbers
-  (decision 91) gets the rules' text on each call and the engine parses them every time (90% of the time). Either a
-  cache of parsed engines (state shared between threads, as the UnicodeSet question), or a hook that returns a prepared
-  engine that the formatter keeps (a change of the hook's C functions, which the data tool writes into an app). Which?
+Questions found during S2: moved to "Open", section S (questions 42–47, 2026-12-01).
 
 ## Morning summary: the night of 2026-11-23
 
@@ -746,6 +721,21 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | R2 | One trie for IDNA's label check (the UTS #46 mapping and NFC's quick check in one lookup, as ICU4C's "uts46" normalizer): the last lever for toUnicode, 2.3–2.4× ICU4C (ru, ar, ja) | the evening's S2, 2026-11-29 | 2026-12-01, "agreed on R2, not now" | About 2 hours; a change of the idna data, so more bytes in every IDNA app. IDNA is a small module and the gap is 2.3× of about 600 ns |
 
 ## Open, in the order they will be shown
+
+### S. Found during the speed work (S2, 2026-11-24 to 11-29; gathered here 2026-12-01)
+
+The numbers are of `Verification/benchmarks/speed-icu4c.txt` (2026-11-29, against ICU4C as a Swift app calls it).
+43 and 44 were open questions that the run then decided alone on 2026-11-28, after the user's "focus on the modules
+that you marked as the slowest"; they are here to be confirmed or undone.
+
+| # | Question | From |
+|---|---|---|
+| 42 | **A rule for small trades of size for speed**, or each case by the user? The run's cases, in the apps that use the code: dropped +552 B for 3–5%, +368 B for 2–3%, +2.4 KB for 6%, +624 B for 5% ("+metazone"), +600 B for 18% (a zone's city), +568 B for 17% (week steps); kept +576 B for 7–21%, +1.1 KB for 7–10% (the bidi skeleton), +580 B for 1.5–3× (generic zone names), +2.0 KB for 1.2–3× (zone names), +3.2 KB for 17–36%. The line used, without a rule: about 7% or more per KB kept, under about 5% per KB dropped (the 18% for 600 B was dropped early in the run, before that line). **Recommended:** a written rule: keep when the gain is at least 5% per KB in the apps that use it, and never code in apps that do not use the feature (as IDNA on 11-29); a case near the line goes to the user. | S2 2026-11-25 |
+| 43 | **Confirm: the UnicodeSet property cache** (decided alone 2026-11-28). The list of each property value is kept after its first use (up to 512, behind a `Mutex`), as ICU4C does: pattern parsing 37× faster (now 0.27× ICU4C's time), +1.1 KB of code in a pattern app; memory: the lists (a few KB each for large categories) for the life of the process. Keep, or go back to no shared state (10× ICU4C)? **Recommended:** keep. | S2 2026-11-24, decided 11-28 |
+| 44 | **Confirm: the rule numbers' engine cache** (decided alone 2026-11-28). Up to 32 parsed rule sets kept for the process behind a lock, found by the bytes of their rules: zh-hant, armn, jpan from 41–214× to 1.48–1.57× ICU4C, +2.3 KB of code in a rule-number app. The other way was a hook that returns a prepared engine for the formatter to keep (no shared state, but a change of the C functions that the data tool writes into an app). Keep the cache? **Recommended:** keep. | S2 2026-11-25, decided 11-28 |
+| 45 | **NFC_QC in the normalization trie.** A quick check reads up to three structures for a code point from U+0300 (the trie's class and decomposition, the compatibility trie, the NFC_QC lists); ICU4C's one 16-bit norm16 says all of it. Hindi NFC 1.60×, NFKC 1.95×, isNFC 1.89×, decomposed Vietnamese NFC/NFKC 1.93–2.02×; StringPrep and IDNA spend about a quarter of their time there (so it would also help R2's case without IDNA data of its own). The flags in the trie's value would make one lookup: a change of the normalization data format (DataBuild, the pack, both tools' cut, the C header). Size: to measure (the trie's values may grow). Do it, in an unattended session (about 3–5 hours)? **Recommended:** yes, measured, and kept only if the data does not grow by more than a few hundred bytes. | S2 2026-11-25 |
+| 46 | **The converters' machines.** A conversion holds its machine as an existential (`any FromUnicodeMachine`), boxed for each call: the cost left in the stateful encodings. ISO-2022-JP encoding is 3.48× ICU4C (the only row over 3×), decoding 2.07×; Big5 encoding 1.73×. Generic conversions would end it, but add code for each machine type in a converter app. Linked: question 26 (the converters API). Leave as is? **Recommended:** leave as is until question 26 is decided; then measure the generic form for the stateful families only. | S2 2026-11-24 |
+| 47 | **`NumberOptionsFormatter` and `DatePatternFormatter` as one final class each.** They are large structs, so a read from a class's property outside its methods copies them; the run fixed each place it found (relative time, units with a usage, messages, intervals). Their state as one final class (the rule on types in CLAUDE.md) would end the copies everywhere: a refactor of NumberSkeletons and DatePatterns (about 20 fields, about 20 places that change a copy). Do it, in an unattended session (about 3–4 hours)? **Recommended:** yes: it is the project's own rule, and the copies are found only one by one. | S2 2026-11-24 |
 
 ### A. The second unattended run (decisions 130–143)
 
