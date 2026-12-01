@@ -692,6 +692,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 |---|---|---|
 | T1 (q42, d190) | **The two early drops that pass the new rule (at least 5% per KB):** a zone's exemplar city (+600 B for 18%) and the week steps (+568 B for 17%), both dropped on 2026-11-25. Write each again on today's code, measure size (`Scripts/app-size.py`) and speed (benchmark A/B), keep each only if it still passes; a row in the run summary either way | about 1–1.5 h |
 | T2 (q45, d193) | **NFC_QC in the normalization trie's values.** The quick check reads up to three structures for a code point from U+0300 (the trie's class and decomposition, the compatibility trie, the sorted NFC_QC Maybe list and No ranges, each a binary search); ICU4C's one norm16 says all of it. Put the NFC_QC flags into the trie's values and drop the lists: DataBuild (`kind_normalization.py`), the pack, the C header, `cuts.json` and both tools' cut (byte-identical), `NFCQuickCheck`; the tests that pin counts. Measure: the benchmark A/B (Hindi NFC ▼ 1.60×, NFKC ▼ 1.95×, isNFC ▼ 1.89× slower than ICU4C; StringPrep, IDNA) and the size of a normalization app, an IDNA app and a StringPrep app (`Scripts/app-size.py`, data and code). Keep only if it passes decision 190 (at least 5% per KB in the apps that use it); else revert and record the numbers. `Scripts/verify-icu4c.sh normalization idna stringprep` and the normalization tests before the commit. Not part of it: decomposed Vietnamese (▼ 1.93–2.02× slower, the composition search) | about 3–5 h |
+| T3 (q47, d194) | **`NumberOptionsFormatter` and `DatePatternFormatter`: their state in one final class each** (CLAUDE.md's rule on types). Both are large structs, so a read from a class's property outside its methods copies them; the run fixed the places it found one by one (relative time, units with a usage, messages, intervals). The struct keeps one field, a reference to a final class of `let`s (costs nothing, as the rule says); the places that change a copy (a capitalization, a pattern, a precision: about 20) get an initializer or a parameter instead. Check: `nm` of the apps (no `assignWithCopy` for the two types), the number and date tests (`Scripts/test-numbers.sh`, the date tests), `Scripts/verify-icu4c.sh numbers units dates zones` on sample locales first, the benchmark A/B (numbers, units, relative time, messages, dates, intervals) and `Scripts/bench-numbers.py` and `Scripts/app-size.py` for a number, a unit, a date and an interval app. Keep if no app grows by more than decision 190 allows for its gain; a row in the run summary either way | about 3–4 h |
 
 ## Answered
 
@@ -715,6 +716,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | 43 | Confirm the UnicodeSet property cache (decided alone 2026-11-28) | S2 2026-11-24 | Kept (decision 191, 2026-12-01): pattern parsing about 3.6× faster than ICU4C (was 10× slower), +1.1 KB in a pattern app |
 | 44 | Confirm the rule numbers' engine cache (decided alone 2026-11-28) | S2 2026-11-25 | Kept (decision 192, 2026-12-01): ▼ 1.48–1.57× slower than ICU4C (was ▼ 41–214× slower), +2.3 KB in a rule-number app |
 | 45 | NFC_QC in the normalization trie (one lookup for the quick check, as ICU4C's norm16) | S2 2026-11-25 | Yes, on the overnight list as T2: measured, kept only if it passes decision 190 (decision 193, 2026-12-01) |
+| 47 | `NumberOptionsFormatter` and `DatePatternFormatter` as one final class each (no copies when read from outside) | S2 2026-11-24 | Yes, on the overnight list as T3 (decision 194, 2026-12-01) |
 
 ## Deferred
 
@@ -739,7 +741,6 @@ The numbers are of `Verification/benchmarks/speed-icu4c.txt` (2026-11-29, agains
 
 | # | Question | From |
 |---|---|---|
-| 47 | **`NumberOptionsFormatter` and `DatePatternFormatter` as one final class each.** They are large structs, so a read from a class's property outside its methods copies them; the run fixed each place it found (relative time, units with a usage, messages, intervals). Their state as one final class (the rule on types in CLAUDE.md) would end the copies everywhere: a refactor of NumberSkeletons and DatePatterns (about 20 fields, about 20 places that change a copy). Do it, in an unattended session (about 3–4 hours)? **Recommended:** yes: it is the project's own rule, and the copies are found only one by one. | S2 2026-11-24 |
 
 ### A. The second unattended run (decisions 130–143)
 
