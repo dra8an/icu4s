@@ -711,6 +711,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | 18 | Lists: the name (`ItemListFormatter`), `[String]` or a sequence, field positions | d124 | `ListPatternFormatter`, any sequence, `formatToParts` with the range of each item (decision 167, 2026-11-23) |
 | R1 | `DateFields` public, but no app can make one or call `format(_ fields:)` | code review 3, 2026-11-29 | No user scenario: `DateFields` package, the public `format(_ fields:)` removed (decision 189, 2026-12-01) |
 | 42 | A rule for small trades of size for speed, or each case by the user | S2 2026-11-25 | At least 5% per KB in the apps that use it, never code in apps that do not use the feature, a case near the line to the user (decision 190, 2026-12-01; in CLAUDE.md). The two early drops that pass now (a zone's city, week steps) are on the overnight list |
+| 43 | Confirm the UnicodeSet property cache (decided alone 2026-11-28) | S2 2026-11-24 | Kept (decision 191, 2026-12-01): pattern parsing about 3.6× faster than ICU4C (was 10× slower), +1.1 KB in a pattern app |
 
 ## Deferred
 
@@ -730,12 +731,11 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 ### S. Found during the speed work (S2, 2026-11-24 to 11-29; gathered here 2026-12-01)
 
 The numbers are of `Verification/benchmarks/speed-icu4c.txt` (2026-11-29, against ICU4C as a Swift app calls it).
-43 and 44 were open questions that the run then decided alone on 2026-11-28, after the user's "focus on the modules
+44 (and 43, kept on 2026-12-01) were open questions that the run then decided alone on 2026-11-28, after the user's "focus on the modules
 that you marked as the slowest"; they are here to be confirmed or undone.
 
 | # | Question | From |
 |---|---|---|
-| 43 | **Confirm: the UnicodeSet property cache** (decided alone 2026-11-28). The list of each property value is kept after its first use (up to 512, behind a `Mutex`), as ICU4C does: pattern parsing 37× faster (now 0.27× ICU4C's time), +1.1 KB of code in a pattern app; memory: the lists (a few KB each for large categories) for the life of the process. Keep, or go back to no shared state (10× ICU4C)? **Recommended:** keep. | S2 2026-11-24, decided 11-28 |
 | 44 | **Confirm: the rule numbers' engine cache** (decided alone 2026-11-28). Up to 32 parsed rule sets kept for the process behind a lock, found by the bytes of their rules: zh-hant, armn, jpan from 41–214× to 1.48–1.57× ICU4C, +2.3 KB of code in a rule-number app. The other way was a hook that returns a prepared engine for the formatter to keep (no shared state, but a change of the C functions that the data tool writes into an app). Keep the cache? **Recommended:** keep. | S2 2026-11-25, decided 11-28 |
 | 45 | **NFC_QC in the normalization trie.** A quick check reads up to three structures for a code point from U+0300 (the trie's class and decomposition, the compatibility trie, the NFC_QC lists); ICU4C's one 16-bit norm16 says all of it. Hindi NFC 1.60×, NFKC 1.95×, isNFC 1.89×, decomposed Vietnamese NFC/NFKC 1.93–2.02×; StringPrep and IDNA spend about a quarter of their time there (so it would also help R2's case without IDNA data of its own). The flags in the trie's value would make one lookup: a change of the normalization data format (DataBuild, the pack, both tools' cut, the C header). Size: to measure (the trie's values may grow). Do it, in an unattended session (about 3–5 hours)? **Recommended:** yes, measured, and kept only if the data does not grow by more than a few hundred bytes. | S2 2026-11-25 |
 | 46 | **The converters' machines.** A conversion holds its machine as an existential (`any FromUnicodeMachine`), boxed for each call: the cost left in the stateful encodings. ISO-2022-JP encoding is 3.48× ICU4C (the only row over 3×), decoding 2.07×; Big5 encoding 1.73×. Generic conversions would end it, but add code for each machine type in a converter app. Linked: question 26 (the converters API). Leave as is? **Recommended:** leave as is until question 26 is decided; then measure the generic form for the stateful families only. | S2 2026-11-24 |
