@@ -734,6 +734,12 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 
 ## Open, in the order they will be shown
 
+### T. Found in the review of the run's decisions alone (2026-12-01)
+
+| # | Question | From |
+|---|---|---|
+| 48 | **ar-LY/ar-SA's wide night ("ل", ICU4C "ليلاً"): ICU4C's rule found.** ICU4C's data comes from CLDR's production form, made by `GenerateProductionData` with `logicalGroups` and `constrainedRestoration` on: if a locale has a real value for any path of a logical group (day periods: all periods of one context and width), every `↑↑↑` of that group is written out with its resolved value. ar's format wide has real morning1/morning2, so its night2 is written out as "ليلاً"; ar_SA's wide has nothing real, so ICU4C inherits ar's written-out value. CLDR's resolution of the vetting form (what icu4s reads) gives "ل": the production step changes what child locales inherit. Options: (A) the production rule in DataBuild for every logical group (CLDR's `LogicalGrouping`: day periods, months, days, quarters, eras, counts, ...), checked with the full comparison: the data as ICU4C's, some values written out (bytes to measure); about 2–4 h, overnight; (B) for day periods only, about 1 h; (C) keep, and say in known-differences that icu4s follows CLDR's resolution, ICU4C the production form (perhaps a CLDR ticket draft: production changes the inheritance of child locales). **Recommended:** A (the bar is ICU4C, and the rule is CLDR's own, not a guess) | decided-alone group 2, 2026-12-01 |
+
 ### A. The second unattended run (decisions 130–143)
 
 | # | Question | From |
