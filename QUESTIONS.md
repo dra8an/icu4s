@@ -87,7 +87,7 @@ The user: "Lets go through last night work and check your decisions and open que
   faster; each in its own module, each measured for size (two of them smaller). The day ends at 12 rows over 2× ICU4C
   (18 in the afternoon), 1 over 3× (ISO-2022-JP encoding), median 1.02. ICU4C bug #32 (a unit's suffix matched inside
   the next subtag: "calorie-item" refused) found from seed 98, not copied, its patch tested on a full ICU4C build with
-  intltest. Two new questions: **R1** (answered 2026-12-01, decision 189), **R2** under "Open".
+  intltest. Two new questions: **R1** (answered 2026-12-01, decision 189), **R2** (deferred 2026-12-01).
 - **Waiting on the user:** the questions found during S2 (a rule for small size-for-speed trades; the UnicodeSet cache;
   rule numbers' prepared engines; NFC_QC in the normalization data); the decided-alone list below.
 
@@ -743,14 +743,9 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | 33 | **Done in the night of 2026-11-23 (decision 172).** CharsetDetection's API (question 12, d137): (1) a typed `DetectedCharset` enum and a `CharsetMatch` of plain values (no copy code), about 25 min; (2) converting the detected bytes: which converters open for the 33 detectable names (ICU4C itself cannot open IBM420_rtl/ltr, IBM424_rtl/ltr), and a way to name the charsets an app expects so that the data tool ships only their converters, about 15 min for the check | d137 | 2026-11-23, "needs more work", deferred | Data: the detector 12,168 bytes; converting every detectable charset about 580 KB of converter tables (Shift_JIS 91 KB, EUC-JP 97 KB, EUC-KR 103 KB, GB18030 233 KB, Big5 12 KB, the 14 single-byte 44 KB) plus the ISO-2022 sub-converters; all 190 converters 5.1 MB. swift-foundation has no charset detection (BOMs, else UTF-8; ICU converters for 11 encodings); the data complaint the user remembered is likely swift-foundation-icu's whole ICU data (issue #90 "Slimming swift-foundation-icu"). Language detection: not wanted (the user, 2026-11-23) |
 | D97 | ICU4C's ScientificNumberFormatter: scientific notation as typeset, "1.23×10⁻⁷⁸" (superscript digits) or `10<sup>-78</sup>` (markup). icu4s's `ScientificFormatter` writes "1.23E-78". Later: an option of `ScientificFormatter` (plain, superscript, markup) in a module of its own, so that other apps do not carry it; it needs the positions of a formatted number's parts, which icu4s's formatters do not give yet; the "×" is already in the kind numbers; 6 ICU4C tests (scientificnumberformattertest.cpp) wait | group D, decision 97 | 2026-11-24, "yes, not now" | 1–2 h |
 | D62 | The pending counts of the converter C API (`ucnv_fromUCountPending`, `ucnv_toUCountPending`): how much input a converter holds between calls of a streaming conversion. icu4s has no public streaming API (`decode` and `encode` take the whole input), so nothing is pending for a caller; only with a streaming API, if question 26 (the converters API) adds one; 2 tests of `ccapitst.c` wait | group D, decision 62 | 2026-11-24, "yes, not now, add it to deferred" | about 1 day |
+| R2 | One trie for IDNA's label check (the UTS #46 mapping and NFC's quick check in one lookup, as ICU4C's "uts46" normalizer): the last lever for toUnicode, 2.3–2.4× ICU4C (ru, ar, ja) | the evening's S2, 2026-11-29 | 2026-12-01, "agreed on R2, not now" | About 2 hours; a change of the idna data, so more bytes in every IDNA app. IDNA is a small module and the gap is 2.3× of about 600 ns |
 
 ## Open, in the order they will be shown
-
-### R. The code review of 2026-11-29 (asked, not waited for)
-
-| # | Question | From |
-|---|---|---|
-| R2 | IDNA toUnicode is still 2.3–2.4× ICU4C (ru, ar, ja; 11-29 evening): a decoded "xn--" label's check makes 2 lookups for each code point, the UTS #46 mapping trie and NFC's quick check (together about a quarter of toUnicode), where ICU4C's "uts46" normalizer has one trie for both. One trie for both would be a change of the idna data (more bytes in the kind idna, perhaps less code). Worth a try (about 2 hours), or not? **Recommended:** not now: IDNA is a small module and 2.3× of 600 ns; the data change is the only lever left, and it costs bytes in every IDNA app. | the evening's S2 |
 
 ### A. The second unattended run (decisions 130–143)
 
