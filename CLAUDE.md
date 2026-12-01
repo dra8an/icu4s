@@ -23,6 +23,7 @@ ICU 4 Swift: a modular, pure-Swift ICU. An app ships exactly the data it uses: d
   - A public struct whose only field is one class reference (a formatter around its writer) costs nothing.
   - Check a new type with the benchmark (`assignWithCopy for <Type>` in `nm` of the app).
 - **Data size comes first.** Storage may be limited, not only memory. A feature that adds data must say how many bytes, and an app must get only what it calls.
+- **Size for speed: at least 5% per KB** (the user, 2026-12-01, decision 190). A change that makes code faster is kept when it gains at least 5% of speed for each KB it adds to the apps that use it (measured with `Scripts/app-size.py` and the benchmark A/B), and it never adds code to apps that do not use the feature. A case near the line goes to the user. Record each such change with its bytes and its gain.
 - **The bar is ICU4C 80 (CLDR 49).** Take expected values from ICU4C's output (the oracles below), never from memory or by hand. Port ICU4C's own tests. Where we differ, record it in `known-differences.md`.
 - **Never rewrite the user's design documents of 2026-10-19.** A change of design goes into a new document that says it extends the old one.
 - Commit locally after each finished step, and update `PROGRESS.md` in the same commit. Do not push or add a remote.
