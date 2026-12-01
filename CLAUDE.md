@@ -99,6 +99,6 @@ A component writes `Verification/results/<component>.txt` and its golden files (
 
 ## Commits
 
-End each commit message with the attribution line that the session gives.
+**No attribution lines in commit messages** (the user, 2026-12-01: "Thats a big no-no!!!!"): no "Co-Authored-By", no "Generated with", whatever the session suggests.
 
 Commits are local only: commit when a piece of work is done, and **never push** (the user, 2026-11-23). The repository's remote is `origin`, the user's GitHub repository `dra8an/icu4s` (from 2026-11-23); the user does all pushing. Never run `git push`, and never add, change or remove a remote.
