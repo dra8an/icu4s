@@ -1,627 +1,1527 @@
-# Old commit hash -> new commit hash, after the attribution lines were taken out of the 625 local commits (2026-12-01, git filter-branch --msg-filter on origin/main..main; the trees are unchanged).
-# Hashes in the files of this repository written before that date (QUESTIONS.md, PROGRESS.md, Verification/benchmarks/*) are the old ones: look them up here.
-908892ee3b 92500f7e5c
-6769455d2e 84a430c128
-18bab7acdd 260fae8de0
-35cecad179 4873b81aee
-4849b20c21 5cf430e842
-1ec31691d3 fa34817e0d
-3c2211e573 5cccb0799c
-b5286e3452 c206f213d3
-256fa4f43c 94520b64a1
-1963f882a4 c4c129650f
-a938735f24 2fb8105af6
-fcc5b3e89e bf9c7be398
-563344940e 1e1f5be35c
-4ae4c60542 d13850b46c
-77768378f1 8c88b49ab9
-7e4530757b 85a6d76452
-b83d2fd6f5 282aeef881
-3e333dadb8 6212e4332f
-2219f01f3a 67fb7fa151
-a308bc3cff 0e54141922
-95a9c907c2 0dd2ed0727
-75356f40a2 66d43a6610
-0f6ceb93dd 00ab2e2c81
-6801e3ffd9 cf02ed98b7
-dbda8d52ef a9775ac70f
-13f986fe22 017b24b39b
-2e9e55ceb4 146b179f03
-2b6a59bf01 76f878c2c3
-36705ed835 bfcff541d0
-c40b9880d0 ff86cfad4f
-692f495de7 1b97fb3c7f
-a95e76f6d9 ea0ce677fe
-a91c5608ba 6bcac11587
-2d125d7035 8e08d3b92d
-a03abbe856 51c7b262ea
-905946ce4d 53eed172e5
-6383acc0de fa303feb79
-d1ca50987e b3e78793f1
-b748645163 bc8a9c9ca2
-7cc133839e 3b41e4b83e
-9de74d515c db587e64c8
-e8764602e6 54585b2d11
-49f58e2973 434a0ba8b7
-413737d70e 854fd62a91
-d09e60d6da fb528344f3
-f8c07ccb25 4a95f13d4c
-83608b703d 1a876eb454
-6a026c6b23 e868b30ac0
-8a64fa2466 ad78b7091b
-641b8b394a 33947f2efa
-ba2eb03287 880a42cb36
-343403d026 a753c33da7
-efac825b7d ba2f14b2dd
-c08fdbb5d1 db778c4e5e
-a8500ddd81 b0ade48c79
-8b8ff455ed 7d35976abf
-92a41b6c74 a4a2ff1ea3
-eaba8acc49 0b911ce14c
-93c20e734d 6f1a11762d
-35c86d426e 35dfb07669
-e3190126a2 327bd7651c
-a6e150562c 2e9253105e
-c11d93f7d2 032dab98a1
-849c9d3314 80e84dc675
-b8aa297733 bf00c9e82f
-0866251d36 9550b03075
-12df8da5ac 9a2c5afbb4
-70b2a6044c c1d63265d9
-6fdb9b3dc6 38ac57f223
-f3d5bb61fa 9dac4fbdd4
-d0662edf6f a7c18ea61e
-1878b9767f 1520b987fb
-07c080b353 06f96e0cfe
-d800d4426c c36cb5cfb4
-e58bc07699 5b1ec0c626
-02fa56dad6 77de46ae14
-79823f5c0e b7137007b3
-256e1efac3 7dda386e7b
-4f635afbfa 9e4f7d5b73
-d63e6c314e c1dd9eae79
-16c24c765d 70b8d9f6b5
-6a898b62e9 348918ded2
-26b9fac201 2897021791
-fa50d1ee48 88f5b0d07f
-aaf3546677 d3dd35e67d
-b6a6a890a6 4d0be85658
-3ce25ad4b0 58e8d2fe1b
-4ae441ab23 24f9a78b68
-6dba884df6 364e2f5e01
-eea82b67b0 d6d0291d98
-86deea823e 91fbdde70c
-049cd186a4 43262e941f
-3720991514 7d0f2f9e23
-6fff281c06 2a2cd1ea56
-32e0fd7fcf aa0187f7bb
-932fe921bd 4fae4e53f0
-57443c3d1f 5fd0a84d76
-73bd7e846b 4d84eb8941
-57f33bcade 1c9a83d0d0
-99c5865181 fb9f76f39d
-494b37dc16 1229e2f9fd
-d83ebaad6f 6f3632b8dd
-1e6de18d03 31679157a5
-89be99f2ef 5bf6d5dd68
-000cb186c6 445e4a5b8b
-45a48be16e 0134e9b577
-ec270cb114 af9306257b
-ece950b682 40480b67b0
-de09b251f4 d1d7dac00f
-44f353326b 3849b0bb77
-e1e85fdb45 5f41d7396e
-4a7504f9a1 bc85d9c2b4
-76c15285e8 e4b5bdd83d
-313d934ba8 0345590894
-dd574eaead 966c046636
-c0cae747d5 e904c736d7
-53704c0a19 aecb27a5e4
-10ae3bbb37 597a508b38
-57e0008b6c 8669482ac9
-645013af64 da02005d0d
-8743672ae3 e84a0ac4a3
-9808612052 ec33b0435b
-5ae875771d 99124aee00
-e023e3250b 737352f8de
-bdb54957d0 af2011932d
-443e5dd6a6 f9ddff849a
-5c709bf26a 265102d45b
-eb4ff30f2b fa183ae12e
-c5178effc9 e73446ef4e
-e1f1ab04dd 2422fc8a91
-e2c06e2f26 f3794ce19c
-3ff83f02ea 5c400407fb
-fad3e7b64d 7f80b5198e
-b03a07b03e b12e5dbe72
-b673166646 6436753bfb
-a677d9cb69 001b87cbce
-17ebe91486 ab8c3aef38
-ba6fe767f2 798f012a05
-ec17e5b88d 0d21042aea
-5e02eea7a2 bcce4f23cd
-4a3af92882 74cf8df36d
-333281918b 2052dafc19
-98dc26e86d f8285d45d4
-936c8a25ff a91f69ec37
-f7fb006918 e6f1ab138c
-d5f7fabbe8 84ca282d5c
-bf8d696dc1 73fabe6364
-90c01b4003 2e79701f0b
-6d53609068 76672f0e21
-0af463b6a8 0f9f145b12
-2757aa2f78 652c026cc7
-920d1e1694 435281d136
-aefcc24398 6030ccf8b2
-a07913f715 9f44c005b3
-5499b338bb ff35388fa8
-4e88238fae 62e0f3d32d
-e316fe24d3 6d24fd5b10
-1ebff5c638 e545b535d0
-42aa2d6327 ef617988ac
-582100ad4e 2695003b03
-b3946403f0 3dbd1dc744
-32d824956f 673f6e3c3f
-ea7925a10b 4c031aef93
-67b11f4776 6438826d9f
-631d1afe3b e38863d6e8
-950b68c2ad caede359a1
-f7c3bf1200 2231bd566f
-a568fdfb4f 1991b48517
-af87d0676c 1522c411d8
-aeb65b0652 923f3048f5
-0af4e1edd9 0ba2d4c07b
-919071ad7b c1e684826e
-8fee825199 343276f3ad
-2b7c90d9ac 14651a0905
-01872f68b8 47b4967cc8
-4ed3ab659b 1182f6750d
-0eb6f9103d 23bbae8d08
-495bbd3ac0 9c4a4cd931
-dd43c86dce d7163a6866
-63dba185d5 cabc6f2d84
-a8520123c9 85c28b8ad4
-845ab75564 4cd16ed346
-d66398b7f4 94ae2256f0
-120e38f343 8ed537a96e
-782199d1c5 e7b4c68b2b
-758d9456b5 e486db2c4e
-c77619baae 6078abce8b
-16827f2ed9 a64df88813
-2a45bd8e42 6387b95a05
-b76d71e2af b9e9dd64b8
-0337420410 2a1c2a0f08
-e6b3b940ff aa3d85ffe6
-3a60833ceb 20388229b0
-baacbf5d1d 4006c18f82
-d97acfb1c6 9f7322192a
-583750233a 29c1871095
-73eb9063f1 bbe0a9c63a
-e22af342e6 8d68ad8bfc
-263f035837 8b46cfca48
-8056c39aca b93885d5a6
-7f5e9ddb5f 1a492b1fd7
-ff12122d0b cb73f04b4d
-b1c773eff4 999a778f01
-072eb35272 ea5b2fb501
-b90e01fe62 3875fbb8c2
-47ae7e099b 149c85e6c0
-24f58c4826 4fb6ec6537
-d8a2641ed8 d142e34c70
-3d14c29cbc 74f33b6681
-3ad2ec1fe0 89ecebacd1
-9202890544 3505f72d34
-20763c5872 28cea84682
-5862e29b07 6a70201727
-46035b0b05 ccac748a1a
-584a80db3f d2e0903c2c
-ac46d689d9 217b998ca7
-fb53469c42 ee3a2f0150
-2f98c3efba 0f781e6b55
-58d8230d0b 781acd6031
-2940076bca ca7869bffb
-d20982a196 a315b54c0e
-649aeb554f 90ea09f187
-5b1578f1ac 28e2d70dc6
-40313fc4ee 5f3a1b11ac
-f7549f925b e0acff412c
-13ae8d813a 434e9d2b54
-e70b2b9b73 d5ab154253
-5cfb4b6a03 e9bab594a3
-c94b1d153e 2c14d65230
-d5dc99d1b2 79b7cfe6d0
-82ec130841 7d4ebca5ac
-07ff53ca88 ba6991d205
-18e204b98f 9cc3dda7bd
-0195e2bc86 60ca6be608
-357fe9e7e1 9d09283da0
-b1a94fc229 c4683efacf
-242b18cfdb 29177f2b8d
-49623b7b14 3c4aa1c4a5
-f06b57f426 40c1cd9d59
-dbe9a4fdcc 3ba5eedca6
-798a07862e c38f109f81
-7d46c9e092 ef17549dec
-e8be37a15e c852e6a26f
-c6e613abcd c7846cecf7
-87dc26110e 9d17772f7c
-e33ce78aab ea423cfa7f
-752b31bf66 baa13c21fd
-76eeb43dc5 126ba05fb8
-ab130178e5 3fe13c90a8
-8f080cecf2 39cbceb41d
-69e18f8bea ada44e8271
-f981930e0a 5b73092eee
-6c0a4a4e92 94c6bd5204
-6e12bea06d 73c4721195
-08291a984f cb6d3a7ff1
-1a10220385 9914f95667
-bb48827135 fc927ea33a
-0b1cb36661 de99aad08e
-49510d33fb 4f52bbb003
-fdb56e36e1 ba622f344c
-63ef8e9efa 87b1c7274f
-9afb550682 129e48fb1d
-adfaa3e0b5 8abe16e85b
-ffe1f1d724 792e2d57e5
-50219f9b68 0862bd8604
-8ad87e4635 9ee2669f16
-a2cb9c9404 fe375066bd
-c6b71ef7dc 7fc141d2c5
-64048a9512 0038d607fc
-f2eddb958a 85e4b86428
-2583e9af05 37c651902e
-29bd1414bf baf4d816d5
-40faf93087 584c0c13ec
-9c16f27339 effdb61e5c
-e6ceacd49e 92b9f4d8f3
-32ab749b9e 57899b4fbc
-8ee19dabd0 0784377cee
-c94e918638 0732894378
-bb201a2d7a bff7d0f4a9
-c70a07de74 5a7b4a4fd4
-4e13f8ed18 330fb323fd
-245ec16220 d94eccc8c4
-0c4683d3b4 ea30acc75b
-62bc62c0ca 9ccf52758b
-a3cb3cd830 fa35d86a74
-d24a30ef08 470ad80c91
-b10a327b13 f2f93ed7a7
-927d0daf27 64263fcff7
-330cc1bcdf 8e7d80668e
-9811cf8ead 9c5951e66e
-8726c98599 3643151b6c
-642415b744 71eca3a5b3
-c3a3d07ccd 7ed848b0a8
-3089f2ef96 893d8348a7
-ba8fc7f9ec 2dedd9fc89
-8a742d7782 35d01e1404
-630b96ab86 3463a15e03
-e7e0d70cdb 0bc926762b
-20c9d4e5d5 c30e3f7a90
-ee2c0af548 bbb7ac1988
-81aee1ecaf 744d4ea2b6
-806fa29389 25f192312e
-e21deabb56 b7ddac1c22
-aedd58a4d7 5f5f80831b
-161f064597 be4190c6b0
-9a859ebdb7 20afb2eb76
-3f7c87a41a 970b90f1bd
-cbe32dbfc8 dcbd9e6bc3
-ee3476ed07 fdddc2463b
-9ac9a83c5c beb3081104
-2c899d0548 cb31a61067
-2629e76fee 860c8375f3
-fe5b96fe76 cacbf9004e
-93e9e96180 19ef13c926
-2481790293 5aa28e92c7
-ce869546dd 0f3afac1e5
-493c3f0601 b7bc750862
-b719f4040b 82b2609bd2
-3b391fe733 8b8db8753e
-50fbdb9230 3d1b4c5c79
-78edf20998 4a792d3147
-aab2a83de4 78317b1d75
-b818d89692 e4e8d5791c
-a29187781d 0295c83c74
-e522fbabc9 898b8bbd0a
-f1f98b7f9b 05f29723e7
-333ff03bbd 925460e614
-196972e45d b039cd9fe8
-05dd8d19d5 4169324906
-4add1d2dfa c2ac488421
-8f9116eb17 98d8bb8698
-e4cf04329c e0e101c08b
-5d013705df e327ddb93a
-95021d6d19 eb7d8c20f2
-fc3ea90af9 b5cee727a7
-b7027acaea 1cac97a3d3
-f38c7bc76d f50554c173
-03356afbf3 183979eac8
-49c171d991 48f3d2af2a
-5e8cba6505 5fd7d98618
-14c681e06b fb87bfc92b
-5b1ff12473 0d70868abc
-8ec991f7e3 e14bac7a84
-a2a7e4f0fc eaad99581a
-60175e881d ddc07ba477
-6909e53149 0d265dd4ce
-5bc082981e 8404d10c41
-3835ef32b7 3a013f852c
-7e7c692f62 ea08ccdfbb
-16997bca82 ac63f3e40b
-2f10a400c3 969bb719d1
-5d8dd91e2f a25ead5260
-3635592e37 5d6054c80a
-a2c6819578 fcef6e815a
-86008956e1 a7fab29b77
-db61a70d9f 99cb6a4961
-434ce3fb80 b5a09e3489
-0f8dc21864 6ba730cfac
-9ff52e9dd6 cb06c0d055
-bcb5b90c79 4f47fb2f1e
-dc3caa3b1b c58c5f4fd8
-32faec9c01 f194c22726
-fd8b6c704b cea22374d9
-24438c9bc1 26023bc27f
-4d5d2660d8 6bebb482b8
-865d104766 872acbc224
-b069291ac7 a4d6b41969
-76db73b90a 665ac2f37c
-8d521ae8cb 109a415dbd
-f8e8aa4def 546d44c2a2
-5844c7b177 0a5b2557cb
-b458ec48d3 15e100758b
-f0d4d7f4e4 1b6460539b
-700dc9354f f6983b2417
-654f852a8d 833fef72c6
-cf86461896 ad86bfde95
-f46034a09c dedc7244b5
-d941516ddd 13016b5689
-b011c2ffa4 9e869e40a9
-81aef43874 2ff5408b71
-6b11c4a06f b0e0b9a087
-cda55aae0d 937391ce21
-38e1a8a745 bf01bde3a7
-e14b187acb 18147512fa
-fb5bab21fa d849c54abb
-b31cdbd4ae 48788b27b8
-be56c33624 1ec4977ebf
-ccc4b429c8 ac7b32e7fd
-cb7ddd4ff0 b2a6181013
-109a317b11 470b8d9125
-2c741e9191 a9a12e8460
-ba3daad5bc a5e3e357dd
-97de2deea3 ea393d2226
-479f1800e1 6200223b95
-5d35ea1bcd 7f23329acb
-f0f14ae73d a28a5efc76
-aff74ff2c4 ed84fa17f6
-077e7ed897 fff89f9c72
-d4852576c6 dc22316e5d
-674a4bbcd0 4c9679787f
-ffc01c7ffc e1828510d6
-250e691172 289bfeef77
-25813d74ab ecf786dbce
-0a99959dfe 0f88cfed59
-aabb99f6ee 2cbab414ba
-8221dccd5d 696aaa955a
-ce6d2ad55b eb2d4b8ee5
-d2588dbb05 db53cbd6ac
-c208b951db d7f1ef49e1
-b9e42557b1 108626993f
-f6f0f85be1 8a1daa045c
-ded1e72910 ba6e628079
-e686f221b3 acb30f19f9
-306b1213de 51d4f61acf
-0530632aa4 9d57d37f5c
-49bc3c5102 bc04f6e908
-12336420e3 f671e1e577
-da339871b9 93bddbadc7
-09cd49553d 101275e185
-cddb5e4b34 573562f390
-f2cca872e8 d7f8d5e9e9
-9696e38e99 1215a97498
-6de43d0db8 d9c4c07da3
-68753af075 faf6b9c597
-30de7535cd 453c0a8af7
-33e4a71304 c4a61d949e
-8b8da0c239 db2169e7c1
-fb719386aa f00bc3c155
-a81f0f36ab 4d030369d6
-4865aa274c 9f798a615a
-e93802e75d 900db31f13
-20d084910c c0fb92734f
-2d4391a5be 431e60a54a
-77397b244f dc6c0067a4
-42d813a118 39ded46453
-239339c422 0753db9f0e
-d84f77e529 d3cf58e776
-029a0d6371 040787cd77
-d718e6077f a6fdf45f89
-560e70e03e 322f178298
-3832d50090 a4ca3ffbd3
-d253258ed0 6206f31fd0
-6b185156b9 559c88a3c0
-331d04a991 8ba14dd944
-294ff18139 ed2db3c929
-bf1e87c3dd 94987b43ea
-3c1417f2cb 7f95e2f7de
-ddc3526398 79a1c736ef
-b9eca96077 83a1641836
-87184894cd b333db3a23
-f9b67981e0 3e05a9eeab
-130f62e189 8ce4a8852d
-21e26cf311 88fcb1d246
-481ea07b58 9aa7a2d489
-b6dec544f1 a6a9780ebd
-f757f09c49 76ef2aae52
-b13abc39a0 92a020d507
-a68ae5c5b7 dac9ac141b
-45cf35f4d5 eed6e3e008
-e0ee4e04fe 5c381202ab
-30f826fc76 974f8d126c
-88011dedc6 88e3d871ac
-f88d13f26a deeb6e4ba7
-6b24084675 e26f55051e
-f4284e7acb 92e0f44540
-8984c73fc0 2ffe32d565
-50c93f9d3a 66cd205b3f
-5523ae941a 7c6f4a556b
-0afdf8fe7a b25931bff5
-aef5b7b33e bb6989933b
-6d618d6c5f 267c1ed9dc
-66a25a9bfb 204898fd7d
-5f9f279e14 c2d5dbdbc1
-48a003339c 05ec3e77f7
-c0e209b216 30693e1829
-f729477262 9d4f60302a
-de7987def7 4044ff5b02
-ec98ab58a8 03c64daecb
-ee44d649dd dcda3cda76
-1669d99cf0 feb96cda63
-a3891de554 88951f05ec
-66b69b5a75 ddc4e1f1f3
-a121e618f2 264408ed7e
-60ad7827a4 e7491d2f1a
-ccf4db379e b8e6a760e3
-909ed42799 1f3b2afb60
-b64b3a08b9 09447b0dcf
-6b65d7346c 0548f626f1
-975bfe1855 1c2c048ea4
-1601da67d1 2aa5a316b2
-e53654166b d690bb4ab9
-6574080095 05f0070600
-e6f1d33e52 e1bdefbbfd
-4b9a6711f2 d57da829b9
-4335129fc8 c1d9b41174
-5e7d835a77 54ea410bc1
-aee03953f0 5a6f9d778b
-d1244a6fb8 9e012bac21
-4be4134f61 270eff9b73
-58521c1690 67b554fb92
-0f89f73b85 d4ead28ded
-bcf00ded8b bc39cfd4e5
-cfe8e91ee0 a627c27f1d
-a8968a5372 0c3db9fb52
-f7f46cfb63 a03f2d31d4
-29418c65d2 b09fba941c
-60ce054087 0bff7c0eca
-fa21fc0dd8 1052a6a107
-27718360a6 6de44a22d1
-b12cdca822 e191c5b96d
-2673be8526 7a954d588b
-fd2f8971a5 cea401dcf0
-e6e995b095 a4753117f2
-5e790bf309 841bc61817
-900ecd820b 56d473b1d1
-531e6e5bda daf28ad0a5
-335200c57d 3c4847a1b5
-62d9a78137 b9525fbe4b
-6c3f5c9166 3ddea41116
-1a31f1147e 01d78fdb39
-2bf99612cc 99f1c265c5
-fac94a2705 59ba187653
-9c1a4541d8 e25943bd07
-fca255b3f5 0c72af333b
-a0e9003fa6 d4863658a7
-a3309ab741 8b22cb9896
-b4ef19a753 e779d87d76
-942e838139 ecacc96348
-cb2c13d814 b7a0a6a4ef
-6a511b8819 d5ac2b240f
-8ad7c4ba97 b040259660
-dedd5fcc52 08632406fa
-43bfde56c4 910d3f7529
-2726b00f63 a96838a173
-af2767cf24 30e4b22ca7
-8a6855fd07 6cc87c60c4
-af12125110 64c68d6836
-b3d47a7a38 bfe356d456
-de5cb0c043 01040b77f5
-52c8a13aa3 2725b4e057
-6c299357cb bc68a982e7
-808e9153a1 80eeda6ad6
-2cffeb2e29 55fc51a05e
-697c4d3065 9b853435d1
-08d0bb70be b4cde24b3c
-e42789c449 23d3280d04
-936678e434 33a281ea95
-c5b0ff610e cdcb7ca1ab
-39a1adc945 0766a15171
-3ff7b2662b 9dcbeac032
-7c514245d0 bc59222cb1
-2cb645a123 9a4536b040
-bf9ea29249 8ac40e4332
-9a8c89689f bc36263501
-e6a707cba5 46e7916974
-970bdf691d 14f4c731f3
-6473366cab 61a8e92e56
-4fa068118e f03d864f5e
-721e355025 1324cd6c1e
-420d947109 27611bb699
-9715d94bf6 bf8eb4f997
-8c6e8e06d4 a937e442d1
-439d891de8 f56b98ec9a
-caf86a9a5b 86c4c5a22e
-1026be7b0c a1d5dc1b62
-fdb003ad17 248c54ab25
-ebc410b07e e7b7597b9b
-8260a041d4 d21d169749
-8e79128972 2d8064fd1f
-9d7babf944 2c62638d1d
-123fe8f98b c469e637a1
-d68566c9fa 932cead9df
-719c7f8524 9d4220102e
-db1d3339b6 2748f46270
-740d662c8a 36ef9f5d06
-2b8b558f0c 6f4232127b
-6b80255cfa 4f01ad8db1
-fdfc5b94ae 16ea2fd89e
-778273e15b aa76f3c1d5
-25cd36f623 a84d8d2d07
-13f0fb4ce2 12769cc731
-18eea1bcad 18754af4e5
-95dc2f74d0 5b8f5b4050
-0737134718 28d4bcadb7
-856173c380 2774f07718
-a149a14b6b 5ff22d1c23
-1687f83161 ce13faf121
-7870575501 8f4386891b
-a021966c18 649f7f45f4
-8326234dfc cd8e564d3f
-ba8fdc64f3 c5b390772d
-78035671ef cc6266f7fd
-59bf4553e0 8d9395e02c
-9b5f5678f3 468129b4a9
-6e580780cc 591bb61678
-d918b0ba82 93cff712f6
-0eb730c61e 2be1f083d5
-2ccdf61083 1da3553a3e
-5c386c0168 5a7c239fd3
-00f61f267a 21700bda74
-c1d038d707 cb0f97db79
-4438e80861 878ec16795
-e7996acc8e 8f2e39da6d
-b158c7342e d80c324672
-a8a0023870 42290b1c8a
-4ca722e0e7 c4b5a5fa23
-8a75420051 09d4b72a25
-14cbe12f60 8c54ebae85
-6b099608ef 13f3670f5a
-d58ebfbd42 514184bf7b
-84ee0439e3 d4d992589c
-cac3923c0a a562abb7a9
-5ea2b1d1d6 8ba0030c3f
-d8d1cf2721 d50becefc4
-fe6896e4a5 924e75a4e0
-a49a604ff4 8549ee2889
-791c0fb8a1 ad24022a2a
-6bae981e98 a6b8598050
-9ab333a98b d2b554214c
-ef5445eba6 44612da359
-1acabf21ff f5496392d3
-3f0e3191d5 5bf3167c71
-23f2f07836 f3b03ac9ec
-bcf4acac8d 932fe41abf
-c354cdced7 52cf4bdbc6
+# Earlier commit hash -> current commit hash. On 2026-12-01 the attribution lines were taken out of every commit message
+# of main (first the local commits, then the whole history, force-pushed by the user); the trees are unchanged. Hashes
+# written before that date (QUESTIONS.md, PROGRESS.md, Verification/benchmarks/*, file names) are earlier ones: look them
+# up here. Both earlier forms are listed: the original hash, and for the local commits the hash between the two rewrites.
+# earlier	current	subject
+5ce6b8c35a	31e23a10e0	The experiments 01 to 08, the manifest tool, and the files of the unattended run
+96a3798862	1281cec9e9	The package at the root: the library, the data build, and the app-side tool in Swift
+c801097058	a4a23ee879	Tests, the comparison with ICU4C, the example app on the Swift tool, README
+87c4d1ac4e	babdb5a9e3	Date formatting in the Gregorian calendar: patterns, numbers, day periods
+42934d6efd	04021dd772	The Buddhist, ROC, Japanese and ISO 8601 calendars; inherited eras
+e9d31c5170	57238d80c8	9 more calendars for date formatting, with the calendar code of icu-swift
+682459d3cc	96ac72e792	The code of a calendar is in an app only when the app names the calendar
+9097d2872f	1c626415e2	Week fields, number symbols, Hebrew numerals with final letters and thousands
+5e222a8875	b201d029f7	Time zone rules: the kind zones/rules and the offset of a zone at a point in time
+7cb991547d	2fff1fa9b6	Time zones in date formatting: the kind zones/names, offsets and specific names
+6d21f79b7c	48c3e0a27f	The cut by time zone, zone values in the code, zones at run time in the tool
+2dce58175c	6635c0d657	A cut by zone keeps the name of the unknown zone
+eb9c23d97c	5e9dfd48aa	The list of the tests of ICU4C for date formatting, with the state of each
+ccbca4fbba	477ad6cfb5	The plan of the skeletons
+8ef5506784	340506b1c5	Skeletons: the best pattern of a locale for a skeleton
+413ddebd74	86e440a5de	Decisions: the order, and a measured time
+e2bda63684	55453f78a0	Generic names of time zones: v, vvvv, VVVV
+c84307f3b0	04a93b01fb	The calendars islamic and islamic-rgsa: a port of ICU4C's code
+ecc2268a18	a2525ceee2	Progress: where the work stopped, and the plan of the Chinese calendar
+d8012480cd	c093cf07ca	The calendars chinese and dangi: a port of ICU4C's code
+87076cf48c	d1b0d2788d	ICU's alias locales, and the data-driven date test of ICU4C
+c6730027ea	6218cb1c83	The table tests of ICU4C's dtfmttst.cpp: 231 cases
+94df3fb626	730436a090	More tests of ICU4C's dtfmttst.cpp: day periods, month patterns, calendars
+f13529565b	2f5c8a6fb4	Thirteen more tests of ICU4C's dtfmttst.cpp, by hand
+0c7604b714	d7d8dfdd62	TestTimeZoneDisplayName of ICU4C's dtfmttst.cpp: 669 cases
+658350feb3	b930d6db42	The Japanese era test of ICU4C, and the state of date formatting
+f13fc7804d	15ebde75a1	Number formatting: the core, a port of ICU4C's number formatter
+54981b088c	da2421fde2	Number formatting is the module ICU4SNumbers
+a929cde9e5	9c33d16db3	The plural rules: a new kind, and the category of a number
+0a217935a8	c8cca75ac3	The day of the month as a name in dates: Jan 1st, 1er avr.
+a191c4c917	323ff550e6	Compact notation: 1.2K, 1.2 thousand
+66672d55d8	3b49b95259	Amounts of money: currencies, in simple and compact notation
+492ece4306	c87ab232b9	The cut by currency
+dea77d5307	7cf0665e39	A scale by any factor, and ICU4C's number permutation test
+fe6c727eff	c0037082e6	ICU4C's number formatter API test: 813 numbers of its cases
+b3df788d1f	885bc67c15	ICU4C's number skeleton test: 9 of its tests
+cce8f08511	197e8273b1	Number styles and patterns, as DecimalFormat of ICU4C
+612f453c51	0f8b91a1f4	ICU4C's data-driven DecimalFormat test: 378 formatting cases
+528533045f	5c645bd240	The currency of a region
+74f980e3bb	b0962c95d8	ICU4C's NumberFormat test: the formatting of 29 tests
+8fbc7e9a7d	97394c719e	ICU4C's pattern string test and DecimalQuantity test: 7 tests
+390fcaee31	b4f09a28a8	The plan for units
+b23e505f03	99ca4cf6f0	Units, step 1 in progress: the kind units in the data build
+f6018ebbc0	782ec93c01	Units, step 1: the kind units, the same as ICU4C's unit data
+9943768813	b9132ef02b	Units, step 2: the product ICU4SUnits
+9c0d85b097	6e228a6c1d	Units, step 3a: the data for compound units
+f755ed58c1	e8099925d2	Units, step 3: compound units
+3f8bfcedd2	362ae72571	ICU4C's skeleton test: the unit tests perUnitInArabic and unitAliases
+1f7f7ccad5	9419ef698d	ICU4C's MeasureFormat test: the 4 tests of unit identifiers
+f13f643c6a	9911270125	The plan for unit conversion, mixed units and usage
+b21fccfa84	a4da476007	Units, step 4a: the data for unit conversion
+4bb2b444db	b3a347e76f	Units, step 4b: the conversion of units
+5dfa25e849	5b0d2fd76d	Units, steps 4c and 4d: mixed units, and the unit of a region for a usage
+fc17c4d294	797a4c4017	ICU4C's units test and conversion data test: 12 tests
+cda33d5fe0	2268c7af6a	The results of the whole comparison with ICU4C, with units
+d106a3cf10	00868b9b30	The plan for display names
+53a66bd6de	a448518b4e	Display names, step 1: the data
+d593801ea3	e4c4535914	Display names, steps 2 and 3: the library and the comparison with ICU4C
+adfcb3ca4b	1f15f54711	Display names: a locale identifier is read by a port of ICU4C's code
+a08dc98738	97820212b2	Display names: the older functions of ICU4C (uloc_getDisplayName and its parts)
+43b45640d9	5d3a862fa9	Display names: ICU4C's tests in Swift
+3ae344fe16	102e7709da	The comparison with ICU4C, with display names
+3c941d3f69	bff630b822	The example check, with the current data
+77b73f36ad	e03b64b3e6	Display names in 2 products: code names, and the name of a locale
+1e926ff36c	dd8ce15ad6	The plan for converters
+09f0972dd9	e7ab4126e6	Converters, step 1 (first part): the engine, UTF-8, CESU-8, ISO-8859-1, US-ASCII
+d1ad030ba6	5c1bcf6adf	Converters: UTF-16 and UTF-32, with their variants
+f6e1da7520	b688e3d43c	Converters: UTF-7
+6b7fcc7426	fcd8b476ee	Converters: IMAP mailbox names; the comparison in the script, golden file, tests
+ceecbc2124	b64b8a64ba	The measured size of the converters product
+eeaa541ca0	b146df9914	Converters: BOCU-1; cases for the way back to Unicode
+a8138e1127	5e2a1dcbcc	Converters, step 1 done: SCSU
+ddefa17864	8b3d3c9952	Converters: ICU4C's data-driven conversion test, for the converters that exist
+cae3f02ca1	2604867fe8	Notes for the data of the table converters
+8366c4bd1d	fdfe4ce7c9	CLAUDE.md: how to work on the repository
+67b783291d	7b5bb9e1e7	The comparison with ICU4C, one component at a time
+629d8b560f	6be7c2b7ef	Converters, step 2 (first part): makeconv in Python, the base tables
+7f60eb8f9b	c01a39636a	Converters, step 2: the extension tables; all 190 converter tables as ICU4C's
+d37dcc55e3	a2d0be5696	Converters, step 2 done: the kind converters in the pack
+60eb09afba	da8153f9e8	C3: the 190 converters with a mapping table
+30f8d6674f	2950aff7f3	C4: the names of the converters
+75dea41ecf	56b4a341ac	C5, first part: HZ and ISO-2022
+139027ac43	32e4d368d6	C5: the converters with states
+5fc2ca8e5c	f917277ca5	C6: the Unicode sets of all converters, and all of conversion.txt
+6f1997a6f2	48f3090628	C6: the helper cases of nucnvtst.c
+a1ad1e78ec	6330a596c2	C6: ucnv_getNextUChar, first version
+96e757bc61	9d171a6fb0	C6: getNextUChar, with the cases of nucnvtst.c
+011507f8b8	36ba34ddf0	C6: what a converter is
+f3eb27a120	13f59e5c22	C6: signature detection and ucnv_convert
+fe434418b8	b77d0a7f9b	C6: the round-trip tests of nucnvtst.c
+240dd03a43	2386369508	C6: Jitterbug tests of nucnvtst.c, and ICU4C's algorithmic names
+56a58d7c69	826ca2ead4	C6: TestLMBCS of nucnvtst.c
+b2242db2f3	c0733fad5d	C6: nucnvtst.c done
+e6545d232a	7059da929a	C6: nccbtst.c, the tests of the callbacks
+a3ea045d7f	ab1d62b1a2	C6: ncnvfbts.c, the tests of fallbacks
+8794f638d2	2e214f4822	C6: ncnvtst.c, errors and input in pieces
+a2a0f9806f	c4aadd3e91	C6: ccapitst.c, the C API of converters
+1d8f606f83	d33e15de8b	C6: bocu1tst.c, BOCU-1 against its reference code
+d6ec891130	38879dcc89	C6: ucnvseltst.c, the converter selector
+43c454d6b3	f0c822ebb0	C6: the rest of convtest.cpp
+b81867e13c	998bc68f9a	B6: the full and long time styles against ICU4C
+2b1854fba7	2db32f27a4	B8: dtfmrgts.cpp, the regression tests that format
+4da919c47e	7b877982f6	B8: tzfmttst.cpp, time zones in a format
+06db3dfe5b	a11029a0b6	B8: tztest.cpp, the tests of offsets
+c351366df2	38df25a96b	B8: tzregts.cpp and tzoffloc.cpp
+2d905f78a1	39ad76d973	B8: dadrcal.cpp with calendar.txt, the conversion cases
+21a4567da6	a0c1232e34	B8: incaltst.cpp, the international calendars
+68901a5d0d	ce48a5a5e7	B8: caltest.cpp, the tests that read fields
+b373aaa8fd	d4a3d077ab	B8: calcasts.cpp, Julian dates in six calendars
+7f1836109b	24e8089e96	B8: calregts.cpp and callimts.cpp
+21b6304d52	fc1a598b0b	B8: the C date tests cdtdptst.c, cdtrgtst.c, cdattst.c in part
+625dd94aad	b10a80beb5	B8: cdattst.c, extreme dates, ordinal days, all locales
+e996cc67ff	41f8996322	B8: ccaltst.c recorded
+9eedbaa77b	f1dc540f1a	U5: measfmttest.cpp, the tests of one measure
+18a469e5af	dc2cdbc7e0	U5: several measures in one text
+3ce3e43b65	37ecb423e2	U5: several measures compared with ICU4C
+169a767716	fdf0854051	U5: measfmttest.cpp, TestDisplayNames
+379f9ee208	3efa12243b	B9: the plan of relative dates
+e378efe4b7	0bd5d1b7b2	B9a: the kind dates/relative
+a4e63efa53	3bf42e0c34	B9a: the numbers of the fields in the kind's description
+bf3ac9f06c	5881eb83ed	B9a: plural forms that CLDR marks as inherited
+3512ca9e74	07d683c32d	B9b: relative dates, the product ICU4SRelativeDates
+4101f51760	b5591f9098	B9b: the reference cuts with the weekday names
+090dfe492e	6fbab34f87	B9: reldatefmttest.cpp, and combineDateAndTime
+6eff1fe8be	5013558099	B9c: the design of the relative date styles
+c9ce77446d	4628a5b274	B9c: the relative date styles of the date format
+5aaa31c1d1	32c3f59570	B9d: ICU4C's tests of relative dates
+ebf6215a82	4c539dc8c4	B10: the plan of date intervals
+1d6eb8c3e9	e14dff9c15	B10a: the kind dates/intervals
+610af48ecd	4101a128d3	B10b: the port of DateIntervalFormat
+76d667ae48	7c0360dbec	B10c: ICU4C's date interval tests
+8646d99083	ab3fb15bcd	B11: the plan for the keywords of a locale (decision 71)
+b5a8ed64d9	84726f89a1	B11a: the keywords of a locale; the keyword nu
+c7ae2088f3	0d21d14089	B11b: the keywords hc and fw
+6ee938f43b	5946efa29e	B11c: the calendar of a locale (decision 72)
+d129a14fd9	6dfd8b929b	B11d: the keyword rg and the kind regions/preferences (decision 73)
+4ea1d55c1b	6ec34da9a7	B12: the relative date styles and date intervals as products of their own (decision 74)
+679ae5778f	8228847974	B13: the plan for the capitalization contexts
+c947818bc0	2fe03d84e2	B13a: the capitalization of names by usage (contextTransforms) in dates/names
+1109254080	ba13dda3ad	B13: the capitalization contexts list or menu and alone (decision 75)
+1a2616b6e7	290daf095a	Decision 76: calendar arithmetic waits for the user
+5deda5cbd3	be66a7d97e	U5: numeric durations (decision 77)
+bcab2e7ec8	44d4590671	U5 done: ICUMeasureUnit, the operations on units (decision 78)
+738a0f2f9e	e64e2a40af	N8: the plan for number ranges
+db65b368ef	911cb55d1d	N8a: the data of number ranges
+377d71cee9	79544598db	N8b: number ranges (decision 79)
+2336d1b165	c3895aadd5	N8c: ICU4C's number range tests
+dac3a2d31c	5c6452201b	compactdecimalformattest.cpp ported
+663aff1b1f	c879155fa3	B8: the keywords fw and rg in the calendar tests (decision 80)
+811662ec99	a411f4cede	B8: the keyword sd; caltest.cpp TestFirstDayOfWeek with keywords
+da43ed3a9e	e42edfe96e	B8: time styles of identifiers outside the data (decision 81)
+63d513a718	67ff1a0ab0	B8: dtfmttst.cpp relative dates, zone offset names, keyword cases
+c8b122220f	6ebe9aa322	B8: cdattst.c TestSymbols and the formats of TestDateFormat (decision 82)
+326a956803	e328b3a555	B8: the preferred calendars of a locale, in order (decision 83)
+4a9cc156c3	9f6950ea0d	The demo app's data files after the new pack
+0d1f8837ac	477b44ed32	B8 done (decision 84); the plan of N9, code size
+66fb31491f	bf3e3b00a8	N9a: number ranges as the product ICU4SNumberRanges (decision 85)
+1a4fe740ad	ee9099a2fa	N9b: ICUMeasureUnit as the product ICU4SMeasureUnits (decision 86)
+1a5fe554a4	b5605d8002	N10a: the other tests of numbertest_api.cpp (decision 87)
+b269152f86	c1c14c0f1d	N10b: 7 more tests of numfmtst.cpp; 4 or more currency signs give U+FFFD (decision 88)
+272dd614a8	c4a2339f6b	N10b: 9 more tests of numfmtst.cpp (currency names, numbering systems, patterns)
+70d48b42e4	7cfe420149	The keywords ms and mu with a unit usage (decision 89)
+fbb7dcfc36	2fba31a021	numberformattestspecification.txt: the plural forms (test select)
+76cc87b2d3	eacf87d2d6	The plan of N11: numbering systems written by rules (decision 90)
+30bb28776a	c5264da2ea	N11a: the rules of the numbering systems written by rules, as data
+aaf05c6961	8def71c238	N11b: the rule-based number engine as the product ICU4SRuleNumbers (decision 91)
+5db3bfb841	d778777871	N11c, N11d: numbering systems written by rules in number styles and dates (decision 92)
+4e2ba30f1c	878db72d45	PROGRESS: every planned step is done; a stale line of known-differences.md removed
+4ac88f5759	55a2c5d43c	B14: ICU4C's run-time fallback of identifiers with no data (decision 93)
+1c474ffc19	1aa82d46fb	B14: the plural rules of the fallback records are those of their language
+e2a7594470	6a2285f7fe	The example report after B14 (a cut with es-MX has the record es-JP: 8 bytes)
+d3079acfe6	cff015187c	B14: the day period rules of the alias records, as ICU4C (decision 94)
+7903871208	e1188edd48	Relative dates: an approved inherit mark that resolves to an unconfirmed text keeps it (decision 95)
+b9fb5365cc	cd7c0ec559	The dates results after decision 95
+263440dd53	e11911553c	PROGRESS: code audit of the dates-only app, and a proposal for the user
+7e89693017	eb504b0972	The joining patterns of a date and a time in ICU4C's order (decision 96); udatpg_test.c
+0b08c8466a	e86d67ebc0	B15: miscdtfm.cpp test4117335; the other unlisted date test files in the table
+dfbc66f8f6	fb75b35d9a	B15: cnmdptst.c, the formatting tests
+b590b91ec4	85aa285962	B15: cpluralrulestest.c
+73e8bfc63b	4160c2895d	B15: unumberformattertst.c, the formats
+7a1fa6bf5e	15337b118f	B15: unumberrangeformattertst.c, currtest.c; ScientificNumberFormatter waits for the user (decision 97)
+fbe7479211	d3ccae850d	B15: cnumtst.c, first part (9 formatting tests)
+c0821caee1	5cc871c018	B15: cnumtst.c, 12 formatting tests
+3b5bc11fae	184363260c	B15: tufmtts.cpp (time units); tsnmfmt.cpp and nmfmapts.cpp listed
+ff8dd008b0	958254d820	B15 done: every ICU4C test file near the components is listed
+ca1909d86a	8cb3892c23	cnumtst.c: the formats of TestNumberFormat and TestNumberFormatPadding
+cfccc78019	695999c031	B16: the date, time and joining patterns of other calendars as ICU4C's list (decision 98)
+abd754c45e	f06e677af1	N12a: numfmtspectest.cpp
+c066eb1880	c49a925c00	N12b: dcfmtest.cpp (data-driven) and dcfmapts.cpp
+0d0c2000a3	ba4df7fb9f	N12c: numrgts.cpp; an empty pattern gives the default properties (decision 99)
+d2b502c2b4	de3a323694	N12d: plurults.cpp; N12 done
+68e1aec9f4	ede5fc1cc4	U5: the rest of measfmttest.cpp
+028dda3456	3b069ba8a4	A full comparison run: the results of all 6 components
+f0bd56e987	ae95566bc0	The plan for names without the ICU prefix (decision 100)
+765324db01	a4a680b250	Rename plan: the names the user approved
+c6a3f68b3f	ce23599a83	R1: the internal MeasureUnitImpl and CompiledPluralRules
+6eebb5efa1	64c6424a7a	R2, R3: the type names without the ICU prefix
+7bc7cc3665	8a6b642c92	R4: the modules and products with plain feature names
+3b4670f641	7676f9389b	R5: the ported ICU4C tests in a test target of their own, PortedTests
+216bbd5e1e	197d72e352	R6: the data tool finds the library's functions by the new module names
+bb916c0f85	1cc4663970	R7: the checks after the rename; every comparison with ICU4C as before
+68a97f3ed9	8d564e45f4	An audit of ICU4C's tests, test by test
+70289e5e38	9eed04a280	Audit T2, first part: 15 tests of numfmtst and numbertest_api; two fixes in Units
+867f2b37c2	82fd66a558	Audit T2 done: the missing tests ported (33) or classified again (17)
+f8d47505dc	3153135403	The API direction: simple building blocks (decision 101), steps D1-D5
+57df920ee3	104da6e613	Calendar arithmetic as ICU4X (decision 102), steps A1-A5
+badfc5e515	e38192d744	The date value is PlainDate (decision 103)
+c825fba94c	cbac7c1baa	Decision 103: only the name is decided; the generic type and the product are open
+9842978406	bddb8dd828	Decision 103: generic first, product Dates (the user's answers)
+484e80c638	a38bc0aab4	Decision 103: the API of PlainDate approved; step A2b for the Japanese calendar
+3af72f0307	d692758c44	PlainDate and its arithmetic (decisions 102-105), a checkpoint before the engines change
+cf6a610334	4bc6574cee	The fixed-month calendars from the user's swift-foundation work (decisions 104-106)
+c52aaa69f0	34f3ab8270	The Hebrew calendar from the user's swift-foundation work (decision 104)
+0c79a0cc6e	b8d6c8a1a6	The Chinese, Dangi and Vietnamese calendars from the user's swift-foundation work (decision 104)
+a8874bf234	4a244c68d6	The Gregorian-based calendars from the user's swift-foundation work (decisions 104, 105)
+dc418bdb6c	17add3e44d	The Japanese calendar for PlainDate (step A2b)
+7ed5ec4f99	748b96a7d7	ICU4X's other calendar tests (step A3)
+379aed62b2	733bed91a4	The test audit after decision 102 (step A5)
+9843fa14fa	5230b00427	Decision 107: the Chinese calendar at the ends of the ECMAScript range is accepted
+f138493caa	40829df3fc	Decisions 108 and 109: field sets for dates, a number value with small formatters
+727622fa86	82ef448f6f	DecimalNumber and the small number formatters (decision 109, steps F1, F2)
+6d86c8657c	f2edfc581a	Plural forms and ranges of DecimalNumber (step F3)
+747d5cdbd0	d0219c5e04	Field sets, the date and time values, date ranges and relative time (decision 108, steps F4 to F7)
+365d3ddf5e	46300aa295	The new API in the example apps, its size, and 3 fixes found by the checks
+73e0c943f5	b3b5eefa27	The full comparison with ICU4C after the new layer (steps F7, F8 done)
+10f55c41cc	8ff2092466	Decision 112: the user never needs to know how the data is cut; the cost of default keys
+68954c8b78	3a9fb8e096	The data tool chooses defaults for values taken at run time (step S2, decision 112)
+9372193bb7	042a97e1d1	One form of each call, and fallbacks for data that was not shipped (steps S3 to S5, decision 112)
+094a238df6	f4e697c3e6	Decision 113: the default units are those of the default use of the everyday quantities
+51d219f598	c19a8f3d87	Decision 114: the library has no dependency on Foundation
+06fa968674	bb836c16a7	The data tool reads only the objects of the app's own targets
+a740fbb7a4	f2dda9da5d	Decision 115: zones taken at run time are those of the app's regions in full, and every other zone from 2020
+cc62805bd2	e68a2a6266	The example report after decision 115
+9c95442ac4	72be37d818	The data tool's report says how many zones have only their rules from 2020
+29d1a12391	0e6aaf2436	A benchmark of number formatting, and its baseline
+e72b3b3a0e	32632c9171	Decision 116: no ICU prefix on any type
+233a5e2b8b	1c32d52679	Decision 117: number formatting in 4 modules, so that a formatter carries only its own code
+c2f26d6897	6fe0c9be9f	Why the lower layer and units grew after the split (step B4, a finding)
+d5e413d79d	613c7c7ebd	Small number formatters on a core writer; engine moves to NumberSkeletons (decision 118)
+f3fc52fe31	39d6b4df17	Smaller number core: NumberOptions to NumberSkeletons, range parts to NumberRanges (decision 119)
+e41d12c5b5	ac9414de6e	No per-type copy code in the number core (decision 120)
+9ef28becb7	05805feafe	Measure what ships: the benchmark without compiler flags (decision 121)
+1b9848332b	ba4230a738	Rename the core module ICU4S to Core (decision 122); add dead-code.py
+31e124b157	dc4e705207	Split the core: DatePatterns and Plurals out of Core (decision 123)
+2fb2adc731	8542dcb005	Fix the example check for NumberSkeletons; record the date apps' real cost
+65e1af72bc	0535d33a0b	check-example.sh fails when a build does not do what it should
+b76a2beae6	d193a29a99	Lists: the kind lists and the module Lists (decision 124)
+f2b2c2b14f	9fd8da99e5	Normalization: NFC, NFD, NFKC, NFKD from the collation branch's NFD (decision 125)
+b0448432e0	cfe67146b6	Segmentation: ICU4C's break rules run by a port of its RBBI engine (decision 126)
+8769942333	1d9be3726f	Case mapping: ICU4C's case data and a port of ucase.cpp, ustrcase.cpp (decision 127)
+7d698ebfe6	868c0ae5b4	Line breaking: LineSegmenter on ICU4C's line rules (decision 128)
+cdee2cdeb1	0b07f5766e	N6: collation from the user's swift-foundation branch, on ICU4C 80's data (decision 129)
+c23f8d3fa9	ad1cd21d35	Collation: remove the branch's conditional imports of FoundationEssentials and _FoundationCollationData (decision 114)
+ad1db0c4ff	eeac5ca629	The test audit regenerated (2026-11-21): the files of the new components have no status yet
+a794505bc8	98c9113cdc	M1: bidi (UAX #9) in the module Bidi, the kind bidi (decision 131)
+d09bf30bc9	130ee365f9	M1: the kind bidi in the pinned kind lists of the data tool's tests (all 20 pass)
+dc3ff1103e	a5ab8215e5	M2a: Unicode properties in the module UnicodeProperties, a kind for each property (decision 132)
+7d4d2b8961	a5e83a21db	M2b: UnicodeSet in the module UnicodeSets (decision 133)
+4db7a7c0d2	93196c1b9b	M3a: IDNA (UTS #46) ported from ICU4C in the module IDNA, the kind idna (decision 134)
+7695a62597	d76ee6d434	M4: spoof checking (UTS #39) ported from ICU4C in the module Spoof, the kind spoof (decision 135)
+03f6976ef5	88967eec31	M5: the alphabetic index in the module AlphabeticIndexes, ICU4C's buckets as data (decision 136)
+a7b2d951b0	36b8d9aaa6	M6: charset detection ported from ICU4C in the module CharsetDetection (decision 137)
+577e1ba5c1	61075a755e	M7: the gender of lists in the module Gender, the kind gender (decision 138)
+22c717f2a6	a13c65af14	M8: MessageFormat ported from ICU4C in the module MessageFormats (decision 139)
+b783efee73	937114d80e	M11: the areas not applicable by design in the test audit; a status for every function (decision 140)
+d7ed6ad770	d5ce2fb5f7	Decision 140: the counts of the audit as it is
+d0b983a17a	984c406051	M3b: StringPrep (RFC 3454) ported from ICU4C in the module StringPrep (decision 141)
+d588a481cb	01a4b5e23b	M9: transliteration ported from ICU4C in the module Transliteration (decision 142)
+6c4d46c238	e69b09454f	M10: ICU4C's regular expressions not ported; Swift's Regex measured on regextst.txt (decision 143)
+eea1e026b7	dd3d80d159	Announce work longer than 2 minutes; point to the new bug folders
+ac2afcc773	45588d2767	CLAUDE.md: commits are local only, never push
+908892ee3b	65276bf653	CLAUDE.md: the remote is the user's GitHub repository; the user pushes, never Claude
+6769455d2e	18e2273f5e	Decision 144: patterns and transliterators ship only the properties they need
+18bab7acdd	daf9fa5bc7	Decision 145: an 8-bit mode of CompactTrie for the properties
+35cecad179	3dfbf80a8c	Decision 146: typed values of the enumerated properties, as open C enums
+4849b20c21	e8f4e06f29	QUESTIONS.md: every question waiting for the user, answered, deferred or open
+1ec31691d3	40747c5317	QUESTIONS.md: the right counts of the transliteration differences of questions 4 and 5
+3c2211e573	9767791b80	QUESTIONS.md: question 5 (FCD and FCC) deferred
+b5286e3452	042f319216	QUESTIONS.md: question 6 (incremental transliteration) deferred
+256fa4f43c	e1d601e8d4	Decision 147: typed transliterator identifiers, which the data tool sees
+1963f882a4	7d1cbc174e	Decision 148: MF1 frozen for existing translations; MessageFormat 2 to be the message API
+a938735f24	353e131339	QUESTIONS.md: question 10 (regular expressions) deferred
+fcc5b3e89e	2f4a4de9c9	Decision 149: the second run's plan accepted (question 11)
+563344940e	d52c3fdb66	Bidi: positions as String.Index (decision 150, question 12)
+4ae4c60542	7d154328fa	UnicodeProperties: init() for the other properties, a typed Property (decision 151, question 12)
+77768378f1	a744042120	UnicodeSets: error index, set comparisons, resolved init not public (decision 152, question 12)
+7e4530757b	344a4f7e92	IDNA: DomainNameConverter, toASCII/toUnicode, a default with CheckBidi and CheckJoiners (decision 153, question 12)
+b83d2fd6f5	0037d3e4b8	Spoof: Swift names, the module SpoofBidi with bidi skeletons (decision 154, question 12)
+3e333dadb8	deeef21204	AlphabeticIndexes: English labels as data, sections of a list (decision 155, question 12)
+2219f01f3a	cb84fff6ad	AlphabeticIndexes: sections emitted into the apps that call it (decision 155)
+a308bc3cff	6868669620	QUESTIONS.md: CharsetDetection deferred (question 33)
+95a9c907c2	e1eb9f5d7c	Genders: the module renamed, ListGender (decision 156, question 12)
+75356f40a2	da7b57647d	QUESTIONS.md: MF2 names open, to revisit with its plan
+0f6ceb93dd	6481d79578	MessageFormat: dates in a time zone, a LocaleIdentifier form (decision 157, question 12)
+6801e3ffd9	b93c4a255d	StringPrep: errors with the character that fails (decision 158, question 12)
+dbda8d52ef	34921d48de	Transliteration: the error's index in the caller's rules (decision 159); question 12 done
+13f986fe22	78dc555341	QUESTIONS.md: the 17 KB of the Greek-Latin app traced (a 16 KB page, not code)
+2e9e55ceb4	f61e6039d0	app-size.py: the content of the binary beside the file size (16 KB pages)
+2b6a59bf01	00b022fa4e	Audit: the 541 name-based statuses checked by reading each test (decisions 160, 161)
+36705ed835	0338baed67	UnicodeSet: the parser of ICU4C 80 (UTS #61), no crash on deep nesting (decision 162, question 34)
+c40b9880d0	705ddda33c	Question 14: option C, on the new overnight list (decision 163)
+692f495de7	d8207daf35	Collation: the option keywords of the identifier (decision 164, question 15)
+a95e76f6d9	aacff2617e	Collation: Collator(locale:) documents that it does not read co (decision 165, question 16)
+a91c5608ba	80e6efd21d	Question 17: the collation search API, on the overnight list (decision 166)
+2d125d7035	b236667736	Lists: ListPatternFormatter, sequences, formatToParts (decision 167, question 18)
+a03abbe856	25f829c04f	QUESTIONS.md: the next session's agenda (the large areas), questions 35 and 36
+905946ce4d	e1e25e5066	QUESTIONS.md: the overnight plan of 2026-11-23 (A-D, E15, E16; F17 if agreed)
+6383acc0de	4e53594c65	QUESTIONS.md: the demos and their size report added to the overnight plan
+d1ca50987e	64266d8dd9	QUESTIONS.md: the night's rule: decide when stuck and move on
+b748645163	1210312013	Collation: ICU4C's smaller root as an opt-in (decision 168, overnight A1, question 14)
+7cc133839e	5467829b84	Collation search: the public API with ICU4C's matching (decision 169, overnight A2, question 17)
+9de74d515c	116c41551b	Verification results: the collation search comparison (decision 169)
+e8764602e6	3eec27c592	Normalization: the quick check and a faster isNormalized (decision 170, overnight B3, question 19)
+49f58e2973	8a7df96609	Normalization: FCD and FCC (decision 171, overnight B4, question 5)
+413737d70e	7c973d0436	CharsetDetection: typed results of plain values (decision 172, overnight B5, question 33)
+d09e60d6da	229f4f7eb0	One FNV-1a hash: TableReader.fnv1a and tables.fnv1a (overnight B6, part 1)
+f8c07ccb25	bbd991aee9	Enumerated properties as lists of ranges where that is half the trie or less (decision 173, overnight B6, part 2)
+83608b703d	d5e90bbaae	Collation: ICU4C's regcoll.cpp tests, and ICU-21992's fix in fast Latin (overnight D9)
+6a026c6b23	83a1cb0187	Ported tests: usettest.cpp and uts46test.cpp; the audit (decision 174, overnight D9)
+8a64fa2466	b2edb19d95	Code size, measured only (decision 175, overnight D13)
+641b8b394a	860553bbcf	Speed against ICU4C (decision 176, overnight D14)
+ba2eb03287	48d803fdd8	Character names: the module UnicodeNames, \N{...} in sets and rules, Any-Name and Name-Any (decision 177, overnight E15, question 4)
+343403d026	10b3d6ff6e	The regex bridge: a UnicodeSet as a component of Swift's Regex (decision 178, overnight E16, question 10)
+efac825b7d	9ec229846c	API documentation with DocC (decision 179, overnight F17, in part)
+c08fdbb5d1	005810575e	A collation test counts its lines from the strings file (64 strings since decision 174)
+a8500ddd81	71b36a8845	Decision numbers out of 23 more public doc comments (decision 179)
+8b8ff455ed	9a8112053d	Data tool: anchors for asked locales with root's data only; --objects reads only the app's targets (decision 180)
+92a41b6c74	ec992309f8	The demos and their report (decision 180, overnight G18); the morning summary
+eaba8acc49	3ead052d54	Data tool: note each product that a target lists and the app does not use (decision 181); H1, H2 on the overnight list
+93c20e734d	d4a9415fa9	Overnight list: speed at ICU4C's level for every component (S0-S2), with the user's answers
+35c86d426e	5848a76168	Overnight S1: the plan of the benchmarks for every component (Tests/Benchmark)
+e3190126a2	3237916463	Overnight S0: the method document goes in Tests/Benchmark, as the S1 plan says
+a6e150562c	bf07e2d17b	Overnight: S2 starts right after S1 and goes on until the user is back; the summary kept current
+c11d93f7d2	c7ac681293	Overnight: the run lasts from Tuesday afternoon 2026-11-24 to Monday 2026-11-30
+849c9d3314	ddb2f3ddbd	Overnight: the 30-minute retry for usage limits, set up before the user leaves
+b8aa297733	2ea715deeb	Review of the night: decisions 168 and 169 accepted; the branch's search bugs filed
+0866251d36	34c70669cd	Review: decisions 170-173 accepted; range lists against tries noted for the benchmarks (size over speed for now)
+12df8da5ac	16a6c80ac6	Review: decision 174 accepted; TestPropertySet's row with \N{...} and name= ported (35 of 39)
+70b2a6044c	ea3a070b81	DECISIONS: one backslash in decision 174's note
+6fdb9b3dc6	70dc7a3def	Review: decisions 175 and 176 accepted, with today's corrections
+f3d5bb61fa	5e0dd7e848	Review: decision 177 accepted, with the user's condition on the names data (checked)
+d0662edf6f	b98c2cc414	Review of the night: 178 accepted; paused at 179 (where to go on recorded)
+1878b9767f	2f0acfe5db	The last 7 decision numbers out of doc comments; CurrencyFormatter's comment without its repeated lines (decision 179)
+07c080b353	13fbdb8f92	Overnight D1: the missing doc comments, after H1 and H2 and before the speed work
+d800d4426c	350c719f12	DECISIONS: a line break in decision 179's notes
+e58bc07699	a85bf952dc	Docs: every new public symbol gets a /// comment (CLAUDE.md); build-docs.sh fails when the symbols without a comment grow (decision 179)
+02fa56dad6	d99d5b54de	Overnight D1: real overview pages for all 40 modules; review of 179 done
+79823f5c0e	91162ecc2c	build-docs.sh: the index links each module's folder, not index.html, which DocC's page script cannot route
+256e1efac3	7e342315e1	Overnight D1: the user checks the docs again when it is done
+4f635afbfa	5eb542f456	build-docs.sh: re-exported symbols keep their comments (Dates 2% -> 34%, 946 -> 1,124 in all), D1
+d63e6c314e	e5e37c8627	build-docs.sh: a protocol requirement's comment on the implementations that have none (Dates 34% -> 55%), D1
+16c24c765d	3dd038714a	Scripts/docs-missing.py: the public symbols without a comment by file and line; re-exported symbols keep their source location (D1)
+6a898b62e9	eb0f9ae130	Doc comments: the calendar core and the calendars (Month, Weekday, PlainTime, PlainDateTime, Location, the years; Coptic to Chinese), D1
+26b9fac201	b4b342ed9d	build-docs.sh: an extension's page takes the extended type's comment; docs-missing.py lists extensions apart (D1)
+fa50d1ee48	39289135d6	Doc comments: relative dates (the styles, directions, units, RelativeDateFormatter, RelativeTimeFormatter), D1
+aaf3546677	bf2956c643	Doc comments: field sets, DateTimeFormatter's initializers, measure unit prefixes and complexity (D1)
+b6a6a890a6	c130bb5f31	Doc comments: Converters (the converter types, the fixed converters, the sets, the escape errors, ConverterSelector), D1
+3ce25ad4b0	926cfbeca2	Doc comments: Collator's options, order and collation types (D1)
+4ae441ab23	a3c7cfd9ed	Doc comments: charset detection (the languages, CharsetMatch, the detector's initializers), D1
+6dba884df6	83066d2d70	Doc comments: IDNA (the errors and options with ICU4C's names, the result, the converter), D1
+eea82b67b0	34d56ad491	Doc comments: segmentation (word types, line strictness, the segmenters' initializers), D1
+86deea823e	3659cc983b	Doc comments: the spoof checker's checks, restriction levels and initializers, true to the code (D1)
+049cd186a4	b7cc26fcb9	Doc comments: hidden overlay as the code checks it (D1)
+3720991514	f1b81afbe4	Doc comments: UnicodeSet's queries and changes, the pattern error's message (D1)
+6fff281c06	a390d03f3f	Doc comments: the calendars' field hooks (not for apps), DateDuration and its units (D1)
+32e0fd7fcf	93aaca3b96	Doc comments: bidi directions, paragraphs and runs; list gender styles; the alphabetic index's label types and initializers (D1)
+932fe921bd	5d8a13f024	Doc comments: DecimalNumber's sign and copies, NumberOptions, the small formatters' initializers (D1)
+57443c3d1f	85132329cb	Doc comments: the rest of Numbers and NumberSkeletons (sign displays, rounding modes, widths, styles, NumberOptionsFormatter), D1
+73bd7e846b	97de67c0f6	Doc comments: DatePatterns (date styles, capitalization, name widths and contexts, the date fields, skeleton options, the field hooks), D1
+57f33bcade	ebab5533b8	Doc comments: number ranges, UnitsFormatter, the plural categories, CurrencyFormatter (D1)
+99c5865181	6ed3f1bcea	Doc comments: message errors and arguments, case mappers, compact numbers (D1)
+494b37dc16	72482a95ff	Doc comments: the last hand-written public symbols (display name options, lists, bidi skeleton, date ranges, quick check, property lookups, plural types, transliteration direction and errors, the regex output), D1
+d83ebaad6f	f5952ac467	Header generator: doc comments on the data types, their fields and getters, and the identifier types (D1)
+1e6de18d03	63cd7a0e4a	Docs: 100% of the documentable public API has a comment (2,720 of 2,720), D1
+89be99f2ef	b6224bb834	QUESTIONS: D1's progress (the comments done; the overview pages next)
+000cb186c6	2a38e1bcc8	Data tool: the unused-product check leaves out RuleNumbers (its data reaches it through the hook); question 39: RuleNumbers cannot be used in an app
+45a48be16e	0f31e5c1f1	Header generator: no decision numbers in the doc comments of the data types
+ec270cb114	a0b1a7a398	Docs: a real overview page for each of the 40 modules (D1)
+ece950b682	1d4b1b3687	Data tool: in a package with several executables, every target's code is read (D1); the review's agenda
+de09b251f4	e1f132f522	Scripts/check-doc-examples.py: each overview page's example built as shown, run, and its output compared with the page (D1)
+44f353326b	f41883aedb	Overnight H3: audit the hand-written public Swift API (1,880 of 7,403 public symbols); API changes an app could see are questions
+e1e85fdb45	6186388ee0	H3: isComplete leaves the public API (the user's amendment of decision 112 (d)); requestedLocale and locale to look at
+4a7504f9a1	62b8a2638c	H3: the user's answers for the 4 groups of the public API scan (hide A and B, propose C, initializers then hide D)
+76c15285e8	a4540e6f98	Overnight H4: which code each API needs and what can be separated, for every module (first of the run); H3: internal, not package, saves size
+313d934ba8	29008bb568	Overnight: H4 renamed H0, as it runs first (the user: "please call it H0")
+dd574eaead	b0c0666d4c	Review: decision 180 accepted
+c0cae747d5	7703992450	Review: decision 181 accepted
+53704c0a19	105aa7e748	Numbering systems written by rules in an app: icu-data.json's numbering-system (decision 182, question 39)
+10ae3bbb37	8d96eec301	Overnight D10: the patches for the user's branches, made where missing, applied to exports of the branches, built and tested
+57e0008b6c	1672db9cb5	Overnight D11a (the 15th ICU4C Jira draft) and D11b (the ICU4C fixes as patches with tests in ICU4C's suite, on a copy of the sources)
+645013af64	1e3cfa3e1c	QUESTIONS 40: group D's point 42 (a style and the rule for 4-digit numbers), left open by the user
+8743672ae3	66b362a198	QUESTIONS: group D's point 97 deferred ("yes, not now"); the 4 deferred items done last night marked done
+9808612052	6ced93b315	Group D review: 42 open (q40), 97 deferred, 50a the closure kept
+5ae875771d	cf69b6eb95	Group D review: 50b, icu4s stops copying ICU4C's dialect-name bug (overnight D50b)
+e023e3250b	d060dc274b	Group D review: 51, CLDR's aliases kept
+bdb54957d0	bcb1ba8b5e	Group D review: 52, the older locale display names dropped (overnight D52)
+443e5dd6a6	9661f718ca	Group D review: 54 waits for H0's report; H0 measures the converter families
+5c709bf26a	8c1aa7dc7a	Group D review: 57, ICU4C's offsets kept
+eb4ff30f2b	9fc4929480	Group D review: 60, quirks kept; the 2 that lose text into the bug folder (overnight D60)
+c5178effc9	bcf855b549	Group D review: 61, getNextUChar kept
+e1f1ab04dd	b2215e14b1	Group D review: 62 deferred (with question 26)
+e2c06e2f26	9a76cf7c9f	Group D review: 63, the ranges kept; the converter selector in the benchmark plan
+3ff83f02ea	54ab15d97d	Group D review: 64 closed (decision 93)
+fad3e7b64d	cc251018ff	Group D review: 70 closed
+b03a07b03e	a5991026a0	Group D review: 71, the rule kept
+b673166646	e54d2823f6	QUESTIONS 41: group D's point 72 (where a locale's calendars are stored), left open by the user
+a677d9cb69	cb84bdfd6c	Group D review: 73, all regions when an app takes locales at run time (overnight D73)
+17ebe91486	bd88857859	Group D review: 76 closed; group D done
+ba6fe767f2	96764bf469	Review: the Chinese bug checked against upstream main (still there, from about year 88,838 and -110,793); D10 uses upstream main for Chinese and port/collation for collation
+ec17e5b88d	17bb91fbe4	Question 28 closed: answered by decision 115
+5e02eea7a2	a04194dbb2	Field sets: descriptive Swift names (question 24a): .yearMonthDay, .yearMonthDayWeekday, .monthDay, .time, ...
+4a3af92882	ce99067ec7	CurrencyFormatter rounds to the currency's digits, as ICU4C and ICU4X
+333281918b	3404dabe37	Port ICU4X's tests of the decimal, percent, relative time, units and compact formatters
+98dc26e86d	3a5052d9d9	Known differences: the user keeps the escudo's long name as ICU4X writes it
+936c8a25ff	ddc40498a6	Int and Double overloads on the small number formatters (decision 183)
+f7fb006918	4ff28b5f01	Int and Double overloads on formatRange (decision 183)
+d5f7fabbe8	b7393e39d6	PlainDate is Gregorian unless the caller names a calendar (decision 184)
+bf8d696dc1	bfc598c434	H0: try to split the calendar engines (the user's request); ZonedDateTime's default waits for it
+90c01b4003	62b602b13e	Question 23 closed into H0: why UnitsFormatter costs 445 KB
+6d53609068	8877d3ecbb	Overnight list: D4 (the API of each component, written down) after H3; question 32
+0af463b6a8	96c3406976	QUESTIONS: the rules of the 5.5-day run against stopping
+2757aa2f78	938ebf6647	QUESTIONS: the file rules of the run (the user)
+920d1e1694	97a8be4e03	QUESTIONS: the Docs folder is allowed for small files
+aefcc24398	bc52406dbf	H0: the separable-code tool and the first findings (Core, converters, units, calendars)
+a07913f715	6d23293512	H0: the calendar engines can be split (tried in a copy): a Gregorian-only app saves 52 KB
+5499b338bb	d0d80623e9	H0 done: the separable code of every area, with the proposals
+4e88238fae	a5aa9da725	H1: digits, numbering systems and region preferences out of Core (decision 185)
+e316fe24d3	7f17674f78	H2: the scientific formatter is emitted into the apps that call it (decision 186)
+1ebff5c638	ae5d0adfed	H3: isComplete, requestedLocale and locale leave the public API (the user's decision; 28 properties)
+42aa2d6327	10333d0881	H3 (B): the 20 C hooks of date formatting and rule numbers are internal
+582100ad4e	ac6574cd54	H3 (C): the proposal for the calendar engines' public API (no change, the user's decision)
+b3946403f0	93c58037f9	H3: the count of the engines' public declarations is 277
+32d824956f	542caea013	H3 (D): one-form initializers everywhere, the lower layer package (decision 187)
+ea7925a10b	6070ddac22	D4: the public API of each component, written down (in the Docs folder)
+67b11f4776	5af1af80a7	S0: the rules of measuring icu4s against ICU4C (Tests/Benchmark/method.md)
+631d1afe3b	33695e37b2	S1 (first part): the benchmark package, ICU4C side, corpora and run.sh
+950b68c2ad	599f9e4259	S1 (second part): bidi, properties (the 13 range lists and the trie), names, IDNA, spoof, StringPrep, transliteration, converters, selector, detection
+f7c3bf1200	51bed7927a	Data tool: a calendar's cut keeps the year names, leap month patterns and day names (decision 188)
+a568fdfb4f	ba63b7784c	S1 (third part): units, lists, display names, alphabetic index, genders, messages, more dates
+af87d0676c	4515c85ea4	The demos after H1-H3: Unicode apps -27 KB, number apps -8 KB, date apps +1-2 KB; shared builds link
+aeb65b0652	a7ca789219	H3: StringPrep's profile factories are package; the page uses StringPrepProfile.nameprep
+0af4e1edd9	6a7111e61e	S1: the baseline of 227 rows against ICU4C, with the collation corpora of the user's branch
+919071ad7b	f70372eb2a	D10 and D11a done (in the Docs folder): the collation patches tested on the branch; the 15th Jira draft
+8fee825199	33910172f2	D50b: dialect names as CLDR and ICU4J, not ICU4C's buffer bug (the user's decision, group D point 50b)
+2b7c90d9ac	43ffffc12f	D52: ICU4C's older locale display functions dropped (the user's decision, group D point 52)
+01872f68b8	46c67a614a	D60: the two converter quirks are ICU4C bug files with Jira drafts (in the Docs folder)
+4ed3ab659b	e03387e6cd	D73: all region preferences ship when an app takes locales at run time and lists none (the user's decision, group D point 73)
+0eb6f9103d	cd62b6b9f2	Examples/DemoApp: its data as Scripts/check-example.sh wrote it in D73's check (all region preferences at run time, decision 188's year names); left out of D73's commit
+495bbd3ac0	b3bc487071	D11b: 11 ICU4C patches with tests in ICU4C's own suite, each failing without its fix; ICU4C's full suites pass with all of them (in the Docs folder)
+dd43c86dce	e3db3a0082	S2 case mapping: lower and upper case on UTF-8, 3-6x faster (en/de 1.2-2.2x ICU4C), +3.0 KB of code; gender benchmark without reflection; size scripts fixed after H3
+63dba185d5	13acc2bbfc	S2 relative time: the unit's patterns and words made once, the split at {0} by bytes: 2.1-3.3x ICU4C (was 5.6-7.3x), +1.5 KB of code
+a8520123c9	12ba4a5de6	S2 converters: no offsets for encode/decode, MBCSTable a class, no input copies, a direct encode for single- and double-byte tables: encode 1.3x ICU4C (was 6.5-7x), decode 1.1-2.6x; a converter app -13 KB
+845ab75564	d8a30b1aee	S2 normalization: composites searched only for NFC_QC=Maybe seconds, results written as UTF-8 in one pass: decomposed Vietnamese about 4x ICU4C (was 9x), +1.0 KB
+d66398b7f4	b8a37cead4	S2 IDNA, spoof, StringPrep: one-pass UTF-16 helpers, spoof replacements read in place (spoof about 2x ICU4C, was 6x); the day's full tests and verify (on the code before S2): all differences known
+120e38f343	a2df08318b	S2: plural benchmark without reflection (plural selection is faster than ICU4C); bidi tried and dropped
+782199d1c5	73b260c747	S2 segmentation: arrays reserved once, boundaries mapped straight to indexes: 1.7-2.2x ICU4C (was 2.3-3.1x)
+758d9456b5	c33f667d07	S2 number writer: affixes made once, no struct copy in units: decimal/percent at or below ICU4C, currency 1.3-1.5x, units 2.5-2.7x; +1.1 KB per number app
+c77619baae	9fb7f70731	S2 compact numbers: patterns by place, affixes made once per formatter, PluralCategory.formIndex: compact 1.3-1.7x ICU4C (was 2.0-2.8x)
+16827f2ed9	369739e167	S2 date intervals: the part formatters made once: 1.9-2.4x ICU4C (was 2.9-3.3x)
+2a45bd8e42	5c3dec75c6	S2 collator creation: no second parse of the canonical identifier; an ASCII canonicalLocale dropped (3.5 KB in every app)
+b76d71e2af	cbed4ffe88	S2 converter selector: masks for code points below U+0800, early stop: 1.9x ICU4C (was 3.4x)
+0337420410	732b681f79	S2 ISO-2022: no arrays per character, tables by number: ISO-2022-JP encode 3.9x ICU4C (was 12.4x)
+e6b3b940ff	89de97f197	S2 IDNA: the output reserved once (ASCII names 231 -> 214 ns)
+3a60833ceb	9d338c5c73	S2 bidi: one sequence for text without explicit characters, reordered text in one pass: 3.6-4.2x ICU4C (was 6.2-6.4x)
+baacbf5d1d	2265609675	S2 messages: a boxed formatter tried and dropped (+2.1 KB for 12%)
+d97acfb1c6	b8eb7b5f06	S2 case mapping: Turkish and Lithuanian I and J without context where it is fixed: Turkish 1.0-1.8x ICU4C
+583750233a	cfe02dae49	S2 normalization: the quick check of normalize stops at the first Maybe: decomposed Korean 3.0-3.3x ICU4C
+73eb9063f1	82734c084a	S2 converters: direct encode of ISO-8859-1, US-ASCII and UTF-16BE/LE: 1.25-1.5x ICU4C
+e22af342e6	ab4cc130e2	S2 IDNA: decoded labels checked with the NFC quick check when the mapping keeps them
+263f035837	257d20755c	S2: direct encode for tables of 3 and 4 bytes (GB18030 1.15x ICU4C); nameprep normalizes Unicode 3.2 texts at once
+8056c39aca	68d05a19c4	S2 IDNA: the mapping into a code point array, the String in one pass
+7f5e9ddb5f	783d63871a	S2: the speed file rerun: median 1.93x -> 1.35x ICU4C, no row over 5x (was 38)
+ff12122d0b	12ff8648ba	QUESTIONS: the full tests after S2 day 1 pass
+b1c773eff4	107c5d095b	S2 converters: direct decode for tables of 1 to 4 bytes, Latin-1, ASCII and UTF-16: decode faster than ICU4C (0.45-0.73x)
+072eb35272	476f94a21a	S2 plural operands: the value without parsing text (Clinger's fast path): plural selection 1.8x faster; +176 bytes in Core
+b90e01fe62	b93238ed5f	S2 simple format: runs and values appended as strings: lists 10-30% faster, units 7-17%; every app 198 bytes smaller
+47ae7e099b	0471b4614e	S2 locale names: the bracket replacement only where there is a bracket: 0.80-0.88x ICU4C
+24f58c4826	377ab1c674	S2: Greek upper case by code point arrays tried and dropped (+3.4 KB, no gain)
+d8a2641ed8	656895e72b	S2: the segmentation benchmark builds its text as the ICU4C side does
+3d14c29cbc	c7f4dc8ceb	S2 bidi: one trie lookup for class, bracket type and mirror
+3ad2ec1fe0	4f50f93c2a	S2 IDNA: ASCII names on their UTF-8 bytes (one generic ASCII path): 24-28% faster
+9202890544	3d6a96909a	S2: benchmark rows for number ranges, UnicodeSets, code names, collation search and relative date styles (UnicodeSet patterns 1,240x ICU4C)
+20763c5872	d3998a2da3	S2 UnicodeSets: property sets from the trie's runs, not every code point: a pattern 110x faster (14.8 -> 0.135 ms)
+5862e29b07	b367197261	S2 relative date styles: the joined formatters made once per day: 0.89-1.20x ICU4C (was 2.5-2.8x)
+46035b0b05	9c0f559b96	S2 number ranges: the range pattern split by scalars (about 14% faster)
+584a80db3f	686c3de392	QUESTIONS: the full verify after S2 day 1: all results the same
+ac46d689d9	7888434b5f	S2 converters: the direct encode hands the rest to the conversion; the MBCS machine reads the source in place (Big5 4.7x -> 3.9x)
+fb53469c42	95ddc8b120	S2: the size files of the converter app before and after the Big5 step
+2f98c3efba	10ad30dadd	S2 messages: the argument names made once (17% faster)
+58d8230d0b	f41c7574df	S2 messages: the argument formatters read in place, not copied (29% faster; 2.8x ICU4C)
+2940076bca	50ee6d3109	S2 messages: the output reserved and its String made in one pass (2.2x ICU4C)
+d20982a196	0c14da576b	S2 units: the unit patterns filled once, no empty joins, operands reserved (units 2.3-2.6x -> 1.55-1.8x ICU4C)
+649aeb554f	a96d1ae19d	S2 normalization: decompose straight into one array and compose in place (NFD vi 3.4x -> 1.5x ICU4C; 1.7 KB smaller)
+5b1578f1ac	b0b02d5c68	S2 normalization: Hangul ranges before the Maybe search, the composite search without branches
+40313fc4ee	0a69b6caf7	S2: the Maybe filter of NFC tried and dropped (+1.2 KB per NFC app for Indic scripts only)
+f7549f925b	0cc84bac07	S2 IDNA: Punycode's arrays reserved; QUESTIONS: the second full verify, all the same
+13ae8d813a	2cd8006853	S2 bidi: the visual runs by L2 on runs, not on every offset (3.3x -> 2.7x ICU4C)
+e70b2b9b73	5366ddbdd5	S2 properties and sets: range searches without branches (UnicodeSet.contains 2.3x faster, nameprep 25%)
+5cfb4b6a03	26ea291d50	QUESTIONS: the verify of the later S2 changes, all the same
+c94b1d153e	dd8ef9125d	S2 ISO-2022: the four character sets as plain fields (encode 10% faster; 986 bytes smaller)
+d5dc99d1b2	8f7b3f416c	S2: the ISO-2022 setup a final class; the speed file rerun (median 1.15x ICU4C); the S2 report; PROGRESS
+82ec130841	f188a4b3e2	S2 benchmark: the output hash reads the UTF-8 in place, as the C++ side does
+07ff53ca88	225b007055	S2 collation: no keyword parse and no canonicalLocale for a plain canonical identifier (creation 3.8x -> 1.2x ICU4C)
+18e204b98f	af740f1d97	QUESTIONS: the IDNA normalization without a String tried and dropped
+0195e2bc86	df12524116	S2 plural operands: the digits in place, no array per number (relative time 18%, units 10-20% faster; +48 bytes per app)
+357fe9e7e1	4f39139d2b	QUESTIONS: the relative time copies tried and dropped
+b1a94fc229	4c4dcb4510	S2 segmentation: no array made with a count, boundaries handed to the segmenter (1.8x -> 1.3-1.4x ICU4C)
+242b18cfdb	7f5be087d0	S2: Core's filledArray (no run-time type lookup) for bidi and segmentation (bidi 5-8% faster)
+49623b7b14	d9e77f7dbd	S2 date intervals: the part formatters used in place, the capitalization passed (20% faster; 1.3 KB smaller)
+f06b57f426	e1b991c7e6	S2 relative time: the as-is number formatter called from a method of its class, no copy (16% faster)
+dbe9a4fdcc	dc0d6393f3	S2 numbers: DecimalNumber == without descriptions, the range checks its own pieces (ranges 1.65x -> 1.1x ICU4C)
+798a07862e	c5584416d9	S2 character names: decoded into a stack buffer (25% faster)
+7d46c9e092	e65188d832	S2 spoof: skeletons as code points, the String in one pass (ru 1.87x -> 1.2x ICU4C)
+e8be37a15e	6cef99f51e	S2 lists: plain patterns extend the text in place (25-35% faster)
+c6e613abcd	b9c45a5a01	S2 numbers: the affixes joined in one reserved text (currency 10-14% faster)
+87dc26110e	9b84bdac78	QUESTIONS: the verify of the evening's S2 changes, all the same
+e33ce78aab	002e314c0f	S2: the speed file rerun (median 1.00x ICU4C, 9 rows over 3x); report and PROGRESS
+752b31bf66	f749508ac6	S2 IDNA: Punycode decode's arrays reserved (toUnicode 6-9% faster)
+76eeb43dc5	1f37a617d7	S2: number options benchmark rows; decimal text read in place (32% faster)
+ab130178e5	2bc0f3116a	S2 benchmark: rows for unit usages (road in en-US, en-GB, de)
+8f080cecf2	3022ae29d7	S2 numbers: a Double's digits read from its text in place (unit usages 9% faster)
+69e18f8bea	818106036f	S2 normalization: one trie lookup per scalar in the decomposition (8-15% faster)
+f981930e0a	b60716e6c4	S2 StringPrep: the mapping as code points, the String in one pass (de 2.6x -> 2.1x ICU4C)
+6c0a4a4e92	3a6995a0b2	S2 report: what is left at night, and what was learned
+6e12bea06d	26916b414b	QUESTIONS: three choices found during S2, for the user
+08291a984f	b0d706d86c	QUESTIONS: the full tests of the night pass
+1a10220385	2b65e65f5b	QUESTIONS: the verify of the late S2 changes, all the same
+bb48827135	18941002a3	S2: the NFC quick check over scalars or code points; IDNA skips the String round trip (9-11% faster)
+0b1cb36661	2a27767ebd	S2: the speed file rerun with the new rows (253 rows, median 1.02x, 8 over 3x)
+49510d33fb	ddf167339c	S2 dates: time zone letters by a switch, no set hashed per field (3-5% faster)
+fdb56e36e1	41ae1e57cf	S2 dates: field letters switched on the byte, not a Character (date formatting 22% faster)
+63ef8e9efa	b1194ae4ad	S2 messages: written as a String, not UTF-16 (9-13% faster, 3.9 KB smaller)
+9afb550682	22d935b1ab	S2 case mapping: Greek code points with room reserved (13% faster); the output change dropped for size
+adfaa3e0b5	3f0dd83b66	QUESTIONS: the verify of the last S2 changes, all the same
+ffe1f1d724	048342fb34	S2 end of day 1: median 0.99x ICU4C, 7 rows over 3x
+50219f9b68	dde4673d03	S2 date intervals: the part formatters in two arrays, read in place (12-16% faster)
+8ad87e4635	b22c4c9e5c	S2 selector: the result in one loop (8% faster)
+a2cb9c9404	e011b4affa	S2 benchmark: rows for the bidi skeleton (SpoofBidi)
+c6b71ef7dc	734428b6f3	QUESTIONS: the dates verify after the interval arrays, the same
+64048a9512	2d01181972	QUESTIONS: the full tests of day 2 pass
+f2eddb958a	3df6e64e27	QUESTIONS, PROGRESS: S2's quick steps done; the fallback list next (the missing ICU4C tests)
+2583e9af05	506a0e9a1d	Fallback: 11 tests of ICU4C's tmsgfmt.cpp ported (bug1 as a choice argument, sample, simple, apostrophes, trimmed names, ordinals, decimals, prefixes, overflow, plural, select)
+29bd1414bf	aa2e98aba3	Fallback: tmsgfmt.cpp's number, date and time skeleton tests ported
+40faf93087	f8ca54dd75	Fallback: tmsgfmt.cpp's PatternTest, testStaticFormat, TestUnlimitedArgsAndSubformats, TestTurkishCasing ported
+9c16f27339	51e216a3af	Fallback: tmsgfmt.cpp's last 3 tests ported (choice, the results of setLocale and format); the audit rerun
+e6ceacd49e	82734aa837	Fallback: the audit counts tmsgfmt.cpp's 21 tests as ported (202 missing left)
+32ab749b9e	6f614510d7	Fallback: msfmrgts.cpp's 10 tests ported; the stack depth of nested messages found and recorded
+8ee19dabd0	840872fb1e	Fallback: cmsgtst.c's 9 tests ported (183 missing left)
+c94e918638	f0981bccd1	Fallback: usettest.cpp's TestPatterns, Testj2268, TestSurrogate, TestInvalidCodePoint ported
+bb201a2d7a	2f9c9edce1	Fallback: usettest.cpp's TestEmptyString, TestPatternCodePointComplement, TestPatternWithSurrogates, TestToPattern, TestExhaustive ported
+c70a07de74	a4a8a0a51c	Fallback: usettest.cpp's TestAPI ported; all 10 missing UnicodeSet tests done
+4e13f8ed18	ab32b83294	Fallback: 9 tests of ucdtest.cpp ported (InPC, InSC, vo, default scx, IDSU, ID_Compat_Math, ID_Status, bpt, binary values)
+245ec16220	3993a48afc	Fallback: 5 more tests of ucdtest.cpp ported (emoji, pattern properties, binary and int maps, script extension code points)
+0c4683d3b4	4b4ec8133d	Fallback: ucdtest.cpp's TestAdditionalProperties ported (21 derived properties against the UCD files)
+62bc62c0ca	a4f6f19cca	Fallback: ucdtest.cpp's emoji properties of strings ported; 16 of 17 missing property tests done
+a3cb3cd830	064a6f5257	Fallback: cucdtst.c's binary values and script extensions tests; PropertyNames gives the values of binary properties (found by the port)
+d24a30ef08	5f2d6a1351	Fallback: cucdtst.c's TestMirroring and TestConsistency ported
+b10a327b13	305b346cd5	Fallback: cucdtst.c's TestCaseFolding ported (every line of CaseFolding.txt, default and Turkic)
+927d0daf27	7b28d2a752	Fallback: cucdtst.c's TestNumericProperties ported (56 code points)
+330cc1bcdf	ce4a9a1689	Fallback: cucdtst.c's TestUScriptCodeAPI ported (the names; locales have no counterpart)
+9811cf8ead	50ea4bc496	Fallback: cucdtst.c's TestUnicodeData ported (every line of UnicodeData.txt)
+8726c98599	ef7dba2c3e	Fallback: cucdtst.c's TestAdditionalProperties ported (320 values through ICU4C's headers); all 10 missing C property tests done
+642415b744	9c8c99a53b	Fallback: strcase.cpp's 6 missing tests ported
+c3a3d07ccd	7e34f78ff8	Fallback: 5 of cbiditst.c's missing tests ported
+3089f2ef96	8141befd6b	Fallback: itspoof.cpp's 6 missing tests ported
+ba8fc7f9ec	c6e8cd6996	Fallback: alphaindextst.cpp's 6 missing tests ported
+8a742d7782	f4ae224c53	Fallback: spreptst.c's 6 NFS4 tests ported
+630b96ab86	d6f25284c1	Fallback: 8 of rbbitst.cpp's missing tests ported; day 2 full verify recorded
+e7e0d70cdb	b7ab8e1d4a	QUESTIONS: the verify after the binary-values fix
+20c9d4e5d5	36ee81a15e	Fallback: 13 missing collation tests ported (apicoll, collationtest, thcoll)
+ee2c0af548	58bf8259ff	Fallback: TestSkippable and TestPropertiesUsingPpucd ported
+81aee1ecaf	007d69fb33	Fallback: selfmts.cpp and tchcfmt.cpp's missing tests ported
+806fa29389	1d3cf4eee6	Fallback: 28 of transtst.cpp's missing tests ported
+e21deabb56	562bc2c83a	Transliteration: "." in rules no longer matches line ends (ICU4C's DOT_SET); 5 more transtst.cpp tests ported
+aedd58a4d7	ee1846cb3e	Fallback: 11 more transtst.cpp tests ported
+161f064597	72fb1ba20a	Fallback: 8 more transtst.cpp tests ported
+9a859ebdb7	1972215422	Fallback: the last 7 of transtst.cpp's missing tests ported
+3f7c87a41a	bef9222a80	Fallback: transapi, trnserr, cpdtrtst and jamotest's missing tests ported
+cbe32dbfc8	9c45c1158c	Day 2 speed rerun: median 1.00x ICU4C, 8 rows over 3x
+ee3476ed07	04f3b8465f	Fallback: transrt.cpp's 13 round-trip tests ported (RTTest in quick mode)
+9ac9a83c5c	6a9d0130ec	Bidi: CR LF is one paragraph separator (as ICU4C); the last 3 cbiditst.c tests ported
+2c899d0548	3c3bfb4c09	Segmentation: monkey texts compared with ICU4C (all the same), TestMonkey ported; icu4s-verify reads escapes by scalars
+2629e76fee	9de724f3ef	Fallback: spooftest.c's TestUSpoofCAPI ported; no missing test left in the audit
+fe5b96fe76	c4dda190e5	QUESTIONS: full tests after the fallback pass
+93e9e96180	0d84af627f	S2: Hangul jamo skip the normalization trie (decomposed Korean NFC -23%, NFKC -30%)
+2481790293	5d004c77bd	S2: normalization composes in the array's buffer (decomposed vi -8%)
+ce869546dd	8a31e501f6	S2: case mapping copies letters of the wanted case before the exception path (lower ru -24%, el -31%)
+493c3f0601	931657ec5b	QUESTIONS: S2 tries dropped; a question on the normalization data
+b719f4040b	fbe6eac99d	Benchmark: rows for numbers written by rules (129-209x: rules parsed per call, a question); speed file rerun
+3b391fe733	a4c76b1467	S2: unit identifiers read without arrays per token (15.7x -> 4.5x ICU4C); benchmark row units.identifier
+50fbdb9230	fb2cdfa9ef	Example apps after S2: sizes recorded; a currency app +3.3 KB of code, +17.5 KB of file (a page edge)
+78edf20998	931fbf2dc7	S2 report: day 2
+aab2a83de4	55f5b7b7ea	Case mapping: random monkey texts compared with ICU4C (150,000 lines, all the same)
+b818d89692	9c0c7acc4d	Collation: random monkey strings compared with ICU4C (720,000 lines the same); the non-FCD difference documented
+a29187781d	2f8426aec9	Transliteration: random monkey texts through every transliterator (303,144 of 303,200 the same; the known Thai text)
+e522fbabc9	e5ce090441	Normalization: 20,000 random monkey texts in the ICU4C comparison (all the same)
+f1f98b7f9b	ef2e617a35	IDNA: random monkey names in the ICU4C comparison (153,880 lines, all the same)
+333ff03bbd	33a09e64b5	MessageFormat: plural selection on the scaled number (percent), as ICU4C; random monkey cases in the comparison
+196972e45d	fd9b7c8a93	MessageFormat: a test of plural selection on the scaled number
+05dd8d19d5	9fee78c5a9	Numbers: zero keeps its sign when scaled, sign before the integer width, plural rules in ICU4C's order; random skeleton monkey (90,000 lines the same)
+4add1d2dfa	cbba6bfd29	Dates: the Julian day (g), wide era, day period and month fields as ICU4C, dangi's day names fall back to Gregorian; random pattern monkey (36,000 lines the same)
+8f9116eb17	a3d66f9eba	Dates: random skeleton monkey (800,000 lines; only the known differences)
+e4cf04329c	6e87f6ef7e	Date intervals: best patterns from the matcher's skeleton (ICU4C's cache), zone letter widths, YY's sign; interval monkey (550,000 lines the same)
+5d013705df	fba659626e	Units: random unit skeleton monkey (62,916 of 63,000 the same; unit/generic a known difference)
+95021d6d19	c155b653ae	Numbers: rounding-mode-unnecessary (ICU4C's inexact error); random number value monkey (113,400 lines the same)
+fc3ea90af9	829632a463	Plurals: random number monkey in every identifier (1,200,000 lines the same)
+b7027acaea	7117650c8e	Number ranges: identity counts the sign, per mille not collapsed as a unit, a pattern without digits empties a collapsed range; range monkey (690,816 of 691,200 the same, the rest ICU4C's approximate digits)
+f38c7bc76d	c1a7c18cdc	Relative time: random number monkey (only the known differences)
+03356afbf3	3df6e3903d	Lists: random list monkey (only the 7 known identifiers differ)
+49c171d991	3bd549a988	Currencies: Unicode 17's new currency signs need no space; currency monkey (only known differences left)
+5e8cba6505	1689b09122	Zones: random zone monkey; the zone oracle read past its buffer for long Adlam/Chakma texts (fixed), other oracles stop on an overflow; sh's zone region a known difference
+14c681e06b	c2621a6f55	Display names: a currency without a name is written as given (Currency: xyz), root's currencies have their code as name; random name monkey
+5b1ff12473	428d9f323b	UnicodeSets: random pattern monkey (10,000 patterns the same)
+8ec991f7e3	1773d3ceae	AlphabeticIndexes: random name monkey (831,216 lines the same)
+a2a7e4f0fc	7621ef39ad	CharsetDetection: mutated input monkey (5,888 lines the same)
+60175e881d	84a80c25f2	Converters: random repertoire monkeys for the tables and the stateful converters (336,763 conversions the same)
+6909e53149	72e9368f29	Units: no trap for a mixed unit beyond 64 bits (whole numbers as Doubles); usage monkey; converter monkey results
+5bc082981e	20ed99df64	Dates: extreme points in time in every calendar (no crash); a negative Chinese cycle has the locale's minus sign
+3835ef32b7	669f84b2fc	S2 zone names: new benchmark rows; locale start without parsing again, metazone periods by bytes, zone index once, GMT pattern by the simple formatter (short 2.9x, long 2.9x, location 1.7x faster; +2.0 KB in zone apps)
+7e7c692f62	781b49b647	S2 zone names: no day-by-day search when the offset cannot change (generic names 1.5x faster)
+16997bca82	112381f5c8	S2 zone names: two forms of the city of a zone measured, not kept (size)
+2f10a400c3	1cba56ab0a	ICU4X's date-time fixtures ported: 110 field-set texts and 18 style texts, all pass (6 with ICU4C's text)
+5d8dd91e2f	4b0a7181bc	ICU4X's pattern-field tests (zones, day periods) ported with ICU4C's text: 255 run, all the same as ICU4C
+3635592e37	7183cca3b8	ICU4X's plural fixtures ported: operands and rules, all pass (4 operands as ICU4C)
+a2c6819578	12de44fffb	known-differences: words and lines of dictionary scripts (decision 126), shown by ICU4X's random segmentation tests
+86008956e1	f8a2a0f36b	known-differences: the random segmentation check's counts without the 7 texts that the tools' escapes read differently
+db61a70d9f	8811fd008a	icu4s-verify segment reads escapes exactly as the oracle does
+434ce3fb80	e704d5710f	Docs: RelativeDateStyles' example imports DatePatterns (40 examples build and print their comments)
+0f8dc21864	9fe8fd31a9	Example apps checked after the day's changes (sizes in Verification/example.txt)
+9ff52e9dd6	f361a10213	S2 zone names: week steps under the final rules measured (17% for +568 bytes), not kept
+bcb5b90c79	3ef519b0fa	QUESTIONS: a rule for small size-for-speed trades
+dc3caa3b1b	bf133808d9	QUESTIONS: the ICU4C bug file of the mixed-unit overflow
+32faec9c01	817bec7ebe	QUESTIONS: odd identifiers do not crash icu4s; ICU4C's number formatter crashes on a bogus Locale (bug file)
+fd8b6c704b	9d943ed2d7	Number skeletons: empty options and %x100 with a scale are errors, a usage needs a unit of measure; malformed skeleton comparison
+24438c9bc1	271f37eaa3	Malformed date patterns compared: no crash; ICU4C stops at a letter that is no field (known-differences)
+4d5d2660d8	8d937a320d	QUESTIONS: the number monkey in every identifier, only known differences
+865d104766	83d5d8b14b	QUESTIONS: the date pattern monkey in every identifier, only known differences
+b069291ac7	06a11b2261	Day periods compared at every hour in every identifier; ar-LY/ar-SA's wide night a known difference (two data rules tried and dropped)
+76db73b90a	4059bcab99	verify dates: day periods B and b at every hour in every identifier
+8d521ae8cb	7f48fc9fe6	Currency monkey in every identifier: only known differences (EEK accounting added to the escudo's entry)
+f8e8aa4def	c5d26af4a3	Units: an alias record without a region (ars) gets the region of the locale it names for usages
+5844c7b177	6e9ac1af40	Relative time monkey in every identifier: only known differences
+b458ec48d3	dcbaab10f4	Zone monkey in every identifier: only known differences
+f0d4d7f4e4	ea602bbc4a	Skeleton monkey in 15 other calendars in every identifier: only known differences
+700dc9354f	b1f5422501	Range monkey in every identifier: only known differences
+654f852a8d	6a9168e473	Display names: a capital at the start of every sentence, as ICU4C's titlecasing with a sentence break iterator
+cf86461896	799c443e5b	Units: the power of a feminine unit takes a child locale's own pattern with no gender, as ICU4C
+f46034a09c	e36e190eda	Unit monkey in every identifier, all skeletons: one more known difference (a name that keeps a {0})
+d941516ddd	8c13d626b2	MessageFormat: a date skeleton takes the patterns of ICU4C's pattern generator's calendar
+b011c2ffa4	d0b57f8f8d	Collation monkey in every identifier: all the same
+81aef43874	729f282eec	Casemap monkey in every identifier: all the same
+6b11c4a06f	6d8fabe10e	Segmentation monkey in every identifier: all the same
+cda55aae0d	4d66e9ece2	ICU4X's plural categories fixture ported
+38e1a8a745	74c36a1ea1	ICU4X's Dutch titlecase cases ported (24, the same in ICU4C)
+e14b187acb	ee292cd9c1	ICU4X's normalizer test texts ported (51, all the same)
+fb5bab21fa	65f8811f01	ICU4X's own collator tests ported (8, all as ICU4C)
+b31cdbd4ae	fd94b88281	ICU4X's relative time tests ported (672 texts, the same in ICU4C)
+be56c33624	b9de8d938a	ICU4X's display name tests ported (28 of 31; the menu names not built)
+ccc4b429c8	92d03f38cf	ICU4X's unit tests ported (non-convertible pairs, unparsable identifiers; ICU4C's reading of a double per)
+cb7ddd4ff0	edc045b69d	ICU4X's datetime simple_test length tables ported (48 texts; 9 are ICU4C's pattern generator's)
+109a317b11	466decc14e	ICU4X's date range tests ported (6; ICU4C's DateIntervalFormat texts where they differ)
+2c741e9191	77c1eb7735	ICU4X's datetime fixtures with components options: 18 ported, all 40 as ICU4C
+ba3daad5bc	a715086e9e	PROGRESS: ICU4X ports of 2026-11-25
+97de2deea3	a06b4fc08c	Hebrew calendar: the 3 rules of the year's start exclude each other, as ICU4C (106 of 20,000 years began a day late)
+479f1800e1	c1fd768589	Calendar monkey over 8,000 years: only ICU4C's week fields of negative Persian and Islamic years (its C % bug)
+5d35ea1bcd	17cbb73d69	Zone offset monkey (2.5 million lines, 1600-2400): all the same
+f0f14ae73d	29f21effe9	Interval monkey in the 15 other calendars: only known differences
+aff74ff2c4	78c93199e8	Full swift test and verify after the day's fixes: all as expected
+077e7ed897	97f7ca8451	CLAUDE.md: a full verify run now takes about 45 minutes
+d4852576c6	3eef97f99d	RuleNumbers: a Double above 2^53 in the decimal fallback has the shortest digits, as ICU4C
+674a4bbcd0	44fc951681	Rule number monkey on every 10th identifier: all the same
+ffc01c7ffc	09b7075a0e	Unit and currency ranges in every identifier: only known differences
+250e691172	603445acf1	Scripts/build-docs.sh executable, as CLAUDE.md runs it
+25813d74ab	18dff3f5a7	The other 2 scripts executable too
+0a99959dfe	9de208aad9	Docs, doc examples and example apps checked after the day's changes
+aabb99f6ee	43bb79fc66	Calendar monkey on years 6000-20000 and the Chinese calendars from -1000 to 5000: no new difference
+8221dccd5d	2e147ca5a2	Numbers: the plural form is chosen before integer-width cuts digits, also in scientific notation, as ICU4C
+ce6d2ad55b	9224edd93d	Date pattern monkey with seed 2 in every identifier: only known differences
+d2588dbb05	86ef483c11	Monkey generators: another seed through MONKEY_SEED (the default lists unchanged)
+c208b951db	47c42ebb0a	Rule numbers round half to even on the decimal digits, as ICU4C; the relative time oracle applies an exponent
+b9e42557b1	01c1d00a26	Seed 2 rerun of dates and numbers after the fixes: only known differences
+f6f0f85be1	8a46497887	Full verify with seed 3: one more ICU4C bug, not copied (Adar II as month 14 with six letters M)
+ded1e72910	f39b55e5b0	Full verify with seed 4: only known differences (one more case of ICU4C's approximate digits)
+e686f221b3	a4b95a9308	Full verify with seed 5: one more ICU4C bug, not copied (canonically equivalent Vietnamese strings sort apart)
+306b1213de	c70e312dd4	Full verify with seed 6: the same ICU4C collation bug in Lithuanian (not copied)
+0530632aa4	44c75d0a31	Jira drafts for the 6 ICU4C bugs found on 2026-11-25 (in Docs; nothing filed)
+49bc3c5102	2b5b1abb1b	Full verify with seed 7: only known differences
+12336420e3	06c0356891	Larger monkeys with seed 8 (numbers, units, MessageFormat, UnicodeSet, IDNA): no new difference
+da339871b9	c87fa58c92	Transliteration rules: a trap fixed, \pL refused and the runaway guard in UTF-16 units, as ICU4C; a rule monkey
+09cd49553d	27dffeec65	Number patterns: with both a per mille and a percent sign the percent counts, as ICU4C; a number pattern monkey
+cddb5e4b34	bf2b3898ca	verify numbers: the results with the number pattern monkey
+f2cca872e8	5728d68ad2	Golden formatters-icu4c.txt in the order verify writes it (the locale list's): the same lines
+9696e38e99	0cf03dfb29	CLDR's transliteration test cases (via ICU4X) ported: 1,919, all as ICU4C and CLDR
+6de43d0db8	923b55a7be	CLDR's transform tests (280,352 cases, all as ICU4C) and datetime skeleton tests (21,182) in the verify script
+68753af075	4a5afd5468	CLDR's decimal formatting tests (8,925 cases, all as ICU4C and CLDR) in the verify script; the CLDR scripts count cases not run
+30de7535cd	d7471f23ec	CLDR's locale display name tests (3,433 cases) in the verify script: only D50b's dialect names differ from ICU4C
+33e4a71304	a137421616	CLDR's datetime.json skeleton cases (240, all as ICU4C) in the verify script
+8b8da0c239	eef7d066fc	CLDR's grapheme cluster tests: all as ICU4C (checked once)
+fb719386aa	571cbffa79	Full verify with the CLDR test data sections: as committed plus the new sections
+a81f0f36ab	1c9b313aa4	S2: MessageFormat plural profiled; a keyword-compare path measured (3% for +416 bytes) and not kept
+4865aa274c	c755c60292	S2: the alphabetic index's time is the collation's (not changed); a crash hunt of intervals at extreme instants: no trap
+e93802e75d	b99fbf1ee5	Crash hunt: 3,000 random locale identifiers through 19 kinds of formatters: no trap
+20d084910c	743534dd03	PROGRESS: the verification work of 2026-11-25
+2d4391a5be	7610cf87d5	Four calendars against independent algorithms: all 40,000 days right
+77397b244f	0ed5a51a88	Full verify with seed 8: only known differences
+42d813a118	da7f80e9ae	QUESTIONS: highlights of 2026-11-25 for a first look
+239339c422	d05b96e85b	Dates: a number field has at most 10 digits, as ICU4C's SimpleDateFormat
+d84f77e529	47d2f0e23d	Transliteration: Hex-Any after a surrogate pair is an ICU4C bug, not copied
+029a0d6371	5b51a8c721	Dates: a leap month with 6 or more letters M takes the pattern for a number, as ICU4C
+d718e6077f	fa3f2da330	Full verify with seed 11: only known classes
+560e70e03e	df38e25bfd	Full verify with seed 12: only known classes
+3832d50090	b2e88a6738	Numbers: floor rounding of a double just below a power of ten is an ICU4C bug, not copied
+d253258ed0	6daa64d928	Full verify with seed 14: only known classes
+6b185156b9	af7c447ce9	Full verify with seed 15: only known classes
+331d04a991	c7e9b99e5c	Full verify with seed 16: only known classes
+294ff18139	f6f6e0e8a8	Day-3 cycle: tests pass, verify unchanged, benchmarks within noise, 1.6 TiB free
+bf1e87c3dd	5f9fb53a54	QUESTIONS: the day-3 row without an unchecked claim
+3c1417f2cb	487c5d5228	Transliteration: quantifiers count the rule buffer in UTF-16 units, as ICU4C; an ante-context ICU4C bug not copied
+ddc3526398	f7fef7271b	Transliteration: each segment keeps its match in a slot of its own, as ICU4C
+b9eca96077	046c16c191	Transliteration: a quantifier with nothing before it quantifies the empty text, as ICU4C
+87184894cd	c73d94c47e	Transliteration: an operator at the end of the rules is refused, as ICU4C; the oracle prints U+0000
+f9b67981e0	a036de1a72	The number-pattern monkey on 40 seeds and the date-pattern monkey on 21: only a known class
+130f62e189	bcd8bbc7d7	The unit and unit-usage monkeys on 40 seeds: only known classes
+21e26cf311	f0ebd9c7a2	15 fast components on 20 more seeds: only known classes
+481ea07b58	8716c3cf9f	Verify: an extended transliteration rule monkey (functions, the dot, anchors, cursor offsets, reverse IDs)
+b6dec544f1	c44d5ddf59	PROGRESS: the work of the night to 2026-11-26
+f757f09c49	f172bd055b	Full verify with seed 20: only known classes
+b13abc39a0	bc23a19b0c	Number ranges: a hidden currency is not collapsed as a unit, ends compare as ICU4C's DecimalQuantity ==
+a68ae5c5b7	8d10156757	The dates component on 7 more seeds (parked at the 8th): only known classes
+45cf35f4d5	f4344babda	The converters component on 10 seeds: all as ICU4C
+e0ee4e04fe	fd74b4b796	The zones and names components on 10 seeds: only D50b
+30f826fc76	c1eec665f2	Verify: eight more input generators take MONKEY_SEED (the default inputs unchanged)
+88011dedc6	930f44fa0a	Bidi skeleton: a line whose levels have one parity is one run, as ICU4C; an FSI ICU4C bug not copied
+f88d13f26a	5c2faccb28	The converters component on 10 seeds with seeded cases: only the known getNextUChar class
+6b24084675	ce5d6f28ac	The numbers component on 10 seeds with seeded malformed skeletons: only known classes
+f4284e7acb	aa0d8c0564	QUESTIONS: the highlights of 2026-11-25 and 26, grouped
+8984c73fc0	fb042c6c88	QUESTIONS: Jira draft #29 for the quantifier on a trailing surrogate
+50c93f9d3a	c1c1159286	Full verify with seed 21: only known classes
+5523ae941a	1aebd95d81	Date intervals: hour letters apart no longer trap; the verify script reports traps of the tool
+0afdf8fe7a	8ee83a97d2	QUESTIONS: a correction: the interval trap cut the dates component short in 13 earlier runs
+aef5b7b33e	34fa00df77	The dates component again for the 13 cut seeds: all sections, no new difference
+6d618d6c5f	cad89e88e8	Full verify with seed 23: no crash, all sections, only known classes
+66a25a9bfb	0b4447e282	Full verify with seed 24: no crash, all sections, only known classes
+5f9f279e14	015261a9cf	Full verify with seed 25: no crash, all sections, only known classes
+48a003339c	ccb0596333	Full verify with seed 26: no crash, all sections, only known classes
+c0e209b216	2d43b4cf87	Verify: the CLDR comparisons get the tool's path, not the crash wrapper's function
+f729477262	d175d4e98e	Day-4 cycle: benchmarks within noise, 1.6 TiB free
+de7987def7	e2fda56f18	Full verify with seed 27: no crash, all lines, only known classes
+ec98ab58a8	a88e96cc67	Full verify with seed 28: only known classes (the bidi bracket class also in a bidi skeleton)
+ee44d649dd	f08cebaf99	Full verify with seed 29: no crash, only known classes
+1669d99cf0	970acdcf9b	Full verify with seed 30: no crash, only known classes
+a3891de554	e22c63548f	Full verify with seed 31: no crash, only known classes
+66b69b5a75	3581c15b83	Full verify with seed 32: no crash, only known classes
+a121e618f2	e15e857f2e	Full verify with seed 33: no crash, only known classes
+60ad7827a4	ef35fcaca0	PROGRESS: the work of 2026-11-26 and the night to 2026-11-27
+ccf4db379e	6a05cafae5	Full verify with seed 34: no crash, only known classes
+909ed42799	efc3dfa734	Full verify with seed 35: no crash, only known classes
+b64b3a08b9	ea9d5713b3	Full verify with seed 36: no crash, only known classes
+6b65d7346c	651aa131fc	Full verify with seed 37: no crash, only known classes
+975bfe1855	152831874b	Full verify with seed 38: no crash, only known classes
+1601da67d1	65bf878eef	Full verify with seed 39: no crash, only known classes
+e53654166b	c0f0b83230	Full verify with seed 40: no crash, only known classes
+6574080095	46370e4954	Full verify with seed 41: no crash, only known classes
+e6f1d33e52	0bb5b53f13	Full verify with seed 42: no crash, only known classes
+4b9a6711f2	7c91e951f9	Full verify with seed 43: no crash, only known classes
+4335129fc8	64d9187a3d	Full verify with seed 44: no crash, only known classes
+5e7d835a77	f548780c16	Full verify with seed 45: no crash, only known classes
+aee03953f0	ab9cbe48f7	Collation: numeric strcoll disagreeing with the sort keys is an ICU4C bug, not copied (#30)
+d1244a6fb8	c7a98a5800	Full verify with seed 47: no crash, only known classes (#30 again)
+4be4134f61	f72fa09bc9	Full verify with seed 48: no crash, only known classes
+58521c1690	b4368829f9	Full verify with seed 49: no crash, only known classes
+0f89f73b85	1b0a5c35d3	Full verify with seed 50: no crash, only known classes
+bcf00ded8b	4620408e8c	Full verify with seed 51: no crash, only known classes
+cfe8e91ee0	dd46841a6a	Full verify with seed 52: no crash, only known classes
+a8968a5372	2b33edb908	Full verify with seed 53: no crash, only known classes
+f7f46cfb63	6eb1ebb6c9	QUESTIONS: the seed-53 row without a wrong claim
+29418c65d2	1e6b1d392c	Day-5 cycle: tests pass, verify unchanged, benchmarks within noise, 1.5 TiB free
+60ce054087	dfa4b75a91	Full verify with seed 54: no crash, only known classes
+fa21fc0dd8	eefaad4290	Full verify with seed 55: no crash, only known classes
+27718360a6	9c9ce51c10	Full verify with seed 56: no crash, only known classes
+b12cdca822	4a5821bbb9	Full verify with seed 57: no crash, only known classes
+2673be8526	9f231407a3	Full verify with seed 58: no crash, only known classes
+fd2f8971a5	1bd0fdf188	Full verify with seed 59: no crash, only known classes
+e6e995b095	16f1beee24	Full verify with seed 60: no crash, only known classes
+5e790bf309	dc35b646f8	Full verify with seed 61: no crash, only known classes
+900ecd820b	a347e2cf0d	Full verify with seed 62: no crash, only known classes
+531e6e5bda	11cd80d4d5	Full verify with seed 63: no crash, only known classes
+335200c57d	1be6f6eca4	Full verify with seed 64: no crash, only known classes
+62d9a78137	e00099597d	Full verify with seed 65: no crash, only known classes
+6c3f5c9166	be044eb57b	Full verify with seed 66: no crash, only known classes
+1a31f1147e	84d2cb9739	Full verify with seed 67: no crash, only known classes
+2bf99612cc	598fc0f11c	Full verify with seed 68: no crash, only known classes
+fac94a2705	07bde1faab	Full verify with seed 69: no crash, only known classes
+9c1a4541d8	ea0fed5b5d	Full verify with seed 70: no crash, only known classes
+fca255b3f5	5b47174626	Full verify with seed 71: the quantifier class allows a context mark between the emoji and the quantifier
+a0e9003fa6	e78ef632e6	Full verify with seed 72: no crash, only known classes
+a3309ab741	e3d6c54649	QUESTIONS: the speed figures of 2026-11-28 in the highlights
+b4ef19a753	55f225e4f3	QUESTIONS: the user's instruction to work on the slowest rows
+942e838139	2904ab5bac	S2: rule numbers 14-50x, UnicodeSet parsing 37x, unit identifiers 1.6x faster
+cb2c13d814	d34533e883	Seed 73 verify, the speed work checked against ICU4C
+6a511b8819	aa1932e66b	S2: Big5 encoding 2.2x faster
+8ad7c4ba97	e2efd918dc	S2: IDNA toUnicode 1.2x faster
+dedd5fcc52	e673b78293	QUESTIONS: the times of today's speed rows
+43bfde56c4	36f7ed1e38	S2: unit identifiers 1.4x faster again
+2726b00f63	cf04ea6289	S2: zone location names 1.2x faster
+af2767cf24	4df658dd11	S2: numbers written by rules 1.05-1.7x faster again
+8a6855fd07	61a3b4165d	S2 report: day 5, the slowest rows
+af12125110	935584b4cc	S2: ISO-2022-JP decoding 1.2x faster
+b3d47a7a38	34360c6653	Seed 74 verify: ICU4C bug #31, a cursor inside the output on the first replacement
+de5cb0c043	0b88fb6cd3	The day's speed work checked against ICU4C: the same results
+52c8a13aa3	6cc2be42c6	S2: zone names 1.1-1.2x faster
+6c299357cb	53c6502fda	S2 report: later on day 5, kept and tried
+808e9153a1	68853c01d3	S2: generic zone names 1.7x faster
+2cffeb2e29	998265878e	S2: units with a usage 1.15-1.2x faster
+697c4d3065	9b75878414	QUESTIONS: the speed highlights after day 5's work
+08d0bb70be	7b86539661	S2: transliteration's code points to String, tried and not kept
+e42789c449	65a183ad19	QUESTIONS: the highlights' heading covers the whole run
+936678e434	cde470f6a2	Seed 75 verify: only known classes
+c5b0ff610e	33a429a7d9	The later speed work checked against ICU4C: the same results
+39a1adc945	188c381ffb	Seed 76 verify: only known classes
+3ff7b2662b	8f4304004f	Seed 77 verify: only known classes; the rule classifier counts . as a set
+7c514245d0	029c985cf5	Seed 78 verify: only known classes
+2cb645a123	8b89afac24	Seed 79 verify: only known classes
+bf9ea29249	9bac133092	Seed 80 verify: only known classes; the rule classifier reads the operator and the context mark outside sets and quotes
+9a8c89689f	49793e6eeb	Day-6 cycle: tests pass, verify as committed, 2 rows over 3x (was 12)
+e6a707cba5	0efd052882	Seed 81 verify: only known classes
+970bdf691d	e1a0ffe721	Seed 82 verify: only known classes
+6473366cab	c4356dda6f	Seed 83 verify: only known classes
+4fa068118e	3ed0b618a8	Seed 84 verify: only known classes
+721e355025	c5a884e243	Seed 85 verify: only known classes
+420d947109	7acf089c2c	Seed 86 verify: only known classes
+9715d94bf6	f3fbafbf77	Seed 87 verify: only known classes
+8c6e8e06d4	f35b31dc6d	Seed 88 verify: only known classes
+439d891de8	79398c378d	Seed 89 verify: only known classes
+caf86a9a5b	9b2c706559	Seed 90 verify: only known classes; the rule classifier skips an optional escaped character
+1026be7b0c	0dbe699de9	Seed 91 verify: only known classes
+fdb003ad17	85bb3406d3	Seed 92 verify: only known classes
+ebc410b07e	7c4434d390	Seed 93 verify: only known classes
+8260a041d4	020666f14a	Seed 94 verify: only known classes
+8e79128972	990fef74b0	Seed 95 verify: only known classes
+9d7babf944	9efa911c5a	Seed 96 verify: only known classes
+123fe8f98b	c4c2c9eccd	Seed 97 verify: only known classes
+d68566c9fa	a4f56ff53b	Seed 98 verify: one new unit difference, open; the routine seed runs stop
+719c7f8524	3a6a25addf	QUESTIONS: the user's instruction of 2026-11-29
+db1d3339b6	0c619e697a	S2: IDNA toASCII 1.2-1.5x, toUnicode 1.06-1.6x faster, only in IDNA
+740d662c8a	b32a6d58f1	S2: bidi reordering 1.35x faster, round 1
+2b8b558f0c	666ca7bb84	S2: bidi round 2 tried and not kept (size first)
+6b80255cfa	f3c3de4a24	S2: bidi round 3, paragraphs made when read
+fdfc5b94ae	076113f06b	S2: bidi round 4 tried and not kept
+778273e15b	1751a77894	S2 report: day 7, IDNA and bidi
+25cd36f623	aa5a9b41fa	QUESTIONS: the code review started
+13f0fb4ce2	a74023d82f	Review: list parts with {1} before {0}, and patterns without a place
+18eea1bcad	efdbd417b0	Review: character name labels of named code points are refused
+95dc2f74d0	54ad173474	Review findings 4 and 5: no change needed, and left as it is
+0737134718	1daa212c23	Review: a variable's failure inside a set is placed at the variable
+856173c380	85b7fd6e2a	Review 2: comments back on their declarations; DetectedCharset's doc
+a149a14b6b	950bb10a57	Review 2: no copy code for CharacterNameHooks, CharsetTables, UTF16CodePoints
+1687f83161	7f038a1c2b	Review 2: UnicodeSet equality by scalars; literal pattern check by bytes
+7870575501	626c584648	Review 2: BidiText.level(at:) gives 0 at the end instead of trapping
+a021966c18	de8a3ee731	Review 2: properties/gc always a trie, as SpoofBidi reads it
+8326234dfc	3a32a406e0	Review 2: the kept lists' key, its assumption said
+ba8fdc64f3	69656db277	Review 2: [: property queries scanned from the name's first character
+78035671ef	b898cf17b2	Review 3 (dates): Hebrew year as ICU4C, relative style trap, empty metazone periods, Partial ~Copyable, comments
+59bf4553e0	45575654be	Review 4 (numbers): .unnecessary rounding leaves the number, hook ends a short buffer with 0, comments
+9b5f5678f3	4c7e231aec	Review 6 (data tool): UTF-16 ranges, target folders and types, data target layouts, init(identifiers:) package, implicithan, docs
+6e580780cc	5ff70771e1	Review 5 (search, transliteration): CR LF, ignorable contains, unsigned primary, TextBoundaries class, dot set error
+d918b0ba82	7661883083	The docs coverage after the reviews: every public symbol with a comment
+0eb730c61e	a1a21553ad	QUESTIONS: the code review of 2026-11-29 in the highlights
+2ccdf61083	d413118adf	ICU4C bug #32 (unit suffix inside the next subtag) recorded, not copied
+5c386c0168	76f384c644	Full swift test and verify after the code review: all as committed
+00f61f267a	2e78186da2	Unit comparisons: ICU4C #32's lines counted apart
+c1d038d707	c63d344641	S2: StringPrep reads the Unicode 3.2 ranges itself, with the last range kept (nameprep 9-21% faster, +576 bytes)
+4438e80861	3de38e6466	S2: StringPrep reads bidi classes only for a text that may be right to left (nameprep 20-35% faster, +460 bytes)
+e7996acc8e	40d3628467	The benchmark after the day's work: 15 rows over 2x ICU4C, 1 over 3x
+b158c7342e	1df6a40321	S2: IDNA's label check shares normalize's pre-pass (toUnicode 4-6% faster, -1.5 KB)
+a8a0023870	0b28f56843	S2: Punycode decodes into a stack buffer (toUnicode 5-6% faster, -198 bytes)
+4ca722e0e7	2ba89af55c	QUESTIONS R2: one trie for IDNA's label check, for the user
+8a75420051	2e3bb913f2	S2 report: the evening of 2026-11-29
+14cbe12f60	5434fd9965	S2 report: the sources of the before column
+6b099608ef	6245f78abc	ICU4C #32: the patch tested on a full build with intltest
+d58ebfbd42	8c11881fd7	S2: the bidi skeleton's resolver and categories made once (7-10% faster, +1.1 KB in its apps)
+84ee0439e3	834515536a	S2: rule numbers' decimal digits on bytes (Armenian 35% faster, -284 bytes)
+cac3923c0a	9e69c6e9c6	S2: unit identifier ends on the stack (8.5% faster, +164 bytes in unit apps)
+5ea2b1d1d6	ae6aa5d3a9	The end of the evening's S2: 12 rows over 2x ICU4C, median 1.02
+d8d1cf2721	9d5bf19b75	QUESTIONS: Greek uppercase tried, not kept
+fe6896e4a5	d5e67b5079	QUESTIONS: R1 before R2, with recommendations
+a49a604ff4	566734ef8d	QUESTIONS: the alphabetic index's bucket, looked at, not changed
+791c0fb8a1	85dfe15faf	S2 notes: Greek uppercase and the alphabetic index bucket
+6bae981e98	3ce0c26d76	Full verify after the evening's S2: all as committed
+9ab333a98b	a419f0b8c2	R1: DateFields is package; the public format(_ fields:) removed (decision 189)
+ef5445eba6	177065480d	QUESTIONS: R2 deferred (the user, 2026-12-01: "not now")
+1acabf21ff	f31a9c61a4	QUESTIONS: the speed work's questions gathered as 42-47 under Open, with numbers and recommendations
+3f0e3191d5	ea9128b41c	Decision 190: the rule for size for speed (at least 5% per KB), in CLAUDE.md; q42 answered; T1 on the overnight list
+23f2f07836	5d33279df0	Decision 191: the UnicodeSet property cache kept (q43)
+bcf4acac8d	88c9e140b7	Decision 192: the rule numbers' engine cache kept (q44)
+c354cdced7	7b784fb169	CLAUDE.md: no attribution lines in commit messages (the user, 2026-12-01)
+92500f7e5c	65276bf653	CLAUDE.md: the remote is the user's GitHub repository; the user pushes, never Claude
+84a430c128	18e2273f5e	Decision 144: patterns and transliterators ship only the properties they need
+260fae8de0	daf9fa5bc7	Decision 145: an 8-bit mode of CompactTrie for the properties
+4873b81aee	3dfbf80a8c	Decision 146: typed values of the enumerated properties, as open C enums
+5cf430e842	e8f4e06f29	QUESTIONS.md: every question waiting for the user, answered, deferred or open
+fa34817e0d	40747c5317	QUESTIONS.md: the right counts of the transliteration differences of questions 4 and 5
+5cccb0799c	9767791b80	QUESTIONS.md: question 5 (FCD and FCC) deferred
+c206f213d3	042f319216	QUESTIONS.md: question 6 (incremental transliteration) deferred
+94520b64a1	e1d601e8d4	Decision 147: typed transliterator identifiers, which the data tool sees
+c4c129650f	7d1cbc174e	Decision 148: MF1 frozen for existing translations; MessageFormat 2 to be the message API
+2fb8105af6	353e131339	QUESTIONS.md: question 10 (regular expressions) deferred
+bf9c7be398	2f4a4de9c9	Decision 149: the second run's plan accepted (question 11)
+1e1f5be35c	d52c3fdb66	Bidi: positions as String.Index (decision 150, question 12)
+d13850b46c	7d154328fa	UnicodeProperties: init() for the other properties, a typed Property (decision 151, question 12)
+8c88b49ab9	a744042120	UnicodeSets: error index, set comparisons, resolved init not public (decision 152, question 12)
+85a6d76452	344a4f7e92	IDNA: DomainNameConverter, toASCII/toUnicode, a default with CheckBidi and CheckJoiners (decision 153, question 12)
+282aeef881	0037d3e4b8	Spoof: Swift names, the module SpoofBidi with bidi skeletons (decision 154, question 12)
+6212e4332f	deeef21204	AlphabeticIndexes: English labels as data, sections of a list (decision 155, question 12)
+67fb7fa151	cb84fff6ad	AlphabeticIndexes: sections emitted into the apps that call it (decision 155)
+0e54141922	6868669620	QUESTIONS.md: CharsetDetection deferred (question 33)
+0dd2ed0727	e1eb9f5d7c	Genders: the module renamed, ListGender (decision 156, question 12)
+66d43a6610	da7b57647d	QUESTIONS.md: MF2 names open, to revisit with its plan
+00ab2e2c81	6481d79578	MessageFormat: dates in a time zone, a LocaleIdentifier form (decision 157, question 12)
+cf02ed98b7	b93c4a255d	StringPrep: errors with the character that fails (decision 158, question 12)
+a9775ac70f	34921d48de	Transliteration: the error's index in the caller's rules (decision 159); question 12 done
+017b24b39b	78dc555341	QUESTIONS.md: the 17 KB of the Greek-Latin app traced (a 16 KB page, not code)
+146b179f03	f61e6039d0	app-size.py: the content of the binary beside the file size (16 KB pages)
+76f878c2c3	00b022fa4e	Audit: the 541 name-based statuses checked by reading each test (decisions 160, 161)
+bfcff541d0	0338baed67	UnicodeSet: the parser of ICU4C 80 (UTS #61), no crash on deep nesting (decision 162, question 34)
+ff86cfad4f	705ddda33c	Question 14: option C, on the new overnight list (decision 163)
+1b97fb3c7f	d8207daf35	Collation: the option keywords of the identifier (decision 164, question 15)
+ea0ce677fe	aacff2617e	Collation: Collator(locale:) documents that it does not read co (decision 165, question 16)
+6bcac11587	80e6efd21d	Question 17: the collation search API, on the overnight list (decision 166)
+8e08d3b92d	b236667736	Lists: ListPatternFormatter, sequences, formatToParts (decision 167, question 18)
+51c7b262ea	25f829c04f	QUESTIONS.md: the next session's agenda (the large areas), questions 35 and 36
+53eed172e5	e1e25e5066	QUESTIONS.md: the overnight plan of 2026-11-23 (A-D, E15, E16; F17 if agreed)
+fa303feb79	4e53594c65	QUESTIONS.md: the demos and their size report added to the overnight plan
+b3e78793f1	64266d8dd9	QUESTIONS.md: the night's rule: decide when stuck and move on
+bc8a9c9ca2	1210312013	Collation: ICU4C's smaller root as an opt-in (decision 168, overnight A1, question 14)
+3b41e4b83e	5467829b84	Collation search: the public API with ICU4C's matching (decision 169, overnight A2, question 17)
+db587e64c8	116c41551b	Verification results: the collation search comparison (decision 169)
+54585b2d11	3eec27c592	Normalization: the quick check and a faster isNormalized (decision 170, overnight B3, question 19)
+434a0ba8b7	8a7df96609	Normalization: FCD and FCC (decision 171, overnight B4, question 5)
+854fd62a91	7c973d0436	CharsetDetection: typed results of plain values (decision 172, overnight B5, question 33)
+fb528344f3	229f4f7eb0	One FNV-1a hash: TableReader.fnv1a and tables.fnv1a (overnight B6, part 1)
+4a95f13d4c	bbd991aee9	Enumerated properties as lists of ranges where that is half the trie or less (decision 173, overnight B6, part 2)
+1a876eb454	d5e90bbaae	Collation: ICU4C's regcoll.cpp tests, and ICU-21992's fix in fast Latin (overnight D9)
+e868b30ac0	83a1cb0187	Ported tests: usettest.cpp and uts46test.cpp; the audit (decision 174, overnight D9)
+ad78b7091b	b2edb19d95	Code size, measured only (decision 175, overnight D13)
+33947f2efa	860553bbcf	Speed against ICU4C (decision 176, overnight D14)
+880a42cb36	48d803fdd8	Character names: the module UnicodeNames, \N{...} in sets and rules, Any-Name and Name-Any (decision 177, overnight E15, question 4)
+a753c33da7	10b3d6ff6e	The regex bridge: a UnicodeSet as a component of Swift's Regex (decision 178, overnight E16, question 10)
+ba2f14b2dd	9ec229846c	API documentation with DocC (decision 179, overnight F17, in part)
+db778c4e5e	005810575e	A collation test counts its lines from the strings file (64 strings since decision 174)
+b0ade48c79	71b36a8845	Decision numbers out of 23 more public doc comments (decision 179)
+7d35976abf	9a8112053d	Data tool: anchors for asked locales with root's data only; --objects reads only the app's targets (decision 180)
+a4a2ff1ea3	ec992309f8	The demos and their report (decision 180, overnight G18); the morning summary
+0b911ce14c	3ead052d54	Data tool: note each product that a target lists and the app does not use (decision 181); H1, H2 on the overnight list
+6f1a11762d	d4a9415fa9	Overnight list: speed at ICU4C's level for every component (S0-S2), with the user's answers
+35dfb07669	5848a76168	Overnight S1: the plan of the benchmarks for every component (Tests/Benchmark)
+327bd7651c	3237916463	Overnight S0: the method document goes in Tests/Benchmark, as the S1 plan says
+2e9253105e	bf07e2d17b	Overnight: S2 starts right after S1 and goes on until the user is back; the summary kept current
+032dab98a1	c7ac681293	Overnight: the run lasts from Tuesday afternoon 2026-11-24 to Monday 2026-11-30
+80e84dc675	ddb2f3ddbd	Overnight: the 30-minute retry for usage limits, set up before the user leaves
+bf00c9e82f	2ea715deeb	Review of the night: decisions 168 and 169 accepted; the branch's search bugs filed
+9550b03075	34c70669cd	Review: decisions 170-173 accepted; range lists against tries noted for the benchmarks (size over speed for now)
+9a2c5afbb4	16a6c80ac6	Review: decision 174 accepted; TestPropertySet's row with \N{...} and name= ported (35 of 39)
+c1d63265d9	ea3a070b81	DECISIONS: one backslash in decision 174's note
+38ac57f223	70dc7a3def	Review: decisions 175 and 176 accepted, with today's corrections
+9dac4fbdd4	5e0dd7e848	Review: decision 177 accepted, with the user's condition on the names data (checked)
+a7c18ea61e	b98c2cc414	Review of the night: 178 accepted; paused at 179 (where to go on recorded)
+1520b987fb	2f0acfe5db	The last 7 decision numbers out of doc comments; CurrencyFormatter's comment without its repeated lines (decision 179)
+06f96e0cfe	13fbdb8f92	Overnight D1: the missing doc comments, after H1 and H2 and before the speed work
+c36cb5cfb4	350c719f12	DECISIONS: a line break in decision 179's notes
+5b1ec0c626	a85bf952dc	Docs: every new public symbol gets a /// comment (CLAUDE.md); build-docs.sh fails when the symbols without a comment grow (decision 179)
+77de46ae14	d99d5b54de	Overnight D1: real overview pages for all 40 modules; review of 179 done
+b7137007b3	91162ecc2c	build-docs.sh: the index links each module's folder, not index.html, which DocC's page script cannot route
+7dda386e7b	7e342315e1	Overnight D1: the user checks the docs again when it is done
+9e4f7d5b73	5eb542f456	build-docs.sh: re-exported symbols keep their comments (Dates 2% -> 34%, 946 -> 1,124 in all), D1
+c1dd9eae79	e5e37c8627	build-docs.sh: a protocol requirement's comment on the implementations that have none (Dates 34% -> 55%), D1
+70b8d9f6b5	3dd038714a	Scripts/docs-missing.py: the public symbols without a comment by file and line; re-exported symbols keep their source location (D1)
+348918ded2	eb0f9ae130	Doc comments: the calendar core and the calendars (Month, Weekday, PlainTime, PlainDateTime, Location, the years; Coptic to Chinese), D1
+2897021791	b4b342ed9d	build-docs.sh: an extension's page takes the extended type's comment; docs-missing.py lists extensions apart (D1)
+88f5b0d07f	39289135d6	Doc comments: relative dates (the styles, directions, units, RelativeDateFormatter, RelativeTimeFormatter), D1
+d3dd35e67d	bf2956c643	Doc comments: field sets, DateTimeFormatter's initializers, measure unit prefixes and complexity (D1)
+4d0be85658	c130bb5f31	Doc comments: Converters (the converter types, the fixed converters, the sets, the escape errors, ConverterSelector), D1
+58e8d2fe1b	926cfbeca2	Doc comments: Collator's options, order and collation types (D1)
+24f9a78b68	a3c7cfd9ed	Doc comments: charset detection (the languages, CharsetMatch, the detector's initializers), D1
+364e2f5e01	83066d2d70	Doc comments: IDNA (the errors and options with ICU4C's names, the result, the converter), D1
+d6d0291d98	34d56ad491	Doc comments: segmentation (word types, line strictness, the segmenters' initializers), D1
+91fbdde70c	3659cc983b	Doc comments: the spoof checker's checks, restriction levels and initializers, true to the code (D1)
+43262e941f	b7cc26fcb9	Doc comments: hidden overlay as the code checks it (D1)
+7d0f2f9e23	f1b81afbe4	Doc comments: UnicodeSet's queries and changes, the pattern error's message (D1)
+2a2cd1ea56	a390d03f3f	Doc comments: the calendars' field hooks (not for apps), DateDuration and its units (D1)
+aa0187f7bb	93aaca3b96	Doc comments: bidi directions, paragraphs and runs; list gender styles; the alphabetic index's label types and initializers (D1)
+4fae4e53f0	5d8a13f024	Doc comments: DecimalNumber's sign and copies, NumberOptions, the small formatters' initializers (D1)
+5fd0a84d76	85132329cb	Doc comments: the rest of Numbers and NumberSkeletons (sign displays, rounding modes, widths, styles, NumberOptionsFormatter), D1
+4d84eb8941	97de67c0f6	Doc comments: DatePatterns (date styles, capitalization, name widths and contexts, the date fields, skeleton options, the field hooks), D1
+1c9a83d0d0	ebab5533b8	Doc comments: number ranges, UnitsFormatter, the plural categories, CurrencyFormatter (D1)
+fb9f76f39d	6ed3f1bcea	Doc comments: message errors and arguments, case mappers, compact numbers (D1)
+1229e2f9fd	72482a95ff	Doc comments: the last hand-written public symbols (display name options, lists, bidi skeleton, date ranges, quick check, property lookups, plural types, transliteration direction and errors, the regex output), D1
+6f3632b8dd	f5952ac467	Header generator: doc comments on the data types, their fields and getters, and the identifier types (D1)
+31679157a5	63cd7a0e4a	Docs: 100% of the documentable public API has a comment (2,720 of 2,720), D1
+5bf6d5dd68	b6224bb834	QUESTIONS: D1's progress (the comments done; the overview pages next)
+445e4a5b8b	2a38e1bcc8	Data tool: the unused-product check leaves out RuleNumbers (its data reaches it through the hook); question 39: RuleNumbers cannot be used in an app
+0134e9b577	0f31e5c1f1	Header generator: no decision numbers in the doc comments of the data types
+af9306257b	a0b1a7a398	Docs: a real overview page for each of the 40 modules (D1)
+40480b67b0	1d4b1b3687	Data tool: in a package with several executables, every target's code is read (D1); the review's agenda
+d1d7dac00f	e1f132f522	Scripts/check-doc-examples.py: each overview page's example built as shown, run, and its output compared with the page (D1)
+3849b0bb77	f41883aedb	Overnight H3: audit the hand-written public Swift API (1,880 of 7,403 public symbols); API changes an app could see are questions
+5f41d7396e	6186388ee0	H3: isComplete leaves the public API (the user's amendment of decision 112 (d)); requestedLocale and locale to look at
+bc85d9c2b4	62b8a2638c	H3: the user's answers for the 4 groups of the public API scan (hide A and B, propose C, initializers then hide D)
+e4b5bdd83d	a4540e6f98	Overnight H4: which code each API needs and what can be separated, for every module (first of the run); H3: internal, not package, saves size
+0345590894	29008bb568	Overnight: H4 renamed H0, as it runs first (the user: "please call it H0")
+966c046636	b0c0666d4c	Review: decision 180 accepted
+e904c736d7	7703992450	Review: decision 181 accepted
+aecb27a5e4	105aa7e748	Numbering systems written by rules in an app: icu-data.json's numbering-system (decision 182, question 39)
+597a508b38	8d96eec301	Overnight D10: the patches for the user's branches, made where missing, applied to exports of the branches, built and tested
+8669482ac9	1672db9cb5	Overnight D11a (the 15th ICU4C Jira draft) and D11b (the ICU4C fixes as patches with tests in ICU4C's suite, on a copy of the sources)
+da02005d0d	1e3cfa3e1c	QUESTIONS 40: group D's point 42 (a style and the rule for 4-digit numbers), left open by the user
+e84a0ac4a3	66b362a198	QUESTIONS: group D's point 97 deferred ("yes, not now"); the 4 deferred items done last night marked done
+ec33b0435b	6ced93b315	Group D review: 42 open (q40), 97 deferred, 50a the closure kept
+99124aee00	cf69b6eb95	Group D review: 50b, icu4s stops copying ICU4C's dialect-name bug (overnight D50b)
+737352f8de	d060dc274b	Group D review: 51, CLDR's aliases kept
+af2011932d	bcb1ba8b5e	Group D review: 52, the older locale display names dropped (overnight D52)
+f9ddff849a	9661f718ca	Group D review: 54 waits for H0's report; H0 measures the converter families
+265102d45b	8c1aa7dc7a	Group D review: 57, ICU4C's offsets kept
+fa183ae12e	9fc4929480	Group D review: 60, quirks kept; the 2 that lose text into the bug folder (overnight D60)
+e73446ef4e	bcf855b549	Group D review: 61, getNextUChar kept
+2422fc8a91	b2215e14b1	Group D review: 62 deferred (with question 26)
+f3794ce19c	9a76cf7c9f	Group D review: 63, the ranges kept; the converter selector in the benchmark plan
+5c400407fb	54ab15d97d	Group D review: 64 closed (decision 93)
+7f80b5198e	cc251018ff	Group D review: 70 closed
+b12e5dbe72	a5991026a0	Group D review: 71, the rule kept
+6436753bfb	e54d2823f6	QUESTIONS 41: group D's point 72 (where a locale's calendars are stored), left open by the user
+001b87cbce	cb84bdfd6c	Group D review: 73, all regions when an app takes locales at run time (overnight D73)
+ab8c3aef38	bd88857859	Group D review: 76 closed; group D done
+798f012a05	96764bf469	Review: the Chinese bug checked against upstream main (still there, from about year 88,838 and -110,793); D10 uses upstream main for Chinese and port/collation for collation
+0d21042aea	17bb91fbe4	Question 28 closed: answered by decision 115
+bcce4f23cd	a04194dbb2	Field sets: descriptive Swift names (question 24a): .yearMonthDay, .yearMonthDayWeekday, .monthDay, .time, ...
+74cf8df36d	ce99067ec7	CurrencyFormatter rounds to the currency's digits, as ICU4C and ICU4X
+2052dafc19	3404dabe37	Port ICU4X's tests of the decimal, percent, relative time, units and compact formatters
+f8285d45d4	3a5052d9d9	Known differences: the user keeps the escudo's long name as ICU4X writes it
+a91f69ec37	ddc40498a6	Int and Double overloads on the small number formatters (decision 183)
+e6f1ab138c	4ff28b5f01	Int and Double overloads on formatRange (decision 183)
+84ca282d5c	b7393e39d6	PlainDate is Gregorian unless the caller names a calendar (decision 184)
+73fabe6364	bfc598c434	H0: try to split the calendar engines (the user's request); ZonedDateTime's default waits for it
+2e79701f0b	62b602b13e	Question 23 closed into H0: why UnitsFormatter costs 445 KB
+76672f0e21	8877d3ecbb	Overnight list: D4 (the API of each component, written down) after H3; question 32
+0f9f145b12	96c3406976	QUESTIONS: the rules of the 5.5-day run against stopping
+652c026cc7	938ebf6647	QUESTIONS: the file rules of the run (the user)
+435281d136	97a8be4e03	QUESTIONS: the Docs folder is allowed for small files
+6030ccf8b2	bc52406dbf	H0: the separable-code tool and the first findings (Core, converters, units, calendars)
+9f44c005b3	6d23293512	H0: the calendar engines can be split (tried in a copy): a Gregorian-only app saves 52 KB
+ff35388fa8	d0d80623e9	H0 done: the separable code of every area, with the proposals
+62e0f3d32d	a5aa9da725	H1: digits, numbering systems and region preferences out of Core (decision 185)
+6d24fd5b10	7f17674f78	H2: the scientific formatter is emitted into the apps that call it (decision 186)
+e545b535d0	ae5d0adfed	H3: isComplete, requestedLocale and locale leave the public API (the user's decision; 28 properties)
+ef617988ac	10333d0881	H3 (B): the 20 C hooks of date formatting and rule numbers are internal
+2695003b03	ac6574cd54	H3 (C): the proposal for the calendar engines' public API (no change, the user's decision)
+3dbd1dc744	93c58037f9	H3: the count of the engines' public declarations is 277
+673f6e3c3f	542caea013	H3 (D): one-form initializers everywhere, the lower layer package (decision 187)
+4c031aef93	6070ddac22	D4: the public API of each component, written down (in the Docs folder)
+6438826d9f	5af1af80a7	S0: the rules of measuring icu4s against ICU4C (Tests/Benchmark/method.md)
+e38863d6e8	33695e37b2	S1 (first part): the benchmark package, ICU4C side, corpora and run.sh
+caede359a1	599f9e4259	S1 (second part): bidi, properties (the 13 range lists and the trie), names, IDNA, spoof, StringPrep, transliteration, converters, selector, detection
+2231bd566f	51bed7927a	Data tool: a calendar's cut keeps the year names, leap month patterns and day names (decision 188)
+1991b48517	ba63b7784c	S1 (third part): units, lists, display names, alphabetic index, genders, messages, more dates
+1522c411d8	4515c85ea4	The demos after H1-H3: Unicode apps -27 KB, number apps -8 KB, date apps +1-2 KB; shared builds link
+923f3048f5	a7ca789219	H3: StringPrep's profile factories are package; the page uses StringPrepProfile.nameprep
+0ba2d4c07b	6a7111e61e	S1: the baseline of 227 rows against ICU4C, with the collation corpora of the user's branch
+c1e684826e	f70372eb2a	D10 and D11a done (in the Docs folder): the collation patches tested on the branch; the 15th Jira draft
+343276f3ad	33910172f2	D50b: dialect names as CLDR and ICU4J, not ICU4C's buffer bug (the user's decision, group D point 50b)
+14651a0905	43ffffc12f	D52: ICU4C's older locale display functions dropped (the user's decision, group D point 52)
+47b4967cc8	46c67a614a	D60: the two converter quirks are ICU4C bug files with Jira drafts (in the Docs folder)
+1182f6750d	e03387e6cd	D73: all region preferences ship when an app takes locales at run time and lists none (the user's decision, group D point 73)
+23bbae8d08	cd62b6b9f2	Examples/DemoApp: its data as Scripts/check-example.sh wrote it in D73's check (all region preferences at run time, decision 188's year names); left out of D73's commit
+9c4a4cd931	b3bc487071	D11b: 11 ICU4C patches with tests in ICU4C's own suite, each failing without its fix; ICU4C's full suites pass with all of them (in the Docs folder)
+d7163a6866	e3db3a0082	S2 case mapping: lower and upper case on UTF-8, 3-6x faster (en/de 1.2-2.2x ICU4C), +3.0 KB of code; gender benchmark without reflection; size scripts fixed after H3
+cabc6f2d84	13acc2bbfc	S2 relative time: the unit's patterns and words made once, the split at {0} by bytes: 2.1-3.3x ICU4C (was 5.6-7.3x), +1.5 KB of code
+85c28b8ad4	12ba4a5de6	S2 converters: no offsets for encode/decode, MBCSTable a class, no input copies, a direct encode for single- and double-byte tables: encode 1.3x ICU4C (was 6.5-7x), decode 1.1-2.6x; a converter app -13 KB
+4cd16ed346	d8a30b1aee	S2 normalization: composites searched only for NFC_QC=Maybe seconds, results written as UTF-8 in one pass: decomposed Vietnamese about 4x ICU4C (was 9x), +1.0 KB
+94ae2256f0	b8a37cead4	S2 IDNA, spoof, StringPrep: one-pass UTF-16 helpers, spoof replacements read in place (spoof about 2x ICU4C, was 6x); the day's full tests and verify (on the code before S2): all differences known
+8ed537a96e	a2df08318b	S2: plural benchmark without reflection (plural selection is faster than ICU4C); bidi tried and dropped
+e7b4c68b2b	73b260c747	S2 segmentation: arrays reserved once, boundaries mapped straight to indexes: 1.7-2.2x ICU4C (was 2.3-3.1x)
+e486db2c4e	c33f667d07	S2 number writer: affixes made once, no struct copy in units: decimal/percent at or below ICU4C, currency 1.3-1.5x, units 2.5-2.7x; +1.1 KB per number app
+6078abce8b	9fb7f70731	S2 compact numbers: patterns by place, affixes made once per formatter, PluralCategory.formIndex: compact 1.3-1.7x ICU4C (was 2.0-2.8x)
+a64df88813	369739e167	S2 date intervals: the part formatters made once: 1.9-2.4x ICU4C (was 2.9-3.3x)
+6387b95a05	5c3dec75c6	S2 collator creation: no second parse of the canonical identifier; an ASCII canonicalLocale dropped (3.5 KB in every app)
+b9e9dd64b8	cbed4ffe88	S2 converter selector: masks for code points below U+0800, early stop: 1.9x ICU4C (was 3.4x)
+2a1c2a0f08	732b681f79	S2 ISO-2022: no arrays per character, tables by number: ISO-2022-JP encode 3.9x ICU4C (was 12.4x)
+aa3d85ffe6	89de97f197	S2 IDNA: the output reserved once (ASCII names 231 -> 214 ns)
+20388229b0	9d338c5c73	S2 bidi: one sequence for text without explicit characters, reordered text in one pass: 3.6-4.2x ICU4C (was 6.2-6.4x)
+4006c18f82	2265609675	S2 messages: a boxed formatter tried and dropped (+2.1 KB for 12%)
+9f7322192a	b8eb7b5f06	S2 case mapping: Turkish and Lithuanian I and J without context where it is fixed: Turkish 1.0-1.8x ICU4C
+29c1871095	cfe02dae49	S2 normalization: the quick check of normalize stops at the first Maybe: decomposed Korean 3.0-3.3x ICU4C
+bbe0a9c63a	82734c084a	S2 converters: direct encode of ISO-8859-1, US-ASCII and UTF-16BE/LE: 1.25-1.5x ICU4C
+8d68ad8bfc	ab4cc130e2	S2 IDNA: decoded labels checked with the NFC quick check when the mapping keeps them
+8b46cfca48	257d20755c	S2: direct encode for tables of 3 and 4 bytes (GB18030 1.15x ICU4C); nameprep normalizes Unicode 3.2 texts at once
+b93885d5a6	68d05a19c4	S2 IDNA: the mapping into a code point array, the String in one pass
+1a492b1fd7	783d63871a	S2: the speed file rerun: median 1.93x -> 1.35x ICU4C, no row over 5x (was 38)
+cb73f04b4d	12ff8648ba	QUESTIONS: the full tests after S2 day 1 pass
+999a778f01	107c5d095b	S2 converters: direct decode for tables of 1 to 4 bytes, Latin-1, ASCII and UTF-16: decode faster than ICU4C (0.45-0.73x)
+ea5b2fb501	476f94a21a	S2 plural operands: the value without parsing text (Clinger's fast path): plural selection 1.8x faster; +176 bytes in Core
+3875fbb8c2	b93238ed5f	S2 simple format: runs and values appended as strings: lists 10-30% faster, units 7-17%; every app 198 bytes smaller
+149c85e6c0	0471b4614e	S2 locale names: the bracket replacement only where there is a bracket: 0.80-0.88x ICU4C
+4fb6ec6537	377ab1c674	S2: Greek upper case by code point arrays tried and dropped (+3.4 KB, no gain)
+d142e34c70	656895e72b	S2: the segmentation benchmark builds its text as the ICU4C side does
+74f33b6681	c7f4dc8ceb	S2 bidi: one trie lookup for class, bracket type and mirror
+89ecebacd1	4f50f93c2a	S2 IDNA: ASCII names on their UTF-8 bytes (one generic ASCII path): 24-28% faster
+3505f72d34	3d6a96909a	S2: benchmark rows for number ranges, UnicodeSets, code names, collation search and relative date styles (UnicodeSet patterns 1,240x ICU4C)
+28cea84682	d3998a2da3	S2 UnicodeSets: property sets from the trie's runs, not every code point: a pattern 110x faster (14.8 -> 0.135 ms)
+6a70201727	b367197261	S2 relative date styles: the joined formatters made once per day: 0.89-1.20x ICU4C (was 2.5-2.8x)
+ccac748a1a	9c0f559b96	S2 number ranges: the range pattern split by scalars (about 14% faster)
+d2e0903c2c	686c3de392	QUESTIONS: the full verify after S2 day 1: all results the same
+217b998ca7	7888434b5f	S2 converters: the direct encode hands the rest to the conversion; the MBCS machine reads the source in place (Big5 4.7x -> 3.9x)
+ee3a2f0150	95ddc8b120	S2: the size files of the converter app before and after the Big5 step
+0f781e6b55	10ad30dadd	S2 messages: the argument names made once (17% faster)
+781acd6031	f41c7574df	S2 messages: the argument formatters read in place, not copied (29% faster; 2.8x ICU4C)
+ca7869bffb	50ee6d3109	S2 messages: the output reserved and its String made in one pass (2.2x ICU4C)
+a315b54c0e	0c14da576b	S2 units: the unit patterns filled once, no empty joins, operands reserved (units 2.3-2.6x -> 1.55-1.8x ICU4C)
+90ea09f187	a96d1ae19d	S2 normalization: decompose straight into one array and compose in place (NFD vi 3.4x -> 1.5x ICU4C; 1.7 KB smaller)
+28e2d70dc6	b0b02d5c68	S2 normalization: Hangul ranges before the Maybe search, the composite search without branches
+5f3a1b11ac	0a69b6caf7	S2: the Maybe filter of NFC tried and dropped (+1.2 KB per NFC app for Indic scripts only)
+e0acff412c	0cc84bac07	S2 IDNA: Punycode's arrays reserved; QUESTIONS: the second full verify, all the same
+434e9d2b54	2cd8006853	S2 bidi: the visual runs by L2 on runs, not on every offset (3.3x -> 2.7x ICU4C)
+d5ab154253	5366ddbdd5	S2 properties and sets: range searches without branches (UnicodeSet.contains 2.3x faster, nameprep 25%)
+e9bab594a3	26ea291d50	QUESTIONS: the verify of the later S2 changes, all the same
+2c14d65230	dd8ef9125d	S2 ISO-2022: the four character sets as plain fields (encode 10% faster; 986 bytes smaller)
+79b7cfe6d0	8f7b3f416c	S2: the ISO-2022 setup a final class; the speed file rerun (median 1.15x ICU4C); the S2 report; PROGRESS
+7d4ebca5ac	f188a4b3e2	S2 benchmark: the output hash reads the UTF-8 in place, as the C++ side does
+ba6991d205	225b007055	S2 collation: no keyword parse and no canonicalLocale for a plain canonical identifier (creation 3.8x -> 1.2x ICU4C)
+9cc3dda7bd	af740f1d97	QUESTIONS: the IDNA normalization without a String tried and dropped
+60ca6be608	df12524116	S2 plural operands: the digits in place, no array per number (relative time 18%, units 10-20% faster; +48 bytes per app)
+9d09283da0	4f39139d2b	QUESTIONS: the relative time copies tried and dropped
+c4683efacf	4c4dcb4510	S2 segmentation: no array made with a count, boundaries handed to the segmenter (1.8x -> 1.3-1.4x ICU4C)
+29177f2b8d	7f5be087d0	S2: Core's filledArray (no run-time type lookup) for bidi and segmentation (bidi 5-8% faster)
+3c4aa1c4a5	d9e77f7dbd	S2 date intervals: the part formatters used in place, the capitalization passed (20% faster; 1.3 KB smaller)
+40c1cd9d59	e1b991c7e6	S2 relative time: the as-is number formatter called from a method of its class, no copy (16% faster)
+3ba5eedca6	dc0d6393f3	S2 numbers: DecimalNumber == without descriptions, the range checks its own pieces (ranges 1.65x -> 1.1x ICU4C)
+c38f109f81	c5584416d9	S2 character names: decoded into a stack buffer (25% faster)
+ef17549dec	e65188d832	S2 spoof: skeletons as code points, the String in one pass (ru 1.87x -> 1.2x ICU4C)
+c852e6a26f	6cef99f51e	S2 lists: plain patterns extend the text in place (25-35% faster)
+c7846cecf7	b9c45a5a01	S2 numbers: the affixes joined in one reserved text (currency 10-14% faster)
+9d17772f7c	9b84bdac78	QUESTIONS: the verify of the evening's S2 changes, all the same
+ea423cfa7f	002e314c0f	S2: the speed file rerun (median 1.00x ICU4C, 9 rows over 3x); report and PROGRESS
+baa13c21fd	f749508ac6	S2 IDNA: Punycode decode's arrays reserved (toUnicode 6-9% faster)
+126ba05fb8	1f37a617d7	S2: number options benchmark rows; decimal text read in place (32% faster)
+3fe13c90a8	2bc0f3116a	S2 benchmark: rows for unit usages (road in en-US, en-GB, de)
+39cbceb41d	3022ae29d7	S2 numbers: a Double's digits read from its text in place (unit usages 9% faster)
+ada44e8271	818106036f	S2 normalization: one trie lookup per scalar in the decomposition (8-15% faster)
+5b73092eee	b60716e6c4	S2 StringPrep: the mapping as code points, the String in one pass (de 2.6x -> 2.1x ICU4C)
+94c6bd5204	3a6995a0b2	S2 report: what is left at night, and what was learned
+73c4721195	26916b414b	QUESTIONS: three choices found during S2, for the user
+cb6d3a7ff1	b0d706d86c	QUESTIONS: the full tests of the night pass
+9914f95667	2b65e65f5b	QUESTIONS: the verify of the late S2 changes, all the same
+fc927ea33a	18941002a3	S2: the NFC quick check over scalars or code points; IDNA skips the String round trip (9-11% faster)
+de99aad08e	2a27767ebd	S2: the speed file rerun with the new rows (253 rows, median 1.02x, 8 over 3x)
+4f52bbb003	ddf167339c	S2 dates: time zone letters by a switch, no set hashed per field (3-5% faster)
+ba622f344c	41ae1e57cf	S2 dates: field letters switched on the byte, not a Character (date formatting 22% faster)
+87b1c7274f	b1194ae4ad	S2 messages: written as a String, not UTF-16 (9-13% faster, 3.9 KB smaller)
+129e48fb1d	22d935b1ab	S2 case mapping: Greek code points with room reserved (13% faster); the output change dropped for size
+8abe16e85b	3f0dd83b66	QUESTIONS: the verify of the last S2 changes, all the same
+792e2d57e5	048342fb34	S2 end of day 1: median 0.99x ICU4C, 7 rows over 3x
+0862bd8604	dde4673d03	S2 date intervals: the part formatters in two arrays, read in place (12-16% faster)
+9ee2669f16	b22c4c9e5c	S2 selector: the result in one loop (8% faster)
+fe375066bd	e011b4affa	S2 benchmark: rows for the bidi skeleton (SpoofBidi)
+7fc141d2c5	734428b6f3	QUESTIONS: the dates verify after the interval arrays, the same
+0038d607fc	2d01181972	QUESTIONS: the full tests of day 2 pass
+85e4b86428	3df6e64e27	QUESTIONS, PROGRESS: S2's quick steps done; the fallback list next (the missing ICU4C tests)
+37c651902e	506a0e9a1d	Fallback: 11 tests of ICU4C's tmsgfmt.cpp ported (bug1 as a choice argument, sample, simple, apostrophes, trimmed names, ordinals, decimals, prefixes, overflow, plural, select)
+baf4d816d5	aa2e98aba3	Fallback: tmsgfmt.cpp's number, date and time skeleton tests ported
+584c0c13ec	f8ca54dd75	Fallback: tmsgfmt.cpp's PatternTest, testStaticFormat, TestUnlimitedArgsAndSubformats, TestTurkishCasing ported
+effdb61e5c	51e216a3af	Fallback: tmsgfmt.cpp's last 3 tests ported (choice, the results of setLocale and format); the audit rerun
+92b9f4d8f3	82734aa837	Fallback: the audit counts tmsgfmt.cpp's 21 tests as ported (202 missing left)
+57899b4fbc	6f614510d7	Fallback: msfmrgts.cpp's 10 tests ported; the stack depth of nested messages found and recorded
+0784377cee	840872fb1e	Fallback: cmsgtst.c's 9 tests ported (183 missing left)
+0732894378	f0981bccd1	Fallback: usettest.cpp's TestPatterns, Testj2268, TestSurrogate, TestInvalidCodePoint ported
+bff7d0f4a9	2f9c9edce1	Fallback: usettest.cpp's TestEmptyString, TestPatternCodePointComplement, TestPatternWithSurrogates, TestToPattern, TestExhaustive ported
+5a7b4a4fd4	a4a8a0a51c	Fallback: usettest.cpp's TestAPI ported; all 10 missing UnicodeSet tests done
+330fb323fd	ab32b83294	Fallback: 9 tests of ucdtest.cpp ported (InPC, InSC, vo, default scx, IDSU, ID_Compat_Math, ID_Status, bpt, binary values)
+d94eccc8c4	3993a48afc	Fallback: 5 more tests of ucdtest.cpp ported (emoji, pattern properties, binary and int maps, script extension code points)
+ea30acc75b	4b4ec8133d	Fallback: ucdtest.cpp's TestAdditionalProperties ported (21 derived properties against the UCD files)
+9ccf52758b	a4f6f19cca	Fallback: ucdtest.cpp's emoji properties of strings ported; 16 of 17 missing property tests done
+fa35d86a74	064a6f5257	Fallback: cucdtst.c's binary values and script extensions tests; PropertyNames gives the values of binary properties (found by the port)
+470ad80c91	5f2d6a1351	Fallback: cucdtst.c's TestMirroring and TestConsistency ported
+f2f93ed7a7	305b346cd5	Fallback: cucdtst.c's TestCaseFolding ported (every line of CaseFolding.txt, default and Turkic)
+64263fcff7	7b28d2a752	Fallback: cucdtst.c's TestNumericProperties ported (56 code points)
+8e7d80668e	ce4a9a1689	Fallback: cucdtst.c's TestUScriptCodeAPI ported (the names; locales have no counterpart)
+9c5951e66e	50ea4bc496	Fallback: cucdtst.c's TestUnicodeData ported (every line of UnicodeData.txt)
+3643151b6c	ef7dba2c3e	Fallback: cucdtst.c's TestAdditionalProperties ported (320 values through ICU4C's headers); all 10 missing C property tests done
+71eca3a5b3	9c8c99a53b	Fallback: strcase.cpp's 6 missing tests ported
+7ed848b0a8	7e34f78ff8	Fallback: 5 of cbiditst.c's missing tests ported
+893d8348a7	8141befd6b	Fallback: itspoof.cpp's 6 missing tests ported
+2dedd9fc89	c6e8cd6996	Fallback: alphaindextst.cpp's 6 missing tests ported
+35d01e1404	f4ae224c53	Fallback: spreptst.c's 6 NFS4 tests ported
+3463a15e03	d6f25284c1	Fallback: 8 of rbbitst.cpp's missing tests ported; day 2 full verify recorded
+0bc926762b	b7ab8e1d4a	QUESTIONS: the verify after the binary-values fix
+c30e3f7a90	36ee81a15e	Fallback: 13 missing collation tests ported (apicoll, collationtest, thcoll)
+bbb7ac1988	58bf8259ff	Fallback: TestSkippable and TestPropertiesUsingPpucd ported
+744d4ea2b6	007d69fb33	Fallback: selfmts.cpp and tchcfmt.cpp's missing tests ported
+25f192312e	1d3cf4eee6	Fallback: 28 of transtst.cpp's missing tests ported
+b7ddac1c22	562bc2c83a	Transliteration: "." in rules no longer matches line ends (ICU4C's DOT_SET); 5 more transtst.cpp tests ported
+5f5f80831b	ee1846cb3e	Fallback: 11 more transtst.cpp tests ported
+be4190c6b0	72fb1ba20a	Fallback: 8 more transtst.cpp tests ported
+20afb2eb76	1972215422	Fallback: the last 7 of transtst.cpp's missing tests ported
+970b90f1bd	bef9222a80	Fallback: transapi, trnserr, cpdtrtst and jamotest's missing tests ported
+dcbd9e6bc3	9c45c1158c	Day 2 speed rerun: median 1.00x ICU4C, 8 rows over 3x
+fdddc2463b	04f3b8465f	Fallback: transrt.cpp's 13 round-trip tests ported (RTTest in quick mode)
+beb3081104	6a9d0130ec	Bidi: CR LF is one paragraph separator (as ICU4C); the last 3 cbiditst.c tests ported
+cb31a61067	3c3bfb4c09	Segmentation: monkey texts compared with ICU4C (all the same), TestMonkey ported; icu4s-verify reads escapes by scalars
+860c8375f3	9de724f3ef	Fallback: spooftest.c's TestUSpoofCAPI ported; no missing test left in the audit
+cacbf9004e	c4dda190e5	QUESTIONS: full tests after the fallback pass
+19ef13c926	0d84af627f	S2: Hangul jamo skip the normalization trie (decomposed Korean NFC -23%, NFKC -30%)
+5aa28e92c7	5d004c77bd	S2: normalization composes in the array's buffer (decomposed vi -8%)
+0f3afac1e5	8a31e501f6	S2: case mapping copies letters of the wanted case before the exception path (lower ru -24%, el -31%)
+b7bc750862	931657ec5b	QUESTIONS: S2 tries dropped; a question on the normalization data
+82b2609bd2	fbe6eac99d	Benchmark: rows for numbers written by rules (129-209x: rules parsed per call, a question); speed file rerun
+8b8db8753e	a4c76b1467	S2: unit identifiers read without arrays per token (15.7x -> 4.5x ICU4C); benchmark row units.identifier
+3d1b4c5c79	fb2cdfa9ef	Example apps after S2: sizes recorded; a currency app +3.3 KB of code, +17.5 KB of file (a page edge)
+4a792d3147	931fbf2dc7	S2 report: day 2
+78317b1d75	55f5b7b7ea	Case mapping: random monkey texts compared with ICU4C (150,000 lines, all the same)
+e4e8d5791c	9c0c7acc4d	Collation: random monkey strings compared with ICU4C (720,000 lines the same); the non-FCD difference documented
+0295c83c74	2f8426aec9	Transliteration: random monkey texts through every transliterator (303,144 of 303,200 the same; the known Thai text)
+898b8bbd0a	e5ce090441	Normalization: 20,000 random monkey texts in the ICU4C comparison (all the same)
+05f29723e7	ef2e617a35	IDNA: random monkey names in the ICU4C comparison (153,880 lines, all the same)
+925460e614	33a09e64b5	MessageFormat: plural selection on the scaled number (percent), as ICU4C; random monkey cases in the comparison
+b039cd9fe8	fd9b7c8a93	MessageFormat: a test of plural selection on the scaled number
+4169324906	9fee78c5a9	Numbers: zero keeps its sign when scaled, sign before the integer width, plural rules in ICU4C's order; random skeleton monkey (90,000 lines the same)
+c2ac488421	cbba6bfd29	Dates: the Julian day (g), wide era, day period and month fields as ICU4C, dangi's day names fall back to Gregorian; random pattern monkey (36,000 lines the same)
+98d8bb8698	a3d66f9eba	Dates: random skeleton monkey (800,000 lines; only the known differences)
+e0e101c08b	6e87f6ef7e	Date intervals: best patterns from the matcher's skeleton (ICU4C's cache), zone letter widths, YY's sign; interval monkey (550,000 lines the same)
+e327ddb93a	fba659626e	Units: random unit skeleton monkey (62,916 of 63,000 the same; unit/generic a known difference)
+eb7d8c20f2	c155b653ae	Numbers: rounding-mode-unnecessary (ICU4C's inexact error); random number value monkey (113,400 lines the same)
+b5cee727a7	829632a463	Plurals: random number monkey in every identifier (1,200,000 lines the same)
+1cac97a3d3	7117650c8e	Number ranges: identity counts the sign, per mille not collapsed as a unit, a pattern without digits empties a collapsed range; range monkey (690,816 of 691,200 the same, the rest ICU4C's approximate digits)
+f50554c173	c1a7c18cdc	Relative time: random number monkey (only the known differences)
+183979eac8	3df6e3903d	Lists: random list monkey (only the 7 known identifiers differ)
+48f3d2af2a	3bd549a988	Currencies: Unicode 17's new currency signs need no space; currency monkey (only known differences left)
+5fd7d98618	1689b09122	Zones: random zone monkey; the zone oracle read past its buffer for long Adlam/Chakma texts (fixed), other oracles stop on an overflow; sh's zone region a known difference
+fb87bfc92b	c2621a6f55	Display names: a currency without a name is written as given (Currency: xyz), root's currencies have their code as name; random name monkey
+0d70868abc	428d9f323b	UnicodeSets: random pattern monkey (10,000 patterns the same)
+e14bac7a84	1773d3ceae	AlphabeticIndexes: random name monkey (831,216 lines the same)
+eaad99581a	7621ef39ad	CharsetDetection: mutated input monkey (5,888 lines the same)
+ddc07ba477	84a80c25f2	Converters: random repertoire monkeys for the tables and the stateful converters (336,763 conversions the same)
+0d265dd4ce	72e9368f29	Units: no trap for a mixed unit beyond 64 bits (whole numbers as Doubles); usage monkey; converter monkey results
+8404d10c41	20ed99df64	Dates: extreme points in time in every calendar (no crash); a negative Chinese cycle has the locale's minus sign
+3a013f852c	669f84b2fc	S2 zone names: new benchmark rows; locale start without parsing again, metazone periods by bytes, zone index once, GMT pattern by the simple formatter (short 2.9x, long 2.9x, location 1.7x faster; +2.0 KB in zone apps)
+ea08ccdfbb	781b49b647	S2 zone names: no day-by-day search when the offset cannot change (generic names 1.5x faster)
+ac63f3e40b	112381f5c8	S2 zone names: two forms of the city of a zone measured, not kept (size)
+969bb719d1	1cba56ab0a	ICU4X's date-time fixtures ported: 110 field-set texts and 18 style texts, all pass (6 with ICU4C's text)
+a25ead5260	4b0a7181bc	ICU4X's pattern-field tests (zones, day periods) ported with ICU4C's text: 255 run, all the same as ICU4C
+5d6054c80a	7183cca3b8	ICU4X's plural fixtures ported: operands and rules, all pass (4 operands as ICU4C)
+fcef6e815a	12de44fffb	known-differences: words and lines of dictionary scripts (decision 126), shown by ICU4X's random segmentation tests
+a7fab29b77	f8a2a0f36b	known-differences: the random segmentation check's counts without the 7 texts that the tools' escapes read differently
+99cb6a4961	8811fd008a	icu4s-verify segment reads escapes exactly as the oracle does
+b5a09e3489	e704d5710f	Docs: RelativeDateStyles' example imports DatePatterns (40 examples build and print their comments)
+6ba730cfac	9fe8fd31a9	Example apps checked after the day's changes (sizes in Verification/example.txt)
+cb06c0d055	f361a10213	S2 zone names: week steps under the final rules measured (17% for +568 bytes), not kept
+4f47fb2f1e	3ef519b0fa	QUESTIONS: a rule for small size-for-speed trades
+c58c5f4fd8	bf133808d9	QUESTIONS: the ICU4C bug file of the mixed-unit overflow
+f194c22726	817bec7ebe	QUESTIONS: odd identifiers do not crash icu4s; ICU4C's number formatter crashes on a bogus Locale (bug file)
+cea22374d9	9d943ed2d7	Number skeletons: empty options and %x100 with a scale are errors, a usage needs a unit of measure; malformed skeleton comparison
+26023bc27f	271f37eaa3	Malformed date patterns compared: no crash; ICU4C stops at a letter that is no field (known-differences)
+6bebb482b8	8d937a320d	QUESTIONS: the number monkey in every identifier, only known differences
+872acbc224	83d5d8b14b	QUESTIONS: the date pattern monkey in every identifier, only known differences
+a4d6b41969	06a11b2261	Day periods compared at every hour in every identifier; ar-LY/ar-SA's wide night a known difference (two data rules tried and dropped)
+665ac2f37c	4059bcab99	verify dates: day periods B and b at every hour in every identifier
+109a415dbd	7f48fc9fe6	Currency monkey in every identifier: only known differences (EEK accounting added to the escudo's entry)
+546d44c2a2	c5d26af4a3	Units: an alias record without a region (ars) gets the region of the locale it names for usages
+0a5b2557cb	6e9ac1af40	Relative time monkey in every identifier: only known differences
+15e100758b	dcbaab10f4	Zone monkey in every identifier: only known differences
+1b6460539b	ea602bbc4a	Skeleton monkey in 15 other calendars in every identifier: only known differences
+f6983b2417	b1f5422501	Range monkey in every identifier: only known differences
+833fef72c6	6a9168e473	Display names: a capital at the start of every sentence, as ICU4C's titlecasing with a sentence break iterator
+ad86bfde95	799c443e5b	Units: the power of a feminine unit takes a child locale's own pattern with no gender, as ICU4C
+dedc7244b5	e36e190eda	Unit monkey in every identifier, all skeletons: one more known difference (a name that keeps a {0})
+13016b5689	8c13d626b2	MessageFormat: a date skeleton takes the patterns of ICU4C's pattern generator's calendar
+9e869e40a9	d0b57f8f8d	Collation monkey in every identifier: all the same
+2ff5408b71	729f282eec	Casemap monkey in every identifier: all the same
+b0e0b9a087	6d8fabe10e	Segmentation monkey in every identifier: all the same
+937391ce21	4d66e9ece2	ICU4X's plural categories fixture ported
+bf01bde3a7	74c36a1ea1	ICU4X's Dutch titlecase cases ported (24, the same in ICU4C)
+18147512fa	ee292cd9c1	ICU4X's normalizer test texts ported (51, all the same)
+d849c54abb	65f8811f01	ICU4X's own collator tests ported (8, all as ICU4C)
+48788b27b8	fd94b88281	ICU4X's relative time tests ported (672 texts, the same in ICU4C)
+1ec4977ebf	b9de8d938a	ICU4X's display name tests ported (28 of 31; the menu names not built)
+ac7b32e7fd	92d03f38cf	ICU4X's unit tests ported (non-convertible pairs, unparsable identifiers; ICU4C's reading of a double per)
+b2a6181013	edc045b69d	ICU4X's datetime simple_test length tables ported (48 texts; 9 are ICU4C's pattern generator's)
+470b8d9125	466decc14e	ICU4X's date range tests ported (6; ICU4C's DateIntervalFormat texts where they differ)
+a9a12e8460	77c1eb7735	ICU4X's datetime fixtures with components options: 18 ported, all 40 as ICU4C
+a5e3e357dd	a715086e9e	PROGRESS: ICU4X ports of 2026-11-25
+ea393d2226	a06b4fc08c	Hebrew calendar: the 3 rules of the year's start exclude each other, as ICU4C (106 of 20,000 years began a day late)
+6200223b95	c1fd768589	Calendar monkey over 8,000 years: only ICU4C's week fields of negative Persian and Islamic years (its C % bug)
+7f23329acb	17cbb73d69	Zone offset monkey (2.5 million lines, 1600-2400): all the same
+a28a5efc76	29f21effe9	Interval monkey in the 15 other calendars: only known differences
+ed84fa17f6	78c93199e8	Full swift test and verify after the day's fixes: all as expected
+fff89f9c72	97f7ca8451	CLAUDE.md: a full verify run now takes about 45 minutes
+dc22316e5d	3eef97f99d	RuleNumbers: a Double above 2^53 in the decimal fallback has the shortest digits, as ICU4C
+4c9679787f	44fc951681	Rule number monkey on every 10th identifier: all the same
+e1828510d6	09b7075a0e	Unit and currency ranges in every identifier: only known differences
+289bfeef77	603445acf1	Scripts/build-docs.sh executable, as CLAUDE.md runs it
+ecf786dbce	18dff3f5a7	The other 2 scripts executable too
+0f88cfed59	9de208aad9	Docs, doc examples and example apps checked after the day's changes
+2cbab414ba	43bb79fc66	Calendar monkey on years 6000-20000 and the Chinese calendars from -1000 to 5000: no new difference
+696aaa955a	2e147ca5a2	Numbers: the plural form is chosen before integer-width cuts digits, also in scientific notation, as ICU4C
+eb2d4b8ee5	9224edd93d	Date pattern monkey with seed 2 in every identifier: only known differences
+db53cbd6ac	86ef483c11	Monkey generators: another seed through MONKEY_SEED (the default lists unchanged)
+d7f1ef49e1	47c42ebb0a	Rule numbers round half to even on the decimal digits, as ICU4C; the relative time oracle applies an exponent
+108626993f	01c1d00a26	Seed 2 rerun of dates and numbers after the fixes: only known differences
+8a1daa045c	8a46497887	Full verify with seed 3: one more ICU4C bug, not copied (Adar II as month 14 with six letters M)
+ba6e628079	f39b55e5b0	Full verify with seed 4: only known differences (one more case of ICU4C's approximate digits)
+acb30f19f9	a4b95a9308	Full verify with seed 5: one more ICU4C bug, not copied (canonically equivalent Vietnamese strings sort apart)
+51d4f61acf	c70e312dd4	Full verify with seed 6: the same ICU4C collation bug in Lithuanian (not copied)
+9d57d37f5c	44c75d0a31	Jira drafts for the 6 ICU4C bugs found on 2026-11-25 (in Docs; nothing filed)
+bc04f6e908	2b5b1abb1b	Full verify with seed 7: only known differences
+f671e1e577	06c0356891	Larger monkeys with seed 8 (numbers, units, MessageFormat, UnicodeSet, IDNA): no new difference
+93bddbadc7	c87fa58c92	Transliteration rules: a trap fixed, \pL refused and the runaway guard in UTF-16 units, as ICU4C; a rule monkey
+101275e185	27dffeec65	Number patterns: with both a per mille and a percent sign the percent counts, as ICU4C; a number pattern monkey
+573562f390	bf2b3898ca	verify numbers: the results with the number pattern monkey
+d7f8d5e9e9	5728d68ad2	Golden formatters-icu4c.txt in the order verify writes it (the locale list's): the same lines
+1215a97498	0cf03dfb29	CLDR's transliteration test cases (via ICU4X) ported: 1,919, all as ICU4C and CLDR
+d9c4c07da3	923b55a7be	CLDR's transform tests (280,352 cases, all as ICU4C) and datetime skeleton tests (21,182) in the verify script
+faf6b9c597	4a5afd5468	CLDR's decimal formatting tests (8,925 cases, all as ICU4C and CLDR) in the verify script; the CLDR scripts count cases not run
+453c0a8af7	d7471f23ec	CLDR's locale display name tests (3,433 cases) in the verify script: only D50b's dialect names differ from ICU4C
+c4a61d949e	a137421616	CLDR's datetime.json skeleton cases (240, all as ICU4C) in the verify script
+db2169e7c1	eef7d066fc	CLDR's grapheme cluster tests: all as ICU4C (checked once)
+f00bc3c155	571cbffa79	Full verify with the CLDR test data sections: as committed plus the new sections
+4d030369d6	1c9b313aa4	S2: MessageFormat plural profiled; a keyword-compare path measured (3% for +416 bytes) and not kept
+9f798a615a	c755c60292	S2: the alphabetic index's time is the collation's (not changed); a crash hunt of intervals at extreme instants: no trap
+900db31f13	b99fbf1ee5	Crash hunt: 3,000 random locale identifiers through 19 kinds of formatters: no trap
+c0fb92734f	743534dd03	PROGRESS: the verification work of 2026-11-25
+431e60a54a	7610cf87d5	Four calendars against independent algorithms: all 40,000 days right
+dc6c0067a4	0ed5a51a88	Full verify with seed 8: only known differences
+39ded46453	da7f80e9ae	QUESTIONS: highlights of 2026-11-25 for a first look
+0753db9f0e	d05b96e85b	Dates: a number field has at most 10 digits, as ICU4C's SimpleDateFormat
+d3cf58e776	47d2f0e23d	Transliteration: Hex-Any after a surrogate pair is an ICU4C bug, not copied
+040787cd77	5b51a8c721	Dates: a leap month with 6 or more letters M takes the pattern for a number, as ICU4C
+a6fdf45f89	fa3f2da330	Full verify with seed 11: only known classes
+322f178298	df38e25bfd	Full verify with seed 12: only known classes
+a4ca3ffbd3	b2e88a6738	Numbers: floor rounding of a double just below a power of ten is an ICU4C bug, not copied
+6206f31fd0	6daa64d928	Full verify with seed 14: only known classes
+559c88a3c0	af7c447ce9	Full verify with seed 15: only known classes
+8ba14dd944	c7e9b99e5c	Full verify with seed 16: only known classes
+ed2db3c929	f6f6e0e8a8	Day-3 cycle: tests pass, verify unchanged, benchmarks within noise, 1.6 TiB free
+94987b43ea	5f9fb53a54	QUESTIONS: the day-3 row without an unchecked claim
+7f95e2f7de	487c5d5228	Transliteration: quantifiers count the rule buffer in UTF-16 units, as ICU4C; an ante-context ICU4C bug not copied
+79a1c736ef	f7fef7271b	Transliteration: each segment keeps its match in a slot of its own, as ICU4C
+83a1641836	046c16c191	Transliteration: a quantifier with nothing before it quantifies the empty text, as ICU4C
+b333db3a23	c73d94c47e	Transliteration: an operator at the end of the rules is refused, as ICU4C; the oracle prints U+0000
+3e05a9eeab	a036de1a72	The number-pattern monkey on 40 seeds and the date-pattern monkey on 21: only a known class
+8ce4a8852d	bcd8bbc7d7	The unit and unit-usage monkeys on 40 seeds: only known classes
+88fcb1d246	f0ebd9c7a2	15 fast components on 20 more seeds: only known classes
+9aa7a2d489	8716c3cf9f	Verify: an extended transliteration rule monkey (functions, the dot, anchors, cursor offsets, reverse IDs)
+a6a9780ebd	c44d5ddf59	PROGRESS: the work of the night to 2026-11-26
+76ef2aae52	f172bd055b	Full verify with seed 20: only known classes
+92a020d507	bc23a19b0c	Number ranges: a hidden currency is not collapsed as a unit, ends compare as ICU4C's DecimalQuantity ==
+dac9ac141b	8d10156757	The dates component on 7 more seeds (parked at the 8th): only known classes
+eed6e3e008	f4344babda	The converters component on 10 seeds: all as ICU4C
+5c381202ab	fd74b4b796	The zones and names components on 10 seeds: only D50b
+974f8d126c	c1eec665f2	Verify: eight more input generators take MONKEY_SEED (the default inputs unchanged)
+88e3d871ac	930f44fa0a	Bidi skeleton: a line whose levels have one parity is one run, as ICU4C; an FSI ICU4C bug not copied
+deeb6e4ba7	5c2faccb28	The converters component on 10 seeds with seeded cases: only the known getNextUChar class
+e26f55051e	ce5d6f28ac	The numbers component on 10 seeds with seeded malformed skeletons: only known classes
+92e0f44540	aa0d8c0564	QUESTIONS: the highlights of 2026-11-25 and 26, grouped
+2ffe32d565	fb042c6c88	QUESTIONS: Jira draft #29 for the quantifier on a trailing surrogate
+66cd205b3f	c1c1159286	Full verify with seed 21: only known classes
+7c6f4a556b	1aebd95d81	Date intervals: hour letters apart no longer trap; the verify script reports traps of the tool
+b25931bff5	8ee83a97d2	QUESTIONS: a correction: the interval trap cut the dates component short in 13 earlier runs
+bb6989933b	34fa00df77	The dates component again for the 13 cut seeds: all sections, no new difference
+267c1ed9dc	cad89e88e8	Full verify with seed 23: no crash, all sections, only known classes
+204898fd7d	0b4447e282	Full verify with seed 24: no crash, all sections, only known classes
+c2d5dbdbc1	015261a9cf	Full verify with seed 25: no crash, all sections, only known classes
+05ec3e77f7	ccb0596333	Full verify with seed 26: no crash, all sections, only known classes
+30693e1829	2d43b4cf87	Verify: the CLDR comparisons get the tool's path, not the crash wrapper's function
+9d4f60302a	d175d4e98e	Day-4 cycle: benchmarks within noise, 1.6 TiB free
+4044ff5b02	e2fda56f18	Full verify with seed 27: no crash, all lines, only known classes
+03c64daecb	a88e96cc67	Full verify with seed 28: only known classes (the bidi bracket class also in a bidi skeleton)
+dcda3cda76	f08cebaf99	Full verify with seed 29: no crash, only known classes
+feb96cda63	970acdcf9b	Full verify with seed 30: no crash, only known classes
+88951f05ec	e22c63548f	Full verify with seed 31: no crash, only known classes
+ddc4e1f1f3	3581c15b83	Full verify with seed 32: no crash, only known classes
+264408ed7e	e15e857f2e	Full verify with seed 33: no crash, only known classes
+e7491d2f1a	ef35fcaca0	PROGRESS: the work of 2026-11-26 and the night to 2026-11-27
+b8e6a760e3	6a05cafae5	Full verify with seed 34: no crash, only known classes
+1f3b2afb60	efc3dfa734	Full verify with seed 35: no crash, only known classes
+09447b0dcf	ea9d5713b3	Full verify with seed 36: no crash, only known classes
+0548f626f1	651aa131fc	Full verify with seed 37: no crash, only known classes
+1c2c048ea4	152831874b	Full verify with seed 38: no crash, only known classes
+2aa5a316b2	65bf878eef	Full verify with seed 39: no crash, only known classes
+d690bb4ab9	c0f0b83230	Full verify with seed 40: no crash, only known classes
+05f0070600	46370e4954	Full verify with seed 41: no crash, only known classes
+e1bdefbbfd	0bb5b53f13	Full verify with seed 42: no crash, only known classes
+d57da829b9	7c91e951f9	Full verify with seed 43: no crash, only known classes
+c1d9b41174	64d9187a3d	Full verify with seed 44: no crash, only known classes
+54ea410bc1	f548780c16	Full verify with seed 45: no crash, only known classes
+5a6f9d778b	ab9cbe48f7	Collation: numeric strcoll disagreeing with the sort keys is an ICU4C bug, not copied (#30)
+9e012bac21	c7a98a5800	Full verify with seed 47: no crash, only known classes (#30 again)
+270eff9b73	f72fa09bc9	Full verify with seed 48: no crash, only known classes
+67b554fb92	b4368829f9	Full verify with seed 49: no crash, only known classes
+d4ead28ded	1b0a5c35d3	Full verify with seed 50: no crash, only known classes
+bc39cfd4e5	4620408e8c	Full verify with seed 51: no crash, only known classes
+a627c27f1d	dd46841a6a	Full verify with seed 52: no crash, only known classes
+0c3db9fb52	2b33edb908	Full verify with seed 53: no crash, only known classes
+a03f2d31d4	6eb1ebb6c9	QUESTIONS: the seed-53 row without a wrong claim
+b09fba941c	1e6b1d392c	Day-5 cycle: tests pass, verify unchanged, benchmarks within noise, 1.5 TiB free
+0bff7c0eca	dfa4b75a91	Full verify with seed 54: no crash, only known classes
+1052a6a107	eefaad4290	Full verify with seed 55: no crash, only known classes
+6de44a22d1	9c9ce51c10	Full verify with seed 56: no crash, only known classes
+e191c5b96d	4a5821bbb9	Full verify with seed 57: no crash, only known classes
+7a954d588b	9f231407a3	Full verify with seed 58: no crash, only known classes
+cea401dcf0	1bd0fdf188	Full verify with seed 59: no crash, only known classes
+a4753117f2	16f1beee24	Full verify with seed 60: no crash, only known classes
+841bc61817	dc35b646f8	Full verify with seed 61: no crash, only known classes
+56d473b1d1	a347e2cf0d	Full verify with seed 62: no crash, only known classes
+daf28ad0a5	11cd80d4d5	Full verify with seed 63: no crash, only known classes
+3c4847a1b5	1be6f6eca4	Full verify with seed 64: no crash, only known classes
+b9525fbe4b	e00099597d	Full verify with seed 65: no crash, only known classes
+3ddea41116	be044eb57b	Full verify with seed 66: no crash, only known classes
+01d78fdb39	84d2cb9739	Full verify with seed 67: no crash, only known classes
+99f1c265c5	598fc0f11c	Full verify with seed 68: no crash, only known classes
+59ba187653	07bde1faab	Full verify with seed 69: no crash, only known classes
+e25943bd07	ea0fed5b5d	Full verify with seed 70: no crash, only known classes
+0c72af333b	5b47174626	Full verify with seed 71: the quantifier class allows a context mark between the emoji and the quantifier
+d4863658a7	e78ef632e6	Full verify with seed 72: no crash, only known classes
+8b22cb9896	e3d6c54649	QUESTIONS: the speed figures of 2026-11-28 in the highlights
+e779d87d76	55f225e4f3	QUESTIONS: the user's instruction to work on the slowest rows
+ecacc96348	2904ab5bac	S2: rule numbers 14-50x, UnicodeSet parsing 37x, unit identifiers 1.6x faster
+b7a0a6a4ef	d34533e883	Seed 73 verify, the speed work checked against ICU4C
+d5ac2b240f	aa1932e66b	S2: Big5 encoding 2.2x faster
+b040259660	e2efd918dc	S2: IDNA toUnicode 1.2x faster
+08632406fa	e673b78293	QUESTIONS: the times of today's speed rows
+910d3f7529	36f7ed1e38	S2: unit identifiers 1.4x faster again
+a96838a173	cf04ea6289	S2: zone location names 1.2x faster
+30e4b22ca7	4df658dd11	S2: numbers written by rules 1.05-1.7x faster again
+6cc87c60c4	61a3b4165d	S2 report: day 5, the slowest rows
+64c68d6836	935584b4cc	S2: ISO-2022-JP decoding 1.2x faster
+bfe356d456	34360c6653	Seed 74 verify: ICU4C bug #31, a cursor inside the output on the first replacement
+01040b77f5	0b88fb6cd3	The day's speed work checked against ICU4C: the same results
+2725b4e057	6cc2be42c6	S2: zone names 1.1-1.2x faster
+bc68a982e7	53c6502fda	S2 report: later on day 5, kept and tried
+80eeda6ad6	68853c01d3	S2: generic zone names 1.7x faster
+55fc51a05e	998265878e	S2: units with a usage 1.15-1.2x faster
+9b853435d1	9b75878414	QUESTIONS: the speed highlights after day 5's work
+b4cde24b3c	7b86539661	S2: transliteration's code points to String, tried and not kept
+23d3280d04	65a183ad19	QUESTIONS: the highlights' heading covers the whole run
+33a281ea95	cde470f6a2	Seed 75 verify: only known classes
+cdcb7ca1ab	33a429a7d9	The later speed work checked against ICU4C: the same results
+0766a15171	188c381ffb	Seed 76 verify: only known classes
+9dcbeac032	8f4304004f	Seed 77 verify: only known classes; the rule classifier counts . as a set
+bc59222cb1	029c985cf5	Seed 78 verify: only known classes
+9a4536b040	8b89afac24	Seed 79 verify: only known classes
+8ac40e4332	9bac133092	Seed 80 verify: only known classes; the rule classifier reads the operator and the context mark outside sets and quotes
+bc36263501	49793e6eeb	Day-6 cycle: tests pass, verify as committed, 2 rows over 3x (was 12)
+46e7916974	0efd052882	Seed 81 verify: only known classes
+14f4c731f3	e1a0ffe721	Seed 82 verify: only known classes
+61a8e92e56	c4356dda6f	Seed 83 verify: only known classes
+f03d864f5e	3ed0b618a8	Seed 84 verify: only known classes
+1324cd6c1e	c5a884e243	Seed 85 verify: only known classes
+27611bb699	7acf089c2c	Seed 86 verify: only known classes
+bf8eb4f997	f3fbafbf77	Seed 87 verify: only known classes
+a937e442d1	f35b31dc6d	Seed 88 verify: only known classes
+f56b98ec9a	79398c378d	Seed 89 verify: only known classes
+86c4c5a22e	9b2c706559	Seed 90 verify: only known classes; the rule classifier skips an optional escaped character
+a1d5dc1b62	0dbe699de9	Seed 91 verify: only known classes
+248c54ab25	85bb3406d3	Seed 92 verify: only known classes
+e7b7597b9b	7c4434d390	Seed 93 verify: only known classes
+d21d169749	020666f14a	Seed 94 verify: only known classes
+2d8064fd1f	990fef74b0	Seed 95 verify: only known classes
+2c62638d1d	9efa911c5a	Seed 96 verify: only known classes
+c469e637a1	c4c2c9eccd	Seed 97 verify: only known classes
+932cead9df	a4f56ff53b	Seed 98 verify: one new unit difference, open; the routine seed runs stop
+9d4220102e	3a6a25addf	QUESTIONS: the user's instruction of 2026-11-29
+2748f46270	0c619e697a	S2: IDNA toASCII 1.2-1.5x, toUnicode 1.06-1.6x faster, only in IDNA
+36ef9f5d06	b32a6d58f1	S2: bidi reordering 1.35x faster, round 1
+6f4232127b	666ca7bb84	S2: bidi round 2 tried and not kept (size first)
+4f01ad8db1	f3c3de4a24	S2: bidi round 3, paragraphs made when read
+16ea2fd89e	076113f06b	S2: bidi round 4 tried and not kept
+aa76f3c1d5	1751a77894	S2 report: day 7, IDNA and bidi
+a84d8d2d07	aa5a9b41fa	QUESTIONS: the code review started
+12769cc731	a74023d82f	Review: list parts with {1} before {0}, and patterns without a place
+18754af4e5	efdbd417b0	Review: character name labels of named code points are refused
+5b8f5b4050	54ad173474	Review findings 4 and 5: no change needed, and left as it is
+28d4bcadb7	1daa212c23	Review: a variable's failure inside a set is placed at the variable
+2774f07718	85b7fd6e2a	Review 2: comments back on their declarations; DetectedCharset's doc
+5ff22d1c23	950bb10a57	Review 2: no copy code for CharacterNameHooks, CharsetTables, UTF16CodePoints
+ce13faf121	7f038a1c2b	Review 2: UnicodeSet equality by scalars; literal pattern check by bytes
+8f4386891b	626c584648	Review 2: BidiText.level(at:) gives 0 at the end instead of trapping
+649f7f45f4	de8a3ee731	Review 2: properties/gc always a trie, as SpoofBidi reads it
+cd8e564d3f	3a32a406e0	Review 2: the kept lists' key, its assumption said
+c5b390772d	69656db277	Review 2: [: property queries scanned from the name's first character
+cc6266f7fd	b898cf17b2	Review 3 (dates): Hebrew year as ICU4C, relative style trap, empty metazone periods, Partial ~Copyable, comments
+8d9395e02c	45575654be	Review 4 (numbers): .unnecessary rounding leaves the number, hook ends a short buffer with 0, comments
+468129b4a9	4c7e231aec	Review 6 (data tool): UTF-16 ranges, target folders and types, data target layouts, init(identifiers:) package, implicithan, docs
+591bb61678	5ff70771e1	Review 5 (search, transliteration): CR LF, ignorable contains, unsigned primary, TextBoundaries class, dot set error
+93cff712f6	7661883083	The docs coverage after the reviews: every public symbol with a comment
+2be1f083d5	a1a21553ad	QUESTIONS: the code review of 2026-11-29 in the highlights
+1da3553a3e	d413118adf	ICU4C bug #32 (unit suffix inside the next subtag) recorded, not copied
+5a7c239fd3	76f384c644	Full swift test and verify after the code review: all as committed
+21700bda74	2e78186da2	Unit comparisons: ICU4C #32's lines counted apart
+cb0f97db79	c63d344641	S2: StringPrep reads the Unicode 3.2 ranges itself, with the last range kept (nameprep 9-21% faster, +576 bytes)
+878ec16795	3de38e6466	S2: StringPrep reads bidi classes only for a text that may be right to left (nameprep 20-35% faster, +460 bytes)
+8f2e39da6d	40d3628467	The benchmark after the day's work: 15 rows over 2x ICU4C, 1 over 3x
+d80c324672	1df6a40321	S2: IDNA's label check shares normalize's pre-pass (toUnicode 4-6% faster, -1.5 KB)
+42290b1c8a	0b28f56843	S2: Punycode decodes into a stack buffer (toUnicode 5-6% faster, -198 bytes)
+c4b5a5fa23	2ba89af55c	QUESTIONS R2: one trie for IDNA's label check, for the user
+09d4b72a25	2e3bb913f2	S2 report: the evening of 2026-11-29
+8c54ebae85	5434fd9965	S2 report: the sources of the before column
+13f3670f5a	6245f78abc	ICU4C #32: the patch tested on a full build with intltest
+514184bf7b	8c11881fd7	S2: the bidi skeleton's resolver and categories made once (7-10% faster, +1.1 KB in its apps)
+d4d992589c	834515536a	S2: rule numbers' decimal digits on bytes (Armenian 35% faster, -284 bytes)
+a562abb7a9	9e69c6e9c6	S2: unit identifier ends on the stack (8.5% faster, +164 bytes in unit apps)
+8ba0030c3f	ae6aa5d3a9	The end of the evening's S2: 12 rows over 2x ICU4C, median 1.02
+d50becefc4	9d5bf19b75	QUESTIONS: Greek uppercase tried, not kept
+924e75a4e0	d5e67b5079	QUESTIONS: R1 before R2, with recommendations
+8549ee2889	566734ef8d	QUESTIONS: the alphabetic index's bucket, looked at, not changed
+ad24022a2a	85dfe15faf	S2 notes: Greek uppercase and the alphabetic index bucket
+a6b8598050	3ce0c26d76	Full verify after the evening's S2: all as committed
+d2b554214c	a419f0b8c2	R1: DateFields is package; the public format(_ fields:) removed (decision 189)
+44612da359	177065480d	QUESTIONS: R2 deferred (the user, 2026-12-01: "not now")
+f5496392d3	f31a9c61a4	QUESTIONS: the speed work's questions gathered as 42-47 under Open, with numbers and recommendations
+5bf3167c71	ea9128b41c	Decision 190: the rule for size for speed (at least 5% per KB), in CLAUDE.md; q42 answered; T1 on the overnight list
+f3b03ac9ec	5d33279df0	Decision 191: the UnicodeSet property cache kept (q43)
+932fe41abf	88c9e140b7	Decision 192: the rule numbers' engine cache kept (q44)
+52cf4bdbc6	7b784fb169	CLAUDE.md: no attribution lines in commit messages (the user, 2026-12-01)
+dd26206231	8fe019e0bf	Verification/commit-map-2026-12-01.txt: old to new hashes after the attribution lines were taken out
