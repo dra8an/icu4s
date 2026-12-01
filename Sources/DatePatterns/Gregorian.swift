@@ -4,52 +4,53 @@ import CData
 import Core
 
 /// The fields of a point in time, in one calendar and at one offset from UTC.
-public struct DateFields: Sendable {
+// Decision 189: package, not public. Only the formatter makes them; an app formats a `PlainDateTime` or a point in time.
+package struct DateFields: Sendable {
     /// 0 is the era before the year 1 (BC), 1 is the era from the year 1 (AD).
-    public var era: Int
+    package var era: Int
     /// The year of the era: from 1.
-    public var year: Int
+    package var year: Int
     /// The year with no era: 0 is 1 BC, -1 is 2 BC.
-    public var extendedYear: Int
+    package var extendedYear: Int
     /// From 1.
-    public var month: Int
+    package var month: Int
     /// The day of the month, from 1.
-    public var day: Int
+    package var day: Int
     /// 0 is Sunday.
-    public var weekday: Int
+    package var weekday: Int
     /// From 1.
-    public var dayOfYear: Int
+    package var dayOfYear: Int
     /// The hour, 0 to 23.
-    public var hour: Int
+    package var hour: Int
     /// The minute, 0 to 59.
-    public var minute: Int
+    package var minute: Int
     /// The second, 0 to 59.
-    public var second: Int
+    package var second: Int
     /// The millisecond, 0 to 999.
-    public var millisecond: Int
+    package var millisecond: Int
     /// The offset from UTC of these fields, in seconds.
-    public var offset: Int
+    package var offset: Int
     /// The year of the Gregorian calendar in which the year of this calendar starts (the pattern letter r).
-    public var relatedYear: Int = 0
+    package var relatedYear: Int = 0
     /// The name of the month: its item in the names of the months, from 0. nil: the month number less 1.
     /// The Hebrew calendar needs it: its month 7 has another name in a leap year.
-    public var monthName: Int?
+    package var monthName: Int?
     /// A leap month of the Chinese calendar: it has the number of the month before it, and the name with the leap pattern of the locale.
-    public var isLeapMonth = false
+    package var isLeapMonth = false
     /// The days of the year of the date, and of the year before it: for the week of the year. 0: not known.
-    public var daysInYear: Int = 0
+    package var daysInYear: Int = 0
     /// The days of the year before the date's year; 0: not known.
-    public var daysInPreviousYear: Int = 0
+    package var daysInPreviousYear: Int = 0
     /// The week rule of the calendar itself, in place of the rule of the locale: the first day of the week
     /// (0 is Sunday) and the days that the first week of a year must have. nil: the rule of the locale.
-    public var weekRule: (firstWeekday: Int, minimalDays: Int)?
+    package var weekRule: (firstWeekday: Int, minimalDays: Int)?
 }
 
 extension DateFields {
     /// A point in time in whole milliseconds, from seconds. A time with milliseconds is seldom exact as seconds
     /// (16:36:31.567 is 31.566999... seconds), so a time that is less than half a microsecond before a
     /// millisecond is that millisecond. Without this, such a time would show 566 milliseconds.
-    public static func milliseconds(_ secondsSince1970: Double) -> Double {
+    package static func milliseconds(_ secondsSince1970: Double) -> Double {
         (secondsSince1970 * 1000 + 0.0005).rounded(.down)
     }
 }

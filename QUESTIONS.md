@@ -74,7 +74,7 @@ The user: "Lets go through last night work and check your decisions and open que
   sets, converters, bidi and the other text modules; dates; numbers and units; search, transliteration, lists,
   messages; Core, the data tool and the Python build): 38 findings, each fixed (with a test where the behaviour changed,
   most checked against ICU4C 80's answers) or answered in a comment where no change was needed, and 1 to the user
-  (**R1** under "Open": whether `DateFields` stays public). The ones that mattered
+  (**R1**: whether `DateFields` stays public; answered 2026-12-01, decision 189). The ones that mattered
   most: the data tool's scan of the app (a CRLF or an emoji before `UnicodeSet(pattern:)` moved its start; targets with
   a `path:` of their own unread; test targets read as the app's code; the data target's own objects read as needs in
   SwiftPM's native layout); `DecimalNumber.round(…, mode: .unnecessary)` making a number no formatter writes; the
@@ -87,7 +87,7 @@ The user: "Lets go through last night work and check your decisions and open que
   faster; each in its own module, each measured for size (two of them smaller). The day ends at 12 rows over 2× ICU4C
   (18 in the afternoon), 1 over 3× (ISO-2022-JP encoding), median 1.02. ICU4C bug #32 (a unit's suffix matched inside
   the next subtag: "calorie-item" refused) found from seed 98, not copied, its patch tested on a full ICU4C build with
-  intltest. Two new questions: **R1**, **R2** under "Open".
+  intltest. Two new questions: **R1** (answered 2026-12-01, decision 189), **R2** under "Open".
 - **Waiting on the user:** the questions found during S2 (a rule for small size-for-speed trades; the UnicodeSet cache;
   rule numbers' prepared engines; NFC_QC in the normalization data); the decided-alone list below.
 
@@ -730,6 +730,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | 15 | Should `Collator(locale:)` read the option keywords of the identifier (`-u-kn-`, `-u-kf-`, `-u-ka-`, `-u-ks-`) | d129 q2 | Yes: -u-ks-, -ka-, -kv-, -kf-, -kc-, -kn-, -kb- and the legacy forms, an argument over them (decision 164, 2026-11-23) |
 | 16 | The keyword `-u-co-`: `Collator(locale:)` does not read it, `Collator(type:locale:)` does; the right split? | d129 q3 | Yes, kept and documented (decision 165, 2026-11-23) |
 | 18 | Lists: the name (`ItemListFormatter`), `[String]` or a sequence, field positions | d124 | `ListPatternFormatter`, any sequence, `formatToParts` with the range of each item (decision 167, 2026-11-23) |
+| R1 | `DateFields` public, but no app can make one or call `format(_ fields:)` | code review 3, 2026-11-29 | No user scenario: `DateFields` package, the public `format(_ fields:)` removed (decision 189, 2026-12-01) |
 
 ## Deferred
 
@@ -749,7 +750,6 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 
 | # | Question | From |
 |---|---|---|
-| R1 | `DateFields` is public, but has no public initializer and no public function gives one, so an app cannot call the public `DatePatternFormatter.format(_ fields:)` (and with the pattern letter g it would write the Julian day of 1970: the fields have no point in time; said in its comment). Make `format(_:)` and `DateFields` package, or give `DateFields` a public initializer (and a day count, for g)? **Recommended:** make `format(_ fields:)` package (as `DateFields`' makers are); the new API's `PlainDateTime` is the public way to format fields. | review 3 |
 | R2 | IDNA toUnicode is still 2.3–2.4× ICU4C (ru, ar, ja; 11-29 evening): a decoded "xn--" label's check makes 2 lookups for each code point, the UTS #46 mapping trie and NFC's quick check (together about a quarter of toUnicode), where ICU4C's "uts46" normalizer has one trie for both. One trie for both would be a change of the idna data (more bytes in the kind idna, perhaps less code). Worth a try (about 2 hours), or not? **Recommended:** not now: IDNA is a small module and 2.3× of 600 ns; the data change is the only lever left, and it costs bytes in every IDNA app. | the evening's S2 |
 
 ### A. The second unattended run (decisions 130–143)

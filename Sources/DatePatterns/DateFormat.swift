@@ -302,13 +302,6 @@ public struct DatePatternFormatter: Sendable {
         return seconds.isNaN ? 0 : min(max(seconds, low), high)
     }
 
-    /// The text of the fields of a date. A time zone field of the pattern is the offset of the fields. The fields have
-    /// no point in time, so the letter g (the Julian day) is not written right here: it gives the day of 1970-01-01
-    /// (2440588); `format(secondsSince1970:in:)` writes it from the time.
-    public func format(_ fields: DateFields) -> String {
-        format(fields, ZoneContext(zone: nil, seconds: 0, offset: fields.offset, daylight: 0))
-    }
-
     package func format(_ fields: DateFields, _ zone: ZoneContext) -> String { format(fields, zone, capitalization: capitalization) }
 
     /// `format` with another capitalization, without a copy of the formatter to set it (S2, 2026-11-24: the interval
