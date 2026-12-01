@@ -734,14 +734,6 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 
 ## Open, in the order they will be shown
 
-### S. Found during the speed work (S2, 2026-11-24 to 11-29; gathered here 2026-12-01)
-
-The numbers are of `Verification/benchmarks/speed-icu4c.txt` (2026-11-29, against ICU4C as a Swift app calls it).
-43 and 44 were open questions that the run decided alone on 2026-11-28; both kept on 2026-12-01 (decisions 191, 192).
-
-| # | Question | From |
-|---|---|---|
-
 ### A. The second unattended run (decisions 130–143)
 
 | # | Question | From |
