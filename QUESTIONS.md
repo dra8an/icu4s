@@ -712,6 +712,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | R1 | `DateFields` public, but no app can make one or call `format(_ fields:)` | code review 3, 2026-11-29 | No user scenario: `DateFields` package, the public `format(_ fields:)` removed (decision 189, 2026-12-01) |
 | 42 | A rule for small trades of size for speed, or each case by the user | S2 2026-11-25 | At least 5% per KB in the apps that use it, never code in apps that do not use the feature, a case near the line to the user (decision 190, 2026-12-01; in CLAUDE.md). The two early drops that pass now (a zone's city, week steps) are on the overnight list |
 | 43 | Confirm the UnicodeSet property cache (decided alone 2026-11-28) | S2 2026-11-24 | Kept (decision 191, 2026-12-01): pattern parsing about 3.6× faster than ICU4C (was 10× slower), +1.1 KB in a pattern app |
+| 44 | Confirm the rule numbers' engine cache (decided alone 2026-11-28) | S2 2026-11-25 | Kept (decision 192, 2026-12-01): ▼ 1.48–1.57× slower than ICU4C (was ▼ 41–214× slower), +2.3 KB in a rule-number app |
 
 ## Deferred
 
@@ -731,12 +732,10 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 ### S. Found during the speed work (S2, 2026-11-24 to 11-29; gathered here 2026-12-01)
 
 The numbers are of `Verification/benchmarks/speed-icu4c.txt` (2026-11-29, against ICU4C as a Swift app calls it).
-44 (and 43, kept on 2026-12-01) were open questions that the run then decided alone on 2026-11-28, after the user's "focus on the modules
-that you marked as the slowest"; they are here to be confirmed or undone.
+43 and 44 were open questions that the run decided alone on 2026-11-28; both kept on 2026-12-01 (decisions 191, 192).
 
 | # | Question | From |
 |---|---|---|
-| 44 | **Confirm: the rule numbers' engine cache** (decided alone 2026-11-28). Up to 32 parsed rule sets kept for the process behind a lock, found by the bytes of their rules: zh-hant, armn, jpan from 41–214× to 1.48–1.57× ICU4C, +2.3 KB of code in a rule-number app. The other way was a hook that returns a prepared engine for the formatter to keep (no shared state, but a change of the C functions that the data tool writes into an app). Keep the cache? **Recommended:** keep. | S2 2026-11-25, decided 11-28 |
 | 45 | **NFC_QC in the normalization trie.** A quick check reads up to three structures for a code point from U+0300 (the trie's class and decomposition, the compatibility trie, the NFC_QC lists); ICU4C's one 16-bit norm16 says all of it. Hindi NFC 1.60×, NFKC 1.95×, isNFC 1.89×, decomposed Vietnamese NFC/NFKC 1.93–2.02×; StringPrep and IDNA spend about a quarter of their time there (so it would also help R2's case without IDNA data of its own). The flags in the trie's value would make one lookup: a change of the normalization data format (DataBuild, the pack, both tools' cut, the C header). Size: to measure (the trie's values may grow). Do it, in an unattended session (about 3–5 hours)? **Recommended:** yes, measured, and kept only if the data does not grow by more than a few hundred bytes. | S2 2026-11-25 |
 | 46 | **The converters' machines.** A conversion holds its machine as an existential (`any FromUnicodeMachine`), boxed for each call: the cost left in the stateful encodings. ISO-2022-JP encoding is 3.48× ICU4C (the only row over 3×), decoding 2.07×; Big5 encoding 1.73×. Generic conversions would end it, but add code for each machine type in a converter app. Linked: question 26 (the converters API). Leave as is? **Recommended:** leave as is until question 26 is decided; then measure the generic form for the stateful families only. | S2 2026-11-24 |
 | 47 | **`NumberOptionsFormatter` and `DatePatternFormatter` as one final class each.** They are large structs, so a read from a class's property outside its methods copies them; the run fixed each place it found (relative time, units with a usage, messages, intervals). Their state as one final class (the rule on types in CLAUDE.md) would end the copies everywhere: a refactor of NumberSkeletons and DatePatterns (about 20 fields, about 20 places that change a copy). Do it, in an unattended session (about 3–4 hours)? **Recommended:** yes: it is the project's own rule, and the copies are found only one by one. | S2 2026-11-24 |
