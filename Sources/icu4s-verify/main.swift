@@ -8,6 +8,7 @@ import Foundation
 import Core
 import Lists
 import Normalization
+import Durations
 import Segmentation
 import SentenceAbbreviations
 import CaseMapping
@@ -213,6 +214,26 @@ case "relative":
                     out += "\(locale)\t\(name)\tn \(g(o)) \(u.rawValue)\t\(formatter.formatNumeric(o, u))\n"
                     out += "\(locale)\t\(name)\to \(g(o)) \(u.rawValue)\t\(formatter.format(offset: o, u))\n"
                 }
+            }
+        }
+        print(out, terminator: "")
+    }
+
+case "durations":
+    // icu4s-verify durations <durations file>     standard input: one locale on each line; the output as
+    // Verification/oracle/icu_durations.cpp: DurationFormatter (overnight T10) in its 4 styles.
+    let durations = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n")
+        .filter { !$0.hasPrefix("#") }.map { $0.split(separator: " ").map { Double($0)! } }
+    let names = ["year", "month", "week", "day", "hour", "minute", "second", "millisecond", "microsecond", "nanosecond"]
+    let styles: [(DurationFormatter.Style, String)] = [(.long, "long"), (.short, "short"), (.narrow, "narrow"), (.digital, "digital")]
+    while let locale = readLine() {
+        var out = ""
+        for (style, name) in styles {
+            let formatter = DurationFormatter(units: data.unitFormat, units: names, inLocaleIdentifier: locale, style: style)
+            for (number, f) in durations.enumerated() {
+                let duration = Duration(years: f[0], months: f[1], weeks: f[2], days: f[3], hours: f[4], minutes: f[5], seconds: f[6],
+                                        milliseconds: f[7], microseconds: f[8], nanoseconds: f[9])
+                out += "\(locale)\t\(name)\t\(number + 1)\t\(formatter.format(duration))\n"
             }
         }
         print(out, terminator: "")

@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: T10 (a duration formatter), step 1: CLDR's durationUnits and ICU4C's MeasureFormat::formatMeasures with UMEASFMT_WIDTH_NUMERIC.
+- Task: T11 (the converters in 3 products), step 1: the plan of the split.
 - Background job: none.
-- Last update: 23:20.
+- Last update: 23:38.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
@@ -104,7 +104,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T10. A duration formatter
 
-- Status: running (since 23:20, expected end about 03:00)
+- Status: done (23:38): 142,964 of 144,000 as ICU4C in all locales (the rest: 8 known locales); a duration app = a units app +11.5 KB
 - From: q36, d208
 - Estimate: about 3–4 h
 - Where it stopped: —
@@ -113,7 +113,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T11. The converters in 3 products
 
-- Status: to do
+- Status: running (since 23:38)
 - From: d211, point 54
 - Estimate: about 3–4 h
 - Where it stopped: —
@@ -147,7 +147,8 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T6 step 2 dictionaries: Chinese, Japanese | done | words and lines as ICU4C (23,968 of 23,968 boundaries in 8 locales; rbbitst +43 word, +26 line); a product of its own, SegmentationDictionariesCJ; Thai app +1,172 bytes, apps without a dictionary 0; Japanese phrases (lw=phrase) not ported | 1c3b1ea |
 | T7 no sentence break after abbreviations | done | 63,630 of 63,630 sentence lines as ICU4C (14 locales); rbbitst +5; product SentenceAbbreviations; +950 bytes in every segmentation app, +7.7 KB in an app that uses it | 3529682 |
 | T8 title-casing a whole text | done | module Titlecasing, `TitlecaseMapper.titlecase(_:locale:)`; 0 bytes of code of its own; example as ICU4C | a88ad0a |
-| T9 person names | done | CLDR 49's personNameTest 37,295 of 37,296; module PersonNames, kind names/person (28 KB); a person-name app 259 KB; property lookups ▲ 1.7–3× faster (reader moved into PropertyTables) | (this commit) |
+| T9 person names | done | CLDR 49's personNameTest 37,295 of 37,296; module PersonNames, kind names/person (28 KB); a person-name app 259 KB; property lookups ▲ 1.7–3× faster (reader moved into PropertyTables) | 868a44d |
+| T10 durations | done | 142,964 of 144,000 as ICU4C's MeasureFormat in all locales (rest: 8 known locales); module Durations; +11.5 KB over a units app | (this commit) |
 
 Comparisons with ICU4C after each task: nothing worse anywhere; better counts in dates (T5). One finding not from tonight's work: decision 209 (this afternoon) reaches message arguments too (156 lines per message check, all the 4-digit rule).
 
@@ -161,6 +162,7 @@ Comparisons with ICU4C after each task: nothing worse anywhere; better counts in
 7. T9: the person-name API (10 optional string fields, ICU4J's enums); 2 modifiers apply in the pattern's order.
 8. T6 follow-up: dictionaries only for apps that link the products (an app with th or ja locales did not link without them).
 9. T9: the Script reader in a module PropertyTables (also made property lookups 1.7–3× faster).
+10. T10: `Duration` keeps its name though Swift has a `Duration` too; its fields are Double.
 
 ## Run log
 
@@ -189,3 +191,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 22:34 T9 started.
 - 23:20 T9 done. The kind names/person (code 57: CLDR's personNames of 147 locales, each pattern and alt on its own key, root's aliases resolved from the requesting locale, root's likely scripts and languages and script codes; 28 KB of text) and the module PersonNames (ICU4J's PersonNameFormatterImpl, PersonNamePattern, FieldModifierImpl; ICU's grapheme and word rules for monograms and initials). Checked: CLDR 49's 112 personNameTest files as `Tests/Golden/person-names.tsv` (`Verification/person_name_cases.py`): 37,295 of 37,296 (the 1: a Burmese word break, as ICU4C's); the overview example in an app. Found and fixed on the way: (1) T6's data hook made an app with th/ja locales that does not list SegmentationDictionaries fail to link (the benchmark): the tool now gives the dictionaries only to apps that link the products; (2) the Script reader moved from UnicodeProperties into a module PropertyTables: −50 KB in a person-name app, property lookups ▲ 1.7–3× faster, −247 bytes in a property app, 0 in others (in Core it cost every app +1.8 KB). Size: a person-name app 259 KB of content.
 - 23:20 T10 started.
+- 23:38 T10 done. Units already had ICU4C's formatMeasures and its numeric width with CLDR's durationUnits (and their comparison); the module Durations (`Duration`, `DurationFormatter`) is a layer on them. A new oracle `Verification/oracle/icu_durations.cpp` (36 durations, 4 widths) in all 1,000 locales: 142,964 of 144,000 as ICU4C (the rest: the 8 locales whose measures already differ); a golden test of 720 cases in en de ja ar fr. Found on the way: the units cut dropped the list patterns of units for an app with a list of units (the 10 of a duration): kept now with an hour, a minute or a second, in both cuts, with a reference cut. Size: +11.5 KB over a units app.
+- 23:38 T11 started.

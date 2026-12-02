@@ -672,7 +672,7 @@ cp $ICU_DATA/../test/testdata/dcfmtest.txt Tests/Golden/dcfmtest.txt
 
 # ---------------------------------------------------------------------------------------------------- units
 units() {
-oracle icu_units.cpp "$I18N"; oracle icu_numbers.cpp "$I18N"; oracle icu_measures.cpp "$I18N"
+oracle icu_units.cpp "$I18N"; oracle icu_numbers.cpp "$I18N"; oracle icu_measures.cpp "$I18N"; oracle icu_durations.cpp "$I18N"
 {
 # The unit data: the kind units of the pack, value by value, with the unit data files of ICU4C.
 echo "== the patterns and names of units, with the data files of ICU4C =="
@@ -704,6 +704,13 @@ echo "== several measures in one text (MeasureFormat::formatMeasures): 14 lists,
 $VERIFY measures < $W/locales.txt > $W/measures-swift.txt
 icu $W/icu_measures < $W/locales.txt > $W/measures-icu.txt
 python3 -I -B Verification/compare_lines.py $W/measures-swift.txt $W/measures-icu.txt | cut -c1-300
+# Durations (overnight T10): DurationFormatter in its 4 styles against MeasureFormat in its 4 widths.
+echo
+echo "== durations (DurationFormatter, MeasureFormat::formatMeasures): $(grep -vc '^#' Verification/duration-cases.txt | tr -d ' ') durations, 4 styles =="
+$VERIFY durations Verification/duration-cases.txt < $W/locales.txt > $W/durations-swift.txt
+icu $W/icu_durations Verification/duration-cases.txt < $W/locales.txt > $W/durations-icu.txt
+printf "en\nde\nja\nar\nfr\n" | icu $W/icu_durations Verification/duration-cases.txt > Tests/Golden/durations-icu4c.txt
+python3 -I -B Verification/compare_lines.py $W/durations-swift.txt $W/durations-icu.txt --show 10 | cut -c1-300
 } | tee Verification/results/units.txt
 python3 -I -B Verification/write_goldens.py units $W
 # CLDR's test data for the conversion of units, which ICU4C's units_test.cpp reads.

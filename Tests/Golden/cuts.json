@@ -2738,6 +2738,45 @@
   }
  },
  {
+  "crc": 3537271811,
+  "helpers": 8,
+  "list": 136,
+  "locales": 11,
+  "requests": {
+   "units": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "ids": null,
+    "likely": null,
+    "locales": [
+     "de",
+     "fi"
+    ],
+    "recent_zones": null,
+    "regions": null,
+    "root": null,
+    "types": null,
+    "units": [
+     "year",
+     "month",
+     "week",
+     "day",
+     "hour",
+     "minute",
+     "second",
+     "millisecond",
+     "microsecond",
+     "nanosecond"
+    ],
+    "zones": null
+   }
+  },
+  "tables": {
+   "units": 5496
+  }
+ },
+ {
   "crc": 1213430083,
   "helpers": 0,
   "list": 10028,

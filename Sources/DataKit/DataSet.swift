@@ -246,12 +246,13 @@ public struct Table: Equatable, Sendable {
             let name = String(decoding: value, as: UTF8.self).split(separator: " ").last.map(String.init) ?? ""
             if compounds.contains(where: { $0.contains(name) }) { numbers.insert(Registry.unitNumber(name)) }
         }
-        // The patterns of a duration in numbers (unit 40) stay when an hour, a minute or a second is asked for.
+        // The patterns of a duration in numbers (unit 40) stay when an hour, a minute or a second is asked for, and the list
+        // patterns of units (unit 6), which join the measures of a duration (Durations, overnight T10).
         let durations = !numbers.isDisjoint(with: ["hour", "minute", "second"].map(Registry.unitNumber))
         var result = Table(kind: kind)
         for (locale, own) in entries {
             let left = own.filter { key, _ in
-                (!compounds.isEmpty && key >> 16 < 64) || (conversion && (key >> 16 == 6 || key >> 16 == 7)) || (durations && key >> 16 == 40)
+                (!compounds.isEmpty && key >> 16 < 64) || (conversion && (key >> 16 == 6 || key >> 16 == 7)) || (durations && (key >> 16 == 40 || key >> 16 == 6))
                     || ((!compounds.isEmpty || conversion) && (key & 0xFFFF == simpleKey || key & 0xFFFF == oldNameKey))
                     || numbers.contains(key >> 16)
             }

@@ -48,7 +48,7 @@ es-AR regions: Alemania, Japón, Estados Unidos
 es-AR date: viernes, 5 de enero de 2024, 10:07:03 a.m. hora estándar de Europa central
 fr regions: (DE), (JP), (US)
 fr date: 2024 M01 5, Fri 10:07:03 GMT+01:00
-the app: 649048 bytes
+the app: 646200 bytes
 icu-data.manifest.json is what the app needs now.
 exit code: 0
 
@@ -178,7 +178,7 @@ error: Build failed
 -- with the product in the dependencies of the app
 Build complete!
 de date: Freitag, 24. Tevet 5784 AM
-the app: 1093224 bytes
+the app: 1090424 bytes
 
 == 8. An app that takes a time zone at run time ==
 -- with no list of zones
@@ -312,7 +312,7 @@ data: in total         326,469 bytes
 Build complete!
 Asia/Tokyo: 18:07 日本標準時
 America/New_York: 04:07 米国東部標準時
-the app: 913496 bytes
+the app: 910664 bytes
 
 == 9. An app that writes amounts of money ==
 -- the code names the currency .eur
@@ -325,7 +325,7 @@ data: in total          57,772 bytes
 Build complete!
 de money: 1.234,50 €
 de number: 1.234,5
-the app: 1228856 bytes
+the app: 1225992 bytes
 -- the code takes a currency at run time, with no list of currencies
 icu-data.manifest.json: written
   + currency JPY (kind currencies)
@@ -373,7 +373,7 @@ data: units              1,565 bytes (the full table: 3,120,731 bytes). Locales 
 data: in total          58,978 bytes
 Build complete!
 de unit: 120 km/h, 1,5 Meter
-the app: 1445000 bytes
+the app: 1442136 bytes
 -- the code takes a unit at run time, with no list of units
 icu-data.manifest.json: written
   + unit acre (kind units)
@@ -430,10 +430,10 @@ data: names/regions     28,099 bytes (the full table: 1,181,068 bytes). Locales 
 data: numbers              981 bytes (the full table: 55,216 bytes). Locales with data: de en es es-419 ja sv und.
 data: plurals              521 bytes (the full table: 8,406 bytes). Locales with data: de en es ja sv und.
 data: regions/preferences     4,168 bytes (the full table: 17,095 bytes). Locales with data: und.
-data: units             25,853 bytes (the full table: 3,120,731 bytes). Locales with data: de en es es-419 es-MX ja sv und. Units: acre celsius centimeter cubic-centimeter cubic-foot cubic-inch cubic-meter day fahrenheit foot gram hectare hour inch kilogram kilometer kilometer-per-hour meter microgram microsecond mile mile-per-hour milligram millisecond minute nanosecond ounce pound second square-centimeter square-foot square-inch square-kilometer square-meter square-mile ton tonne.
+data: units             26,347 bytes (the full table: 3,120,731 bytes). Locales with data: de en es es-419 es-MX ja sv und. Units: acre celsius centimeter cubic-centimeter cubic-foot cubic-inch cubic-meter day fahrenheit foot gram hectare hour inch kilogram kilometer kilometer-per-hour meter microgram microsecond mile mile-per-hour milligram millisecond minute nanosecond ounce pound second square-centimeter square-foot square-inch square-kilometer square-meter square-mile ton tonne.
 data: zones/names        2,453 bytes (the full table: 3,898,935 bytes). Locales with data: de en es es-419 ja sv und.
 data: zones/rules        1,191 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: 3.
-data: in total          83,266 bytes
+data: in total          83,760 bytes
 exit code: 0
 -- with a list in the configuration: liter and celsius
   + unit liter (kind units)
@@ -451,7 +451,7 @@ data: names/regions     28,095 bytes (the full table: 1,181,068 bytes). Locales 
 data: in total         126,565 bytes
 Build complete!
 de languages: Englisch, Französisch, Japanisch
-the app: 780792 bytes
+the app: 761448 bytes
 -- the code shows the name of a whole locale: 4 kinds of names
   + kind names/locales
   + kind names/scripts
@@ -462,7 +462,7 @@ data: names/scripts     18,748 bytes (the full table: 426,512 bytes). Locales wi
 data: in total         204,050 bytes
 Build complete!
 de locale: Chinesisch (Traditionell, Taiwan)
-the app: 985560 bytes
+the app: 966232 bytes
 
 == 12. An app of the new building blocks (decisions 108, 109, 112): one form of each call, values at run time ==
 -- nothing lists the values that the code takes at run time
@@ -475,10 +475,10 @@ note: the app takes locales at run time: it gets the locales of its localization
 data: currencies         1,631 bytes (the full table: 2,218,830 bytes). Locales with data: de en es es-419 es-MX ja sv und. Currencies: EUR JPY MXN SEK USD.
 data: dates/names       10,261 bytes (the full table: 544,998 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
 data: dates/patterns     7,971 bytes (the full table: 220,065 bytes). Locales with data: de en es es-419 es-MX ja sv und. Calendars: gregorian.
-data: units             25,853 bytes (the full table: 3,120,731 bytes). Locales with data: de en es es-419 es-MX ja sv und. Units: acre celsius centimeter cubic-centimeter cubic-foot cubic-inch cubic-
+data: units             26,347 bytes (the full table: 3,120,731 bytes). Locales with data: de en es es-419 es-MX ja sv und. Units: acre celsius centimeter cubic-centimeter cubic-foot cubic-inch cubic-
 data: zones/names       14,814 bytes (the full table: 3,898,935 bytes). Locales with data: de en es es-419 es-MX ja sv und.
 data: zones/rules       44,332 bytes (the full table: 131,028 bytes). Locales with data: und. Zones: all 639, 277 of them with their rules from 2020 only.
-data: in total         140,399 bytes
+data: in total         140,893 bytes
 Build complete!
 de field set: Sonntag, 5. Januar 2025
 de zoned: 10:07 Mitteleuropäische Zeit
@@ -493,7 +493,7 @@ en-IN field set: Sunday, January 5, 2025
 en-IN zoned: 2:37 PM GMT+05:30
 en-IN number: 1,234.50, money: INR 1,234.50
 en-IN unit: 5 parsec
-the app: 2141736 bytes
+the app: 2138888 bytes
 
 == 13. An app that lists a product it does not use (decision 181) ==
 note: the target DemoApp lists the product Collation, and nothing in the app calls into that module: an app keeps all public code of each module it links, used or not; remove it from the target's depe

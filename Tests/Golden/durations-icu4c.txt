@@ -1,0 +1,720 @@
+en	long	1	0 seconds
+en	long	2	1 hour, 5 minutes, 47 seconds
+en	long	3	1 hour, 5 minutes
+en	long	4	5 minutes, 47 seconds
+en	long	5	1 hour, 47 seconds
+en	long	6	47 seconds
+en	long	7	5.25 seconds
+en	long	8	3 hours, 5 minutes, 47.5 seconds
+en	long	9	12 hours
+en	long	10	12,345 hours, 2 minutes
+en	long	11	4 hours, 23 minutes, 16 seconds
+en	long	12	4 hours, 23.4 minutes
+en	long	13	2.5 minutes
+en	long	14	250 milliseconds
+en	long	15	1 second, 500 milliseconds
+en	long	16	12 microseconds
+en	long	17	999 nanoseconds
+en	long	18	2 days
+en	long	19	2 days, 6 hours
+en	long	20	1 day, 2 hours, 3 minutes, 4 seconds
+en	long	21	1 week
+en	long	22	3 weeks, 4 days
+en	long	23	1 month
+en	long	24	2 months, 15 days
+en	long	25	1 year
+en	long	26	1 year, 2 months, 3 weeks, 4 days
+en	long	27	3 years, 6 months
+en	long	28	1 year, 2 months, 3 weeks, 4 days, 5 hours, 6 minutes, 7 seconds, 8 milliseconds, 9 microseconds, 10 nanoseconds
+en	long	29	-1 hour, -5 minutes, -47 seconds
+en	long	30	-5 minutes
+en	long	31	1,000 hours
+en	long	32	1,234,567.891 seconds
+en	long	33	0.5 seconds
+en	long	34	1 hour, 1 minute, 1 second
+en	long	35	59.999 seconds
+en	long	36	365 days
+en	short	1	0 sec
+en	short	2	1 hr, 5 min, 47 sec
+en	short	3	1 hr, 5 min
+en	short	4	5 min, 47 sec
+en	short	5	1 hr, 47 sec
+en	short	6	47 sec
+en	short	7	5.25 sec
+en	short	8	3 hr, 5 min, 47.5 sec
+en	short	9	12 hr
+en	short	10	12,345 hr, 2 min
+en	short	11	4 hr, 23 min, 16 sec
+en	short	12	4 hr, 23.4 min
+en	short	13	2.5 min
+en	short	14	250 ms
+en	short	15	1 sec, 500 ms
+en	short	16	12 μs
+en	short	17	999 ns
+en	short	18	2 days
+en	short	19	2 days, 6 hr
+en	short	20	1 day, 2 hr, 3 min, 4 sec
+en	short	21	1 wk
+en	short	22	3 wks, 4 days
+en	short	23	1 mth
+en	short	24	2 mths, 15 days
+en	short	25	1 yr
+en	short	26	1 yr, 2 mths, 3 wks, 4 days
+en	short	27	3 yrs, 6 mths
+en	short	28	1 yr, 2 mths, 3 wks, 4 days, 5 hr, 6 min, 7 sec, 8 ms, 9 μs, 10 ns
+en	short	29	-1 hr, -5 min, -47 sec
+en	short	30	-5 min
+en	short	31	1,000 hr
+en	short	32	1,234,567.891 sec
+en	short	33	0.5 sec
+en	short	34	1 hr, 1 min, 1 sec
+en	short	35	59.999 sec
+en	short	36	365 days
+en	narrow	1	0s
+en	narrow	2	1h 5m 47s
+en	narrow	3	1h 5m
+en	narrow	4	5m 47s
+en	narrow	5	1h 47s
+en	narrow	6	47s
+en	narrow	7	5.25s
+en	narrow	8	3h 5m 47.5s
+en	narrow	9	12h
+en	narrow	10	12,345h 2m
+en	narrow	11	4h 23m 16s
+en	narrow	12	4h 23.4m
+en	narrow	13	2.5m
+en	narrow	14	250ms
+en	narrow	15	1s 500ms
+en	narrow	16	12μs
+en	narrow	17	999ns
+en	narrow	18	2d
+en	narrow	19	2d 6h
+en	narrow	20	1d 2h 3m 4s
+en	narrow	21	1w
+en	narrow	22	3w 4d
+en	narrow	23	1m
+en	narrow	24	2m 15d
+en	narrow	25	1y
+en	narrow	26	1y 2m 3w 4d
+en	narrow	27	3y 6m
+en	narrow	28	1y 2m 3w 4d 5h 6m 7s 8ms 9μs 10ns
+en	narrow	29	-1h -5m -47s
+en	narrow	30	-5m
+en	narrow	31	1,000h
+en	narrow	32	1,234,567.891s
+en	narrow	33	0.5s
+en	narrow	34	1h 1m 1s
+en	narrow	35	59.999s
+en	narrow	36	365d
+en	digital	1	0s
+en	digital	2	1:05:47
+en	digital	3	1:05
+en	digital	4	5:47
+en	digital	5	1:00:47
+en	digital	6	47s
+en	digital	7	5.25s
+en	digital	8	3:05:47.5
+en	digital	9	12h
+en	digital	10	12,345:02
+en	digital	11	4:23:16
+en	digital	12	4:23.4
+en	digital	13	2.5m
+en	digital	14	250ms
+en	digital	15	1s 500ms
+en	digital	16	12μs
+en	digital	17	999ns
+en	digital	18	2d
+en	digital	19	2d 6h
+en	digital	20	1d 2h 3m 4s
+en	digital	21	1w
+en	digital	22	3w 4d
+en	digital	23	1m
+en	digital	24	2m 15d
+en	digital	25	1y
+en	digital	26	1y 2m 3w 4d
+en	digital	27	3y 6m
+en	digital	28	1y 2m 3w 4d 5h 6m 7s 8ms 9μs 10ns
+en	digital	29	-1h -5m -47s
+en	digital	30	-5m
+en	digital	31	1,000h
+en	digital	32	1,234,567.891s
+en	digital	33	0.5s
+en	digital	34	1:01:01
+en	digital	35	59.999s
+en	digital	36	365d
+de	long	1	0 Sekunden
+de	long	2	1 Stunde, 5 Minuten und 47 Sekunden
+de	long	3	1 Stunde, 5 Minuten
+de	long	4	5 Minuten, 47 Sekunden
+de	long	5	1 Stunde, 47 Sekunden
+de	long	6	47 Sekunden
+de	long	7	5,25 Sekunden
+de	long	8	3 Stunden, 5 Minuten und 47,5 Sekunden
+de	long	9	12 Stunden
+de	long	10	12.345 Stunden, 2 Minuten
+de	long	11	4 Stunden, 23 Minuten und 16 Sekunden
+de	long	12	4 Stunden, 23,4 Minuten
+de	long	13	2,5 Minuten
+de	long	14	250 Millisekunden
+de	long	15	1 Sekunde, 500 Millisekunden
+de	long	16	12 Mikrosekunden
+de	long	17	999 Nanosekunden
+de	long	18	2 Tage
+de	long	19	2 Tage, 6 Stunden
+de	long	20	1 Tag, 2 Stunden, 3 Minuten und 4 Sekunden
+de	long	21	1 Woche
+de	long	22	3 Wochen, 4 Tage
+de	long	23	1 Monat
+de	long	24	2 Monate, 15 Tage
+de	long	25	1 Jahr
+de	long	26	1 Jahr, 2 Monate, 3 Wochen und 4 Tage
+de	long	27	3 Jahre, 6 Monate
+de	long	28	1 Jahr, 2 Monate, 3 Wochen, 4 Tage, 5 Stunden, 6 Minuten, 7 Sekunden, 8 Millisekunden, 9 Mikrosekunden und 10 Nanosekunden
+de	long	29	-1 Stunde, -5 Minuten und -47 Sekunden
+de	long	30	-5 Minuten
+de	long	31	1.000 Stunden
+de	long	32	1.234.567,891 Sekunden
+de	long	33	0,5 Sekunden
+de	long	34	1 Stunde, 1 Minute und 1 Sekunde
+de	long	35	59,999 Sekunden
+de	long	36	365 Tage
+de	short	1	0 Sek.
+de	short	2	1 Std., 5 Min. und 47 Sek.
+de	short	3	1 Std., 5 Min.
+de	short	4	5 Min., 47 Sek.
+de	short	5	1 Std., 47 Sek.
+de	short	6	47 Sek.
+de	short	7	5,25 Sek.
+de	short	8	3 Std., 5 Min. und 47,5 Sek.
+de	short	9	12 Std.
+de	short	10	12.345 Std., 2 Min.
+de	short	11	4 Std., 23 Min. und 16 Sek.
+de	short	12	4 Std., 23,4 Min.
+de	short	13	2,5 Min.
+de	short	14	250 ms
+de	short	15	1 Sek., 500 ms
+de	short	16	12 μs
+de	short	17	999 ns
+de	short	18	2 Tg.
+de	short	19	2 Tg., 6 Std.
+de	short	20	1 Tg., 2 Std., 3 Min. und 4 Sek.
+de	short	21	1 Wo.
+de	short	22	3 Wo., 4 Tg.
+de	short	23	1 Mon.
+de	short	24	2 Mon., 15 Tg.
+de	short	25	1 J
+de	short	26	1 J, 2 Mon., 3 Wo. und 4 Tg.
+de	short	27	3 J, 6 Mon.
+de	short	28	1 J, 2 Mon., 3 Wo., 4 Tg., 5 Std., 6 Min., 7 Sek., 8 ms, 9 μs und 10 ns
+de	short	29	-1 Std., -5 Min. und -47 Sek.
+de	short	30	-5 Min.
+de	short	31	1.000 Std.
+de	short	32	1.234.567,891 Sek.
+de	short	33	0,5 Sek.
+de	short	34	1 Std., 1 Min. und 1 Sek.
+de	short	35	59,999 Sek.
+de	short	36	365 Tg.
+de	narrow	1	0 Sek.
+de	narrow	2	1h, 5 Min. und 47 Sek.
+de	narrow	3	1h, 5 Min.
+de	narrow	4	5 Min., 47 Sek.
+de	narrow	5	1h, 47 Sek.
+de	narrow	6	47 Sek.
+de	narrow	7	5,25 Sek.
+de	narrow	8	3h, 5 Min. und 47,5 Sek.
+de	narrow	9	12h
+de	narrow	10	12.345h, 2 Min.
+de	narrow	11	4h, 23 Min. und 16 Sek.
+de	narrow	12	4h, 23,4 Min.
+de	narrow	13	2,5 Min.
+de	narrow	14	250 ms
+de	narrow	15	1 Sek., 500 ms
+de	narrow	16	12 μs
+de	narrow	17	999 ns
+de	narrow	18	2 T
+de	narrow	19	2 T, 6h
+de	narrow	20	1 T, 2h, 3 Min. und 4 Sek.
+de	narrow	21	1 W
+de	narrow	22	3 W, 4 T
+de	narrow	23	1 M
+de	narrow	24	2 M, 15 T
+de	narrow	25	1 J
+de	narrow	26	1 J, 2 M, 3 W und 4 T
+de	narrow	27	3 J, 6 M
+de	narrow	28	1 J, 2 M, 3 W, 4 T, 5h, 6 Min., 7 Sek., 8 ms, 9 μs und 10 ns
+de	narrow	29	-1h, -5 Min. und -47 Sek.
+de	narrow	30	-5 Min.
+de	narrow	31	1.000h
+de	narrow	32	1.234.567,891 Sek.
+de	narrow	33	0,5 Sek.
+de	narrow	34	1h, 1 Min. und 1 Sek.
+de	narrow	35	59,999 Sek.
+de	narrow	36	365 T
+de	digital	1	0 Sek.
+de	digital	2	1:05:47
+de	digital	3	1:05
+de	digital	4	5:47
+de	digital	5	1:00:47
+de	digital	6	47 Sek.
+de	digital	7	5,25 Sek.
+de	digital	8	3:05:47,5
+de	digital	9	12h
+de	digital	10	12.345:02
+de	digital	11	4:23:16
+de	digital	12	4:23,4
+de	digital	13	2,5 Min.
+de	digital	14	250 ms
+de	digital	15	1 Sek., 500 ms
+de	digital	16	12 μs
+de	digital	17	999 ns
+de	digital	18	2 T
+de	digital	19	2 T, 6h
+de	digital	20	1 T, 2h, 3 Min. und 4 Sek.
+de	digital	21	1 W
+de	digital	22	3 W, 4 T
+de	digital	23	1 M
+de	digital	24	2 M, 15 T
+de	digital	25	1 J
+de	digital	26	1 J, 2 M, 3 W und 4 T
+de	digital	27	3 J, 6 M
+de	digital	28	1 J, 2 M, 3 W, 4 T, 5h, 6 Min., 7 Sek., 8 ms, 9 μs und 10 ns
+de	digital	29	-1h, -5 Min. und -47 Sek.
+de	digital	30	-5 Min.
+de	digital	31	1.000h
+de	digital	32	1.234.567,891 Sek.
+de	digital	33	0,5 Sek.
+de	digital	34	1:01:01
+de	digital	35	59,999 Sek.
+de	digital	36	365 T
+ja	long	1	0 秒
+ja	long	2	1 時間 5 分 47 秒
+ja	long	3	1 時間 5 分
+ja	long	4	5 分 47 秒
+ja	long	5	1 時間 47 秒
+ja	long	6	47 秒
+ja	long	7	5.25 秒
+ja	long	8	3 時間 5 分 47.5 秒
+ja	long	9	12 時間
+ja	long	10	12,345 時間 2 分
+ja	long	11	4 時間 23 分 16 秒
+ja	long	12	4 時間 23.4 分
+ja	long	13	2.5 分
+ja	long	14	250 ミリ秒
+ja	long	15	1 秒 500 ミリ秒
+ja	long	16	12 マイクロ秒
+ja	long	17	999 ナノ秒
+ja	long	18	2 日
+ja	long	19	2 日 6 時間
+ja	long	20	1 日 2 時間 3 分 4 秒
+ja	long	21	1 週間
+ja	long	22	3 週間 4 日
+ja	long	23	1 か月
+ja	long	24	2 か月 15 日
+ja	long	25	1 年
+ja	long	26	1 年 2 か月 3 週間 4 日
+ja	long	27	3 年 6 か月
+ja	long	28	1 年 2 か月 3 週間 4 日 5 時間 6 分 7 秒 8 ミリ秒 9 マイクロ秒 10 ナノ秒
+ja	long	29	-1 時間 -5 分 -47 秒
+ja	long	30	-5 分
+ja	long	31	1,000 時間
+ja	long	32	1,234,567.891 秒
+ja	long	33	0.5 秒
+ja	long	34	1 時間 1 分 1 秒
+ja	long	35	59.999 秒
+ja	long	36	365 日
+ja	short	1	0 秒
+ja	short	2	1 時間 5 分 47 秒
+ja	short	3	1 時間 5 分
+ja	short	4	5 分 47 秒
+ja	short	5	1 時間 47 秒
+ja	short	6	47 秒
+ja	short	7	5.25 秒
+ja	short	8	3 時間 5 分 47.5 秒
+ja	short	9	12 時間
+ja	short	10	12,345 時間 2 分
+ja	short	11	4 時間 23 分 16 秒
+ja	short	12	4 時間 23.4 分
+ja	short	13	2.5 分
+ja	short	14	250 ms
+ja	short	15	1 秒 500 ms
+ja	short	16	12 μs
+ja	short	17	999 ns
+ja	short	18	2 日
+ja	short	19	2 日 6 時間
+ja	short	20	1 日 2 時間 3 分 4 秒
+ja	short	21	1 週間
+ja	short	22	3 週間 4 日
+ja	short	23	1 か月
+ja	short	24	2 か月 15 日
+ja	short	25	1 年
+ja	short	26	1 年 2 か月 3 週間 4 日
+ja	short	27	3 年 6 か月
+ja	short	28	1 年 2 か月 3 週間 4 日 5 時間 6 分 7 秒 8 ms 9 μs 10 ns
+ja	short	29	-1 時間 -5 分 -47 秒
+ja	short	30	-5 分
+ja	short	31	1,000 時間
+ja	short	32	1,234,567.891 秒
+ja	short	33	0.5 秒
+ja	short	34	1 時間 1 分 1 秒
+ja	short	35	59.999 秒
+ja	short	36	365 日
+ja	narrow	1	0s
+ja	narrow	2	1h5m47s
+ja	narrow	3	1h5m
+ja	narrow	4	5m47s
+ja	narrow	5	1h47s
+ja	narrow	6	47s
+ja	narrow	7	5.25s
+ja	narrow	8	3h5m47.5s
+ja	narrow	9	12h
+ja	narrow	10	12,345h2m
+ja	narrow	11	4h23m16s
+ja	narrow	12	4h23.4m
+ja	narrow	13	2.5m
+ja	narrow	14	250ms
+ja	narrow	15	1s500ms
+ja	narrow	16	12μs
+ja	narrow	17	999ns
+ja	narrow	18	2d
+ja	narrow	19	2d6h
+ja	narrow	20	1d2h3m4s
+ja	narrow	21	1w
+ja	narrow	22	3w4d
+ja	narrow	23	1m
+ja	narrow	24	2m15d
+ja	narrow	25	1y
+ja	narrow	26	1y2m3w4d
+ja	narrow	27	3y6m
+ja	narrow	28	1y2m3w4d5h6m7s8ms9μs10ns
+ja	narrow	29	-1h-5m-47s
+ja	narrow	30	-5m
+ja	narrow	31	1,000h
+ja	narrow	32	1,234,567.891s
+ja	narrow	33	0.5s
+ja	narrow	34	1h1m1s
+ja	narrow	35	59.999s
+ja	narrow	36	365d
+ja	digital	1	0s
+ja	digital	2	1:05:47
+ja	digital	3	1:05
+ja	digital	4	5:47
+ja	digital	5	1:00:47
+ja	digital	6	47s
+ja	digital	7	5.25s
+ja	digital	8	3:05:47.5
+ja	digital	9	12h
+ja	digital	10	12,345:02
+ja	digital	11	4:23:16
+ja	digital	12	4:23.4
+ja	digital	13	2.5m
+ja	digital	14	250ms
+ja	digital	15	1s500ms
+ja	digital	16	12μs
+ja	digital	17	999ns
+ja	digital	18	2d
+ja	digital	19	2d6h
+ja	digital	20	1d2h3m4s
+ja	digital	21	1w
+ja	digital	22	3w4d
+ja	digital	23	1m
+ja	digital	24	2m15d
+ja	digital	25	1y
+ja	digital	26	1y2m3w4d
+ja	digital	27	3y6m
+ja	digital	28	1y2m3w4d5h6m7s8ms9μs10ns
+ja	digital	29	-1h-5m-47s
+ja	digital	30	-5m
+ja	digital	31	1,000h
+ja	digital	32	1,234,567.891s
+ja	digital	33	0.5s
+ja	digital	34	1:01:01
+ja	digital	35	59.999s
+ja	digital	36	365d
+ar	long	1	0 ثانية
+ar	long	2	ساعة، و5 دقائق، و47 ثانية
+ar	long	3	ساعة و5 دقائق
+ar	long	4	5 دقائق و47 ثانية
+ar	long	5	ساعة و47 ثانية
+ar	long	6	47 ثانية
+ar	long	7	5.25 ثانية
+ar	long	8	3 ساعات، و5 دقائق، و47.5 ثانية
+ar	long	9	12 ساعة
+ar	long	10	12,345 ساعة ودقيقتان
+ar	long	11	4 ساعات، و23 دقيقة، و16 ثانية
+ar	long	12	4 ساعات و23.4 دقيقة
+ar	long	13	2.5 دقيقة
+ar	long	14	250 ملي ثانية
+ar	long	15	ثانية و500 ملي ثانية
+ar	long	16	12 ميكروثانية
+ar	long	17	999 نانو ثانية
+ar	long	18	يومان
+ar	long	19	يومان و6 ساعات
+ar	long	20	يوم، وساعتان، و3 دقائق، و4 ثوان
+ar	long	21	أسبوع
+ar	long	22	3 أسابيع و4 أيام
+ar	long	23	شهر
+ar	long	24	شهران و15 يومًا
+ar	long	25	سنة
+ar	long	26	سنة، وشهران، و3 أسابيع، و4 أيام
+ar	long	27	3 سنوات و6 أشهر
+ar	long	28	سنة، وشهران، و3 أسابيع، و4 أيام، و5 ساعات، و6 دقائق، و7 ثوان، و8 ملي ثانية، و9 ميكروثانية، و10 نانو ثانية
+ar	long	29	ساعة، و‎-5 دقائق، و‎-47 ثانية
+ar	long	30	‎-5 دقائق
+ar	long	31	1,000 ساعة
+ar	long	32	1,234,567.891 ثانية
+ar	long	33	0.5 ثانية
+ar	long	34	ساعة، ودقيقة، وثانية
+ar	long	35	59.999 ثانية
+ar	long	36	365 يومًا
+ar	short	1	0 ث
+ar	short	2	1 س، و5 د، و47 ث
+ar	short	3	1 س و5 د
+ar	short	4	5 د و47 ث
+ar	short	5	1 س و47 ث
+ar	short	6	47 ث
+ar	short	7	5.25 ث
+ar	short	8	3 س، و5 د، و47.5 ث
+ar	short	9	12 س
+ar	short	10	12,345 س و2 د
+ar	short	11	4 س، و23 د، و16 ث
+ar	short	12	4 س و23.4 د
+ar	short	13	2.5 د
+ar	short	14	250 ملي ث
+ar	short	15	1 ث و500 ملي ث
+ar	short	16	12 م.ث.
+ar	short	17	999 ن.ث.
+ar	short	18	يومان
+ar	short	19	يومان و6 س
+ar	short	20	يوم، و2 س، و3 د، و4 ث
+ar	short	21	أسبوع
+ar	short	22	3 أسابيع و4 أيام
+ar	short	23	شهر
+ar	short	24	شهران و15 يومًا
+ar	short	25	سنة واحدة
+ar	short	26	سنة واحدة، وشهران، و3 أسابيع، و4 أيام
+ar	short	27	3 سنوات و6 أشهر
+ar	short	28	سنة واحدة، وشهران، و3 أسابيع، و4 أيام، و5 س، و6 د، و7 ث، و8 ملي ث، و9 م.ث.، و10 ن.ث.
+ar	short	29	‎-1 س، و‎-5 د، و‎-47 ث
+ar	short	30	‎-5 د
+ar	short	31	1,000 س
+ar	short	32	1,234,567.891 ث
+ar	short	33	0.5 ث
+ar	short	34	1 س، و1 د، و1 ث
+ar	short	35	59.999 ث
+ar	short	36	365 يومًا
+ar	narrow	1	0 ث
+ar	narrow	2	1 س و5 د و47 ث
+ar	narrow	3	1 س و5 د
+ar	narrow	4	5 د و47 ث
+ar	narrow	5	1 س و47 ث
+ar	narrow	6	47 ث
+ar	narrow	7	5.25 ث
+ar	narrow	8	3 س و5 د و47.5 ث
+ar	narrow	9	12 س
+ar	narrow	10	12,345 س و2 د
+ar	narrow	11	4 س و23 د و16 ث
+ar	narrow	12	4 س و23.4 د
+ar	narrow	13	2.5 د
+ar	narrow	14	250 ملي ث
+ar	narrow	15	1 ث و500 ملي ث
+ar	narrow	16	12 م.ث.
+ar	narrow	17	999 ن.ث.
+ar	narrow	18	2 ي
+ar	narrow	19	2 ي و6 س
+ar	narrow	20	1 ي و2 س و3 د و4 ث
+ar	narrow	21	1 أ
+ar	narrow	22	3 أ و4 ي
+ar	narrow	23	شهر
+ar	narrow	24	شهران و15 ي
+ar	narrow	25	1 سنة
+ar	narrow	26	1 سنة وشهران و3 أ و4 ي
+ar	narrow	27	3 سنة و6 أشهر
+ar	narrow	28	1 سنة وشهران و3 أ و4 ي و5 س و6 د و7 ث و8 ملي ث و9 م.ث. و10 ن.ث.
+ar	narrow	29	‎-1 س و‎-5 د و‎-47 ث
+ar	narrow	30	‎-5 د
+ar	narrow	31	1,000 س
+ar	narrow	32	1,234,567.891 ث
+ar	narrow	33	0.5 ث
+ar	narrow	34	1 س و1 د و1 ث
+ar	narrow	35	59.999 ث
+ar	narrow	36	365 ي
+ar	digital	1	0 ث
+ar	digital	2	1:05:47
+ar	digital	3	1:05
+ar	digital	4	5:47
+ar	digital	5	1:00:47
+ar	digital	6	47 ث
+ar	digital	7	5.25 ث
+ar	digital	8	3:05:47.5
+ar	digital	9	12 س
+ar	digital	10	12,345:02
+ar	digital	11	4:23:16
+ar	digital	12	4:23.4
+ar	digital	13	2.5 د
+ar	digital	14	250 ملي ث
+ar	digital	15	1 ث و500 ملي ث
+ar	digital	16	12 م.ث.
+ar	digital	17	999 ن.ث.
+ar	digital	18	2 ي
+ar	digital	19	2 ي و6 س
+ar	digital	20	1 ي و2 س و3 د و4 ث
+ar	digital	21	1 أ
+ar	digital	22	3 أ و4 ي
+ar	digital	23	شهر
+ar	digital	24	شهران و15 ي
+ar	digital	25	1 سنة
+ar	digital	26	1 سنة وشهران و3 أ و4 ي
+ar	digital	27	3 سنة و6 أشهر
+ar	digital	28	1 سنة وشهران و3 أ و4 ي و5 س و6 د و7 ث و8 ملي ث و9 م.ث. و10 ن.ث.
+ar	digital	29	‎-1 س و‎-5 د و‎-47 ث
+ar	digital	30	‎-5 د
+ar	digital	31	1,000 س
+ar	digital	32	1,234,567.891 ث
+ar	digital	33	0.5 ث
+ar	digital	34	1:01:01
+ar	digital	35	59.999 ث
+ar	digital	36	365 ي
+fr	long	1	0 seconde
+fr	long	2	1 heure, 5 minutes et 47 secondes
+fr	long	3	1 heure et 5 minutes
+fr	long	4	5 minutes et 47 secondes
+fr	long	5	1 heure et 47 secondes
+fr	long	6	47 secondes
+fr	long	7	5,25 secondes
+fr	long	8	3 heures, 5 minutes et 47,5 secondes
+fr	long	9	12 heures
+fr	long	10	12 345 heures et 2 minutes
+fr	long	11	4 heures, 23 minutes et 16 secondes
+fr	long	12	4 heures et 23,4 minutes
+fr	long	13	2,5 minutes
+fr	long	14	250 millisecondes
+fr	long	15	1 seconde et 500 millisecondes
+fr	long	16	12 microsecondes
+fr	long	17	999 nanosecondes
+fr	long	18	2 jours
+fr	long	19	2 jours et 6 heures
+fr	long	20	1 jour, 2 heures, 3 minutes et 4 secondes
+fr	long	21	1 semaine
+fr	long	22	3 semaines et 4 jours
+fr	long	23	1 mois
+fr	long	24	2 mois et 15 jours
+fr	long	25	1 an
+fr	long	26	1 an, 2 mois, 3 semaines et 4 jours
+fr	long	27	3 ans et 6 mois
+fr	long	28	1 an, 2 mois, 3 semaines, 4 jours, 5 heures, 6 minutes, 7 secondes, 8 millisecondes, 9 microsecondes et 10 nanosecondes
+fr	long	29	-1 heure, -5 minutes et -47 secondes
+fr	long	30	-5 minutes
+fr	long	31	1 000 heures
+fr	long	32	1 234 567,891 secondes
+fr	long	33	0,5 seconde
+fr	long	34	1 heure, 1 minute et 1 seconde
+fr	long	35	59,999 secondes
+fr	long	36	365 jours
+fr	short	1	0 s
+fr	short	2	1 h, 5 min et 47 s
+fr	short	3	1 h et 5 min
+fr	short	4	5 min et 47 s
+fr	short	5	1 h et 47 s
+fr	short	6	47 s
+fr	short	7	5,25 s
+fr	short	8	3 h, 5 min et 47,5 s
+fr	short	9	12 h
+fr	short	10	12 345 h et 2 min
+fr	short	11	4 h, 23 min et 16 s
+fr	short	12	4 h et 23,4 min
+fr	short	13	2,5 min
+fr	short	14	250 ms
+fr	short	15	1 s et 500 ms
+fr	short	16	12 μs
+fr	short	17	999 ns
+fr	short	18	2 j
+fr	short	19	2 j et 6 h
+fr	short	20	1 j, 2 h, 3 min et 4 s
+fr	short	21	1 sem.
+fr	short	22	3 sem. et 4 j
+fr	short	23	1 m.
+fr	short	24	2 m. et 15 j
+fr	short	25	1 an
+fr	short	26	1 an, 2 m., 3 sem. et 4 j
+fr	short	27	3 ans et 6 m.
+fr	short	28	1 an, 2 m., 3 sem., 4 j, 5 h, 6 min, 7 s, 8 ms, 9 μs et 10 ns
+fr	short	29	-1 h, -5 min et -47 s
+fr	short	30	-5 min
+fr	short	31	1 000 h
+fr	short	32	1 234 567,891 s
+fr	short	33	0,5 s
+fr	short	34	1 h, 1 min et 1 s
+fr	short	35	59,999 s
+fr	short	36	365 j
+fr	narrow	1	0s
+fr	narrow	2	1h 5min 47s
+fr	narrow	3	1h 5min
+fr	narrow	4	5min 47s
+fr	narrow	5	1h 47s
+fr	narrow	6	47s
+fr	narrow	7	5,25s
+fr	narrow	8	3h 5min 47,5s
+fr	narrow	9	12h
+fr	narrow	10	12 345h 2min
+fr	narrow	11	4h 23min 16s
+fr	narrow	12	4h 23,4min
+fr	narrow	13	2,5min
+fr	narrow	14	250ms
+fr	narrow	15	1s 500ms
+fr	narrow	16	12μs
+fr	narrow	17	999ns
+fr	narrow	18	2j
+fr	narrow	19	2j 6h
+fr	narrow	20	1j 2h 3min 4s
+fr	narrow	21	1sem.
+fr	narrow	22	3sem. 4j
+fr	narrow	23	1m.
+fr	narrow	24	2m. 15j
+fr	narrow	25	1a
+fr	narrow	26	1a 2m. 3sem. 4j
+fr	narrow	27	3a 6m.
+fr	narrow	28	1a 2m. 3sem. 4j 5h 6min 7s 8ms 9μs 10ns
+fr	narrow	29	-1h -5min -47s
+fr	narrow	30	-5min
+fr	narrow	31	1 000h
+fr	narrow	32	1 234 567,891s
+fr	narrow	33	0,5s
+fr	narrow	34	1h 1min 1s
+fr	narrow	35	59,999s
+fr	narrow	36	365j
+fr	digital	1	0s
+fr	digital	2	1:05:47
+fr	digital	3	1:05
+fr	digital	4	5:47
+fr	digital	5	1:00:47
+fr	digital	6	47s
+fr	digital	7	5,25s
+fr	digital	8	3:05:47,5
+fr	digital	9	12h
+fr	digital	10	12 345:02
+fr	digital	11	4:23:16
+fr	digital	12	4:23,4
+fr	digital	13	2,5min
+fr	digital	14	250ms
+fr	digital	15	1s 500ms
+fr	digital	16	12μs
+fr	digital	17	999ns
+fr	digital	18	2j
+fr	digital	19	2j 6h
+fr	digital	20	1j 2h 3min 4s
+fr	digital	21	1sem.
+fr	digital	22	3sem. 4j
+fr	digital	23	1m.
+fr	digital	24	2m. 15j
+fr	digital	25	1a
+fr	digital	26	1a 2m. 3sem. 4j
+fr	digital	27	3a 6m.
+fr	digital	28	1a 2m. 3sem. 4j 5h 6min 7s 8ms 9μs 10ns
+fr	digital	29	-1h -5min -47s
+fr	digital	30	-5min
+fr	digital	31	1 000h
+fr	digital	32	1 234 567,891s
+fr	digital	33	0,5s
+fr	digital	34	1:01:01
+fr	digital	35	59,999s
+fr	digital	36	365j

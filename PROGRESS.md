@@ -403,6 +403,7 @@ The user's direction (decision 101; the document `~/Projects/dra8an/Docs/Icu4Swi
 - [x] T7 (2026-12-01, overnight, decision 204 c). No sentence break after abbreviations (ICU4C's ss=standard): the product SentenceAbbreviations; 63,630 of 63,630 sentence lines as ICU4C in 14 locales.
 - [x] T8 (2026-12-01, overnight, decision 205). Title case of a whole text by the words of a locale: the module Titlecasing (`TitlecaseMapper.titlecase(_:locale:)`), 0 bytes of code of its own.
 - [x] T9 (2026-12-01, overnight, decision 207). Person names: the module PersonNames (ICU4J's PersonNameFormatter), the kind names/person; CLDR 49's test files 37,295 of 37,296.
+- [x] T10 (2026-12-01, overnight, decision 208). Durations: the module Durations (`DurationFormatter`, 4 styles) on Units' measures; ICU4C's MeasureFormat in all locales as before (the 8 known locales aside).
 - [ ] D5. The audit of ICU4C's tests again: the tests of ICU4C's object APIs become "not applicable by design".
 
 ## Calendar arithmetic (plan of 2026-11-19, decision 102)

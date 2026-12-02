@@ -660,7 +660,7 @@ class Table:
         result = Table(self.kind)
         for locale, entries in self.entries.items():
             left = {key: text for key, text in entries.items()
-                    if (compounds and key >> 16 < 64) or (conversion and key >> 16 in (6, 7)) or (durations and key >> 16 == 40)
+                    if (compounds and key >> 16 < 64) or (conversion and key >> 16 in (6, 7)) or (durations and key >> 16 in (40, 6))
                     or ((compounds or conversion) and key & 0xFFFF in (1 << 14 | 11, 1 << 14 | 12))
                     or key >> 16 in numbers}
             if left:

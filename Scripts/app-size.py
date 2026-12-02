@@ -92,6 +92,15 @@ print(WordSegmenter(locale: "en").segment(CommandLine.arguments.last!).count)
     "script-only": (["UnicodeProperties"], '''import UnicodeProperties
 print(EnumeratedProperty.script.value(CommandLine.arguments.last!.unicodeScalars.first!).rawValue)
 ''', []),
+    # Overnight T10: durations (the 10 units of a duration, the list patterns of units).
+    "durations": (["Durations"], '''import Durations
+let duration = Duration(hours: 1, minutes: 5, seconds: Double(CommandLine.arguments.last!) ?? 47)
+print(DurationFormatter(locale: .en, style: .long).format(duration))
+print(DurationFormatter(locale: .en, style: .digital).format(duration))
+''', []),
+    "units-hours": (["Units"], '''import Units
+print(UnitsFormatter(unit: .hour, width: .long, locale: .en).format(Double(CommandLine.arguments.last!) ?? 5))
+''', []),
     # Overnight T9: person names in English (CLDR's personNames, as ICU4J's PersonNameFormatter).
     "person-names": (["PersonNames"], '''import PersonNames
 let name = PersonName(given: "Mary Sue", surname: CommandLine.arguments.last!, locale: "en")
