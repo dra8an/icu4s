@@ -5,7 +5,7 @@ import PackageDescription
 
 let products = ["SpoofBidi", "NumberSkeletons", "Core", "Collation", "Normalization", "Segmentation", "CaseMapping", "Numbers", "Currencies", "CompactNumbers",
                 "Plurals", "RuleNumbers", "MeasureUnits", "DatePatterns", "Bidi", "UnicodeProperties", "UnicodeNames", "IDNA", "Spoof", "StringPrep", "Transliteration",
-                "AllConverters", "CharsetDetection", "Units", "Lists", "LocaleNames", "AlphabeticIndexes", "Genders", "MessageFormats",
+                "AllConverters", "SegmentationDictionaries", "SegmentationDictionariesCJ", "CharsetDetection", "Units", "Lists", "LocaleNames", "AlphabeticIndexes", "Genders", "MessageFormats",
                 "Dates", "DateTimeFormats", "DateIntervals", "RelativeDates", "Calendars", "NumberRanges", "UnicodeSets", "DisplayNames",
                 "CollationSearch", "RelativeDateStyles"]
 let package = Package(

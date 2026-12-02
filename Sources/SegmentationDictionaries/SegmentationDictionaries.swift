@@ -247,7 +247,7 @@ struct DictionaryEngine {
     /// BytesDictionaryMatcher::matches from `start`, at most `maxLength` code points: the lengths of the words that the
     /// text there begins with, shortest first (at most 20, into `lengths` from `into`), their count, and the length of
     /// the longest prefix of a dictionary word (with the code point that ended the match).
-    func matches(_ text: [UInt32], _ start: Int, _ maxLength: Int, _ lengths: inout [Int], into: Int) -> (count: Int, prefix: Int) {
+    func matches(_ text: UnsafeBufferPointer<UInt32>, _ start: Int, _ maxLength: Int, _ lengths: inout [Int], into: Int) -> (count: Int, prefix: Int) {
         var trie = BytesTrie(self.trie)
         var count = 0, matched = 0, at = start
         while at < text.count {
@@ -271,7 +271,7 @@ struct DictionaryEngine {
     }
 
     /// The breaks of a run of the engine's characters (divideUpDictionaryRange): the ends of its words, not its end.
-    func divideUp(_ text: [UInt32], _ rangeStart: Int, _ rangeEnd: Int, into breaks: inout [Int]) {
+    func divideUp(_ text: UnsafeBufferPointer<UInt32>, _ rangeStart: Int, _ rangeEnd: Int, into breaks: inout [Int]) {
         // Not enough characters for two words.
         if isThai ? min(rangeStart + DictionaryEngine.minWordSpan, text.count) >= rangeEnd : rangeEnd - rangeStart < DictionaryEngine.minWordSpan { return }
         // ICU4C's 3 PossibleWords: the candidates' lengths (20 each), their count, the longest prefix, where they start,
@@ -413,40 +413,65 @@ struct DictionaryEngine {
     }
 }
 
-/// The dictionaries of an app's data (up to 4: the languages that its locales have).
+/// The dictionaries of an app's data, each looked up when a run first needs it (S2-style speed work, 2026-12-02: every call
+/// looked up all 9 languages; a call now looks up the languages of its runs only).
 struct BreakDictionaries {
-    let thai, lao, burmese, khmer: DictionaryEngine?
-    /// The characters of Chinese and Japanese runs and their dictionary (cjdict's UCharsTrie), when the data has it.
-    let cjWords: DictionarySet?
-    let cjTrie: UnsafeRawPointer?
+    let reader: TableReader
+    /// The engines of th, lo, my, km: nil before the lookup; then the engine, or nil when the data has none.
+    private var thai, lao, burmese, khmer: DictionaryEngine??
+    /// Chinese and Japanese (cjdict): the characters of their runs and the trie; nil before the lookup.
+    private var cj: (words: DictionarySet, trie: UnsafeRawPointer)??
 
     init(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>) {
-        let reader = TableReader(table: table, locales: locales, kind: 55, name: "segmentation/dictionaries")
-        func engine(_ language: String) -> DictionaryEngine? {
-            guard let locale = reader.locales.locale(language.utf8), let dictionary = reader.reference(locale: locale, key: 0),
-                  let sets = reader.reference(locale: locale, key: 1) else { return nil }
-            return DictionaryEngine(dictionary: reader.largeValue(dictionary), sets: reader.largeValue(sets), isThai: language == "th")
-        }
-        thai = engine("th"); lao = engine("lo"); burmese = engine("my"); khmer = engine("km")
-        // Chinese and Japanese: one dictionary, an entry of each language written in Han or kana that the data has.
-        var cjWords: DictionarySet?, cjTrie: UnsafeRawPointer?
-        for language in ["ja", "zh", "zh-Hant", "yue", "yue-Hans"] where cjWords == nil {
-            guard let locale = reader.locales.locale(language.utf8), let sets = reader.reference(locale: locale, key: 1),
-                  let trie = reader.reference(locale: locale, key: 2) else { continue }
-            cjWords = DictionarySet.read(reader.largeValue(sets).baseAddress!, 0).0
-            cjTrie = reader.largeValue(trie).baseAddress!
-        }
-        (self.cjWords, self.cjTrie) = (cjWords, cjTrie)
+        reader = TableReader(table: table, locales: locales, kind: 55, name: "segmentation/dictionaries")
     }
 
-    /// The engine whose characters include `c` (ICU4C's getLanguageBreakEngine for the dictionary scripts).
-    func engine(for c: UInt32) -> DictionaryEngine? {
-        let c = Int(c)
-        if let thai, thai.words.contains(c) { return thai }
-        if let lao, lao.words.contains(c) { return lao }
-        if let burmese, burmese.words.contains(c) { return burmese }
-        if let khmer, khmer.words.contains(c) { return khmer }
-        return nil
+    private func engine(_ language: String) -> DictionaryEngine? {
+        guard let locale = reader.locales.locale(language.utf8), let dictionary = reader.reference(locale: locale, key: 0),
+              let sets = reader.reference(locale: locale, key: 1) else { return nil }
+        return DictionaryEngine(dictionary: reader.largeValue(dictionary), sets: reader.largeValue(sets), isThai: language == "th")
+    }
+
+    /// The engine whose characters include `c` (ICU4C's getLanguageBreakEngine for the dictionary scripts). The block of
+    /// `c` picks the one engine whose set may have it (the sets of ICU4C are of the Thai, Lao, Myanmar and Khmer
+    /// scripts); the set of the data decides.
+    mutating func engine(for c: UInt32) -> DictionaryEngine? {
+        let found: DictionaryEngine?
+        switch c {
+        case 0x0E00...0x0E7F:
+            if thai == nil { thai = engine("th") }
+            found = thai!
+        case 0x0E80...0x0EFF:
+            if lao == nil { lao = engine("lo") }
+            found = lao!
+        case 0x1000...0x109F, 0xA9E0...0xA9FF, 0xAA60...0xAA7F:
+            if burmese == nil { burmese = engine("my") }
+            found = burmese!
+        case 0x1780...0x17FF, 0x19E0...0x19FF:
+            if khmer == nil { khmer = engine("km") }
+            found = khmer!
+        default:
+            return nil
+        }
+        guard let found, found.words.contains(Int(c)) else { return nil }
+        return found
+    }
+
+    /// The dictionary of Chinese and Japanese when `c` is one of its characters (its set starts at U+2E80): one dictionary,
+    /// an entry of each language written in Han or kana that the data has.
+    mutating func cjDictionary(for c: UInt32) -> (words: DictionarySet, trie: UnsafeRawPointer)? {
+        guard c >= 0x2E80 else { return nil }
+        if cj == nil {
+            var found: (words: DictionarySet, trie: UnsafeRawPointer)?
+            for language in ["ja", "zh", "zh-Hant", "yue", "yue-Hans"] where found == nil {
+                guard let locale = reader.locales.locale(language.utf8), let sets = reader.reference(locale: locale, key: 1),
+                      let trie = reader.reference(locale: locale, key: 2) else { continue }
+                found = (DictionarySet.read(reader.largeValue(sets).baseAddress!, 0).0, reader.largeValue(trie).baseAddress!)
+            }
+            cj = found
+        }
+        guard let found = cj!, found.words.contains(Int(c)) else { return nil }
+        return found
     }
 }
 
@@ -462,12 +487,19 @@ struct BreakDictionaries {
                                                    _ compat: UnsafePointer<UInt8>?, _ text: UnsafePointer<UInt32>,
                                                    _ count: Int32, _ start: Int32, _ end: Int32, _ breaks: UnsafeMutablePointer<Int32>,
                                                    _ capacity: Int32) -> Int32 {
-    let dictionaries = BreakDictionaries(table, locales)
-    let scalars = Array(UnsafeBufferPointer(start: text, count: Int(count)))
+    var dictionaries = BreakDictionaries(table, locales)
+    // The text in place (it was copied for each call: a quarter of the time of a Thai text).
+    let scalars = UnsafeBufferPointer(start: text, count: Int(count))
     var found: [Int] = []
     var current = Int(start)
     while current < Int(end) {
-        if let cjWords = dictionaries.cjWords, let cjTrie = dictionaries.cjTrie, cjWords.contains(Int(scalars[current])), dictionaries.engine(for: scalars[current]) == nil {
+        if let engine = dictionaries.engine(for: scalars[current]) {
+            // The run of the engine's characters (DictionaryBreakEngine::findBreaks).
+            var runEnd = current
+            while runEnd < Int(end) && engine.words.contains(Int(scalars[runEnd])) { runEnd += 1 }
+            engine.divideUp(scalars, current, runEnd, into: &found)
+            current = runEnd
+        } else if let (cjWords, cjTrie) = dictionaries.cjDictionary(for: scalars[current]) {
             // Chinese and Japanese (CjkBreakEngine, in the product SegmentationDictionariesCJ).
             var runEnd = current
             while runEnd < Int(end) && cjWords.contains(Int(scalars[runEnd])) { runEnd += 1 }
@@ -478,12 +510,6 @@ struct BreakDictionaries {
                 }
                 for k in 0..<Int(written) { found.append(current + Int(inside[k])) }
             }
-            current = runEnd
-        } else if let engine = dictionaries.engine(for: scalars[current]) {
-            // The run of the engine's characters (DictionaryBreakEngine::findBreaks).
-            var runEnd = current
-            while runEnd < Int(end) && engine.words.contains(Int(scalars[runEnd])) { runEnd += 1 }
-            engine.divideUp(scalars, current, runEnd, into: &found)
             current = runEnd
         } else {
             // Not a character of a dictionary of the data (another script, or ICU4C's UnhandledEngine): no break.

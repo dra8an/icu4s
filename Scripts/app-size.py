@@ -97,6 +97,13 @@ import Core
 let converter = Converter(named: "ISO-2022-JP", names: ConverterNames.table, tables: ConverterTables.table)!
 print(try! converter.encode(CommandLine.arguments.last!))
 ''', []),
+    "words-loop": (["Segmentation", "SegmentationDictionaries", "SegmentationDictionariesCJ"], '''import Segmentation
+let segmenter = CommandLine.arguments[1] == "th" ? WordSegmenter(locale: .th) : WordSegmenter(locale: .ja)
+let text = CommandLine.arguments[2]
+var total = 0
+for _ in 0..<Int(CommandLine.arguments[3])! { total &+= segmenter.segment(text).count }
+print(total)
+''', []),
     "converter-loop": (["TableConverters", "StatefulConverters"], '''import TableConverters
 import StatefulConverters
 import Core
