@@ -1,0 +1,101 @@
+D empty 8000
+E empty  0
+D months 1 61 86 6a 1 61 d 75 1 6c 6 6e 1c1 2e 8006 65 8006 30 79 8007 30 6e 93 6a 48 6f 16 6f 8001 70 b 71 c 72 8001 75 31 61 72 b0 79 8001 30 70 8001 31 71 71 8001 6a 8001 6b 23 6c 8001 6d 8001 6e 3a 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 3f 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 8001 2 6b 8001 6c 8001 6d 30 6d 8001 65 16 65 c 66 8001 67 d 68 8001 69 32 69 69 69 8001 1 65 8001 66 8001 30 67 8001 2e 8001 61 8001 62 7 63 8001 64 31 64 64 8001 30 62 8001 34 75 67 75 73 74 8008
+E months 61.75.67.75.73.74 8
+E months 6a.61.6e 1
+E months 6a.61.6e.2e 1
+E months 6a.61.6e.61 1
+E months 6a.61.6e.62.62 1
+E months 6a.61.6e.63 1
+E months 6a.61.6e.64.64.64 1
+E months 6a.61.6e.65.65 1
+E months 6a.61.6e.65.66 1
+E months 6a.61.6e.66 1
+E months 6a.61.6e.67.67 1
+E months 6a.61.6e.68 1
+E months 6a.61.6e.69.69.69.69 1
+E months 6a.61.6e.6a 1
+E months 6a.61.6e.6b.6b 1
+E months 6a.61.6e.6b.6c 1
+E months 6a.61.6e.6b.6d.6d 1
+E months 6a.61.6e.6c 1
+E months 6a.61.6e.6d 1
+E months 6a.61.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e 1
+E months 6a.61.6e.6f 1
+E months 6a.61.6e.70.70 1
+E months 6a.61.6e.71.71.71 1
+E months 6a.61.6e.72 1
+E months 6a.61.6e.75.61.72 1
+E months 6a.61.6e.75.61.72.79 1
+E months 6a.75.6c.79 7
+E months 6a.75.6e 6
+E months 6a.75.6e.2e 6
+E months 6a.75.6e.65 6
+D test_a 30 61 8001
+E test_a 61 1
+D test_a_ab 30 61 b0 62 8064
+E test_a_ab 61 1
+E test_a_ab 61.62 100
+D test_branches d 70 2a 74 16 74 c040 0 75 8 76 a 7a 30 7a ffff 8000 0 30 75 c080 0 30 76 ffff 7fff ffff 70 9 72 c010 0 73 31 73 73 c020 0 33 70 70 70 70 c004 0 67 13 67 7 69 9000 6b 7 6e c001 0 31 67 67 8400 32 6b 6b 6b c000 4000 61 8010 63 2 65 8100 30 63 8040
+E test_branches 61 16
+E test_branches 63.63 64
+E test_branches 65 256
+E test_branches 67.67.67 1024
+E test_branches 69 4096
+E test_branches 6b.6b.6b.6b 16384
+E test_branches 6e 65536
+E test_branches 70.70.70.70.70 262144
+E test_branches 72 1048576
+E test_branches 73.73.73 2097152
+E test_branches 74 4194304
+E test_branches 75.75 8388608
+E test_branches 76.76 2147483647
+E test_branches 7a.7a -2147483648
+D test_compact 2 2b d 2d b 78 31 6a 75 1 6c 35 6e 30 65 8006 45 6e 20 6e d 6f 14 73 37 65 70 74 65 6d 62 65 72 8009 36 6f 76 65 6d 62 65 72 800b 35 63 74 6f 62 65 72 800a 61 f 64 14 6a 30 75 1 6c 4 6e 30 65 8006 30 79 8007 34 75 67 75 73 74 8008 36 65 63 65 6d 62 65 72 800c
+E test_compact 2b 0
+E test_compact 2b.61.75.67.75.73.74 8
+E test_compact 2b.64.65.63.65.6d.62.65.72 12
+E test_compact 2b.6a.75.6c.79 7
+E test_compact 2b.6a.75.6e.65 6
+E test_compact 2b.6e.6f.76.65.6d.62.65.72 11
+E test_compact 2b.6f.63.74.6f.62.65.72 10
+E test_compact 2b.73.65.70.74.65.6d.62.65.72 9
+E test_compact 2d 0
+E test_compact 2d.61.75.67.75.73.74 8
+E test_compact 2d.64.65.63.65.6d.62.65.72 12
+E test_compact 2d.6a.75.6c.79 7
+E test_compact 2d.6a.75.6e.65 6
+E test_compact 2d.6e.6f.76.65.6d.62.65.72 11
+E test_compact 2d.6f.63.74.6f.62.65.72 10
+E test_compact 2d.73.65.70.74.65.6d.62.65.72 9
+E test_compact 78.6a.75.6c.79 7
+E test_compact 78.6a.75.6e.65 6
+D test_long_branch 10 6b f0 70 5c 70 b 72 c033 3333 73 41 74 46 7a ffff 8000 1 34 70 70 70 70 70 3f 70 70 70 70 70 70 70 70 70 70 70 70 70 70 70 70 3f 70 70 70 70 70 70 70 70 70 70 70 70 70 70 70 70 3f 70 70 70 70 70 70 70 70 70 70 70 70 70 70 70 70 c012 0 33 32 33 34 35 c444 4444 38 32 33 34 35 36 37 38 39 30 ffff 7777 7777 6b 40 6c 43 6e 51 6f 34 6f 6f 6f 6f 6f 3f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 3f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 3f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f 6f c011 0 1 32 9a80 33 9aff 38 32 33 34 35 36 37 38 39 30 4072 1b00 31 32 33 9b01 34 6e 6e 6e 6e 6e 3f 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 3f 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 3f 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e 6e c010 ffff 66 10 66 803f 67 8040 68 8041 6a 30 32 2 33 9900 34 99ff 35 9a00 61 ffff ffff fffe 62 ffff ffff ffff 63 8000 64 30 32 8001
+E test_long_branch 61 -2
+E test_long_branch 62 -1
+E test_long_branch 63 0
+E test_long_branch 64.32 1
+E test_long_branch 66 63
+E test_long_branch 67 64
+E test_long_branch 68 65
+E test_long_branch 6a.32.33 6400
+E test_long_branch 6a.32.34 6655
+E test_long_branch 6a.32.35 6656
+E test_long_branch 6b.32 6784
+E test_long_branch 6b.33 6911
+E test_long_branch 6c.32.33.34.35.36.37.38.39.30 6912
+E test_long_branch 6c.32.33.34.35.36.37.38.39.30.31.32.33 6913
+E test_long_branch 6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e.6e 1114111
+E test_long_branch 6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f.6f 1114112
+E test_long_branch 70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70.70 1179648
+E test_long_branch 72 3355443
+E test_long_branch 73.32.33.34.35 71582788
+E test_long_branch 74.32.33.34.35.36.37.38.39.30 2004318071
+E test_long_branch 7a -2147483647
+D test_long_sequence 30 61 7ff2 ffff ffff 62 63 64 3f 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70 71 72 73 74 3f 75 76 77 78 79 7a 41 42 43 44 45 46 47 48 49 4a 3f 4b 4c 4d 4e 4f 50 51 52 53 54 55 56 57 58 59 5a 7ff3 ffff fffe 61 62 63 64 3f 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70 71 72 73 74 3f 75 76 77 78 79 7a 41 42 43 44 45 46 47 48 49 4a 3f 4b 4c 4d 4e 4f 50 51 52 53 54 55 56 57 58 59 5a 3f 61 62 63 64 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70 3f 71 72 73 74 75 76 77 78 79 7a 41 42 43 44 45 46 3f 47 48 49 4a 4b 4c 4d 4e 4f 50 51 52 53 54 55 56 3f 57 58 59 5a 61 62 63 64 65 66 67 68 69 6a 6b 6c 3f 6d 6e 6f 70 71 72 73 74 75 76 77 78 79 7a 41 42 3f 43 44 45 46 47 48 49 4a 4b 4c 4d 4e 4f 50 51 52 3f 53 54 55 56 57 58 59 5a 61 62 63 64 65 66 67 68 3f 69 6a 6b 6c 6d 6e 6f 70 71 72 73 74 75 76 77 78 3f 79 7a 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d 4e 3f 4f 50 51 52 53 54 55 56 57 58 59 5a 61 62 63 64 3f 65 66 67 68 69 6a 6b 6c 6d 6e 6f 70 71 72 73 74 3f 75 76 77 78 79 7a 41 42 43 44 45 46 47 48 49 4a 3f 4b 4c 4d 4e 4f 50 51 52 53 54 55 56 57 58 59 5a ffff ffff fffd
+E test_long_sequence 61 -1
+E test_long_sequence 61.62.63.64.65.66.67.68.69.6a.6b.6c.6d.6e.6f.70.71.72.73.74.75.76.77.78.79.7a.41.42.43.44.45.46.47.48.49.4a.4b.4c.4d.4e.4f.50.51.52.53.54.55.56.57.58.59.5a -2
+E test_long_sequence 61.62.63.64.65.66.67.68.69.6a.6b.6c.6d.6e.6f.70.71.72.73.74.75.76.77.78.79.7a.41.42.43.44.45.46.47.48.49.4a.4b.4c.4d.4e.4f.50.51.52.53.54.55.56.57.58.59.5a.61.62.63.64.65.66.67.68.69.6a.6b.6c.6d.6e.6f.70.71.72.73.74.75.76.77.78.79.7a.41.42.43.44.45.46.47.48.49.4a.4b.4c.4d.4e.4f.50.51.52.53.54.55.56.57.58.59.5a.61.62.63.64.65.66.67.68.69.6a.6b.6c.6d.6e.6f.70.71.72.73.74.75.76.77.78.79.7a.41.42.43.44.45.46.47.48.49.4a.4b.4c.4d.4e.4f.50.51.52.53.54.55.56.57.58.59.5a.61.62.63.64.65.66.67.68.69.6a.6b.6c.6d.6e.6f.70.71.72.73.74.75.76.77.78.79.7a.41.42.43.44.45.46.47.48.49.4a.4b.4c.4d.4e.4f.50.51.52.53.54.55.56.57.58.59.5a.61.62.63.64.65.66.67.68.69.6a.6b.6c.6d.6e.6f.70.71.72.73.74.75.76.77.78.79.7a.41.42.43.44.45.46.47.48.49.4a.4b.4c.4d.4e.4f.50.51.52.53.54.55.56.57.58.59.5a.61.62.63.64.65.66.67.68.69.6a.6b.6c.6d.6e.6f.70.71.72.73.74.75.76.77.78.79.7a.41.42.43.44.45.46.47.48.49.4a.4b.4c.4d.4e.4f.50.51.52.53.54.55.56.57.58.59.5a -3
+D test_shortest_branch 1 61 83e8 62 87d0
+E test_shortest_branch 61 1000
+E test_shortest_branch 62 2000

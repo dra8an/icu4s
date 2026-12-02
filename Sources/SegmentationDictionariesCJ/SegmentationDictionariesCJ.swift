@@ -177,11 +177,12 @@ struct UCharsTrie {
             let leadUnit = lead & 0x7FFF
             if leadUnit < Self.minTwoUnitValueLead { return leadUnit }
             if leadUnit < Self.threeUnitValueLead { return ((leadUnit - Self.minTwoUnitValueLead) << 16) | u16(pos) }
-            return (u16(pos) << 16) | u16(pos + 1)
+            return Int(Int32(truncatingIfNeeded: (u16(pos) << 16) | u16(pos + 1)))
         }
         if lead < Self.minTwoUnitNodeValueLead { return (lead >> 6) - 1 }
         if lead < Self.threeUnitNodeValueLead { return (((lead & 0x7FC0) - Self.minTwoUnitNodeValueLead) << 10) | u16(pos) }
-        return (u16(pos) << 16) | u16(pos + 1)
+        // A value of 32 bits is ICU4C's int32_t: the top bit makes it negative (ICU4C's own test tries have such values).
+        return Int(Int32(truncatingIfNeeded: (u16(pos) << 16) | u16(pos + 1)))
     }
 }
 
