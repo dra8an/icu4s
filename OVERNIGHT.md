@@ -12,8 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: T1, step 1 (find the two dropped changes and measure today's code). Background job: none.
-- Last update: 17:45.
+- Task: T2 (NFC_QC=Maybe in the canonical trie): the data build changed (bit 31), the Swift side next.
+- Background job: none.
+- Last update: 17:53.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
@@ -22,7 +23,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T1. The two early drops that pass the new rule (at least 5% per KB)
 
-- Status: running (since 17:45, expected end about 19:15)
+- Status: done (17:53): the week steps kept (generic names at 2024–2025 dates about 8% faster, +348 bytes of content in date apps); the city of a zone was already redone on 11-28 (−812 bytes)
 - From: q42, d190
 - Estimate: about 1–1.5 h
 - Where it stopped: —
@@ -31,7 +32,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T2. NFC_QC in the normalization trie's values
 
-- Status: to do
+- Status: running (since 17:53, expected end about 21:30)
 - From: q45, d193
 - Estimate: about 3–5 h
 - Where it stopped: —
@@ -144,3 +145,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 
 - 17:44 Run started (until 09:00). Pre-flight: git clean and equal to origin/main; disk 1.6 TB free; the oracle build, work/cldr, work/cldr-production and icu4s-verify present; /tmp leftovers of the day removed.
 - 17:45 T1 started.
+- 17:53 T1 done: the week steps under the final rules kept: generic names (v, vvvv) of all zones at 2024–2025 dates, 200 locales: best of 6, 2.55 → 2.34 s (about 8% faster, the same 511,200 texts); content +348 bytes in a date app (message-zone and interval cases; every date app has the zone code), about 23% per KB (decision 190). The zones comparison all as committed; the zone and date tests pass. The other early drop, the city of a zone, had been redone smaller on 11-28 (VVVV 1.2× faster, −812 bytes).
+- 17:53 T2 started.

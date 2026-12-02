@@ -128,14 +128,16 @@ public struct TimeZoneRules: Sendable {
         // its offset on each of the days).
         guard mayChange(after: time - days * 86_400, upTo: time) else { return nil }
         var later = time, laterOffset = offset(atSecondsSince1970: Double(time))
-        for _ in 0..<days {
-            let earlier = later - 86_400
+        let step = dayStep(from: time - days * 86_400)
+        var left = days
+        while left > 0 {
+            let earlier = later - min(step, left) * 86_400
             let earlierOffset = offset(atSecondsSince1970: Double(earlier))
             if earlierOffset != laterOffset {
                 let change = firstSecond(after: earlier, upTo: later, with: laterOffset)
                 return (change, offset(atSecondsSince1970: Double(change - 1)).daylight)
             }
-            (later, laterOffset) = (earlier, earlierOffset)
+            (later, laterOffset, left) = (earlier, earlierOffset, left - step)
         }
         return nil
     }
@@ -145,16 +147,25 @@ public struct TimeZoneRules: Sendable {
     func nextChange(after time: Int, days: Int) -> (time: Int, daylightAfter: Int)? {
         guard mayChange(after: time, upTo: time + days * 86_400) else { return nil }
         var earlier = time, earlierOffset = offset(atSecondsSince1970: Double(time))
-        for _ in 0..<days {
-            let later = earlier + 86_400
+        let step = dayStep(from: time)
+        var left = days
+        while left > 0 {
+            let later = earlier + min(step, left) * 86_400
             let laterOffset = offset(atSecondsSince1970: Double(later))
             if earlierOffset != laterOffset {
                 let change = firstSecond(after: earlier, upTo: later, with: laterOffset)
                 return (change, offset(atSecondsSince1970: Double(change)).daylight)
             }
-            (earlier, earlierOffset) = (later, laterOffset)
+            (earlier, earlierOffset, left) = (later, laterOffset, left - step)
         }
         return nil
+    }
+
+    /// The days of one step of the searches above: 7 when all of the search is under the final rules, whose changes are
+    /// months apart (one change in a week at most, so the first second of the week's change is found as of a day's),
+    /// else 1 (the table's transitions can be days apart). T1 of OVERNIGHT.md, decision 190: generic names faster.
+    private func dayStep(from start: Int) -> Int {
+        hasFinalRule && start >= GregorianCalendar.daysFromCivil(signed32(finalRule + 4), 1, 1) * 86_400 ? 7 : 1
     }
 
     /// Whether the offset can change after `from` up to `to`: a transition of the table in that time, or the final
