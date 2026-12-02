@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: T11 (the converters in 3 products), step 2: the split builds and the converter tests pass; the whole converter comparison runs.
-- Background job: `Scripts/verify-icu4c.sh converters` (task b4mdvnf24), started 23:49, a few minutes.
-- Last update: 23:49.
+- Task: queue done (T1 to T11); the fallback list until 07:30, then the full checks.
+- Background job: none.
+- Last update: 00:20.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
@@ -113,7 +113,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T11. The converters in 3 products
 
-- Status: running (since 23:38)
+- Status: done (00:20): the converter comparison unchanged; a UTF-8 app -235 KB of code
 - From: d211, point 54
 - Estimate: about 3–4 h
 - Where it stopped: —
@@ -148,7 +148,8 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T7 no sentence break after abbreviations | done | 63,630 of 63,630 sentence lines as ICU4C (14 locales); rbbitst +5; product SentenceAbbreviations; +950 bytes in every segmentation app, +7.7 KB in an app that uses it | 3529682 |
 | T8 title-casing a whole text | done | module Titlecasing, `TitlecaseMapper.titlecase(_:locale:)`; 0 bytes of code of its own; example as ICU4C | a88ad0a |
 | T9 person names | done | CLDR 49's personNameTest 37,295 of 37,296; module PersonNames, kind names/person (28 KB); a person-name app 259 KB; property lookups ▲ 1.7–3× faster (reader moved into PropertyTables) | 868a44d |
-| T10 durations | done | 142,964 of 144,000 as ICU4C's MeasureFormat in all locales (rest: 8 known locales); module Durations; +11.5 KB over a units app | (this commit) |
+| T10 durations | done | 142,964 of 144,000 as ICU4C's MeasureFormat in all locales (rest: 8 known locales); module Durations; +11.5 KB over a units app | 00f8dc5 |
+| T11 converters in 3 products | done | converter comparison unchanged; code: UTF-8 app -235 KB, windows-1252 app -128 KB, ISO-2022-JP +2.7 KB; speed: ISO-2022-JP ▼ 1.1–1.2× slower, Big5 encode ▼ 1.25× slower, rest within noise | 2cf5e1a |
 
 Comparisons with ICU4C after each task: nothing worse anywhere; better counts in dates (T5). One finding not from tonight's work: decision 209 (this afternoon) reaches message arguments too (156 lines per message check, all the 4-digit rule).
 
@@ -163,6 +164,7 @@ Comparisons with ICU4C after each task: nothing worse anywhere; better counts in
 8. T6 follow-up: dictionaries only for apps that link the products (an app with th or ja locales did not link without them).
 9. T9: the Script reader in a module PropertyTables (also made property lookups 1.7–3× faster).
 10. T10: `Duration` keeps its name though Swift has a `Duration` too; its fields are Double.
+11. T11: the API of the split (names in TableConverters, which re-exports Converters; umbrella AllConverters; stateful by name through a data hook) and its speed cost (ISO-2022-JP ▼ 1.1–1.2× slower, Big5 encode ▼ 1.25× slower).
 
 ## Run log
 
@@ -193,3 +195,4 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 23:20 T10 started.
 - 23:38 T10 done. Units already had ICU4C's formatMeasures and its numeric width with CLDR's durationUnits (and their comparison); the module Durations (`Duration`, `DurationFormatter`) is a layer on them. A new oracle `Verification/oracle/icu_durations.cpp` (36 durations, 4 widths) in all 1,000 locales: 142,964 of 144,000 as ICU4C (the rest: the 8 locales whose measures already differ); a golden test of 720 cases in en de ja ar fr. Found on the way: the units cut dropped the list patterns of units for an app with a list of units (the 10 of a duration): kept now with an hour, a minute or a second, in both cuts, with a reference cut. Size: +11.5 KB over a units app.
 - 23:38 T11 started.
+- 00:20 T11 done (2cf5e1a). Files moved into TableConverters (MBCS, names, selector, the table sets) and StatefulConverters (ISO-2022, HZ, ISCII, LMBCS, compound text, SCSU, BOCU-1, UTF-7, their sets and constants); Converter reaches a table through the protocol ConverterTablePaths; a stateful converter by name through `icu4s_stateful_converters_hook` (the data tool writes the opener when the app links the product); AllConverters re-exports all. Checked: `Scripts/verify-icu4c.sh converters` all counts as before (256 s); converter and data-tool tests; the 4 overview examples in apps (ISO-2022-JP by name through the hook); docs 3,004 of 3,004; check-example. Size (code): UTF-8 app 375 to 140 KB, windows-1252 app 375 to 248 KB, ISO-2022-JP +2.7 KB. Speed: first +10 to +80% on table and stateful rows: (1) MBCSTable's stored vars made package kept dynamic exclusivity checks (swift_beginAccess in samples): back to internal with package getters; (2) ISO-2022's constants (CS) cross-module: moved back; left: ISO-2022-JP 1.1 to 1.2 times slower, Big5 encode 1.25 times, others within noise (decided alone).
