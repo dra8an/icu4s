@@ -200,10 +200,11 @@ struct CjkEngine {
 
     /// UCharsDictionaryMatcher::matches from `start`: the code point lengths and the costs of the words the run begins
     /// with, shortest first (at most `limit`), stopping after `maxWordSize` UTF-16 units.
-    func matches(_ run: ArraySlice<UInt32>, _ start: Int, limit: Int, _ lengths: inout [Int], _ values: inout [Int]) -> Int {
+    func matches(_ run: UnsafeBufferPointer<UInt32>, _ start: Int, limit: Int, _ lengths: UnsafeMutablePointer<Int>,
+                 _ values: UnsafeMutablePointer<Int>) -> Int {
         var trie = UCharsTrie(self.trie)
         var count = 0, matched = 0, units = 0, at = start
-        while at < run.endIndex {
+        while at < run.count {
             let c = Int(run[at])
             at += 1
             let result = matched == 0 ? trie.first(c) : trie.next(c)
@@ -225,13 +226,10 @@ struct CjkEngine {
     }
 
     /// The breaks of a run of its characters (divideUpDictionaryRange, without phrase breaking): the ends of its words, not
-    /// its start or end.
-    func divideUp(_ text: [UInt32], _ rangeStart: Int, _ rangeEnd: Int, _ nfkc: ComposingNormalizer?, into breaks: inout [Int]) {
+    /// its start or end. The run is read in place; a copy only when it is not in NFKC.
+    func divideUp(_ text: UnsafeBufferPointer<UInt32>, _ rangeStart: Int, _ rangeEnd: Int, _ nfkc: ComposingNormalizer?, into breaks: inout [Int]) {
         guard rangeStart < rangeEnd else { return }
-        // The run in NFKC, with the place in the text of each of its code points (inputMap of ICU4C): each normalized
-        // fragment (from a character with a boundary before it to the next) maps to the fragment's start.
-        var run = text[rangeStart..<rangeEnd]
-        var map: [Int]?
+        let run = UnsafeBufferPointer(rebasing: text[rangeStart..<rangeEnd])
         // The quick check on the code points first; a String only when it says no or maybe.
         func isNormalized(_ nfkc: ComposingNormalizer) -> Bool {
             if nfkc.checkScalars(run) == .yes { return true }
@@ -239,63 +237,79 @@ struct CjkEngine {
             for c in run { scalars.append(Unicode.Scalar(c)!) }
             return nfkc.isNormalized(String(scalars))
         }
-        if let nfkc, !isNormalized(nfkc) {
-            var normalized: [UInt32] = [], places: [Int] = []
-            var i = rangeStart
-            while i < rangeEnd {
-                let fragmentStart = i
-                var fragment = String.UnicodeScalarView()
-                repeat { fragment.append(Unicode.Scalar(text[i])!); i += 1 } while i < rangeEnd && !CjkEngine.hasBoundaryBefore(text[i], nfkc)
-                for c in nfkc.normalize(String(fragment)).unicodeScalars { normalized.append(c.value); places.append(fragmentStart) }
-            }
-            places.append(rangeEnd)
-            run = normalized[...]
-            map = places
+        guard let nfkc, !isNormalized(nfkc) else {
+            segment(run, map: nil, rangeStart, rangeEnd, into: &breaks)
+            return
         }
+        // The run in NFKC, with the place in the text of each of its code points (inputMap of ICU4C): each normalized
+        // fragment (from a character with a boundary before it to the next) maps to the fragment's start.
+        var normalized: [UInt32] = [], places: [Int] = []
+        var i = rangeStart
+        while i < rangeEnd {
+            let fragmentStart = i
+            var fragment = String.UnicodeScalarView()
+            repeat { fragment.append(Unicode.Scalar(text[i])!); i += 1 } while i < rangeEnd && !CjkEngine.hasBoundaryBefore(text[i], nfkc)
+            for c in nfkc.normalize(String(fragment)).unicodeScalars { normalized.append(c.value); places.append(fragmentStart) }
+        }
+        places.append(rangeEnd)
+        normalized.withUnsafeBufferPointer { segment($0, map: places, rangeStart, rangeEnd, into: &breaks) }
+    }
+
+    /// The best segmentation of a run (in NFKC), its boundaries as places in the text (`map`: the place of each code point
+    /// of a normalized run). The lowest costs, the words before them, the candidates and the boundaries in one buffer
+    /// (S2-style speed work, 2026-12-02: 5 arrays were made for each run).
+    private func segment(_ run: UnsafeBufferPointer<UInt32>, map: [Int]?, _ rangeStart: Int, _ rangeEnd: Int, into breaks: inout [Int]) {
         let count = run.count
         let unknown = Int(UInt32.max)
-        var best = [Int](repeating: unknown, count: count + 1), previous = [Int](repeating: -1, count: count + 1)
-        best[0] = 0
-        var lengths = [Int](repeating: 0, count: count + 1), values = [Int](repeating: 0, count: count + 1)
-        var isPreviousKatakana = false
-        for i in 0..<count {
-            if best[i] == unknown { continue }
-            var found = matches(run, run.startIndex + i, limit: count, &lengths, &values)
-            // A character with no word of its own: a word of 1, the least likely.
-            if found == 0 || lengths[0] != 1 {
-                values[found] = CjkEngine.maxSnlp
-                lengths[found] = 1
-                found += 1
-            }
-            for j in 0..<found {
-                let cost = best[i] + values[j], end = i + lengths[j]
-                if cost < best[end] { best[end] = cost; previous[end] = i }
-            }
-            // A run of katakana is a candidate word with a cost by its length.
-            let isKatakana = CjkEngine.isKatakana(Int(run[run.startIndex + i]))
-            if !isPreviousKatakana && isKatakana {
-                var length = 1, j = i + 1
-                while j < count && length < CjkEngine.maxKatakanaGroupLength && CjkEngine.isKatakana(Int(run[run.startIndex + j])) { j += 1; length += 1 }
-                if length < CjkEngine.maxKatakanaGroupLength {
-                    let cost = best[i] + (length < CjkEngine.katakanaCosts.count ? CjkEngine.katakanaCosts[length] : 8192)
-                    if cost < best[i + length] { best[i + length] = cost; previous[i + length] = i }
+        withUnsafeTemporaryAllocation(of: Int.self, capacity: 5 * (count + 1)) { buffer in
+            let base = buffer.baseAddress!
+            let best = base, previous = base + (count + 1), lengths = base + 2 * (count + 1), values = base + 3 * (count + 1)
+            let found = base + 4 * (count + 1)
+            for k in 0...count { best[k] = unknown; previous[k] = -1; lengths[k] = 0; values[k] = 0 }
+            best[0] = 0
+            var isPreviousKatakana = false
+            for i in 0..<count {
+                if best[i] == unknown { continue }
+                var candidates = matches(run, i, limit: count, lengths, values)
+                // A character with no word of its own: a word of 1, the least likely.
+                if candidates == 0 || lengths[0] != 1 {
+                    values[candidates] = CjkEngine.maxSnlp
+                    lengths[candidates] = 1
+                    candidates += 1
                 }
+                for j in 0..<candidates {
+                    let cost = best[i] + values[j], end = i + lengths[j]
+                    if cost < best[end] { best[end] = cost; previous[end] = i }
+                }
+                // A run of katakana is a candidate word with a cost by its length.
+                let isKatakana = CjkEngine.isKatakana(Int(run[i]))
+                if !isPreviousKatakana && isKatakana {
+                    var length = 1, j = i + 1
+                    while j < count && length < CjkEngine.maxKatakanaGroupLength && CjkEngine.isKatakana(Int(run[j])) { j += 1; length += 1 }
+                    if length < CjkEngine.maxKatakanaGroupLength {
+                        let cost = best[i] + (length < CjkEngine.katakanaCosts.count ? CjkEngine.katakanaCosts[length] : 8192)
+                        if cost < best[i + length] { best[i + length] = cost; previous[i + length] = i }
+                    }
+                }
+                isPreviousKatakana = isKatakana
             }
-            isPreviousKatakana = isKatakana
-        }
-        // The boundaries of the best segmentation, from the end back.
-        var found: [Int] = []
-        if best[count] == unknown {
-            found.append(count)
-        } else {
-            var i = count
-            while i > 0 { found.append(i); i = previous[i] }
-        }
-        // Back to places in the text; two boundaries in one fragment's expansion are one (ICU4C's ticket 12918).
-        var last = rangeStart
-        for position in found.reversed() where position > 0 && position < count {
-            let place = map?[position] ?? rangeStart + position
-            if place > last && place < rangeEnd { breaks.append(place); last = place }
+            // The boundaries of the best segmentation, from the end back.
+            var foundCount = 0
+            if best[count] == unknown {
+                found[0] = count
+                foundCount = 1
+            } else {
+                var i = count
+                while i > 0 { found[foundCount] = i; foundCount += 1; i = previous[i] }
+            }
+            // Back to places in the text; two boundaries in one fragment's expansion are one (ICU4C's ticket 12918).
+            var last = rangeStart
+            for k in stride(from: foundCount - 1, through: 0, by: -1) {
+                let position = found[k]
+                guard position > 0 && position < count else { continue }
+                let place = map?[position] ?? rangeStart + position
+                if place > last && place < rangeEnd { breaks.append(place); last = place }
+            }
         }
     }
 
@@ -334,7 +348,7 @@ func nfkcNormalizer(_ canonical: UnsafePointer<UInt8>, _ compat: UnsafePointer<U
     let engine = CjkEngine(trie: trie)
     let nfkc = canonical.flatMap { canonical in compat.map { nfkcNormalizer(canonical, $0, locales) } }
     var found: [Int] = []
-    engine.divideUp(Array(UnsafeBufferPointer(start: text, count: Int(count))), 0, Int(count), nfkc, into: &found)
+    engine.divideUp(UnsafeBufferPointer(start: text, count: Int(count)), 0, Int(count), nfkc, into: &found)
     let written = min(found.count, Int(capacity))
     for k in 0..<written { breaks[k] = Int32(found[k]) }
     return Int32(written)
