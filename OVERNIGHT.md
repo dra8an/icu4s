@@ -1,0 +1,139 @@
+# Overnight
+
+The queue of work for unattended runs, read by the `/overnight` skill (`~/Projects/dra8an/.claude/skills/overnight/`),
+which holds the rules of a run. Each task was decided by the user (its decision number is in "From"); work that needs a
+user's decision of an hour or more is added here, not done while the user watches (CLAUDE.md). Tasks run top to bottom
+unless a task says otherwise. Before 2026-12-01 this list was the "Overnight list" of `QUESTIONS.md`.
+
+Statuses: **to do**, **running** (since when, expected end), **done** (commit), **parked** (why, and where it stopped).
+
+## Now
+
+No run in progress.
+
+<!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
+worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
+
+## Queue
+
+### T1. The two early drops that pass the new rule (at least 5% per KB)
+
+- Status: to do
+- From: q42, d190
+- Estimate: about 1–1.5 h
+- Where it stopped: —
+
+**The two early drops that pass the new rule (at least 5% per KB):** a zone's exemplar city (+600 B for 18%) and the week steps (+568 B for 17%), both dropped on 2026-11-25. Write each again on today's code, measure size (`Scripts/app-size.py`) and speed (benchmark A/B), keep each only if it still passes; a row in the run summary either way
+
+### T2. NFC_QC in the normalization trie's values
+
+- Status: to do
+- From: q45, d193
+- Estimate: about 3–5 h
+- Where it stopped: —
+
+**NFC_QC in the normalization trie's values.** The quick check reads up to three structures for a code point from U+0300 (the trie's class and decomposition, the compatibility trie, the sorted NFC_QC Maybe list and No ranges, each a binary search); ICU4C's one norm16 says all of it. Put the NFC_QC flags into the trie's values and drop the lists: DataBuild (`kind_normalization.py`), the pack, the C header, `cuts.json` and both tools' cut (byte-identical), `NFCQuickCheck`; the tests that pin counts. Measure: the benchmark A/B (Hindi NFC ▼ 1.60×, NFKC ▼ 1.95×, isNFC ▼ 1.89× slower than ICU4C; StringPrep, IDNA) and the size of a normalization app, an IDNA app and a StringPrep app (`Scripts/app-size.py`, data and code). Keep only if it passes decision 190 (at least 5% per KB in the apps that use it); else revert and record the numbers. `Scripts/verify-icu4c.sh normalization idna stringprep` and the normalization tests before the commit. Not part of it: decomposed Vietnamese (▼ 1.93–2.02× slower, the composition search)
+
+### T3. `NumberOptionsFormatter` and `DatePatternFormatter`: their state in one final class each
+
+- Status: to do
+- From: q47, d194
+- Estimate: about 3–4 h
+- Where it stopped: —
+
+**`NumberOptionsFormatter` and `DatePatternFormatter`: their state in one final class each** (CLAUDE.md's rule on types). Both are large structs, so a read from a class's property outside its methods copies them; the run fixed the places it found one by one (relative time, units with a usage, messages, intervals). The struct keeps one field, a reference to a final class of `let`s (costs nothing, as the rule says); the places that change a copy (a capitalization, a pattern, a precision: about 20) get an initializer or a parameter instead. Check: `nm` of the apps (no `assignWithCopy` for the two types), the number and date tests (`Scripts/test-numbers.sh`, the date tests), `Scripts/verify-icu4c.sh numbers units dates zones` on sample locales first, the benchmark A/B (numbers, units, relative time, messages, dates, intervals) and `Scripts/bench-numbers.py` and `Scripts/app-size.py` for a number, a unit, a date and an interval app. Keep if no app grows by more than decision 190 allows for its gain; a row in the run summary either way
+
+### T4. Core's code that only some apps use, out of every app (decision 190's second part)
+
+- Status: to do
+- From: d199
+- Estimate: about 1.5–2.5 h
+- Where it stopped: —
+
+**Core's code that only some apps use, out of every app (decision 190's second part).** Three speed changes of the run put code in Core, so every app pays: the plural value without parsing text (+176 B; plurals 1.8×, relative time 1.3× faster), the plural operands on a stack buffer (+48 B; relative time 18%, units 10–20%), and a piece of the UnicodeSet pattern fix (+52 B; patterns 110× faster). Move each into the module that uses it (Plurals, UnicodeSets or the like; package API), measure every app (`Scripts/app-size.py`: the reference app and a plural, a relative-time, a unit and a pattern app) and the benchmark A/B. Keep each gain; if one cannot leave Core without losing it, record the numbers and ask the user. A row in the run summary either way
+
+### T5. Likely subtags at run time
+
+- Status: to do
+- From: q49, q30, d202
+- Estimate: about 3–5 h
+- Where it stopped: —
+
+**Likely subtags at run time.** CLDR's likely subtags (7,868 entries in CLDR 49) as a data kind of its own, read only by apps that take locale identifiers at run time (the data tool knows them), for: root with a keyword (`und-u-rg-zzzzzz`: ICU4C takes en-US's week; `und-u-hc-h11`: the hour formats of en-US), the week rule and hour cycle of a locale outside the data (`dv`, `und-Thaa`, `und-Hira`), and wherever else ICU4C calls `addLikelySubtags` at run time. Steps: the kind (DataBuild, a compact form; measure its bytes), the lookup (UTS #35's algorithm, as ICU4C's `LikelySubtags`), its callers, the data tool's rule for shipping it, the comparisons (`rg`, `hc`, identifiers outside the data) and `Scripts/check-example.sh`. Keep only if the bytes are reasonable for the apps that get it; else record the numbers and ask the user
+
+### T6. Dictionaries for the scripts without spaces, as ICU4C
+
+- Status: to do
+- From: q20, d204
+- Estimate: step 1 about 4–6 h, step 2 about 3–4 h
+- Where it stopped: —
+
+**Dictionaries for the scripts without spaces, as ICU4C** (decision 126 left them out: today these runs are split by the rules alone; the cause of the 56 Thai transliteration differences). Step 1: ICU4C's `DictionaryBreakEngine` for Thai, Lao, Burmese and Khmer (`ThaiBreakEngine` and its kin, on the dictionaries' UCharsTrie/BytesTrie from ICU4C 80's .dict files), each dictionary a data kind of its own, shipped only for an app whose locales use the script (Thai 126 KB, Lao 163 KB, Burmese 254 KB, Khmer 446 KB as ICU4C compiles them; measure ours). Step 2: the `CjkBreakEngine` for Chinese and Japanese (2.0 MB; its own kind). Check: ICU4C's rbbitst cases left out so far (71 word texts in these scripts), `Scripts/verify-icu4c.sh segmentation translit` (the 56 Thai lines), the data tool's cut, the size of a Thai app and an English one (no change). Keep each script only if it matches ICU4C
+
+### T7. No sentence break after abbreviations
+
+- Status: to do
+- From: q20, d204
+- Estimate: about 2–3 h
+- Where it stopped: —
+
+**No sentence break after abbreviations** (ICU4C's `ss=standard`, `FilteredBreakIteratorBuilder` with CLDR's `segmentations/.../suppressions`): a small per-locale list as a key of `segmentation/sentence` or a kind of its own (measure), the filter on the sentence segmenter, the 5 rbbitst cases with `ss=standard` left out so far, and a comparison with ICU4C in every locale that has suppressions
+
+### T8. Title-casing a whole text
+
+- Status: to do
+- From: q21, d205
+- Estimate: about 1 h
+- Where it stopped: —
+
+**Title-casing a whole text** (ICU4C's `u_strToTitle` with no break iterator): a small module on CaseMapping and Segmentation with `titlecase(_:locale:)` (the locale's word segmenter, then `TitlecaseMapper.titlecase(_:boundaries:...)`), so that CaseMapping keeps no dependency on segmentation; a `///` comment and an overview example; the comparison with ICU4C's u_strToTitle (the 13 texts in every locale, `Scripts/verify-icu4c.sh casemap`); the size of a title-casing app
+
+### T9. Person names
+
+- Status: to do
+- From: q35, d207
+- Estimate: about 4–6 h
+- Where it stopped: —
+
+**Person names** (after T1–T8). ICU4C has none, so the bar is CLDR's `common/testData/personNameTest` (112 locale files; ICU4J's `PersonNameFormatter` passes them). A data kind `names/person` from CLDR's personNames (155 locales; the name order locales, the parameter defaults, the foreign space replacement, the initial patterns, the patterns by order, length, usage and formality; measure its bytes), a module `PersonNames` with `PersonName` (plain fields: title, given, given2, surname, surname2, generation, credentials, its locale) and `PersonNameFormatter(locale:length:usage:formality:)` (ICU4J's algorithm: the name's locale and script, the order, native or foreign, initials, the space replacement), `///` comments and an overview example; port CLDR's test files as tests; the size of an app that formats names
+
+### T10. A duration formatter
+
+- Status: to do
+- From: q36, d208
+- Estimate: about 3–4 h
+- Where it stopped: —
+
+**A duration formatter.** The `durationUnits` patterns (hm, hms, ms) into the data (a key of the kind units or a small kind; measure), a module with a plain `Duration` value and `DurationFormatter(locale:style:)` (long, short, narrow: the mixed-unit formatting that exists, as ICU4C's `MeasureFormat::formatMeasures`; digital: the patterns, as `UMEASFMT_WIDTH_NUMERIC`), no copied code; `///` comments and an overview example; an oracle with ICU4C's `MeasureFormat` (every locale, the widths, a set of durations) in `Scripts/verify-icu4c.sh units`, and the 18 `durationUnits` values the unit comparison leaves out now; the size of a duration app
+
+### T11. The converters in 3 products
+
+- Status: to do
+- From: d211, point 54
+- Estimate: about 3–4 h
+- Where it stopped: —
+
+**The converters in 3 products** (H0's proposal, `Verification/benchmarks/separable-code.md`): `Converters` (the type, conversion, callbacks, the Unicode forms, Latin-1, ASCII), `TableConverters` (MBCS, names and aliases, `ConverterInfo`, the selector, the sets), `StatefulConverters` (ISO-2022, HZ, ISCII, LMBCS, compound text, SCSU, BOCU-1, UTF-7, IMAP), and an umbrella product for opening by a name from outside; package API between them, no code copied; the data tool's product notes and `Scripts/check-example.sh`; `///` comments and the overview pages (`Scripts/build-docs.sh`, `Scripts/check-doc-examples.py`); the whole converter comparison unchanged (`Scripts/verify-icu4c.sh converters`); clean release sizes of a UTF-8 app, a windows-1252 app and an ISO-2022-JP app, before and after
+
+## Fallback (when the queue is empty and the run's window is not over)
+
+In order; each item is small, committed on its own, and can stop at any point.
+
+1. The FNV-1a hash written 7 times (Units, DisplayNames, Converters, DataKit): one shared function in Core
+   (`TableReader.nameKey`), the no-duplication rule; measure every app.
+2. The random comparisons ("monkeys") of `Scripts/verify-icu4c.sh` with new seeds (`MONKEY_SEED`), one component at a
+   time; each new difference fixed (with a test) or recorded in `known-differences.md`.
+3. More ported tests: ICU4X's test data for the components (`~/Projects/dra8an/icu4x`), and CLDR's test data.
+4. The benchmark (`Tests/Benchmark/run.sh`) and the speed work on the rows over 1.5× ICU4C, under decision 190.
+5. Documentation: the overview pages and their examples (`Scripts/check-doc-examples.py`).
+
+## Morning summary
+
+No run yet. (The latest run's one-table summary goes here: each task with its result, size and speed in numbers,
+the decisions made alone (rows in `QUESTIONS.md` for the user's review), what is parked and why; the measured report
+is in `Verification/`.)
+
+## Run log
+
+(One line per event of the latest run: a task started or finished, a check, a decision made alone, a limit hit and the
+resume, a job killed for its pace. Older runs' logs are in git history.)
