@@ -11,6 +11,7 @@ import TestSupport
 @testable import Normalization
 @testable import Collation
 import Numbers
+import PluralDigits
 @testable import Lists
 
 private let mapper = full.caseMapData.caseMapper()

@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: T4 (Core's three speed changes out of every app), step 1: the plural operands emitted into their callers (PluralCategory.swift changed, to build and measure).
+- Task: T5 (likely subtags at run time), step 1: ICU4C's algorithm and its callers, the data's size.
 - Background job: none.
-- Last update: 18:58.
+- Last update: 19:16.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
@@ -50,7 +50,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T4. Core's code that only some apps use, out of every app (decision 190's second part)
 
-- Status: running (since 18:58, expected end about 21:00)
+- Status: done (19:16): the plural operands of digits in a package-only module `PluralDigits` (apps without plurals −2,024 bytes; with plurals +182 to +198; plural selection 3–7% slower, about 1.5 ns); the UnicodeSet piece (52 bytes) kept, as it cannot leave Core for less
 - From: d199
 - Estimate: about 1.5–2.5 h
 - Where it stopped: —
@@ -59,7 +59,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T5. Likely subtags at run time
 
-- Status: to do
+- Status: running (since 19:16, expected end about 23:15)
 - From: q49, q30, d202
 - Estimate: about 3–5 h
 - Where it stopped: —
@@ -151,3 +151,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 18:04 T3 started.
 - 18:58 T3 done: `NumberOptionsFormatter` and `DatePatternFormatter` hold one reference to a final class of lets (`NumberOptionsState`, `DatePatternState`); the fields that the set-up changes (missing, unit patterns, the unit conversion, as-is, capitalization) are setters that make a new state, at set-up only; two fields that nothing set (the converted pattern and precision) are gone. Benchmark (101 rows, best of 3, same hashes): intervals −19 to −25%, relative date styles −14 to −25%, units with a usage −9%, the median +0.1%. Size (content): units app −17.5 KB (code), skeleton app −1.7 KB, message apps −15.1 KB, interval −13.9 KB, relative −9.5 KB; the small formatters unchanged; no copy code for the two types in the apps (nm). The comparison of numbers, units, dates, zones as committed; messageformat 156 lines more in each check: decision 209 reaching message arguments (not T3), all exactly the 4-digit rule — kept, a decided-alone row for the user. The number, unit, date, relative, message, interval tests pass.
 - 18:58 T4 started.
+- 19:16 T4 done. (1) The plural operands of digits (`PluralOperands.init(digits:...)` and its fast value, +176 and +48 bytes of the speed work, and the rest of that code) left Core for a package-only module `PluralDigits`, which Numbers and Plurals link: content (bytes) reference, list and idna apps −2,024; relative, unit-identifier, message +198, interval +182 (a module's own overhead; emitting the code into Numbers and Plurals instead cost +1,416 there, one copy in each: measured and dropped). Plural selection 3–7% slower (about 1.5 ns of 24; the call is no longer inlined); the other plural, relative, unit, number and message rows the same (median −0.4%). Kept: size first; a decided-alone row for the user. (2) The UnicodeSet piece (+52 bytes in every app): the `@usableFromInline` fields of Core's trie that let the run walk be compiled into UnicodeProperties; moving the walk out would export its four helpers from Core, more than 52 bytes in every app: kept, not measured further. The numbers comparison as committed; the plural, number, unit, relative, message, DataKit tests pass.
+- 19:16 T5 started.

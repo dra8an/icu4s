@@ -5,6 +5,7 @@
 
 import Core
 import NumberingSystems
+import PluralDigits
 
 /// How to round. The names are those of ICU4C.
 public enum RoundingMode: Sendable {

@@ -5,6 +5,7 @@
 
 import CData
 import Core
+import PluralDigits
 
 extension PluralRules: @unchecked @retroactive Sendable {}
 

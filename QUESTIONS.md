@@ -565,6 +565,7 @@ Decided alone during the run (for the user's review; reviewed by group from 2026
 
 Decided alone during the overnight run of 2026-12-01 (for the user's review):
 - Decision 209 reaches MessageFormat too (found 18:57 by T3's comparison; the comparison of messages had not been run for decision 209): a message's number argument (`{0,number}`) uses the style formatter, so in the 12 locale families with `minimumGroupingDigits` 2 it writes "1234,5" where ICU4C's MessageFormat (DecimalFormat) writes "1 234,5": 156 lines more in each check of `Scripts/verify-icu4c.sh messageformat`, all exactly the rule. Kept, as the user's decision says the styles follow the locale; a known difference. The other way: message arguments keep DecimalFormat's rule (one line in MessageFormats).
+- T4 (decision 199): the plural operands of digits moved out of Core into a package-only module `PluralDigits` (the plan said "into the module that uses it"; two modules use it, Numbers and Plurals, so a module of its own shared by both): apps without plurals −2,024 bytes, apps with plurals +182 to +198, plural selection 3–7% slower (about 1.5 ns: a call instead of inlined code). Kept (size first). The other way: emit it into both callers (+1,416 bytes in apps with plurals; measured). The UnicodeSet piece (52 bytes in every app) kept: taking it out of Core would cost more in every app.
 
 Questions found during S2: moved to "Open", section S (questions 42–47, 2026-12-01).
 
