@@ -59,7 +59,8 @@ import TestSupport
             ("fr-FR", "FRF", "-5\u{202F}789,988", "5\u{202F}789,99\u{A0}F", 5789.9876, "-578\u{202F}999\u{A0}%"),
             ("fr-CA", nil, "-5\u{A0}789,988", "5\u{A0}789,99\u{A0}$", 5789.9876, "-578\u{A0}999\u{A0}%"),
             ("de-DE", "DEM", "-5.789,988", "5.789,99\u{A0}DM", 5789.9876, "-578.999\u{A0}%"),
-            ("it-IT", "ITL", "-5.789,988", "-ITL\u{A0}5.790", -5789.9876, "-578.999%"),
+            // Decision 209: a style follows the locale's rule for numbers with 4 digits; ICU4C's DecimalFormat gives "-5.789,988" and "-ITL 5.790" for it-IT.
+            ("it-IT", "ITL", "-5789,988", "-ITL\u{A0}5790", -5789.9876, "-578.999%"),
         ]
         for (locale, currency, number, money, amount, percent) in cases {
             let identifier = currency.map { "\(locale)-u-cu-\($0.lowercased())" } ?? locale

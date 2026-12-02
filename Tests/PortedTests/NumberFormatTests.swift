@@ -508,7 +508,8 @@ struct DecimalFormatModel {
 @Suite struct NumberFormatMoreTests {
     @Test func TestJB3832() throws {
         let formatter = full.currencyFormat.formatter(style: .standard, currencyCode: "PTE", inLocaleIdentifier: "pt-PT")
-        #expect(formatter.format(1150.50) == "1,150$50\u{A0}\u{200B}")
+        // Decision 209: a style follows the locale's rule for numbers with 4 digits; ICU4C's DecimalFormat gives "1,150$50".
+        #expect(formatter.format(1150.50) == "1150$50\u{A0}\u{200B}")
     }
 
     @Test func TestFormatCurrencyPlural() throws {
@@ -567,7 +568,8 @@ extension NumberFormatMoreTests {
 
     /// The number formats that es-CO, es-MX ... inherit from es-419, or not.
     @Test func TestExplicitParents() throws {
-        for (locale, expected) in [("es-CO", "1.250,75"), ("es-ES", "1.250,75"), ("es-GQ", "1.250,75"), ("es-MX", "1,250.75"), ("es-US", "1,250.75"), ("es-VE", "1.250,75")] {
+        // Decision 209: a style follows the locale's rule for numbers with 4 digits; ICU4C's DecimalFormat gives "1.250,75" for es-ES and es-GQ too.
+        for (locale, expected) in [("es-CO", "1.250,75"), ("es-ES", "1250,75"), ("es-GQ", "1250,75"), ("es-MX", "1,250.75"), ("es-US", "1,250.75"), ("es-VE", "1.250,75")] {
             #expect(DecimalFormatModel(style: 0, locale).format(1250.75) == expected, "\(locale)")
         }
     }
@@ -691,8 +693,9 @@ extension NumberFormatMoreTests {
         #expect(DecimalFormatModel(style: 3, "fr-FR", currencyKeyword: "FRF").format(1.50) == "1,50\u{A0}F")
         let cases = [
             ("ca-ES", "ESP", "₧\u{A0}1.150"), ("de-LU", "LUF", "1,150\u{A0}F"), ("el-GR", "GRD", "1.150,50\u{A0}Δρχ"), ("en-BE", "BEF", "1.150,50\u{A0}BEF"),
-            ("es-ES", "ESP", "1.150\u{A0}₧"), ("eu-ES", "ESP", "₧\u{A0}1.150"), ("gl-ES", "ESP", "1\u{202F}150\u{A0}₧"), ("it-IT", "ITL", "ITL\u{A0}1.150"),
-            ("pt-PT", "PTE", "1,150$50\u{A0}\u{200B}"), ("en-US", "JPY", "¥1,150"),
+            // Decision 209: a style follows the locale's rule for numbers with 4 digits; ICU4C's DecimalFormat gives "1.150 ₧" for es-ES, "ITL 1.150" for it-IT, "1,150$50" for pt-PT.
+            ("es-ES", "ESP", "1150\u{A0}₧"), ("eu-ES", "ESP", "₧\u{A0}1.150"), ("gl-ES", "ESP", "1\u{202F}150\u{A0}₧"), ("it-IT", "ITL", "ITL\u{A0}1150"),
+            ("pt-PT", "PTE", "1150$50\u{A0}\u{200B}"), ("en-US", "JPY", "¥1,150"),
         ]
         for (locale, code, expected) in cases {
             #expect(DecimalFormatModel(style: 3, locale, currencyKeyword: code).format(1150.50) == expected, "\(locale) \(code)")

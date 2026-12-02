@@ -302,6 +302,10 @@ extension NumberOptions {
             // The pattern of a currency style says nothing about the digits: the currency does.
             var properties = DecimalFormatProperties()
             properties.apply(pattern, ignoreRounding: item >= 3 ? .always : .ifCurrency)
+            // Decision 209: a style follows the locale's rule for numbers with 4 digits (minimumGroupingDigits: es
+            // "1234", "12.345"), as ICU4C's NumberFormatter, ICU4X and DecimalFormatter do; ICU4C's DecimalFormat does
+            // not (known-differences.md). A pattern the caller gives keeps DecimalFormat's rule.
+            properties.minimumGroupingDigits = -2
             options.formatState = properties
         }
         if let properties = options.formatState as? DecimalFormatProperties {

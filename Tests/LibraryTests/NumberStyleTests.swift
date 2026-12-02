@@ -24,8 +24,9 @@ import TestSupport
     @Test func theStylesOfALocale() {
         #expect(full.numberFormat.formatter(style: .decimal, inLocaleIdentifier: "en").format(1234567.891) == "1,234,567.891")
         #expect(full.numberFormat.formatter(style: .decimal, inLocaleIdentifier: "hi").format(1234567.891) == "12,34,567.891")
-        // As ICU4C's DecimalFormat: the rule of Spanish for a number with 4 digits does not count for a style (decision 42).
-        #expect(full.numberFormat.formatter(style: .decimal, inLocaleIdentifier: "es").format(1234) == "1.234")
+        // The rule of Spanish for a number with 4 digits counts for a style too (decision 209; ICU4C's DecimalFormat: "1.234").
+        #expect(full.numberFormat.formatter(style: .decimal, inLocaleIdentifier: "es").format(1234) == "1234")
+        #expect(full.numberFormat.formatter(style: .decimal, inLocaleIdentifier: "es").format(12345) == "12.345")
         #expect(full.numberFormat.formatter(style: .percent, inLocaleIdentifier: "de").format(0.125) == "12\u{A0}%")
         #expect(full.numberFormat.formatter(style: .percent, inLocaleIdentifier: "ar").format(0.5) == "50\u{200E}%\u{200E}")
         let scientific = full.numberFormat.formatter(style: .scientific, inLocaleIdentifier: "en")
@@ -111,8 +112,10 @@ import TestSupport
                 : try #require(formatter.format(decimal: number))
             if text == fields[3] { same += 1 } else { different += 1 }
         }
-        // The largest double to an increment: 2 patterns in 6 locales (Verification/known-differences.md).
-        #expect(same == 38_532 && different == 12, "\(same) \(different)")
+        // The largest double to an increment: 2 patterns in 6 locales (Verification/known-differences.md). And 75 lines of
+        // the styles in es with a 4-digit number: a style follows the locale's rule, "1234" (decision 209); ICU4C's
+        // DecimalFormat writes "1.234".
+        #expect(same == 38_457 && different == 87, "\(same) \(different)")
     }
 }
 
