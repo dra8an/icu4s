@@ -165,9 +165,9 @@ Comparisons with ICU4C after each task: nothing worse anywhere; better counts in
 8. T6 follow-up: dictionaries only for apps that link the products (an app with th or ja locales did not link without them).
 9. T9: the Script reader in a module PropertyTables (also made property lookups 1.7–3× faster).
 10. T10: `Duration` keeps its name though Swift has a `Duration` too; its fields are Double.
-13. Hooks and several targets on one data target: a package whose targets share one data target but link different hook products does not link (found by the overview examples; the script links all hook products now).
-12. Fallback 3 (a fix, no choice): Hebrew numerals 298, 304, 344, 698, 744 reordered as CLDR and ICU4C (Hebrew years 5744, 5698 were wrong).
 11. T11: the API of the split (names in TableConverters, which re-exports Converters; umbrella AllConverters; stateful by name through a data hook) and its speed cost (ISO-2022-JP ▼ 1.1–1.2× slower, Big5 encode ▼ 1.25× slower).
+12. Fallback 3 (a fix, no choice): Hebrew numerals 298, 304, 344, 698, 744 reordered as CLDR and ICU4C (Hebrew years 5744, 5698 were wrong).
+13. Hooks and several targets on one data target: a package whose targets share one data target but link different hook products does not link (found by the overview examples; the script links all hook products now).
 
 ## Run log
 
