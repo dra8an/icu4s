@@ -5,6 +5,7 @@
 // a draft for the user's review (Docs: "New components 2026-11-21").
 
 import Core
+import PropertyTables
 internal import Synchronization
 
 // Decision 177.
@@ -123,12 +124,10 @@ public struct CharacterAges: @unchecked Sendable {
 /// UCharCategory for the general category, UScriptCode for the script, and so on.
 public struct CodePointMap: @unchecked Sendable {
     // Decision 173.
-    /// The value in one of 2 forms (DataBuild/kind_properties.py): a trie, or a sorted list of ranges (the
-    /// first code point of each range in 21 bits, its value in 11), when that is at most half the trie's bytes (Block:
-    /// 1,632 bytes for a trie of 25,448).
-    let trie: CompactTrie?
-    let ranges: UnsafeRawPointer?
-    let rangeCount: Int
+    /// The value in one of 2 forms (Core's CodePointValues): a trie, or a sorted list of ranges (the first code point of
+    /// each range in 21 bits, its value in 11), when that is at most half the trie's bytes (Block: 1,632 bytes for a
+    /// trie of 25,448).
+    let values: CodePointValues
     /// ICU4C's UProperty number of the property.
     package let code: Int
     /// The property.
@@ -136,40 +135,18 @@ public struct CodePointMap: @unchecked Sendable {
 
     @usableFromInline
     package init(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, kind: Int, name: String, property: Int) {
-        let bytes = rootValue(table, locales, kind: kind, name: name)
-        let base = bytes.baseAddress!
-        if UInt32(littleEndian: base.loadUnaligned(as: UInt32.self)) == 0xFFFF_FFFF {
-            // The list of ranges: u32 FFFFFFFF, u32 count, then u32 (first << 11 | value) each.
-            rangeCount = Int(UInt32(littleEndian: base.loadUnaligned(fromByteOffset: 4, as: UInt32.self)))
-            precondition(8 + 4 * rangeCount == bytes.count, "the property data has an unknown format")
-            (trie, ranges) = (nil, base + 8)
-        } else {
-            (trie, ranges, rangeCount) = (CompactTrie(bytes), nil, 0)
-        }
+        values = CodePointValues(table, locales, kind: kind, name: name)
         code = property
     }
 
-    /// The entry of a range: its first code point and its value.
+    var trie: CompactTrie? { values.trie }
+    var rangeCount: Int { values.rangeCount }
     @inline(__always)
-    private func range(_ i: Int) -> (first: UInt32, value: Int) {
-        let entry = UInt32(littleEndian: ranges!.loadUnaligned(fromByteOffset: 4 * i, as: UInt32.self))
-        return (entry >> 11, Int(entry & 0x7FF))
-    }
+    private func range(_ i: Int) -> (first: UInt32, value: Int) { values.range(i) }
 
     /// The value of a code point.
     @inline(__always)
-    public func value(_ c: UInt32) -> Int {
-        if let trie { return Int(trie.value(c)) }
-        // The last range that starts at or before the code point, by a binary search without branches (S2, 2026-11-24).
-        guard rangeCount > 0 else { return 0 }
-        var low = 0, n = rangeCount
-        while n > 1 {
-            let half = n / 2
-            low = range(low + half).first <= c ? low + half : low
-            n -= half
-        }
-        return range(low).value
-    }
+    public func value(_ c: UInt32) -> Int { values.value(c) }
 
     /// The value of a code point.
     public func value(_ scalar: Unicode.Scalar) -> Int { value(scalar.value) }

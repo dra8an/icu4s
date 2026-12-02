@@ -71,6 +71,7 @@ extern const uint8_t icu4s_alphaindex_english_v1[];   // alphaindex/english
 extern const uint8_t icu4s_collation_implicithan_v1[];   // collation/implicithan
 extern const uint8_t icu4s_segmentation_dictionaries_v1[];   // segmentation/dictionaries
 extern const uint8_t icu4s_segmentation_sentence_abbreviations_v1[];   // segmentation/sentence/abbreviations
+extern const uint8_t icu4s_names_person_v1[];   // names/person
 extern const uint8_t icu4s_properties_Alpha_v1[];   // properties/Alpha
 extern const uint8_t icu4s_properties_AHex_v1[];   // properties/AHex
 extern const uint8_t icu4s_properties_Bidi_C_v1[];   // properties/Bidi_C
@@ -228,6 +229,13 @@ static inline icu4s_word_segmentation icu4s_word_segmentation_table(void) ICU4S_
 typedef struct ICU4S_NAME("SentenceSegmentation") icu4s_sentence_segmentation { /** The table of the kind segmentation/sentence. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_sentence_segmentation;
 /// The app's data for sentences.
 static inline icu4s_sentence_segmentation icu4s_sentence_segmentation_table(void) ICU4S_NAME("getter:SentenceSegmentation.table()") { icu4s_sentence_segmentation value = { icu4s_segmentation_sentence_v1, icu4s_locales_v1 }; return value; }
+
+// Person names (CLDR's personNames; decision 207): names/person, properties/sc, casemap, casemap/title, segmentation/word, segmentation/dictionaries, segmentation/grapheme.
+/// The app's data for person names (CLDR's personNames) (the kinds names/person, properties/sc, casemap, casemap/title, segmentation/word, segmentation/dictionaries, segmentation/grapheme). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("PersonNameData") icu4s_person_name_data { /** The table of the kind names/person. */ const uint8_t * _Nonnull names; /** The table of the kind properties/sc. */ const uint8_t * _Nonnull script; /** The table of the kind casemap. */ const uint8_t * _Nonnull casemap; /** The table of the kind casemap/title. */ const uint8_t * _Nonnull title; /** The table of the kind segmentation/word. */ const uint8_t * _Nonnull word; /** The table of the kind segmentation/dictionaries. */ const uint8_t * _Nonnull dictionaries; /** The table of the kind segmentation/grapheme. */ const uint8_t * _Nonnull grapheme; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_person_name_data;
+/// The app's data for person names (CLDR's personNames).
+static inline icu4s_person_name_data icu4s_person_name_data_tables(void) ICU4S_NAME("getter:PersonNameData.tables()") { icu4s_person_name_data value = { icu4s_names_person_v1, icu4s_properties_sc_v1, icu4s_casemap_v1, icu4s_casemap_title_v1, icu4s_segmentation_word_v1, icu4s_segmentation_dictionaries_v1, icu4s_segmentation_grapheme_v1, icu4s_locales_v1 }; return value; }
 
 // Sentences with no break after abbreviations (ICU4C's ss=standard): segmentation/sentence, segmentation/sentence/abbreviations.
 /// The app's data for sentences with no break after abbreviations (ICU4C's ss=standard) (the kinds segmentation/sentence, segmentation/sentence/abbreviations). The data tool writes the tables into the app; the functions of this

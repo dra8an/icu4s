@@ -59,7 +59,7 @@ public struct Tool {
     /// The languages with ICU4C's dictionary of Chinese and Japanese (cjdict): entries of the kind segmentation/dictionaries.
     static let cjDictionaryLanguages = ["ja", "zh", "zh-Hant", "yue", "yue-Hans"]
 
-    static let libraryModules = ["Core", "NumberingSystems", "PluralDigits", "LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "SentenceAbbreviations", "Titlecasing", "RegionalPreferences", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeNames", "UnicodeSetsRegex", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
+    static let libraryModules = ["Core", "NumberingSystems", "PluralDigits", "LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "SentenceAbbreviations", "Titlecasing", "PersonNames", "PropertyTables", "RegionalPreferences", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeNames", "UnicodeSetsRegex", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
                                  "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters",
                                  "DateTimeFormats", "CompactNumbers", "Currencies", "NumberSkeletons"]
 
@@ -666,10 +666,28 @@ public struct Tool {
             if all { notes.append("the app reads properties at run time (rules or patterns made at run time): it gets all of them but the character names") }
         }
 
+        // The dictionaries of words (overnight T6): only for an app that links their products, whose engines the hook of
+        // the data then names; another app breaks those scripts by the rules alone, and links no engine it does not have.
+        // The products: from `swift package describe`, or (the plugin) the modules of the object files of the build.
+        let builtModules = self.objects.map { Set(Tool.objectFiles(under: $0).compactMap(Tool.moduleOfObject)) } ?? []
+        func links(_ product: String) -> Bool { products.values.contains { $0.contains(product) } || builtModules.contains(product) }
+        let cjLanguages: Set<String> = ["ja", "zh", "yue"]
+        let linksDictionaries = links("SegmentationDictionaries"), linksCJ = linksDictionaries && links("SegmentationDictionariesCJ")
+        if result.kinds["segmentation/dictionaries"] != nil {
+            let dictionaryLanguages = cjLanguages.union(["th", "lo", "my", "km"])
+            if !linksDictionaries {
+                result.kinds["segmentation/dictionaries"]!.locales = [:]
+                if allLocales || appLocales.contains(where: { dictionaryLanguages.contains(String($0.split(separator: "-")[0])) }) { notes.append("the app's locales may have words written without spaces (Thai, Lao, Burmese, Khmer, Chinese, Japanese): "
+                    + "list the product SegmentationDictionaries (and SegmentationDictionariesCJ) for ICU4C's dictionaries; without them, by the rules alone") }
+            } else if !linksCJ {
+                let kept = allLocales ? ["th", "lo", "my", "km"] : appLocales.filter { !cjLanguages.contains(String($0.split(separator: "-")[0])) }
+                result.kinds["segmentation/dictionaries"]!.locales = Dictionary(uniqueKeysWithValues: kept.map { ($0, ["code"]) })
+            }
+        }
         // Words of Chinese and Japanese (overnight T6 step 2): ICU4C's engine matches a run in NFKC, so an app with their
         // dictionary gets the tables of NFKC (the hook of the dictionaries hands them to the engine).
-        if result.kinds["segmentation/dictionaries"] != nil,
-           allLocales || appLocales.contains(where: { ["ja", "zh", "yue"].contains(String($0.split(separator: "-")[0])) }) {
+        if result.kinds["segmentation/dictionaries"] != nil, linksCJ,
+           allLocales || appLocales.contains(where: { cjLanguages.contains(String($0.split(separator: "-")[0])) }) {
             for kind in ["normalization", "normalization/compat"] where result.kinds[kind] == nil { try result.add(source: "code", kind: kind) }
         }
 

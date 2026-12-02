@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: T9 (person names), step 1: ICU4C's PersonNameFormatter and CLDR's personNames data.
+- Task: T10 (a duration formatter), step 1: CLDR's durationUnits and ICU4C's MeasureFormat::formatMeasures with UMEASFMT_WIDTH_NUMERIC.
 - Background job: none.
-- Last update: 22:34.
+- Last update: 23:20.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
@@ -95,7 +95,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T9. Person names
 
-- Status: running (since 22:34)
+- Status: done (23:20): CLDR 49's test files 37,295 of 37,296; a person-name app 259 KB of content
 - From: q35, d207
 - Estimate: about 4–6 h
 - Where it stopped: —
@@ -104,7 +104,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T10. A duration formatter
 
-- Status: to do
+- Status: running (since 23:20, expected end about 03:00)
 - From: q36, d208
 - Estimate: about 3–4 h
 - Where it stopped: —
@@ -146,7 +146,8 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T6 step 1 dictionaries: Thai, Lao, Burmese, Khmer | done | words and lines as ICU4C (6,120 of 6,120 boundaries; rbbitst's 58 cases); transliteration 56 → 0; a dictionary ships with its language (Thai 126 KB); +2.1 KB of code in word, line and transliteration apps without one | dcc7ea1 |
 | T6 step 2 dictionaries: Chinese, Japanese | done | words and lines as ICU4C (23,968 of 23,968 boundaries in 8 locales; rbbitst +43 word, +26 line); a product of its own, SegmentationDictionariesCJ; Thai app +1,172 bytes, apps without a dictionary 0; Japanese phrases (lw=phrase) not ported | 1c3b1ea |
 | T7 no sentence break after abbreviations | done | 63,630 of 63,630 sentence lines as ICU4C (14 locales); rbbitst +5; product SentenceAbbreviations; +950 bytes in every segmentation app, +7.7 KB in an app that uses it | 3529682 |
-| T8 title-casing a whole text | done | module Titlecasing, `TitlecaseMapper.titlecase(_:locale:)`; 0 bytes of code of its own; example as ICU4C | (this commit) |
+| T8 title-casing a whole text | done | module Titlecasing, `TitlecaseMapper.titlecase(_:locale:)`; 0 bytes of code of its own; example as ICU4C | a88ad0a |
+| T9 person names | done | CLDR 49's personNameTest 37,295 of 37,296; module PersonNames, kind names/person (28 KB); a person-name app 259 KB; property lookups ▲ 1.7–3× faster (reader moved into PropertyTables) | (this commit) |
 
 Comparisons with ICU4C after each task: nothing worse anywhere; better counts in dates (T5). One finding not from tonight's work: decision 209 (this afternoon) reaches message arguments too (156 lines per message check, all the 4-digit rule).
 
@@ -157,6 +158,9 @@ Comparisons with ICU4C after each task: nothing worse anywhere; better counts in
 4. T6: +2.1 KB of code in every word, line and transliteration app for the hand-off to the dictionaries (the engine itself is behind a hook): kept.
 5. T6 step 2: Chinese and Japanese as a second product (SegmentationDictionariesCJ, it needs NFKC); +1,172 bytes in Thai/Lao/Burmese/Khmer apps; Japanese phrase breaking (MlBreakEngine) not ported.
 6. T7: the API `SentenceSegmenter(locale:breaksAfterAbbreviations:)` in a product SentenceAbbreviations; the lists from ICU4C's brkitr files; +950 bytes in every segmentation app.
+7. T9: the person-name API (10 optional string fields, ICU4J's enums); 2 modifiers apply in the pattern's order.
+8. T6 follow-up: dictionaries only for apps that link the products (an app with th or ja locales did not link without them).
+9. T9: the Script reader in a module PropertyTables (also made property lookups 1.7–3× faster).
 
 ## Run log
 
@@ -183,3 +187,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 22:23 T8 started.
 - 22:34 T8 done. The module Titlecasing (CaseMapping + Segmentation, all @_alwaysEmitIntoClient): `TitlecaseMapper.titlecase(_:locale:)` for LocaleIdentifier and String; the casemap comparison already does this composition (word boundaries, then title case) in every locale; the overview example checked in an app and against ICU4C (nl "IJssel", tr "İstanbul"). Size: a title-casing app = case mapping + words, 0 bytes of its own; docs 2,592 of 2,592; check-example.
 - 22:34 T9 started.
+- 23:20 T9 done. The kind names/person (code 57: CLDR's personNames of 147 locales, each pattern and alt on its own key, root's aliases resolved from the requesting locale, root's likely scripts and languages and script codes; 28 KB of text) and the module PersonNames (ICU4J's PersonNameFormatterImpl, PersonNamePattern, FieldModifierImpl; ICU's grapheme and word rules for monograms and initials). Checked: CLDR 49's 112 personNameTest files as `Tests/Golden/person-names.tsv` (`Verification/person_name_cases.py`): 37,295 of 37,296 (the 1: a Burmese word break, as ICU4C's); the overview example in an app. Found and fixed on the way: (1) T6's data hook made an app with th/ja locales that does not list SegmentationDictionaries fail to link (the benchmark): the tool now gives the dictionaries only to apps that link the products; (2) the Script reader moved from UnicodeProperties into a module PropertyTables: −50 KB in a person-name app, property lookups ▲ 1.7–3× faster, −247 bytes in a property app, 0 in others (in Core it cost every app +1.8 KB). Size: a person-name app 259 KB of content.
+- 23:20 T10 started.

@@ -41,6 +41,7 @@ from kind_normalization import Normalization, NormalizationCompat  # noqa: E402
 from kind_segmentation import Segmentation, SegmentationOther  # noqa: E402
 from kind_segmentation_dictionaries import SegmentationDictionaries  # noqa: E402
 from kind_sentence_abbreviations import SentenceAbbreviations  # noqa: E402
+from kind_person_names import PersonNames  # noqa: E402
 from kind_casemap import CaseMap, CaseMapTitle  # noqa: E402
 from kind_collation import CollationImplicithanRoot, Collation, CollationTypes  # noqa: E402
 from kind_bidi import Bidi  # noqa: E402
@@ -101,6 +102,7 @@ SYMBOLS = {
     "segmentation/line/styles": "icu4s_segmentation_line_styles_v1",
     "segmentation/dictionaries": "icu4s_segmentation_dictionaries_v1",
     "segmentation/sentence/abbreviations": "icu4s_segmentation_sentence_abbreviations_v1",
+    "names/person": "icu4s_names_person_v1",
     "collation": "icu4s_collation_v1",
     "collation/types": "icu4s_collation_types_v1",
     "bidi": "icu4s_bidi_v1",
@@ -140,6 +142,9 @@ VALUES = [
     ("GraphemeSegmentation", "icu4s_grapheme_segmentation", "table", "Grapheme clusters: the characters that a user sees", [("table", "segmentation/grapheme")]),
     ("WordSegmentation", "icu4s_word_segmentation", "table", "Words", [("table", "segmentation/word"), ("dictionaries", "segmentation/dictionaries")]),
     ("SentenceSegmentation", "icu4s_sentence_segmentation", "table", "Sentences", [("table", "segmentation/sentence")]),
+    ("PersonNameData", "icu4s_person_name_data", "tables", "Person names (CLDR's personNames; decision 207)",
+     [("names", "names/person"), ("script", "properties/sc"), ("casemap", "casemap"), ("title", "casemap/title"),
+      ("word", "segmentation/word"), ("dictionaries", "segmentation/dictionaries"), ("grapheme", "segmentation/grapheme")]),
     ("SentenceAbbreviationSegmentation", "icu4s_sentence_abbreviation_segmentation", "tables",
      "Sentences with no break after abbreviations (ICU4C's ss=standard)",
      [("table", "segmentation/sentence"), ("abbreviations", "segmentation/sentence/abbreviations")]),
@@ -246,7 +251,8 @@ def pack(args):
     segmentation = Segmentation(os.path.join(os.path.dirname(args.unidata), "brkitr"), args.brk)
     kinds += [segmentation, SegmentationOther(segmentation, "segmentation/word"), SegmentationOther(segmentation, "segmentation/sentence"),
               SegmentationOther(segmentation, "segmentation/line"), SegmentationOther(segmentation, "segmentation/line/styles"),
-              SegmentationDictionaries(args.dictionaries), SentenceAbbreviations(os.path.join(os.path.dirname(args.unidata), "brkitr"))]
+              SegmentationDictionaries(args.dictionaries), SentenceAbbreviations(os.path.join(os.path.dirname(args.unidata), "brkitr")),
+              PersonNames(args.cldr, kind_properties.EXPORT)]
     kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata), IDNA(), Spoof(), AlphaIndex(), AlphaIndexEnglish(), CollationImplicithanRoot(args.collation), CharsetDetection(), Gender(args.cldr)] + kind_stringprep.kinds() + [Transliteration(args.cldr), UnicodeSetPatterns()] + kind_properties.kinds()
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:

@@ -129,6 +129,12 @@ public final class LoadedData: @unchecked Sendable {
     public var lineStyleSegmentation: LineStyleSegmentation {
         LineStyleSegmentation(line: UnsafePointer(tables["segmentation/line"]!), styles: UnsafePointer(tables["segmentation/line/styles"]!), dictionaries: UnsafePointer(tables["segmentation/dictionaries"]!), locales: UnsafePointer(list))
     }
+    public var personNameData: PersonNameData {
+        PersonNameData(names: UnsafePointer(tables["names/person"]!), script: UnsafePointer(tables["properties/sc"]!), casemap: UnsafePointer(tables["casemap"]!),
+                       title: UnsafePointer(tables["casemap/title"]!), word: UnsafePointer(tables["segmentation/word"]!),
+                       dictionaries: UnsafePointer(tables["segmentation/dictionaries"]!), grapheme: UnsafePointer(tables["segmentation/grapheme"]!),
+                       locales: UnsafePointer(list))
+    }
     public var sentenceAbbreviationSegmentation: SentenceAbbreviationSegmentation {
         SentenceAbbreviationSegmentation(table: UnsafePointer(tables["segmentation/sentence"]!), abbreviations: UnsafePointer(tables["segmentation/sentence/abbreviations"]!), locales: UnsafePointer(list))
     }

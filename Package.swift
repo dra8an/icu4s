@@ -42,6 +42,7 @@ let package = Package(
         .library(name: "SegmentationDictionariesCJ", targets: ["SegmentationDictionariesCJ"]),
         .library(name: "SentenceAbbreviations", targets: ["SentenceAbbreviations"]),
         .library(name: "Titlecasing", targets: ["Titlecasing"]),
+        .library(name: "PersonNames", targets: ["PersonNames"]),
         .library(name: "Units", targets: ["Units"]),
         .library(name: "MeasureUnits", targets: ["MeasureUnits"]),
         .library(name: "RelativeDates", targets: ["RelativeDates"]),
@@ -87,7 +88,7 @@ let package = Package(
         // The bidirectional algorithm (decision 131); new components of 2026-11-21 are modules of their own, on Core only.
         .target(name: "Bidi", dependencies: ["Core", "CData"]),
         // The Unicode properties (decision 132): a data kind for each property.
-        .target(name: "UnicodeProperties", dependencies: ["Core", "CData"]),
+        .target(name: "UnicodeProperties", dependencies: ["Core", "CData", "PropertyTables"]),
         // UnicodeSet and its patterns (decision 133).
         .target(name: "UnicodeSets", dependencies: ["Core", "UnicodeProperties"]),
         // The character names (decision 177): a module of its own, so that only an app that reads names carries their code.
@@ -131,6 +132,8 @@ let package = Package(
         .target(name: "SegmentationDictionariesCJ", dependencies: ["Core", "CData", "Normalization"]),
         .target(name: "SentenceAbbreviations", dependencies: ["Core", "CData", "Segmentation"]),
         .target(name: "Titlecasing", dependencies: ["Core", "CaseMapping", "Segmentation"]),
+        .target(name: "PropertyTables", dependencies: ["Core"]),
+        .target(name: "PersonNames", dependencies: ["Core", "CData", "CaseMapping", "Segmentation", "PropertyTables"]),
         // Ranges of numbers ("3–5 kg"): a product of its own (decision 74).
         .target(name: "NumberRanges", dependencies: ["Core", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberingSystems"]),
         // Numbers with a unit of measure. A product of its own, as number formatting is.
@@ -170,6 +173,6 @@ let package = Package(
         .executableTarget(name: "icu4s-verify", dependencies: ["Core", "SentenceAbbreviations", "UnicodeSetsRegex", "UnicodeNames", "CollationSearch", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "TestSupport", "Plurals", "NumberingSystems"]),
         .testTarget(name: "DataKitTests", dependencies: ["DataKit"]),
         .testTarget(name: "LibraryTests", dependencies: ["Core", "NumberingSystems", "PluralDigits", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport", "Plurals"]),
-        .testTarget(name: "PortedTests", dependencies: ["NumberingSystems", "SentenceAbbreviations", "Core", "UnicodeSetsRegex", "UnicodeNames", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "CollationSearch", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
+        .testTarget(name: "PortedTests", dependencies: ["NumberingSystems", "SentenceAbbreviations", "PersonNames", "Core", "UnicodeSetsRegex", "UnicodeNames", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "CollationSearch", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
     ]
 )

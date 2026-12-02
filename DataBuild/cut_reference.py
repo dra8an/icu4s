@@ -120,6 +120,7 @@ CUTS = [
     {"segmentation/dictionaries": request(["de"])},
     {"segmentation/dictionaries": request(["zh-Hant-TW", "th"])},
     {"segmentation/sentence/abbreviations": request(["en-GB", "de-AT", "ja"])},
+    {"names/person": request(["en-AU", "ja", "zh-Hant-TW"])},
     {"regions/preferences": request(None, regions=["GB"], likely=True)},
     dict(formatting(["de"], ["gregorian"]), **{"regions/preferences": request(None, regions=["DE", "001", "XX"], likely=False)}),
     # Lists: one locale; locales with their parents (es-MX: es-419 and es; he: the Hebrew rule; en-IN: en-001); all.

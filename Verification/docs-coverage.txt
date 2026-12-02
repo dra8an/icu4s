@@ -1,7 +1,7 @@
 # Scripts/build-docs.sh: the public symbols of each module, those with a documentation comment (an abstract) and
 # those curated on a page of the module (DocC's experimental documentation coverage)
 # module	symbols	with a comment	curated
-Core	815	815 (100%)	199
+Core	825	825 (100%)	200
 DatePatterns	69	69 (100%)	10
 Plurals	13	13 (100%)	4
 Lists	20	20 (100%)	3
@@ -36,6 +36,7 @@ SegmentationDictionaries	1	1 (100%)	1
 SegmentationDictionariesCJ	1	1 (100%)	1
 SentenceAbbreviations	5	5 (100%)	2
 Titlecasing	5	5 (100%)	2
+PersonNames	41	41 (100%)	3
 Units	32	32 (100%)	4
 MeasureUnits	56	56 (100%)	3
 RelativeDates	89	89 (100%)	10
@@ -46,7 +47,7 @@ LocaleNames	14	14 (100%)	3
 Converters	130	130 (100%)	10
 Dates	350	350 (100%)	104
 DateTimeFormats	109	109 (100%)	31
-all	2592	2592 (100%)	516
+all	2643	2643 (100%)	520
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted
-# and 562 members that a standard protocol defines (==, hash(into:), ...) or initializers that Swift makes for the
+# and 569 members that a standard protocol defines (==, hash(into:), ...) or initializers that Swift makes for the
 # C types of the data (init(table:locales:)), not counted: no comment is written for them

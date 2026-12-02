@@ -89,6 +89,14 @@ print(try! converter.encode("Grüße"), try! converter.decode([0x47, 0x72, 0xFC]
     "words": (["Segmentation"], '''import Segmentation
 print(WordSegmenter(locale: "en").segment(CommandLine.arguments.last!).count)
 ''', []),
+    "script-only": (["UnicodeProperties"], '''import UnicodeProperties
+print(EnumeratedProperty.script.value(CommandLine.arguments.last!.unicodeScalars.first!).rawValue)
+''', []),
+    # Overnight T9: person names in English (CLDR's personNames, as ICU4J's PersonNameFormatter).
+    "person-names": (["PersonNames"], '''import PersonNames
+let name = PersonName(given: "Mary Sue", surname: CommandLine.arguments.last!, locale: "en")
+print(PersonNameFormatter(locale: .en, length: .medium).format(name))
+''', []),
     # Overnight T8: title case of a whole text by the words of the locale (u_strToTitle without a break iterator).
     "titlecase-text": (["CaseMapping", "Segmentation", "Titlecasing"], '''import CaseMapping
 import Titlecasing
