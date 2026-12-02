@@ -9,15 +9,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 ## Now
 
-- Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
-- caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
-- Temporary files: /tmp/overnight-2026-12-01/.
-- Task: the final checks done; the end of the run at 09:00 (until then: short seeded rounds).
-- Background job: none (a timer until 09:00 for the end of the run).
-- Last update: 08:44.
-
-<!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
-worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
+No run in progress. The last run: 2026-12-01 17:44 to 2026-12-02 09:00 (the morning summary below).
 
 ## Queue
 
@@ -243,4 +235,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 08:22 a short seeded round (MONKEY_SEED=20261208; numbers, units, collation, bidi, alphaindex; 6 min): all known (scaled Doubles and rounding-mode-unnecessary in ranges, the negative increment, the overflow, ku-GE and pt-CV, bidi `auto`, a bracket mark, an FSI; collation and alphaindex 0). Restored. Another short round (20261209) until the end.
 - 08:31 a short seeded round (MONKEY_SEED=20261209; numbers, units, collation, bidi, alphaindex, segmentation, casemap, normalization, idna; 8 min): all known (the unit monkey's `unit/generic` and, new to it, the 64-bit overflow of a mixed unit, earth-mass-and-slug-and-fun; the usage overflow; the negative increment; Lithuanian Ṅ + acute; bidi). Restored. A last short round (20261210) on the other components.
 - 08:43 the last short round (MONKEY_SEED=20261210; converters, lists, names, translit, spoof, messageformat, stringprep, gender, charsetdetection, unicodeset, properties; 11 min): all known (the dialect names with a script, the 7 locales of decision 93, the stateful converter families). Restored.
+- 09:00 the end of the run: the retry job c7d3c187 cancelled, caffeinate stopped.
 - 00:20 T11 done (2cf5e1a). Files moved into TableConverters (MBCS, names, selector, the table sets) and StatefulConverters (ISO-2022, HZ, ISCII, LMBCS, compound text, SCSU, BOCU-1, UTF-7, their sets and constants); Converter reaches a table through the protocol ConverterTablePaths; a stateful converter by name through `icu4s_stateful_converters_hook` (the data tool writes the opener when the app links the product); AllConverters re-exports all. Checked: `Scripts/verify-icu4c.sh converters` all counts as before (256 s); converter and data-tool tests; the 4 overview examples in apps (ISO-2022-JP by name through the hook); docs 3,004 of 3,004; check-example. Size (code): UTF-8 app 375 to 140 KB, windows-1252 app 375 to 248 KB, ISO-2022-JP +2.7 KB. Speed: first +10 to +80% on table and stateful rows: (1) MBCSTable's stored vars made package kept dynamic exclusivity checks (swift_beginAccess in samples): back to internal with package getters; (2) ISO-2022's constants (CS) cross-module: moved back; left: ISO-2022-JP 1.1 to 1.2 times slower, Big5 encode 1.25 times, others within noise (decided alone).
