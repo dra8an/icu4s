@@ -27,6 +27,23 @@ private func text(_ field: Substring) -> String? {
 
 private func utf16(_ text: String, _ indexes: [String.Index]) -> [Int] { indexes.map { text.utf16.distance(from: text.startIndex, to: $0) } }
 
+/// CLDR 49's test data of grapheme clusters (common/testData/segmentation/graphemeCluster: Bengali, Devanagari,
+/// Gujarati, Malayalam, Odia, Telugu, the conjuncts of Unicode 15.1's GB9c; Tests/Golden/cldr-grapheme-clusters.tsv, made by
+/// Verification/cldr_grapheme_cases.py).
+@Suite struct CLDRGraphemeClusterTests {
+    @Test func cldrTestData() {
+        var same = 0, wrong: [String] = []
+        for line in golden("cldr-grapheme-clusters.tsv") {
+            let fields = line.split(separator: "\t").map(String.init)
+            let boundaries = grapheme.segment(fields[0])
+            let got = zip(boundaries, boundaries.dropFirst()).map { String(fields[0][$0..<$1]) }.joined(separator: "÷")
+            if got == fields[1] { same += 1 } else { wrong.append("\(fields[0]): \(got) | CLDR \(fields[1])") }
+        }
+        #expect(wrong.isEmpty, "\(wrong.count): \(wrong.prefix(10))")
+        #expect(same == golden("cldr-grapheme-clusters.tsv").count)
+    }
+}
+
 @Suite struct BreakIteratorTests {
     /// TestExtended: the char, word and sent sections of rbbitst.txt.
     @Test func TestExtended() {
