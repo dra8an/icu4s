@@ -1,11 +1,15 @@
 // The engine of rule-based segmentation, ported from ICU4C 80: the forward state machine of RuleBasedBreakIterator
 // (common/rbbi.cpp, handleNext) over the rules that ICU4C's rule compiler made (the kinds segmentation/*, DataBuild/
 // kind_segmentation.py), and the lookup of ICU4C's code point trie (common/ucptrie.cpp, unicode/ucptrie.h). Forward only:
-// a text is segmented from its start. No dictionaries (Thai, Lao, Khmer, Burmese, Chinese and Japanese words): a text in
-// those scripts is segmented by the rules alone. Decision 126.
+// a text is segmented from its start. Decision 126. With the dictionaries of the app's data (the product
+// SegmentationDictionaries, through the hook icu4s_dictionary_breaks_hook; overnight T6, decision 204), a segment of the
+// rules that has dictionary characters is divided again as ICU4C's DictionaryCache does (common/rbbi_cache.cpp,
+// populateDictionary); Chinese and Japanese and a script whose dictionary the data does not have are segmented by the
+// rules alone.
 //
 // The structs here hold only pointers and numbers: a copy is a copy of their bytes (the rule on types in CLAUDE.md).
 
+import CData
 import Core
 
 /// ICU4C's UCPTrie, read in place (the fast and the small type; values of 8, 16 or 32 bits).
@@ -86,6 +90,14 @@ package struct BreakRules: @unchecked Sendable {
     let trie: CodePointTrie
     let statusAt: Int
     let statusCount: Int
+    /// The first category of dictionary characters (fDictCategoriesStart).
+    let dictionaryStart: Int
+    /// The rules are of words: a break inside a dictionary run has the status of the run's segment (isWordLike of
+    /// ICU4C's DictionaryCache: a status above 100), else 0.
+    let isWordLike: Bool
+    /// The kind segmentation/dictionaries of the app's data and its list of locales; nil: none (a run of dictionary
+    /// characters stays one segment of the rules).
+    var dictionaries: (table: UnsafePointer<UInt8>, locales: UnsafePointer<UInt8>)?
 
     init(_ bytes: UnsafeRawBufferPointer) {
         let base = bytes.baseAddress!
@@ -97,11 +109,14 @@ package struct BreakRules: @unchecked Sendable {
         statusCount = u32(24) / 4
         // RBBIStateTable: fNumStates, fRowLen, fDictCategoriesStart, fLookAheadResultsSize, fFlags, then the rows.
         rowLength = u32(table + 4)
+        dictionaryStart = u32(table + 8)
         lookAheadResultsSize = u32(table + 12)
         eightBitRows = u32(table + 16) & 4 != 0
         tableAt = table + 20
         trie = CodePointTrie(base + trieAt, length: trieLength)
         precondition(statusAt + 4 * statusCount <= bytes.count, "the segmentation data has an unknown format")
+        let statusAt = self.statusAt
+        isWordLike = (0..<statusCount).contains { Int32(littleEndian: base.loadUnaligned(fromByteOffset: statusAt + 4 * $0, as: Int32.self)) > 100 }
     }
 
     /// A field of a row: 0 fAccepting, 1 fLookAhead, 2 fTagsIdx, 3 + category fNextState.
@@ -137,14 +152,36 @@ package struct BreakRules: @unchecked Sendable {
         visit(0, 0)
         var position = 0
         while position < text.count {
-            let (next, tags) = handleNext(text, from: position, &lookAheadMatches)
+            let (next, tags, dictionaryCharacters) = handleNext(text, from: position, &lookAheadMatches)
+            // A segment with dictionary characters: the breaks of the dictionaries in it, then its end (BreakCache::
+            // populateFollowing and DictionaryCache::following: inside the segment, the status of its end for rules of
+            // words, else 0).
+            if dictionaryCharacters > 0, next - position > 1, let dictionaries, let engine = icu4s_dictionary_breaks_hook() {
+                visitDictionaryBreaks(text, position, next, isWordLike ? status(tags) : 0, dictionaries, engine, visit)
+            }
             visit(next, status(tags))
             position = next
         }
     }
 
-    /// RuleBasedBreakIterator::handleNext of ICU4C: the next boundary after `initial`, and the index of its tags.
-    private func handleNext(_ text: [UInt32], from initial: Int, _ lookAheadMatches: inout [Int]) -> (Int, Int) {
+    /// The breaks inside a segment of the rules that the app's dictionaries find (DictionaryCache::populateDictionary of
+    /// ICU4C; the product SegmentationDictionaries finds the runs of its scripts), each given to `visit` with `status`.
+    @inline(never)
+    private func visitDictionaryBreaks(_ text: [UInt32], _ start: Int, _ end: Int, _ status: Int,
+                                       _ dictionaries: (table: UnsafePointer<UInt8>, locales: UnsafePointer<UInt8>),
+                                       _ engine: icu4s_dictionary_breaks_function, _ visit: (_ offset: Int, _ status: Int) -> Void) {
+        var found = [Int32](repeating: 0, count: end - start)
+        let count = text.withUnsafeBufferPointer { scalars in
+            found.withUnsafeMutableBufferPointer {
+                engine(dictionaries.table, dictionaries.locales, scalars.baseAddress!, Int32(text.count), Int32(start), Int32(end), $0.baseAddress!, Int32($0.count))
+            }
+        }
+        for k in 0..<Int(count) { visit(Int(found[k]), status) }
+    }
+
+    /// RuleBasedBreakIterator::handleNext of ICU4C: the next boundary after `initial`, the index of its tags, and the
+    /// number of dictionary characters read (fDictionaryCharCount).
+    private func handleNext(_ text: [UInt32], from initial: Int, _ lookAheadMatches: inout [Int]) -> (Int, Int, Int) {
         var ruleStatusIndex = 0
         var result = initial
         var at = initial
@@ -153,6 +190,7 @@ package struct BreakRules: @unchecked Sendable {
         var state = 1                 // START_STATE
         var atEnd = false             // RBBI_END: the end of the text was read once
         var category = 0
+        var dictionaryCharacters = 0
         while true {
             if c == nil {
                 if atEnd { break }
@@ -160,6 +198,7 @@ package struct BreakRules: @unchecked Sendable {
                 category = 1
             } else {
                 category = Int(trie.value(c!))
+                if category >= dictionaryStart { dictionaryCharacters += 1 }
             }
             state = field(state, 3 + category)
             let accepting = field(state, 0)
@@ -168,7 +207,7 @@ package struct BreakRules: @unchecked Sendable {
                 ruleStatusIndex = field(state, 2)
             } else if accepting > 1 {
                 let lookAheadResult = lookAheadMatches[accepting]
-                if lookAheadResult >= 0 { return (lookAheadResult, field(state, 2)) }
+                if lookAheadResult >= 0 { return (lookAheadResult, field(state, 2), dictionaryCharacters) }
             }
             let rule = field(state, 1)
             if rule > 1 { lookAheadMatches[rule] = at }
@@ -177,7 +216,7 @@ package struct BreakRules: @unchecked Sendable {
                 if at < text.count { c = text[at]; at += 1 } else { c = nil }
             }
         }
-        if result == initial { return (initial + 1, 0) }
-        return (result, ruleStatusIndex)
+        if result == initial { return (initial + 1, 0, dictionaryCharacters) }
+        return (result, ruleStatusIndex, dictionaryCharacters)
     }
 }

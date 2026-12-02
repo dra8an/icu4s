@@ -56,8 +56,9 @@ public struct GraphemeClusterSegmenter: Sendable {
     package func ruleStatuses(_ text: String) -> [Int] { Segmentation.segment(text, rules).dropFirst().map(\.status) }
 }
 
-/// Finds the words of a text, and the spaces and punctuation between them. ICU4X's WordSegmenter (without dictionaries:
-/// Thai, Lao, Khmer, Burmese, Chinese and Japanese are segmented by the rules alone).
+/// Finds the words of a text, and the spaces and punctuation between them. ICU4X's WordSegmenter. Thai, Lao, Burmese and
+/// Khmer are divided into words with ICU4C's dictionaries when the app's data has that language; without it, and for
+/// Chinese and Japanese, a run of those scripts is divided by the rules alone.
 public struct WordSegmenter: Sendable {
     /// What a segment is, by the rule that ended it (ICU4C's rule status: UBRK_WORD_NONE, _NUMBER, _LETTER, _KANA, _IDEO).
     public enum WordType: Sendable, Hashable {
@@ -109,8 +110,9 @@ public struct SentenceSegmenter: Sendable {
     package func ruleStatuses(_ text: String) -> [Int] { Segmentation.segment(text, rules).dropFirst().map(\.status) }
 }
 
-/// Finds where a text may break into lines (UAX #14 as ICU4C's line rules have it). ICU4X's LineSegmenter (without
-/// dictionaries: Thai, Lao, Khmer, Burmese are broken by the rules alone).
+/// Finds where a text may break into lines (UAX #14 as ICU4C's line rules have it). ICU4X's LineSegmenter. Thai, Lao,
+/// Burmese and Khmer break between words with ICU4C's dictionaries when the app's data has that language; without it,
+/// by the rules alone.
 public struct LineSegmenter: Sendable {
     /// How strictly a line may not start with some punctuation (ICU4C's keyword lb; CSS line-break).
     public enum Strictness: Sendable, Hashable {
@@ -157,7 +159,9 @@ extension WordSegmentation {
     @usableFromInline
     package func segmenter(inLocaleIdentifier identifier: String) -> WordSegmenter { segmenter(identifier) }
     func segmenter(_ locale: String) -> WordSegmenter {
-        WordSegmenter(rules: rules(self.table, self.locales, kind: 24, name: "segmentation/word", locale: locale))
+        var made = rules(self.table, self.locales, kind: 24, name: "segmentation/word", locale: locale)
+        made.dictionaries = (self.dictionaries, self.locales)
+        return WordSegmenter(rules: made)
     }
 }
 
@@ -181,7 +185,9 @@ extension LineSegmentation {
     @usableFromInline
     package func segmenter(inLocaleIdentifier identifier: String) -> LineSegmenter { segmenter(identifier) }
     func segmenter(_ locale: String) -> LineSegmenter {
-        LineSegmenter(rules: rules(self.table, self.locales, kind: 28, name: "segmentation/line", locale: locale))
+        var made = rules(self.table, self.locales, kind: 28, name: "segmentation/line", locale: locale)
+        made.dictionaries = (self.dictionaries, self.locales)
+        return LineSegmenter(rules: made)
     }
 }
 
@@ -206,8 +212,10 @@ extension LineStyleSegmentation {
         if phrases && (language == "ja" || language == "ko") { style = style == 0 ? 4 : style + 4 }
         let reader = TableReader(table: self.styles, locales: self.locales, kind: 29, name: "segmentation/line/styles")
         let start = LocaleStart(table: reader, kind: "segmentation/line/styles", identifier: locale).start
-        if style > 0, let found = reader.find(from: start, key: style) { return LineSegmenter(rules: BreakRules(reader.largeValue(found.reference))) }
-        return LineSegmenter(rules: rules(self.line, self.locales, kind: 28, name: "segmentation/line", locale: locale))
+        var made = rules(self.line, self.locales, kind: 28, name: "segmentation/line", locale: locale)
+        if style > 0, let found = reader.find(from: start, key: style) { made = BreakRules(reader.largeValue(found.reference)) }
+        made.dictionaries = (self.dictionaries, self.locales)
+        return LineSegmenter(rules: made)
     }
 }
 

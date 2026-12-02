@@ -69,6 +69,7 @@ extern const uint8_t icu4s_transliteration_v1[];   // transliteration
 extern const uint8_t icu4s_unicodeset_patterns_v1[];   // unicodeset/patterns
 extern const uint8_t icu4s_alphaindex_english_v1[];   // alphaindex/english
 extern const uint8_t icu4s_collation_implicithan_v1[];   // collation/implicithan
+extern const uint8_t icu4s_segmentation_dictionaries_v1[];   // segmentation/dictionaries
 extern const uint8_t icu4s_properties_Alpha_v1[];   // properties/Alpha
 extern const uint8_t icu4s_properties_AHex_v1[];   // properties/AHex
 extern const uint8_t icu4s_properties_Bidi_C_v1[];   // properties/Bidi_C
@@ -213,12 +214,12 @@ typedef struct ICU4S_NAME("GraphemeSegmentation") icu4s_grapheme_segmentation { 
 /// The app's data for grapheme clusters: the characters that a user sees.
 static inline icu4s_grapheme_segmentation icu4s_grapheme_segmentation_table(void) ICU4S_NAME("getter:GraphemeSegmentation.table()") { icu4s_grapheme_segmentation value = { icu4s_segmentation_grapheme_v1, icu4s_locales_v1 }; return value; }
 
-// Words: segmentation/word.
-/// The app's data for words (the kind segmentation/word). The data tool writes the tables into the app; the functions of this
+// Words: segmentation/word, segmentation/dictionaries.
+/// The app's data for words (the kinds segmentation/word, segmentation/dictionaries). The data tool writes the tables into the app; the functions of this
 /// type read them.
-typedef struct ICU4S_NAME("WordSegmentation") icu4s_word_segmentation { /** The table of the kind segmentation/word. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_word_segmentation;
+typedef struct ICU4S_NAME("WordSegmentation") icu4s_word_segmentation { /** The table of the kind segmentation/word. */ const uint8_t * _Nonnull table; /** The table of the kind segmentation/dictionaries. */ const uint8_t * _Nonnull dictionaries; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_word_segmentation;
 /// The app's data for words.
-static inline icu4s_word_segmentation icu4s_word_segmentation_table(void) ICU4S_NAME("getter:WordSegmentation.table()") { icu4s_word_segmentation value = { icu4s_segmentation_word_v1, icu4s_locales_v1 }; return value; }
+static inline icu4s_word_segmentation icu4s_word_segmentation_table(void) ICU4S_NAME("getter:WordSegmentation.table()") { icu4s_word_segmentation value = { icu4s_segmentation_word_v1, icu4s_segmentation_dictionaries_v1, icu4s_locales_v1 }; return value; }
 
 // Sentences: segmentation/sentence.
 /// The app's data for sentences (the kind segmentation/sentence). The data tool writes the tables into the app; the functions of this
@@ -227,19 +228,19 @@ typedef struct ICU4S_NAME("SentenceSegmentation") icu4s_sentence_segmentation { 
 /// The app's data for sentences.
 static inline icu4s_sentence_segmentation icu4s_sentence_segmentation_table(void) ICU4S_NAME("getter:SentenceSegmentation.table()") { icu4s_sentence_segmentation value = { icu4s_segmentation_sentence_v1, icu4s_locales_v1 }; return value; }
 
-// Lines: where a text may wrap: segmentation/line.
-/// The app's data for lines: where a text may wrap (the kind segmentation/line). The data tool writes the tables into the app; the functions of this
+// Lines: where a text may wrap: segmentation/line, segmentation/dictionaries.
+/// The app's data for lines: where a text may wrap (the kinds segmentation/line, segmentation/dictionaries). The data tool writes the tables into the app; the functions of this
 /// type read them.
-typedef struct ICU4S_NAME("LineSegmentation") icu4s_line_segmentation { /** The table of the kind segmentation/line. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_line_segmentation;
+typedef struct ICU4S_NAME("LineSegmentation") icu4s_line_segmentation { /** The table of the kind segmentation/line. */ const uint8_t * _Nonnull table; /** The table of the kind segmentation/dictionaries. */ const uint8_t * _Nonnull dictionaries; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_line_segmentation;
 /// The app's data for lines: where a text may wrap.
-static inline icu4s_line_segmentation icu4s_line_segmentation_table(void) ICU4S_NAME("getter:LineSegmentation.table()") { icu4s_line_segmentation value = { icu4s_segmentation_line_v1, icu4s_locales_v1 }; return value; }
+static inline icu4s_line_segmentation icu4s_line_segmentation_table(void) ICU4S_NAME("getter:LineSegmentation.table()") { icu4s_line_segmentation value = { icu4s_segmentation_line_v1, icu4s_segmentation_dictionaries_v1, icu4s_locales_v1 }; return value; }
 
-// Lines in the styles of ICU4C's lb and lw keywords: segmentation/line, segmentation/line/styles.
-/// The app's data for lines in the styles of ICU4C's lb and lw keywords (the kinds segmentation/line, segmentation/line/styles). The data tool writes the tables into the app; the functions of this
+// Lines in the styles of ICU4C's lb and lw keywords: segmentation/line, segmentation/line/styles, segmentation/dictionaries.
+/// The app's data for lines in the styles of ICU4C's lb and lw keywords (the kinds segmentation/line, segmentation/line/styles, segmentation/dictionaries). The data tool writes the tables into the app; the functions of this
 /// type read them.
-typedef struct ICU4S_NAME("LineStyleSegmentation") icu4s_line_style_segmentation { /** The table of the kind segmentation/line. */ const uint8_t * _Nonnull line; /** The table of the kind segmentation/line/styles. */ const uint8_t * _Nonnull styles; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_line_style_segmentation;
+typedef struct ICU4S_NAME("LineStyleSegmentation") icu4s_line_style_segmentation { /** The table of the kind segmentation/line. */ const uint8_t * _Nonnull line; /** The table of the kind segmentation/line/styles. */ const uint8_t * _Nonnull styles; /** The table of the kind segmentation/dictionaries. */ const uint8_t * _Nonnull dictionaries; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_line_style_segmentation;
 /// The app's data for lines in the styles of ICU4C's lb and lw keywords.
-static inline icu4s_line_style_segmentation icu4s_line_style_segmentation_tables(void) ICU4S_NAME("getter:LineStyleSegmentation.tables()") { icu4s_line_style_segmentation value = { icu4s_segmentation_line_v1, icu4s_segmentation_line_styles_v1, icu4s_locales_v1 }; return value; }
+static inline icu4s_line_style_segmentation icu4s_line_style_segmentation_tables(void) ICU4S_NAME("getter:LineStyleSegmentation.tables()") { icu4s_line_style_segmentation value = { icu4s_segmentation_line_v1, icu4s_segmentation_line_styles_v1, icu4s_segmentation_dictionaries_v1, icu4s_locales_v1 }; return value; }
 
 // Case mapping: lower case, upper case, folding: casemap.
 /// The app's data for case mapping: lower case, upper case, folding (the kind casemap). The data tool writes the tables into the app; the functions of this
@@ -297,12 +298,12 @@ typedef struct ICU4S_NAME("UnicodeSetPatterns") icu4s_unicodeset_patterns { /** 
 /// The app's data for the sets of the literal patterns of an app.
 static inline icu4s_unicodeset_patterns icu4s_unicodeset_patterns_table(void) ICU4S_NAME("getter:UnicodeSetPatterns.table()") { icu4s_unicodeset_patterns value = { icu4s_unicodeset_patterns_v1, icu4s_locales_v1 }; return value; }
 
-// Transliteration: transliteration, normalization, normalization/compat, casemap, casemap/title, segmentation/word.
-/// The app's data for transliteration (the kinds transliteration, normalization, normalization/compat, casemap, casemap/title, segmentation/word). The data tool writes the tables into the app; the functions of this
+// Transliteration: transliteration, normalization, normalization/compat, casemap, casemap/title, segmentation/word, segmentation/dictionaries.
+/// The app's data for transliteration (the kinds transliteration, normalization, normalization/compat, casemap, casemap/title, segmentation/word, segmentation/dictionaries). The data tool writes the tables into the app; the functions of this
 /// type read them.
-typedef struct ICU4S_NAME("TransliterationData") icu4s_transliteration_data { /** The table of the kind transliteration. */ const uint8_t * _Nonnull rules; /** The table of the kind normalization. */ const uint8_t * _Nonnull canonical; /** The table of the kind normalization/compat. */ const uint8_t * _Nonnull compat; /** The table of the kind casemap. */ const uint8_t * _Nonnull casemap; /** The table of the kind casemap/title. */ const uint8_t * _Nonnull title; /** The table of the kind segmentation/word. */ const uint8_t * _Nonnull word; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_transliteration_data;
+typedef struct ICU4S_NAME("TransliterationData") icu4s_transliteration_data { /** The table of the kind transliteration. */ const uint8_t * _Nonnull rules; /** The table of the kind normalization. */ const uint8_t * _Nonnull canonical; /** The table of the kind normalization/compat. */ const uint8_t * _Nonnull compat; /** The table of the kind casemap. */ const uint8_t * _Nonnull casemap; /** The table of the kind casemap/title. */ const uint8_t * _Nonnull title; /** The table of the kind segmentation/word. */ const uint8_t * _Nonnull word; /** The table of the kind segmentation/dictionaries. */ const uint8_t * _Nonnull dictionaries; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_transliteration_data;
 /// The app's data for transliteration.
-static inline icu4s_transliteration_data icu4s_transliteration_data_tables(void) ICU4S_NAME("getter:TransliterationData.tables()") { icu4s_transliteration_data value = { icu4s_transliteration_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_casemap_v1, icu4s_casemap_title_v1, icu4s_segmentation_word_v1, icu4s_locales_v1 }; return value; }
+static inline icu4s_transliteration_data icu4s_transliteration_data_tables(void) ICU4S_NAME("getter:TransliterationData.tables()") { icu4s_transliteration_data value = { icu4s_transliteration_v1, icu4s_normalization_v1, icu4s_normalization_compat_v1, icu4s_casemap_v1, icu4s_casemap_title_v1, icu4s_segmentation_word_v1, icu4s_segmentation_dictionaries_v1, icu4s_locales_v1 }; return value; }
 
 // StringPrep profile rfc3491: stringprep/rfc3491, stringprep/unicode32, properties/bc, normalization, normalization/compat.
 /// The app's data for stringPrep profile rfc3491 (the kinds stringprep/rfc3491, stringprep/unicode32, properties/bc, normalization, normalization/compat). The data tool writes the tables into the app; the functions of this
@@ -1338,6 +1339,12 @@ extern icu4s_rule_numbers_function _Nullable icu4s_rule_numbers_hook(void);
 typedef int32_t (*icu4s_likely_region_function)(const uint8_t * _Nonnull table, const char * _Nonnull identifier);
 extern int32_t icu4s_likely_region(const uint8_t * _Nonnull table, const char * _Nonnull identifier);
 extern icu4s_likely_region_function _Nullable icu4s_likely_subtags_hook(void);
+
+// The dictionaries of word and line breaking (overnight T6, decision 204). The data of an app defines the hook: it
+// returns the engine of the product SegmentationDictionaries when the data has a dictionary, else NULL.
+typedef int32_t (*icu4s_dictionary_breaks_function)(const uint8_t * _Nonnull table, const uint8_t * _Nonnull locales, const uint32_t * _Nonnull text, int32_t count, int32_t start, int32_t end, int32_t * _Nonnull breaks, int32_t capacity);
+extern int32_t icu4s_dictionary_breaks(const uint8_t * _Nonnull table, const uint8_t * _Nonnull locales, const uint32_t * _Nonnull text, int32_t count, int32_t start, int32_t end, int32_t * _Nonnull breaks, int32_t capacity);
+extern icu4s_dictionary_breaks_function _Nullable icu4s_dictionary_breaks_hook(void);
 
 // The Unicode properties that the data of an app has (decision 144). The data of an app defines the hook: it lists
 // the property tables of the data by their kind codes, so that PropertySource.shipped (the properties of patterns

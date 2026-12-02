@@ -48,6 +48,10 @@ public final class LoadedData: @unchecked Sendable {
             tables["collation+implicithan"] = LoadedData.copy(try collation.withCollationRoot(root).bytes(data.locales))
         }
         // A data set with no region preferences has the empty table that an app gets when it lists no regions.
+        // A data set without dictionaries has the empty table that an app gets when its locales have none (overnight T6).
+        if tables["segmentation/dictionaries"] == nil {
+            tables["segmentation/dictionaries"] = LoadedData.copy(try Table(kind: "segmentation/dictionaries").bytes(data.locales))
+        }
         if tables["regions/preferences"] == nil {
             tables["regions/preferences"] = LoadedData.copy(try Table(kind: "regions/preferences").bytes(data.locales))
         }
@@ -120,10 +124,10 @@ public final class LoadedData: @unchecked Sendable {
         CanonicalNormalization(table: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))
     }
     public var graphemeSegmentation: GraphemeSegmentation { GraphemeSegmentation(table: UnsafePointer(tables["segmentation/grapheme"]!), locales: UnsafePointer(list)) }
-    public var wordSegmentation: WordSegmentation { WordSegmentation(table: UnsafePointer(tables["segmentation/word"]!), locales: UnsafePointer(list)) }
-    public var lineSegmentation: LineSegmentation { LineSegmentation(table: UnsafePointer(tables["segmentation/line"]!), locales: UnsafePointer(list)) }
+    public var wordSegmentation: WordSegmentation { WordSegmentation(table: UnsafePointer(tables["segmentation/word"]!), dictionaries: UnsafePointer(tables["segmentation/dictionaries"]!), locales: UnsafePointer(list)) }
+    public var lineSegmentation: LineSegmentation { LineSegmentation(table: UnsafePointer(tables["segmentation/line"]!), dictionaries: UnsafePointer(tables["segmentation/dictionaries"]!), locales: UnsafePointer(list)) }
     public var lineStyleSegmentation: LineStyleSegmentation {
-        LineStyleSegmentation(line: UnsafePointer(tables["segmentation/line"]!), styles: UnsafePointer(tables["segmentation/line/styles"]!), locales: UnsafePointer(list))
+        LineStyleSegmentation(line: UnsafePointer(tables["segmentation/line"]!), styles: UnsafePointer(tables["segmentation/line/styles"]!), dictionaries: UnsafePointer(tables["segmentation/dictionaries"]!), locales: UnsafePointer(list))
     }
     public var sentenceSegmentation: SentenceSegmentation { SentenceSegmentation(table: UnsafePointer(tables["segmentation/sentence"]!), locales: UnsafePointer(list)) }
     /// The table of a kind and the list of locales, for the kinds that have no C value here (the Unicode properties).
@@ -150,7 +154,7 @@ public final class LoadedData: @unchecked Sendable {
     public var transliterationData: TransliterationData {
         TransliterationData(rules: UnsafePointer(tables["transliteration"]!), canonical: UnsafePointer(tables["normalization"]!),
                             compat: UnsafePointer(tables["normalization/compat"]!), casemap: UnsafePointer(tables["casemap"]!),
-                            title: UnsafePointer(tables["casemap/title"]!), word: UnsafePointer(tables["segmentation/word"]!), locales: UnsafePointer(list))
+                            title: UnsafePointer(tables["casemap/title"]!), word: UnsafePointer(tables["segmentation/word"]!), dictionaries: UnsafePointer(tables["segmentation/dictionaries"]!), locales: UnsafePointer(list))
     }
 
     /// Every property of the data (as PropertySource.all).

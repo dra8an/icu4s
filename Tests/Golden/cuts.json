@@ -2597,6 +2597,61 @@
   }
  },
  {
+  "crc": 3283662504,
+  "helpers": 2,
+  "list": 76,
+  "locales": 5,
+  "requests": {
+   "segmentation/dictionaries": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "ids": null,
+    "likely": null,
+    "locales": [
+     "th",
+     "en"
+    ],
+    "recent_zones": null,
+    "regions": null,
+    "root": null,
+    "types": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "segmentation/dictionaries": 126156
+  }
+ },
+ {
+  "crc": 1421567034,
+  "helpers": 0,
+  "list": 48,
+  "locales": 2,
+  "requests": {
+   "segmentation/dictionaries": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "ids": null,
+    "likely": null,
+    "locales": [
+     "de"
+    ],
+    "recent_zones": null,
+    "regions": null,
+    "root": null,
+    "types": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "segmentation/dictionaries": 68
+  }
+ },
+ {
   "crc": 1213430083,
   "helpers": 0,
   "list": 10028,

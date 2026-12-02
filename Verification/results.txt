@@ -737,37 +737,9 @@ compared: 2979648 lines. The same: 2979648. Different: 0
 
 ######## translit
 == translit: 758 transliterators, forward and reverse, on 31 texts (Verification/translit-texts.txt) ==
-compared: 46996 lines. The same: 46940. Different: 56
-    ours:   Any-Any	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ICU4C:  Any-Any	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ours:   Any-Latin	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ICU4C:  Any-Latin	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ours:   Any-Latn	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ICU4C:  Any-Latn	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ours:   Any-am_Latn/BGN	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ICU4C:  Any-am_Latn/BGN	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ours:   Any-ar_Latn/BGN	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ICU4C:  Any-ar_Latn/BGN	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ours:   Any-az/BGN	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ICU4C:  Any-az/BGN	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ours:   Any-be_Latn/BGN	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ICU4C:  Any-be_Latn/BGN	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ours:   Any-bg_Latn/BGN	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ICU4C:  Any-bg_Latn/BGN	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ours:   Any-byn_Latn/Tekie_Alibekit	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ICU4C:  Any-byn_Latn/Tekie_Alibekit	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ours:   Any-byn_Latn/Xaleget	12	සිංහල භාෂාව; p̣hās̄ʹāthịy s̄wạs̄dīkhrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
-    ICU4C:  Any-byn_Latn/Xaleget	12	සිංහල භාෂාව; p̣hās̄ʹā thịy s̄wạs̄dī khrạb krungthephmh̄ānkhr; ພາສາລາວ; ភាសាខ្មែរ; myanmarbharsar; བོད་སྐད་
+compared: 46996 lines. The same: 46996. Different: 0
 == translit monkey: every transliterator, forward and reverse, on 200 random texts (Verification/translit_monkey_texts.py) ==
-compared: 303200 lines. The same: 303144. Different: 56
-    ours:   Any-Any	8	||฾chdh̄ỵh̄
-    ICU4C:  Any-Any	8	||฾chd h̄ỵh̄
-    ours:   Any-Latin	8	||฾chdh̄ỵh̄
-    ICU4C:  Any-Latin	8	||฾chd h̄ỵh̄
-    ours:   Any-Latn	8	||฾chdh̄ỵh̄
-    ICU4C:  Any-Latn	8	||฾chd h̄ỵh̄
-    ours:   Any-am_Latn/BGN	8	||฾chdh̄ỵh̄
-    ICU4C:  Any-am_Latn/BGN	8	||฾chd h̄ỵh̄
+compared: 303200 lines. The same: 303200. Different: 0
 
 == CLDR's transform tests (/Users/draganm5studio/Projects/dra8an/cldr/common/testData/transforms; Verification/cldr_transform_cases.py, compare_cldr_transforms.py) ==
 cases: 280352 (transliterators: 284). icu4s = ICU4C: 280352. ICU4C = CLDR's expected text: 280135 (the checkout can be newer than the data)

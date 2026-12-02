@@ -34,7 +34,7 @@ extension TransliterationData {
                                 nfkc: compatibility.composingNormalizer(), nfd: canonical.decomposingNormalizer(),
                                 nfkd: compatibility.decomposingNormalizer(), caseMapper: CaseMapData(table: casemap, locales: locales).caseMapper(),
                                 titlecaseMapper: TitleCaseMapData(casemap: casemap, title: title, locales: locales).titlecaseMapper(),
-                                words: WordSegmentation(table: word, locales: locales).segmenter(inLocaleIdentifier: "en"))
+                                words: WordSegmentation(table: word, dictionaries: dictionaries, locales: locales).segmenter(inLocaleIdentifier: "en"))
             cache[key] = engine
             return engine
         }

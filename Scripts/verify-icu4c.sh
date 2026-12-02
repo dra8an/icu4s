@@ -933,6 +933,12 @@ $VERIFY segment Verification/segment-texts.txt < $W/locales.txt > $W/segment-swi
 icu $W/icu_segment Verification/segment-texts.txt < $W/locales.txt > $W/segment-icu.txt
 python3 -I -B Verification/compare_lines.py $W/segment-swift.txt $W/segment-icu.txt --show 10
 printf "en\nen-US-POSIX\nel\nde\nar\nhe\nru\nhi\n" | icu $W/icu_segment Verification/segment-texts.txt > Tests/Golden/segment-icu4c.txt
+# The scripts with dictionaries (overnight T6): Thai, Lao, Burmese, Khmer texts (Verification/segment_dictionary_texts.py).
+python3 -I -B Verification/segment_dictionary_texts.py $ICU_DATA/../test/testdata work/cldr-production/common/main > Verification/segment-dictionary-texts.txt
+echo "== segmentation with dictionaries: $(wc -l < Verification/segment-dictionary-texts.txt | tr -d ' ') texts of Thai, Lao, Burmese, Khmer (Verification/segment_dictionary_texts.py), en th lo km my =="
+printf "en\nth\nlo\nkm\nmy\n" | $VERIFY segment Verification/segment-dictionary-texts.txt > $W/segment-dictionary-swift.txt
+printf "en\nth\nlo\nkm\nmy\n" | icu $W/icu_segment Verification/segment-dictionary-texts.txt > $W/segment-dictionary-icu.txt
+python3 -I -B Verification/compare_lines.py $W/segment-dictionary-swift.txt $W/segment-dictionary-icu.txt --show 10
 # ICU4C's monkey tests (rbbitst.cpp TestMonkey) on icu4s: random texts of the classes of the break properties, in en.
 python3 -I -B Verification/segment_monkey_texts.py $ICU_DATA/unidata/ppucd.txt 2000 > Verification/segment-monkey-texts.txt
 echo "== segmentation monkey: $(grep -cv '^#' Verification/segment-monkey-texts.txt | tr -d ' ') random texts (Verification/segment_monkey_texts.py), en =="

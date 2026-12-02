@@ -39,6 +39,7 @@ from kind_regions import Regions              # noqa: E402
 from kind_lists import Lists                  # noqa: E402
 from kind_normalization import Normalization, NormalizationCompat  # noqa: E402
 from kind_segmentation import Segmentation, SegmentationOther  # noqa: E402
+from kind_segmentation_dictionaries import SegmentationDictionaries  # noqa: E402
 from kind_casemap import CaseMap, CaseMapTitle  # noqa: E402
 from kind_collation import CollationImplicithanRoot, Collation, CollationTypes  # noqa: E402
 from kind_bidi import Bidi  # noqa: E402
@@ -97,6 +98,7 @@ SYMBOLS = {
     "casemap/title": "icu4s_casemap_title_v1",
     "segmentation/line": "icu4s_segmentation_line_v1",
     "segmentation/line/styles": "icu4s_segmentation_line_styles_v1",
+    "segmentation/dictionaries": "icu4s_segmentation_dictionaries_v1",
     "collation": "icu4s_collation_v1",
     "collation/types": "icu4s_collation_types_v1",
     "bidi": "icu4s_bidi_v1",
@@ -134,11 +136,11 @@ VALUES = [
     ("CompatibilityNormalization", "icu4s_compatibility_normalization", "tables", "Normalization: NFKC and NFKD",
      [("canonical", "normalization"), ("compat", "normalization/compat")]),
     ("GraphemeSegmentation", "icu4s_grapheme_segmentation", "table", "Grapheme clusters: the characters that a user sees", [("table", "segmentation/grapheme")]),
-    ("WordSegmentation", "icu4s_word_segmentation", "table", "Words", [("table", "segmentation/word")]),
+    ("WordSegmentation", "icu4s_word_segmentation", "table", "Words", [("table", "segmentation/word"), ("dictionaries", "segmentation/dictionaries")]),
     ("SentenceSegmentation", "icu4s_sentence_segmentation", "table", "Sentences", [("table", "segmentation/sentence")]),
-    ("LineSegmentation", "icu4s_line_segmentation", "table", "Lines: where a text may wrap", [("table", "segmentation/line")]),
+    ("LineSegmentation", "icu4s_line_segmentation", "table", "Lines: where a text may wrap", [("table", "segmentation/line"), ("dictionaries", "segmentation/dictionaries")]),
     ("LineStyleSegmentation", "icu4s_line_style_segmentation", "tables", "Lines in the styles of ICU4C's lb and lw keywords",
-     [("line", "segmentation/line"), ("styles", "segmentation/line/styles")]),
+     [("line", "segmentation/line"), ("styles", "segmentation/line/styles"), ("dictionaries", "segmentation/dictionaries")]),
     ("CaseMapData", "icu4s_case_map_data", "table", "Case mapping: lower case, upper case, folding", [("table", "casemap")]),
     ("BidiData", "icu4s_bidi_data", "table", "The bidirectional algorithm (UAX #9)", [("table", "bidi")]),
     ("IDNAData", "icu4s_idna_data", "tables", "IDNA (UTS #46)", [("idna", "idna"), ("normalization", "normalization")]),
@@ -149,7 +151,7 @@ VALUES = [
     ("GenderData", "icu4s_gender_data", "table", "The gender of a list of persons", [("table", "gender")]),
     ("UnicodeSetPatterns", "icu4s_unicodeset_patterns", "table", "The sets of the literal patterns of an app (decision 144)", [("table", "unicodeset/patterns")]),
     ("TransliterationData", "icu4s_transliteration_data", "tables", "Transliteration",
-     [("rules", "transliteration"), ("canonical", "normalization"), ("compat", "normalization/compat"), ("casemap", "casemap"), ("title", "casemap/title"), ("word", "segmentation/word")]),
+     [("rules", "transliteration"), ("canonical", "normalization"), ("compat", "normalization/compat"), ("casemap", "casemap"), ("title", "casemap/title"), ("word", "segmentation/word"), ("dictionaries", "segmentation/dictionaries")]),
     ("StringPrepRFC3491", "icu4s_stringprep_rfc3491", "tables", "StringPrep profile rfc3491",
      [("profile", "stringprep/rfc3491"), ("unicode32", "stringprep/unicode32"), ("bidi", "properties/bc"), ("canonical", "normalization"), ("compat", "normalization/compat")]),
     ("StringPrepRFC3530CS", "icu4s_stringprep_rfc3530cs", "tables", "StringPrep profile rfc3530cs",
@@ -238,7 +240,8 @@ def pack(args):
     kinds += [normalization, NormalizationCompat(normalization)]
     segmentation = Segmentation(os.path.join(os.path.dirname(args.unidata), "brkitr"), args.brk)
     kinds += [segmentation, SegmentationOther(segmentation, "segmentation/word"), SegmentationOther(segmentation, "segmentation/sentence"),
-              SegmentationOther(segmentation, "segmentation/line"), SegmentationOther(segmentation, "segmentation/line/styles")]
+              SegmentationOther(segmentation, "segmentation/line"), SegmentationOther(segmentation, "segmentation/line/styles"),
+              SegmentationDictionaries(args.dictionaries)]
     kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata), IDNA(), Spoof(), AlphaIndex(), AlphaIndexEnglish(), CollationImplicithanRoot(args.collation), CharsetDetection(), Gender(args.cldr)] + kind_stringprep.kinds() + [Transliteration(args.cldr), UnicodeSetPatterns()] + kind_properties.kinds()
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
@@ -443,6 +446,14 @@ def header(args):
             "extern int32_t icu4s_likely_region(const uint8_t * _Nonnull table, const char * _Nonnull identifier);",
             "extern icu4s_likely_region_function _Nullable icu4s_likely_subtags_hook(void);",
             "",
+            "// The dictionaries of word and line breaking (overnight T6, decision 204). The data of an app defines the hook: it",
+            "// returns the engine of the product SegmentationDictionaries when the data has a dictionary, else NULL.",
+            "typedef int32_t (*icu4s_dictionary_breaks_function)(const uint8_t * _Nonnull table, const uint8_t * _Nonnull locales, "
+            "const uint32_t * _Nonnull text, int32_t count, int32_t start, int32_t end, int32_t * _Nonnull breaks, int32_t capacity);",
+            "extern int32_t icu4s_dictionary_breaks(const uint8_t * _Nonnull table, const uint8_t * _Nonnull locales, const uint32_t * _Nonnull text, "
+            "int32_t count, int32_t start, int32_t end, int32_t * _Nonnull breaks, int32_t capacity);",
+            "extern icu4s_dictionary_breaks_function _Nullable icu4s_dictionary_breaks_hook(void);",
+            "",
             "// The Unicode properties that the data of an app has (decision 144). The data of an app defines the hook: it lists",
             "// the property tables of the data by their kind codes, so that PropertySource.shipped (the properties of patterns",
             "// and transliteration) links only those. The data tool chooses them.",
@@ -556,6 +567,7 @@ if __name__ == "__main__":
     parser.add_argument("--brk", default=os.path.join(os.path.dirname(HERE), "experiments", "02-icu4c-manifest", "work", "build-full", "data", "out", "build", "icudt80l", "brkitr"),
                         help="the break rules of ICU4C as its data build compiled them (segmentation)")
     parser.add_argument("--collation", default="work/icu-collation", help="ICU4C's collation data (Scripts/get-icu-collation.sh)")
+    parser.add_argument("--dictionaries", default="work/icu-dictionaries", help="ICU4C's dictionaries of word breaking (Scripts/get-icu-dictionaries.sh)")
     parser.add_argument("--locales", default=os.path.join(HERE, "icu-locales.txt"))
     parser.add_argument("--aliases", default=os.path.join(HERE, "icu-locale-aliases.txt"))
     parser.add_argument("--calendar-defaults", default=os.path.join(HERE, "icu-calendar-defaults.txt"))

@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: T6 (dictionaries), step 1: ICU4C's DictionaryBreakEngine and the .dict format; the plan of the port.
+- Task: T6 step 2 (Chinese and Japanese: ICU4C's CjkBreakEngine and the UCharsTrie of cjdict), step 1: read the engine.
 - Background job: none.
-- Last update: 20:35.
+- Last update: 21:15.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
@@ -68,7 +68,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T6. Dictionaries for the scripts without spaces, as ICU4C
 
-- Status: running (since 20:35, expected end about 03:00 for both steps)
+- Status: step 1 done (21:15): Thai, Lao, Burmese, Khmer as ICU4C (6,120 of 6,120 boundaries, transliteration 56 → 0); step 2 (Chinese and Japanese) running since 21:15
 - From: q20, d204
 - Estimate: step 1 about 4–6 h, step 2 about 3–4 h
 - Where it stopped: —
@@ -168,3 +168,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 19:16 T5 started.
 - 20:35 T5 done. ICU4C 80 checked first (ucal and udatpg): "und" and "root" differ in ICU4C (plain "und" in the oracle is root), root with keywords is en-Latn-US, an unknown language ("zz", "tlh") the world. CLDR's likely subtags (7,505 entries needed) as key 1 of regions/preferences, 12,917 bytes (pruning to regions with preferences of their own saves nothing: 7,409); both cuts leave it out unless the request asks (no request: kept, as "all"); the data tool writes "likely: on/off" into the manifest from `{"keys": {"likely-subtags": ["on"]}}`. The lookup is the product LikelySubtags (@_cdecl `icu4s_likely_region`), reached through `icu4s_likely_subtags_hook` that the app's data defines (as RuleNumbers): date apps +640 bytes of code (measured: first +3,952, then +1,862, +1,604, +1,284, +640). The 18 test identifiers all have ICU4C's week; the dates comparison: 5 counts better (the rg week 9,288 → 9,072), none worse; a new test (`weekOfTheLikelyRegion`), DataKit's reference cuts with and without the key (byte-identical), check-example, the overview page's example, the docs coverage (2,571 of 2,571).
 - 20:35 T6 started.
+- 21:15 T6 step 1 done. `Scripts/get-icu-dictionaries.sh` copies ICU4C's compiled dictionaries and exports the engines' sets (`DataBuild/tools/dictionary_sets_export.cpp`); the kind segmentation/dictionaries (code 55, an entry of th, lo, my, km: the pack +988 KB); ICU4C's BytesTrie, BytesDictionaryMatcher, PossibleWord and the 4 engines (Lao, Burmese, Khmer are one algorithm; Thai adds its suffixes and counts its span in code points) in the product SegmentationDictionaries behind `icu4s_dictionary_breaks_hook`; handleNext counts dictionary characters (fDictionaryCharCount) and a segment with some is divided as populateDictionary does (statuses as DictionaryCache::following). Checked: a new comparison (`Verification/segment_dictionary_texts.py`: 306 texts from ICU4C's test files and CLDR, en th lo km my) 6,120 of 6,120 as ICU4C, now in `Scripts/verify-icu4c.sh segmentation`; rbbitst's dictionary cases on (word 62 → 90, line 144 → 174, all pass); transliteration 56 → 0 (the break transliterator has the Thai dictionary); the tests of segmentation, transliteration, case mapping and DataKit; reference cuts of the kind; check-example; docs (2,576 of 2,576) and the overview example. Size: the engine inline cost +15.3 KB in every word app; behind the hook +2.1 KB (a decided-alone row); a Thai word app +150 KB (126 KB dictionary).
+- 21:15 T6 step 2 started.

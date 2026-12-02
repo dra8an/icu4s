@@ -56,7 +56,7 @@ public struct Tool {
     static let runTimeTransliterator = "Transliterator.init(_: Swift.String, direction:"
     static let runTimePattern = "UnicodeSet.init(pattern:"
     // The modules of the library. A function of the library is "Module.Type.function(...)" in a demangled name.
-    static let libraryModules = ["Core", "NumberingSystems", "PluralDigits", "LikelySubtags", "RegionalPreferences", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeNames", "UnicodeSetsRegex", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
+    static let libraryModules = ["Core", "NumberingSystems", "PluralDigits", "LikelySubtags", "SegmentationDictionaries", "RegionalPreferences", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeNames", "UnicodeSetsRegex", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
                                  "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters",
                                  "DateTimeFormats", "CompactNumbers", "Currencies", "NumberSkeletons"]
 
@@ -296,7 +296,8 @@ public struct Tool {
             // Not RuleNumbers: the app's data reaches it through its hook (decision 91), when the data has a numbering
             // system written by rules; that depends on the data that this update writes, not on the code.
             let unused = (products[target] ?? []).filter { product in
-                product != "RuleNumbers" && product != "LikelySubtags" && listed.contains(product) && !reached.contains(product)
+                product != "RuleNumbers" && product != "LikelySubtags" && product != "SegmentationDictionaries" && listed.contains(product)
+                    && !reached.contains(product)
                     && Tool.reexports(module: product, objects: byModule[product] ?? []).isDisjoint(with: named)
             }
             if unused.isEmpty { continue }
@@ -962,6 +963,19 @@ public struct Tool {
             likelyHook += "icu4s_likely_region_function icu4s_likely_subtags_hook(void) { return 0; }\n"
         }
         try Tool.write(likelyHook, target + "/likely_subtags.c")
+        // The hook of the dictionaries of word and line breaking (overnight T6): the engine of the product
+        // SegmentationDictionaries when the data has a dictionary (its locales have th, lo, my or km), else NULL.
+        var dictionaryHook = Tool.note + "#include <stdint.h>\n"
+            + "typedef int32_t (*icu4s_dictionary_breaks_function)(const uint8_t *table, const uint8_t *locales, const uint32_t *text, int32_t count, int32_t start, int32_t end, int32_t *breaks, int32_t capacity);\n"
+        if let dictionaries = smaller.tables["segmentation/dictionaries"], !dictionaries.entries.isEmpty {
+            dictionaryHook += "// The engine is in the product SegmentationDictionaries: the app's locales have a language with a dictionary.\n"
+                + "extern int32_t icu4s_dictionary_breaks(const uint8_t *table, const uint8_t *locales, const uint32_t *text, int32_t count, int32_t start, int32_t end, int32_t *breaks, int32_t capacity);\n"
+                + "icu4s_dictionary_breaks_function icu4s_dictionary_breaks_hook(void) { return icu4s_dictionary_breaks; }\n"
+            report.append("The dictionaries of word breaking: \(dictionaries.entries.keys.sorted(by: byBytes).joined(separator: " ")) (the app needs the product SegmentationDictionaries).")
+        } else {
+            dictionaryHook += "icu4s_dictionary_breaks_function icu4s_dictionary_breaks_hook(void) { return 0; }\n"
+        }
+        try Tool.write(dictionaryHook, target + "/dictionary_breaks.c")
         // The hook of the properties (decision 144): the property tables of the data, for PropertySource.shipped.
         try Tool.write(Tool.propertyHook(smaller.tables.keys.filter { Registry.propertyKindSet.contains($0) }), target + "/property_source.c")
         report.append("\(Tool.padded("in total", 14)) \(Tool.right(Tool.grouped(total), 9)) bytes")

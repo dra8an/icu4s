@@ -7,6 +7,10 @@ import CData
 @_cdecl("icu4s_rule_numbers_hook")
 public func icu4sRuleNumbersHook() -> icu4s_rule_numbers_function? { nil }
 
+/// The hook of the dictionaries of word and line breaking, for the tool: none.
+@_cdecl("icu4s_dictionary_breaks_hook")
+public func icu4sDictionaryBreaksHook() -> icu4s_dictionary_breaks_function? { nil }
+
 /// The hook of the likely regions, for the tool: none.
 @_cdecl("icu4s_likely_subtags_hook")
 public func icu4sLikelySubtagsHook() -> icu4s_likely_region_function? { nil }

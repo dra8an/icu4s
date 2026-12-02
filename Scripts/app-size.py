@@ -89,6 +89,12 @@ print(try! converter.encode("Grüße"), try! converter.decode([0x47, 0x72, 0xFC]
     "words": (["Segmentation"], '''import Segmentation
 print(WordSegmenter(locale: "en").segment(CommandLine.arguments.last!).count)
 ''', []),
+    # Overnight T6: Thai words with ICU4C's dictionary (the data tool ships it for the locale th, and the hook links
+    # the product SegmentationDictionaries).
+    "words-thai": (["Segmentation", "SegmentationDictionaries"], '''import Segmentation
+import SegmentationDictionaries
+print(WordSegmenter(locale: .th).segment(CommandLine.arguments.last!).count)
+''', []),
     "interval": (["DateIntervals", "DatePatterns"], '''import DateIntervals
 import DatePatterns
 let formatter = DateIntervalSkeletonFormatter(skeleton: "yMMMd", among: [.gregorian], locale: CommandLine.arguments.last!)!
