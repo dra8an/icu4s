@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: the fallback list, item 2 (the monkeys of `Scripts/verify-icu4c.sh` with new seeds); the full checks again from 07:30.
+- Task: the fallback list, item 3 (more ported tests: ICU4X's and CLDR's test data); the full checks again from 07:30.
 - Background job: none.
-- Last update: 01:21.
+- Last update: 02:08.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
@@ -200,4 +200,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 00:23 the full `swift test`: 981 + 208 + 29 tests, all pass. The full `Scripts/verify-icu4c.sh` starts.
 - 01:13 the full `Scripts/verify-icu4c.sh` (49 min, 22 components): every count as committed; the only changes are the 3 new comparisons (dictionaries 23,968 of 23,968, abbreviations 63,630 of 63,630, durations 142,964 of 144,000). The measured report: `Verification/benchmarks/overnight-2026-12-01-report.md`. Fallback item 1 starts.
 - 01:21 fallback item 1: the fold of the name hash, shared in Core, cost every app +28 bytes (and a converter app +1 KB): reverted, kept as 2 lines in 3 places (noted in the list). Item 2 starts: the monkeys with new seeds.
+- 02:08 fallback item 2: the full `Scripts/verify-icu4c.sh` with MONKEY_SEED=20261202 (49 min): every difference in a known category (the 8 locales of decision 93 and sr-Cyrl-ME, the negative increment of malformed skeletons, ICU4C's approximate digits in ranges, getNextUChar on bad input of converters with states, the known converter differences); one new instance of a known one, ICU4C's 64-bit overflow of a mixed unit, now in feet and inches (parsecs in the US vehicle usage), added to its row in `known-differences.md`. The regenerated lists and results restored to the committed ones.
 - 00:20 T11 done (2cf5e1a). Files moved into TableConverters (MBCS, names, selector, the table sets) and StatefulConverters (ISO-2022, HZ, ISCII, LMBCS, compound text, SCSU, BOCU-1, UTF-7, their sets and constants); Converter reaches a table through the protocol ConverterTablePaths; a stateful converter by name through `icu4s_stateful_converters_hook` (the data tool writes the opener when the app links the product); AllConverters re-exports all. Checked: `Scripts/verify-icu4c.sh converters` all counts as before (256 s); converter and data-tool tests; the 4 overview examples in apps (ISO-2022-JP by name through the hook); docs 3,004 of 3,004; check-example. Size (code): UTF-8 app 375 to 140 KB, windows-1252 app 375 to 248 KB, ISO-2022-JP +2.7 KB. Speed: first +10 to +80% on table and stateful rows: (1) MBCSTable's stored vars made package kept dynamic exclusivity checks (swift_beginAccess in samples): back to internal with package getters; (2) ISO-2022's constants (CS) cross-module: moved back; left: ISO-2022-JP 1.1 to 1.2 times slower, Big5 encode 1.25 times, others within noise (decided alone).
