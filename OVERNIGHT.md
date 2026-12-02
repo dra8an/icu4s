@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: the final checks from 07:30 (full `swift test`, then the full `Scripts/verify-icu4c.sh`); until then the morning summary.
-- Background job: none.
-- Last update: 06:31.
+- Task: the monkeys with another seed (MONKEY_SEED=20261207), then the final checks from 07:30.
+- Background job: the full `Scripts/verify-icu4c.sh` with MONKEY_SEED=20261207 (log /tmp/overnight-2026-12-01/verify-seed-20261207.log), started 06:33, expected about 07:23.
+- Last update: 06:33.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
