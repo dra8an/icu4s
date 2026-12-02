@@ -133,6 +133,13 @@ var total = 0
 for _ in 0..<Int(CommandLine.arguments[2])! { for zone in zones { for m in moments { total &+= formatter.format(secondsSince1970: m, in: zone).utf8.count } } }
 print(total)
 ''', []),
+    "sortkey-loop": (["Collation"], '''import Collation
+let collator = CommandLine.arguments[1] == "ja" ? Collator(locale: .ja) : Collator(locale: .zh)
+let lines = CommandLine.arguments[2].split(separator: "|").map(String.init)
+var total = 0
+for _ in 0..<Int(CommandLine.arguments[3])! { for l in lines { total &+= collator.sortKey(l).count } }
+print(total)
+''', []),
     "converter-loop": (["TableConverters", "StatefulConverters"], '''import TableConverters
 import StatefulConverters
 import Core
