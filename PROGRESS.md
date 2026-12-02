@@ -392,6 +392,7 @@ The user's direction (decision 101; the document `~/Projects/dra8an/Docs/Icu4Swi
 - [ ] D3. Measure where ICU4C's add and Temporal's add differ (single-field adds against one duration, leap months, the difference of 2 dates): no longer needed for the decision; to do for `known-differences.md` when the arithmetic is in.
 - [x] D4 (2026-11-24, overnight). A design of the public API of each component on the agreed principles, with the current API mapped to it: `~/Projects/dra8an/Docs/Icu4Swift/API by component 2026-11-24.md`. The changes, one component at a time, wait for the user's review; then D5.
 - [x] D4a (2026-12-01, question R1, decision 189). `DateFields` is package and the public `DatePatternFormatter.format(_ fields:)` is gone: no app could make the fields, and nothing called it. 21 public symbols fewer (2,570).
+- [x] D4b (2026-12-01, question 48, decision 197). The data build reads CLDR's production form (cldr-staging `release-49`, `Scripts/get-cldr-production.sh`), as ICU does: +38 KB in the full pack, 5 known differences gone (ar-LY/ar-SA night, es-PY/es-VE months, ckb-IR months, ur-IN relative texts, sr-Latn units), no comparison worse.
 - [ ] D5. The audit of ICU4C's tests again: the tests of ICU4C's object APIs become "not applicable by design".
 
 ## Calendar arithmetic (plan of 2026-11-19, decision 102)

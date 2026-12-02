@@ -1,7 +1,6 @@
 == the patterns and names of units, with the data files of ICU4C ==
 the unit data of ICU4C: 533 files. Parts that are not compared: {'durationUnits': 18, 'coordinate': 311, '%%ALIAS': 53, '%%Parent': 164, '___': 32, 'Version': 1}
-compared: 1405792 values (locales: 1000). The same: 1405764. Different: 28 {'only ICU4C': 28}
-    locales with a difference: 14. sh 2, sh-BA 2, sh-CS 2, sh-YU 2, sr-Latn 2, sr-Latn-BA 2, sr-Latn-CS 2, sr-Latn-ME 2, sr-Latn-RS 2, sr-Latn-XK 2, sr-Latn-YU 2, sr-ME 2, sr-RO 2, sr-TR 2
+compared: 1405792 values (locales: 1000). The same: 1405792. Different: 0 {}
 compared: 3000 patterns (locales: 1000). The same: 3000. Different: 0
 the conversion data of ICU4C: compared 1106 values. The same: 1106. Different: 0
 

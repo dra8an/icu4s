@@ -47,7 +47,7 @@ ICU 4 Swift: a modular, pure-Swift ICU. An app ships exactly the data it uses: d
 | `Verification/` | lists of inputs, comparison scripts (`compare_lines.py`, `*_icu_data.py`), the C++ oracles in `oracle/`, and the scripts that take test cases out of ICU4C's test files |
 | `Tests/LibraryTests`, `Tests/PortedTests`, `Tests/DataKitTests` | the library's own tests; ICU4C's tests ported to Swift, one file for each group of ICU4C test files, each test with ICU4C's name; the tests of the data tool |
 | `Tests/Golden/` | samples of ICU4C output, and cases taken from ICU4C's tests. `Scripts/verify-icu4c.sh` writes most of them. |
-| `work/` | not in git: CLDR (`work/cldr`), the verify run (`work/verify`), the example apps |
+| `work/` | not in git: CLDR (`work/cldr-production` for the data build, `work/cldr` voted form), the verify run (`work/verify`), the example apps |
 | `experiments/02-icu4c-manifest/work/` | the ICU4C build used as oracle: `icu-full` (install) and `src/icu4c/source` (sources, data, tests) |
 
 ## Commands
@@ -63,7 +63,8 @@ Scripts/get-icu-idna.sh                               # ICU4C's UTS #46 data int
 Scripts/get-icu-spoof.sh                              # the properties of ICU4C's spoof checker into work/icu-spoof (the data build reads them)
 Scripts/get-icu-alphaindex.sh                         # the buckets of ICU4C's AlphabeticIndex into work/icu-alphaindex (the data build reads them)
 Scripts/get-icu-translit.sh                           # ICU4C's transliterators and rules into work/icu-translit (the data build reads them)
-python3 -I -B DataBuild/build.py pack --cldr work/cldr/common --out Data/full.pack                  # after a change in DataBuild
+Scripts/get-cldr-production.sh                        # CLDR 49's production files into work/cldr-production (the data build reads them; decision 197)
+python3 -I -B DataBuild/build.py pack --cldr work/cldr-production/common --out Data/full.pack       # after a change in DataBuild
 python3 -I -B DataBuild/build.py header --pack Data/full.pack --out Sources/CData/include/CData.h
 python3 -I -B DataBuild/cut_reference.py              # Tests/Golden/cuts.json: the reference cuts that both tools must match
 Scripts/verify-icu4c.sh [component...]                # the comparison with ICU4C, one or more components; none: all (~45 min since the monkeys of 2026-11-25)
@@ -81,7 +82,7 @@ A component writes `Verification/results/<component>.txt` and its golden files (
 - **After a change to the pack**, regenerate the header and `cuts.json`. Then fix the tests that pin counts (kind lists in `DataSetTests`/`ManifestTests`, entry counts, golden line counts).
 - **When you regenerate a golden file**, also update the test that pins its line count (`same == N`).
 - **To add a data kind:** add it to `KIND_CODES` in `tables.py`, `build.py`, `Registry.swift` (kindCodes, keySizes, kindSymbols, manifestKinds), `DataSetTests`, `ManifestTests` and `cut_reference.py`. Add a comparison with ICU4C's own data files (see `Verification/*_icu_data.py`).
-- **CLDR's files are the vetting form, with `↑↑↑` marks.** ICU's data comes from the production form, so the rules for marks and inheritance must be found per kind by comparison with ICU4C's `.txt` data files.
+- **The data build reads CLDR's production form** (`work/cldr-production`, from `cldr-staging`; decision 197), the form ICU builds its data from: CLDR's `GenerateProductionData` has resolved the `↑↑↑` marks, written out the inherited values of a logical group that has a value of its own in the locale, and dropped the locales with no data. `work/cldr` (the files people vote on, with `↑↑↑` marks) stays for the tests and monkeys that read CLDR directly. Before 2026-12-01 the data build read the voted form, and the kinds' own handling of `↑↑↑` (compact, currencies, date patterns, relative dates, units) was found by comparison; it no longer triggers.
 - **Never `git checkout` a file that has edits you want.** It has thrown away uncommitted work before.
 - **The shell is zsh, which does not split `$var` into words.** Wrap loops that need splitting in `bash -c '…'`.
 - **In tests, compare texts by code points** (`a.unicodeScalars.elementsEqual(b.unicodeScalars)`), not with `==`: Swift compares strings by canonical equivalence, so a test with `==` cannot tell NFC from NFD, or U+0340 from U+0300.

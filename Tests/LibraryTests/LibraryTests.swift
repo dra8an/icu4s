@@ -132,7 +132,8 @@ import TestSupport
             }
         }
         #expect(same > 85_000)
-        #expect(different == ["ckb-IR": 36, "cs": 24, "es-PY": 55, "id": 5])
+        // ckb-IR and es-PY are the same since the data build reads CLDR's production form (decision 197).
+        #expect(different == ["cs": 24, "id": 5])
         #expect(Set(onlyICU.keys) == ["chinese eras 0", "dangi eras 0"])
         #expect(Set(onlyTable.keys) == ["ethiopic-amete-alem eras 1"])
     }

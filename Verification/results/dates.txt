@@ -1,8 +1,8 @@
 == dates/names ==
 locales of CLDR: 1000. ICU ships 960 of them. Not compared: 40
 sets compared: 449280 (locales: 960, calendars: 18)
-names that both have: 2848320. The same: 2848106. Different: 214
-    by locale: ckb-IR 36, cs 24, cs-CZ 24, es-PY 55, es-VE 55, id 5, id-ID 5, in 5, in-ID 5
+names that both have: 2848320. The same: 2848252. Different: 68
+    by locale: cs 24, cs-CZ 24, id 5, id-ID 5, in 5, in-ID 5
 names that only ICU4C gives: 5706
     chinese eras, item 0                     2853 times
     dangi eras, item 0                       2853 times
@@ -16,11 +16,7 @@ compared: 1453492 values (locales: 1000). The same: 1453492. Different: 0
 
 == dates/relative: the texts of relative dates, with the fields of ICU4C's locale files ==
 the fields of ICU4C: 285 files. Parts that are not compared: {'dn%variant': 2}
-compared: 200117 values (locales: 1000). The same: 200114. Different: 3 {'another text': 3}
-    locales with a difference: 1. ur-IN 3
-    ur-IN thu width 2 item 3: ours 'پچھلے جمعرات', ICU4C 'گزشتہ جمعرات'
-    ur-IN week width 2 item 21: ours '{0} ہفتوں میں', ICU4C '{0} ہفتے میں'
-    ur-IN week width 1 item 21: ours '{0} ہفتوں میں', ICU4C '{0} ہفتے میں'
+compared: 199987 values (locales: 1000). The same: 199987. Different: 0 {}
 
 == date monkey: 300 random patterns in random calendars (Verification/date_monkey_patterns.py), 12 points in time, the locales of Verification/date-monkey-locales.txt ==
 compared: 36000 (locales: 10). The same: 36000. Different: 0
@@ -44,8 +40,8 @@ compared: 54000 (locales: 1). The same: 51000. Different: 3000
     locales with a difference: 1. en 3000
 
 == day periods: B and b in 3 widths at every hour and at noon, every identifier (known: decision 93; ar-LY and ar-SA's wide night, known-differences.md) ==
-compared: 150000 (locales: 1000). The same: 149464. Different: 536
-    locales with a difference: 9. ky-TR 150, sr-RO 81, sr-TR 81, ku-AM 54, ku-AZ 54, ku-GE 54, ku-TM 54, ar-LY 4, ar-SA 4
+compared: 150000 (locales: 1000). The same: 149472. Different: 528
+    locales with a difference: 7. ky-TR 150, sr-RO 81, sr-TR 81, ku-AM 54, ku-AZ 54, ku-GE 54, ku-TM 54
 
 == skeleton monkey: 500 random skeletons (Verification/date_monkey_skeletons.py), the best pattern: Gregorian in every identifier; 15 other calendars in every 25th ==
 (known: the 7 identifiers of decision 93; es-419 and its children in the other calendars, known-differences.md)
@@ -58,14 +54,14 @@ compared: 300000 (locales: 40). The same: 293710. Different: 6290
 compared: 550000 (locales: 100). The same: 550000. Different: 0
 
 == relative dates (RelativeDateTimeFormatter): 4 functions, 3 styles and the capital, numbers and offsets ==
-compared: 1716000 (locales: 1000). The same: 1705748. Different: 10252
-    locales with a difference: 8. ky-TR 1576, sr-RO 1576, sr-TR 1576, ku-AM 1374, ku-AZ 1374, ku-GE 1374, ku-TM 1374, ur-IN 28
-    by style: a 0 7 12, a 1 0 20, a 1 1 20, a 1 10 20, a 1 12 20, a 1 2 20, a 1 3 20, a 1 4 21, a 1 5 20, a 1 6 20, a 1 7 12, a 1 8 20, a 1 9 20, a 2 0 20, a 2 1 20, a 2 10 20, a 2 12 20, a 2 13 12, a 2 14 12, a 2 2 20, a 2 3 20, a 2 4 20, a 2 5 20, a 2 6 20, a 2 7 12, a 2 8 20, a 2 9 20, a 3 0 20, 
+compared: 1716000 (locales: 1000). The same: 1705776. Different: 10224
+    locales with a difference: 7. ky-TR 1576, sr-RO 1576, sr-TR 1576, ku-AM 1374, ku-AZ 1374, ku-GE 1374, ku-TM 1374
+    by style: a 0 7 12, a 1 0 20, a 1 1 20, a 1 10 20, a 1 12 20, a 1 2 20, a 1 3 20, a 1 4 20, a 1 5 20, a 1 6 20, a 1 7 12, a 1 8 20, a 1 9 20, a 2 0 20, a 2 1 20, a 2 10 20, a 2 12 20, a 2 13 12, a 2 14 12, a 2 2 20, a 2 3 20, a 2 4 20, a 2 5 20, a 2 6 20, a 2 7 12, a 2 8 20, a 2 9 20, a 3 0 20, 
 
 == relative time (RelativeTimeFormatter, decision 109): 3 widths, 8 units, numeric always and auto, 16 numbers written as they are ==
-compared: 768000 (locales: 1000). The same: 762706. Different: 5294
-    locales with a difference: 8. ky-TR 768, sr-RO 768, sr-TR 768, ku-AM 738, ku-AZ 738, ku-GE 738, ku-TM 738, ur-IN 38
-    by style: day 636, hour 660, minute 660, month 660, quarter 660, second 660, week 698, year 660
+compared: 768000 (locales: 1000). The same: 762744. Different: 5256
+    locales with a difference: 7. ky-TR 768, sr-RO 768, sr-TR 768, ku-AM 738, ku-AZ 738, ku-GE 738, ku-TM 738
+    by style: day 636, hour 660, minute 660, month 660, quarter 660, second 660, week 660, year 660
 
 == relative time monkey: 120 random numbers (Verification/relative_time_monkey_numbers.py), 3 widths, 8 units, numeric always and auto, every 5th identifier (known: the 7 identifiers of decision 93, ur-IN's week texts) ==
 compared: 1152000 (locales: 200). The same: 1134780. Different: 17220
@@ -77,18 +73,18 @@ compared: 336000 (locales: 1000). The same: 333840. Different: 2160
     by style: -1 304, -2 336, -3 288, 0 304, 1 304, 2 336, 3 288
 
 == date intervals: 52 skeletons (^: the capital at the start of a sentence), 11 pairs of points in time, the Gregorian calendar ==
-compared: 572000 (locales: 1000). The same: 568656. Different: 3344
-    locales with a difference: 10. ku-AM 500, ku-AZ 500, ku-GE 500, ku-TM 500, ky-TR 472, sr-RO 417, sr-TR 417, sr-Cyrl-ME 22, es-PY 8, es-VE 8
-    by style: 0 232, 1 232, 10 352, 2 237, 3 269, 4 293, 5 293, 6 353, 7 352, 8 363, 9 368
+compared: 572000 (locales: 1000). The same: 568672. Different: 3328
+    locales with a difference: 8. ku-AM 500, ku-AZ 500, ku-GE 500, ku-TM 500, ky-TR 472, sr-RO 417, sr-TR 417, sr-Cyrl-ME 22
+    by style: 0 230, 1 230, 10 352, 2 235, 3 267, 4 291, 5 291, 6 351, 7 352, 8 363, 9 366
 
 == field sets (DateTimeFormatter): 101 field sets, 7 instants, every calendar ==
-compared: 12726000 (locales: 1000). The same: 12665098. Different: 60902
-    locales with a difference: 26. ku-AM 8982, ku-AZ 8982, ku-GE 8982, ku-TM 8982, ky-TR 7717, sr-RO 7599, sr-TR 7599, sr-Cyrl-ME 594, ckb-IR 245, cs 168, cs-CZ 168, es-PY 126, ks-Deva 98, ks-Deva-IN 98, es-BR 91, es-BZ 91, es-JP 91, es-UY 91, kn 42, kn-IN 42, es-MX 39, es-VE 35, id 10, id-ID 10, in
+compared: 12726000 (locales: 1000). The same: 12665413. Different: 60587
+    locales with a difference: 24. ku-AM 8982, ku-AZ 8982, ku-GE 8982, ku-TM 8982, ky-TR 7717, sr-RO 7599, sr-TR 7599, sr-Cyrl-ME 594, cs 168, cs-CZ 168, ks-Deva 98, ks-Deva-IN 98, es-BR 91, es-BZ 91, es-JP 91, es-PY 91, es-UY 91, kn 42, kn-IN 42, es-MX 39, id 10, id-ID 10, in 10, in-ID 10
     by style: de long auto auto - - 882, de medium auto auto - - 854, de short auto auto - - 854, dt long auto auto minute - 504, dt medium auto auto minute - 504, dt short auto auto minute - 504, e long auto auto - - 922, e medium auto auto - - 378, e short auto auto - - 378, et long auto auto minu
 
 == ranges of field sets (DateRangeFormatter): the field sets, 7 pairs of instants, the Gregorian, Japanese, Hebrew and Chinese calendars ==
-compared: 2828000 (locales: 1000). The same: 2813036. Different: 14964
-    locales with a difference: 19. ku-AM 2361, ku-AZ 2361, ku-GE 2361, ku-TM 2361, ky-TR 1836, sr-RO 1706, sr-TR 1706, sr-Cyrl-ME 152, kn 18, kn-IN 18, es-PY 15, ks-Deva 14, ks-Deva-IN 14, es-VE 8, es-BR 7, es-BZ 7, es-JP 7, es-UY 7, es-MX 5
+compared: 2828000 (locales: 1000). The same: 2813052. Different: 14948
+    locales with a difference: 18. ku-AM 2361, ku-AZ 2361, ku-GE 2361, ku-TM 2361, ky-TR 1836, sr-RO 1706, sr-TR 1706, sr-Cyrl-ME 152, kn 18, kn-IN 18, ks-Deva 14, ks-Deva-IN 14, es-BR 7, es-BZ 7, es-JP 7, es-PY 7, es-UY 7, es-MX 5
     by style: d long auto auto - - 87, d medium auto auto - - 87, d medium column auto - - 87, d short auto auto - - 87, d short column auto - - 87, de long auto auto - - 196, de medium auto auto - - 196, de short auto auto - - 196, dt long auto auto minute - 148, dt medium auto auto minute - 148, d
 
 == date intervals: 20 skeletons, the calendar japanese ==
@@ -118,8 +114,8 @@ compared: 224000 (locales: 1000). The same: 222848. Different: 1152
 styles, begin: compared: 42000 (locales: 1000). The same: 41784. Different: 216     locales with a difference: 7. ku-AM 36, ku-AZ 36, ku-GE 36, ku-TM 36, ky-TR 36, sr-RO 18, sr-TR 18 
 styles, list: compared: 42000 (locales: 1000). The same: 41784. Different: 216     locales with a difference: 7. ku-AM 36, ku-AZ 36, ku-GE 36, ku-TM 36, ky-TR 36, sr-RO 18, sr-TR 18 
 styles, alone: compared: 42000 (locales: 1000). The same: 41784. Different: 216     locales with a difference: 7. ku-AM 36, ku-AZ 36, ku-GE 36, ku-TM 36, ky-TR 36, sr-RO 18, sr-TR 18 
-patterns, list: compared: 30000 (locales: 1000). The same: 29808. Different: 192     locales with a difference: 9. ky-TR 30, sr-RO 30, sr-TR 30, ku-AM 24, ku-AZ 24, ku-GE 24, ku-TM 24, es-PY 3, es-VE 3 
-patterns, alone: compared: 30000 (locales: 1000). The same: 29808. Different: 192     locales with a difference: 9. ky-TR 30, sr-RO 30, sr-TR 30, ku-AM 24, ku-AZ 24, ku-GE 24, ku-TM 24, es-PY 3, es-VE 3 
+patterns, list: compared: 30000 (locales: 1000). The same: 29814. Different: 186     locales with a difference: 7. ky-TR 30, sr-RO 30, sr-TR 30, ku-AM 24, ku-AZ 24, ku-GE 24, ku-TM 24 
+patterns, alone: compared: 30000 (locales: 1000). The same: 29814. Different: 186     locales with a difference: 7. ky-TR 30, sr-RO 30, sr-TR 30, ku-AM 24, ku-AZ 24, ku-GE 24, ku-TM 24 
 
 == date formatting with the keyword nu: every identifier with -u-nu-native, -u-nu-latn, -u-nu-arab, -u-nu-traditio, -u-nu-finance; special identifiers ==
 compared: 140168 (locales: 5006). The same: 139448. Different: 720
@@ -194,9 +190,9 @@ compared: 120000 (locales: 1000). The same: 119160. Different: 840
     by style: d0 210, d1 210, d2 210, d3 210
 
 == date formatting: the calendar persian, 4 date styles, 30 points in time ==
-compared: 120000 (locales: 1000). The same: 119208. Different: 792
-    locales with a difference: 8. ku-AM 120, ku-AZ 120, ku-GE 120, ku-TM 120, ky-TR 120, ckb-IR 72, sr-RO 60, sr-TR 60
-    by style: d0 234, d1 234, d2 174, d3 150
+compared: 120000 (locales: 1000). The same: 119280. Different: 720
+    locales with a difference: 7. ku-AM 120, ku-AZ 120, ku-GE 120, ku-TM 120, ky-TR 120, sr-RO 60, sr-TR 60
+    by style: d0 210, d1 210, d2 150, d3 150
 
 == date formatting: the calendar hebrew, 4 date styles, 30 points in time ==
 compared: 120000 (locales: 1000). The same: 119280. Different: 720

@@ -129,9 +129,10 @@ The API documentation: `bash Scripts/build-docs.sh` (DocC, from the toolchain) w
 ## The data build
 
 ```
-Scripts/get-cldr.sh ../cldr release-49          # the CLDR files, into work/cldr
+Scripts/get-cldr-production.sh release-49      # CLDR's production files (the form ICU builds from), into work/cldr-production
+Scripts/get-cldr.sh ../cldr release-49          # the files people vote on, into work/cldr (tests and monkeys read them)
 Scripts/get-icu-mappings.sh                     # ICU4C's mapping files of converters, into work/icu-mappings
-python3 DataBuild/build.py pack --cldr work/cldr/common --out Data/full.pack
+python3 DataBuild/build.py pack --cldr work/cldr-production/common --out Data/full.pack
 python3 DataBuild/build.py header --pack Data/full.pack --out Sources/CData/include/CData.h
 ```
 

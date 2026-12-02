@@ -717,6 +717,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | 44 | Confirm the rule numbers' engine cache (decided alone 2026-11-28) | S2 2026-11-25 | Kept (decision 192, 2026-12-01): ▼ 1.48–1.57× slower than ICU4C (was ▼ 41–214× slower), +2.3 KB in a rule-number app |
 | 45 | NFC_QC in the normalization trie (one lookup for the quick check, as ICU4C's norm16) | S2 2026-11-25 | Yes, on the overnight list as T2: measured, kept only if it passes decision 190 (decision 193, 2026-12-01) |
 | 47 | `NumberOptionsFormatter` and `DatePatternFormatter` as one final class each (no copies when read from outside) | S2 2026-11-24 | Yes, on the overnight list as T3 (decision 194, 2026-12-01) |
+| 48 | ar-LY/ar-SA's wide night: ICU4C follows CLDR's production form (logical groups written out) | decided-alone group 2, 2026-12-01 | Done the same day: the data build reads CLDR's production files (decision 197); the night and 4 other known differences fixed, nothing worse |
 
 ## Deferred
 
@@ -733,12 +734,6 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | 46 | The converters' machines: a conversion holds its machine as `any FromUnicodeMachine`; generic conversions would end the boxing but add code per machine type. ISO-2022-JP encoding ▼ 3.48× slower than ICU4C (the only row over 3×), decoding ▼ 2.07×, Big5 encoding ▼ 1.73× | S2 2026-11-24 | 2026-12-01, "I would add this to deffered list" | ISO-2022-JP is a legacy encoding (mostly old Japanese mail); 244 ns an operation. Linked: question 26 (the converters API); measure the generic form for the stateful families only, against decision 190, if it comes back |
 
 ## Open, in the order they will be shown
-
-### T. Found in the review of the run's decisions alone (2026-12-01)
-
-| # | Question | From |
-|---|---|---|
-| 48 | **ar-LY/ar-SA's wide night ("ل", ICU4C "ليلاً"): ICU4C's rule found.** ICU4C's data comes from CLDR's production form, made by `GenerateProductionData` with `logicalGroups` and `constrainedRestoration` on: if a locale has a real value for any path of a logical group (day periods: all periods of one context and width), every `↑↑↑` of that group is written out with its resolved value. ar's format wide has real morning1/morning2, so its night2 is written out as "ليلاً"; ar_SA's wide has nothing real, so ICU4C inherits ar's written-out value. CLDR's resolution of the vetting form (what icu4s reads) gives "ل": the production step changes what child locales inherit. Options: (A) the production rule in DataBuild for every logical group (CLDR's `LogicalGrouping`: day periods, months, days, quarters, eras, counts, ...), checked with the full comparison: the data as ICU4C's, some values written out (bytes to measure); about 2–4 h, overnight; (B) for day periods only, about 1 h; (C) keep, and say in known-differences that icu4s follows CLDR's resolution, ICU4C the production form (perhaps a CLDR ticket draft: production changes the inheritance of child locales). **Recommended:** A (the bar is ICU4C, and the rule is CLDR's own, not a guess) | decided-alone group 2, 2026-12-01 |
 
 ### A. The second unattended run (decisions 130–143)
 
