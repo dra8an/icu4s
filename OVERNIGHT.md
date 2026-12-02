@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: queue done (T1 to T11); the fallback list until 07:30, then the full checks.
-- Background job: none.
-- Last update: 00:20.
+- Task: queue done (T1 to T11); the full checks now (full `swift test`, then the full `Scripts/verify-icu4c.sh`), then the fallback list; the full checks again from 07:30.
+- Background job: full `swift test` (task b5lzv4a2o... see the session), started 00:21, expected under 30 min.
+- Last update: 00:21.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
@@ -195,4 +195,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 23:20 T10 started.
 - 23:38 T10 done. Units already had ICU4C's formatMeasures and its numeric width with CLDR's durationUnits (and their comparison); the module Durations (`Duration`, `DurationFormatter`) is a layer on them. A new oracle `Verification/oracle/icu_durations.cpp` (36 durations, 4 widths) in all 1,000 locales: 142,964 of 144,000 as ICU4C (the rest: the 8 locales whose measures already differ); a golden test of 720 cases in en de ja ar fr. Found on the way: the units cut dropped the list patterns of units for an app with a list of units (the 10 of a duration): kept now with an hour, a minute or a second, in both cuts, with a reference cut. Size: +11.5 KB over a units app.
 - 23:38 T11 started.
+- 00:21 the queue is done; the full checks start.
 - 00:20 T11 done (2cf5e1a). Files moved into TableConverters (MBCS, names, selector, the table sets) and StatefulConverters (ISO-2022, HZ, ISCII, LMBCS, compound text, SCSU, BOCU-1, UTF-7, their sets and constants); Converter reaches a table through the protocol ConverterTablePaths; a stateful converter by name through `icu4s_stateful_converters_hook` (the data tool writes the opener when the app links the product); AllConverters re-exports all. Checked: `Scripts/verify-icu4c.sh converters` all counts as before (256 s); converter and data-tool tests; the 4 overview examples in apps (ISO-2022-JP by name through the hook); docs 3,004 of 3,004; check-example. Size (code): UTF-8 app 375 to 140 KB, windows-1252 app 375 to 248 KB, ISO-2022-JP +2.7 KB. Speed: first +10 to +80% on table and stateful rows: (1) MBCSTable's stored vars made package kept dynamic exclusivity checks (swift_beginAccess in samples): back to internal with package getters; (2) ISO-2022's constants (CS) cross-module: moved back; left: ISO-2022-JP 1.1 to 1.2 times slower, Big5 encode 1.25 times, others within noise (decided alone).
