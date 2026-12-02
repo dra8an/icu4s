@@ -143,6 +143,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T3 the two formatters as final classes | done | intervals −19 to −25%, relative date styles −14 to −25%, units with a usage −9%; units app −17.5 KB of code, message apps −15.1 KB, interval −13.9 KB, relative −9.5 KB | 5abfe4a |
 | T4 Core's code out of every app | done | the plural operands in a package-only module: apps without plurals −2,024 bytes, apps with plurals +182 to +198, plural selection 3–7% slower (1.5 ns); the UnicodeSet piece (52 bytes) stays | c76618e |
 | T5 likely subtags at run time | done | opt-in (12.9 KB data + the product LikelySubtags); identifiers outside the data and root with keywords have ICU4C's week (the `rg` check 9,288 → 9,072); +640 bytes of code in every date app | ab64d43 |
+| T6 step 1 dictionaries: Thai, Lao, Burmese, Khmer | done | words and lines as ICU4C (6,120 of 6,120 boundaries; rbbitst's 58 cases); transliteration 56 → 0; a dictionary ships with its language (Thai 126 KB); +2.1 KB of code in word, line and transliteration apps without one | dcc7ea1 |
 
 Comparisons with ICU4C after each task: nothing worse anywhere; better counts in dates (T5). One finding not from tonight's work: decision 209 (this afternoon) reaches message arguments too (156 lines per message check, all the 4-digit rule).
 
@@ -150,6 +151,7 @@ Comparisons with ICU4C after each task: nothing worse anywhere; better counts in
 1. Decision 209 in MessageFormat's number arguments ("1234,5" where ICU4C's MessageFormat writes "1 234,5"): kept.
 2. T4: plural selection 1.5 ns slower for 2 KB less in apps without plurals: kept.
 3. T5: +640 bytes of code in every date app for the opt-in likely regions: kept (near decision 190's line).
+4. T6: +2.1 KB of code in every word, line and transliteration app for the hand-off to the dictionaries (the engine itself is behind a hook): kept.
 
 ## Run log
 
