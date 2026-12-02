@@ -247,7 +247,7 @@ struct DictionaryEngine {
     /// BytesDictionaryMatcher::matches from `start`, at most `maxLength` code points: the lengths of the words that the
     /// text there begins with, shortest first (at most 20, into `lengths` from `into`), their count, and the length of
     /// the longest prefix of a dictionary word (with the code point that ended the match).
-    func matches(_ text: UnsafeBufferPointer<UInt32>, _ start: Int, _ maxLength: Int, _ lengths: inout [Int], into: Int) -> (count: Int, prefix: Int) {
+    func matches(_ text: UnsafeBufferPointer<UInt32>, _ start: Int, _ maxLength: Int, _ lengths: UnsafeMutableBufferPointer<Int>, into: Int) -> (count: Int, prefix: Int) {
         var trie = BytesTrie(self.trie)
         var count = 0, matched = 0, at = start
         while at < text.count {
@@ -277,139 +277,144 @@ struct DictionaryEngine {
         // ICU4C's 3 PossibleWords: the candidates' lengths (20 each), their count, the longest prefix, where they start,
         // the one marked and the one looked at.
         let n = DictionaryEngine.lookahead
-        var lengths = [Int](repeating: 0, count: n * DictionaryEngine.maxCandidates)
-        var counts = [0, 0, 0], prefixes = [0, 0, 0], offsets = [-1, -1, -1], marked = [0, 0, 0], currents = [0, 0, 0]
-        var pos = rangeStart
-        func candidates(_ w: Int) -> Int {
-            let start = pos
-            if start != offsets[w] {
-                offsets[w] = start
-                (counts[w], prefixes[w]) = matches(text, start, rangeEnd - start, &lengths, into: w * DictionaryEngine.maxCandidates)
-            }
-            if counts[w] > 0 { pos = start + lengths[w * DictionaryEngine.maxCandidates + counts[w] - 1] }
-            currents[w] = counts[w] - 1
-            marked[w] = currents[w]
-            return counts[w]
-        }
-        func acceptMarked(_ w: Int) -> Int {
-            let length = lengths[w * DictionaryEngine.maxCandidates + marked[w]]
-            pos = offsets[w] + length
-            return length
-        }
-        func backUp(_ w: Int) -> Bool {
-            guard currents[w] > 0 else { return false }
-            currents[w] -= 1
-            pos = offsets[w] + lengths[w * DictionaryEngine.maxCandidates + currents[w]]
-            return true
-        }
-        func current32() -> Int { pos < text.count ? Int(text[pos]) : -1 }
-        func next32() -> Int {
-            guard pos < text.count else { return -1 }
-            pos += 1
-            return Int(text[pos - 1])
-        }
-        func previous32() -> Int {
-            guard pos > 0 else { return -1 }
-            pos -= 1
-            return Int(text[pos])
-        }
-        var wordsFound = 0
-        while pos < rangeEnd {
-            let current = pos
-            var wordLength = 0
-            let w = wordsFound % n
-            let found = candidates(w)
-            if found == 1 {
-                wordLength = acceptMarked(w)
-                wordsFound += 1
-            } else if found > 1 {
-                best: do {
-                    if pos >= rangeEnd { break best }
-                    repeat {
-                        if candidates((wordsFound + 1) % n) > 0 {
-                            // Followed by another dictionary word: the first word is a good candidate.
-                            marked[w] = currents[w]
-                            if pos >= rangeEnd { break best }
-                            repeat {
-                                // A third word: stop at once.
-                                if candidates((wordsFound + 2) % n) > 0 {
-                                    marked[w] = currents[w]
-                                    break best
-                                }
-                            } while backUp((wordsFound + 1) % n)
-                        }
-                    } while backUp(w)
+        // In one buffer on the stack (S2-style speed work, 2026-12-02: 6 arrays were made for each run): the candidates'
+        // lengths (20 for each of the 3), then their counts, prefixes, offsets, the marked and the current ones.
+        let C = n * DictionaryEngine.maxCandidates, P = C + n, O = P + n, M = O + n, U = M + n
+        withUnsafeTemporaryAllocation(of: Int.self, capacity: U + n) { m in
+            m.initialize(repeating: 0)
+            for w in 0..<n { m[O + w] = -1 }
+            var pos = rangeStart
+            func candidates(_ w: Int) -> Int {
+                let start = pos
+                if start != m[O + w] {
+                    m[O + w] = start
+                    (m[C + w], m[P + w]) = matches(text, start, rangeEnd - start, m, into: w * DictionaryEngine.maxCandidates)
                 }
-                wordLength = acceptMarked(w)
-                wordsFound += 1
+                if m[C + w] > 0 { pos = start + m[w * DictionaryEngine.maxCandidates + m[C + w] - 1] }
+                m[U + w] = m[C + w] - 1
+                m[M + w] = m[U + w]
+                return m[C + w]
             }
-            // The next word: when it is not a dictionary word, it joins the word found (if any), when that is short.
-            var uc = 0
-            if pos < rangeEnd && wordLength < DictionaryEngine.rootCombineThreshold {
-                let next = wordsFound % n
-                if candidates(next) <= 0 && (wordLength == 0 || prefixes[next] < DictionaryEngine.prefixCombineThreshold) {
-                    // Look for a plausible word boundary.
-                    var remaining = rangeEnd - (current + wordLength)
-                    var chars = 0
-                    while true {
-                        let before = pos
-                        let pc = next32()
-                        let size = pos - before
-                        chars += size
-                        remaining -= size
-                        if remaining <= 0 { break }
-                        uc = current32()
-                        if ends.contains(pc) && begins.contains(uc) {
-                            let more = candidates((wordsFound + 1) % n)
-                            pos = current + wordLength + chars
-                            if more > 0 { break }
-                        }
+            func acceptMarked(_ w: Int) -> Int {
+                let length = m[w * DictionaryEngine.maxCandidates + m[M + w]]
+                pos = m[O + w] + length
+                return length
+            }
+            func backUp(_ w: Int) -> Bool {
+                guard m[U + w] > 0 else { return false }
+                m[U + w] -= 1
+                pos = m[O + w] + m[w * DictionaryEngine.maxCandidates + m[U + w]]
+                return true
+            }
+            func current32() -> Int { pos < text.count ? Int(text[pos]) : -1 }
+            func next32() -> Int {
+                guard pos < text.count else { return -1 }
+                pos += 1
+                return Int(text[pos - 1])
+            }
+            func previous32() -> Int {
+                guard pos > 0 else { return -1 }
+                pos -= 1
+                return Int(text[pos])
+            }
+            var wordsFound = 0
+            while pos < rangeEnd {
+                let current = pos
+                var wordLength = 0
+                let w = wordsFound % n
+                let found = candidates(w)
+                if found == 1 {
+                    wordLength = acceptMarked(w)
+                    wordsFound += 1
+                } else if found > 1 {
+                    best: do {
+                        if pos >= rangeEnd { break best }
+                        repeat {
+                            if candidates((wordsFound + 1) % n) > 0 {
+                                // Followed by another dictionary word: the first word is a good candidate.
+                                m[M + w] = m[U + w]
+                                if pos >= rangeEnd { break best }
+                                repeat {
+                                    // A third word: stop at once.
+                                    if candidates((wordsFound + 2) % n) > 0 {
+                                        m[M + w] = m[U + w]
+                                        break best
+                                    }
+                                } while backUp((wordsFound + 1) % n)
+                            }
+                        } while backUp(w)
                     }
-                    if wordLength <= 0 { wordsFound += 1 }
-                    wordLength += chars
-                } else {
-                    pos = current + wordLength
+                    wordLength = acceptMarked(w)
+                    wordsFound += 1
                 }
-            }
-            // Never stop before a combining mark.
-            while pos < rangeEnd && marks.contains(current32()) {
-                _ = next32()
-                wordLength += 1
-            }
-            // Thai: the suffixes when no dictionary word follows.
-            if isThai && pos < rangeEnd && wordLength > 0 {
-                if candidates(wordsFound % n) <= 0, case let c = current32(), c == DictionaryEngine.paiyannoi || c == DictionaryEngine.maiyamok {
-                    uc = c
-                    if uc == DictionaryEngine.paiyannoi {
-                        let before = previous32()
-                        if before != DictionaryEngine.paiyannoi && before != DictionaryEngine.maiyamok {
-                            _ = next32()
-                            let at = pos
-                            _ = next32()
-                            wordLength += pos - at
+                // The next word: when it is not a dictionary word, it joins the word found (if any), when that is short.
+                var uc = 0
+                if pos < rangeEnd && wordLength < DictionaryEngine.rootCombineThreshold {
+                    let next = wordsFound % n
+                    if candidates(next) <= 0 && (wordLength == 0 || m[P + next] < DictionaryEngine.prefixCombineThreshold) {
+                        // Look for a plausible word boundary.
+                        var remaining = rangeEnd - (current + wordLength)
+                        var chars = 0
+                        while true {
+                            let before = pos
+                            let pc = next32()
+                            let size = pos - before
+                            chars += size
+                            remaining -= size
+                            if remaining <= 0 { break }
                             uc = current32()
-                        } else {
-                            _ = next32()
+                            if ends.contains(pc) && begins.contains(uc) {
+                                let more = candidates((wordsFound + 1) % n)
+                                pos = current + wordLength + chars
+                                if more > 0 { break }
+                            }
                         }
+                        if wordLength <= 0 { wordsFound += 1 }
+                        wordLength += chars
+                    } else {
+                        pos = current + wordLength
                     }
-                    if uc == DictionaryEngine.maiyamok {
-                        if previous32() != DictionaryEngine.maiyamok {
-                            _ = next32()
-                            let at = pos
-                            _ = next32()
-                            wordLength += pos - at
-                        } else {
-                            _ = next32()
-                        }
-                    }
-                } else {
-                    pos = current + wordLength
                 }
+                // Never stop before a combining mark.
+                while pos < rangeEnd && marks.contains(current32()) {
+                    _ = next32()
+                    wordLength += 1
+                }
+                // Thai: the suffixes when no dictionary word follows.
+                if isThai && pos < rangeEnd && wordLength > 0 {
+                    if candidates(wordsFound % n) <= 0, case let c = current32(), c == DictionaryEngine.paiyannoi || c == DictionaryEngine.maiyamok {
+                        uc = c
+                        if uc == DictionaryEngine.paiyannoi {
+                            let before = previous32()
+                            if before != DictionaryEngine.paiyannoi && before != DictionaryEngine.maiyamok {
+                                _ = next32()
+                                let at = pos
+                                _ = next32()
+                                wordLength += pos - at
+                                uc = current32()
+                            } else {
+                                _ = next32()
+                            }
+                        }
+                        if uc == DictionaryEngine.maiyamok {
+                            if previous32() != DictionaryEngine.maiyamok {
+                                _ = next32()
+                                let at = pos
+                                _ = next32()
+                                wordLength += pos - at
+                            } else {
+                                _ = next32()
+                            }
+                        }
+                    } else {
+                        pos = current + wordLength
+                    }
+                }
+                if wordLength > 0 { breaks.append(current + wordLength) }
             }
-            if wordLength > 0 { breaks.append(current + wordLength) }
+            // No break at the end of the range.
+            if let last = breaks.last, last >= rangeEnd { breaks.removeLast() }
         }
-        // No break at the end of the range.
-        if let last = breaks.last, last >= rangeEnd { breaks.removeLast() }
     }
 }
 
