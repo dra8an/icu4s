@@ -6,6 +6,8 @@
 // ("UTF-8", "utf8" and "Utf 08" are the same). A standard (IANA, MIME, WINDOWS, JAVA, IBM, UTR22, ...) lists some
 // aliases of a converter, its preferred one first.
 
+import CData
+import Converters
 import Core
 
 extension ConverterNames: @unchecked @retroactive Sendable {}
@@ -226,11 +228,13 @@ extension ConverterNames {
 }
 
 /// The parts of a name with options ("UTF-16,version=1", "SCSU,locale=ja"): ICU4C's UConverterNamePieces.
-struct ConverterNamePieces {
-    var version = 0, swapLFNL = false, locale = ""
+package struct ConverterNamePieces {
+    package var version = 0, swapLFNL = false, locale = ""
+
+    package init() {}
 
     /// parseConverterOptions: the name before the first comma (nil: 60 bytes or more), and the options after it.
-    mutating func parse(_ name: String) -> String? {
+    package mutating func parse(_ name: String) -> String? {
         let bytes = Array(name.utf8)
         var at = 0
         while at < bytes.count && bytes[at] != 0x2C {
@@ -301,7 +305,7 @@ extension Converter {
         let locale = Array(pieces.locale.utf8)
         if canonical == "SCSU" && locale.starts(with: Array("ja".utf8)) && (locale.count == 2 || locale[2] == 0x5F) { full += ",locale=ja" }
         if canonical == "ISCII" {
-            guard let converter = Converter.iscii(version: pieces.version) else { return nil }
+            guard let converter = Converter.stateful(named: "ISCII,version=\(pieces.version)", tables: tables) else { return nil }
             self = converter
         } else if canonical.hasPrefix("LMBCS-") {
             guard let converter = tables?.converter(named: canonical + (pieces.locale.isEmpty ? "" : ",locale=\(pieces.locale)")) else { return nil }
@@ -310,6 +314,9 @@ extension Converter {
             guard let converter = tables?.converter(named: "ISO_2022,locale=\(pieces.locale),version=\(pieces.version)") else { return nil }
             self = converter
         } else if let converter = Converter.algorithmic(named: full) {
+            self = converter
+        } else if StatefulConverterNames.algorithmic.contains(full) {
+            guard let converter = Converter.stateful(named: full, tables: tables) else { return nil }
             self = converter
         } else if let converter = tables?.converter(named: canonical, swapLFNL: pieces.swapLFNL) {
             self = converter
@@ -349,14 +356,14 @@ extension ConverterNames {
         switch canonical {
         case "HZ": loaded = ["GBK"]
         case "ISO_2022":
-            switch ISO2022Setup.kind(locale: pieces.locale, version: pieces.version) {
+            switch ISO2022Kind(locale: pieces.locale, version: pieces.version) {
             case .jp?:
-                let mask = CS.jpMasks[pieces.version]
+                // The character sets of the versions of ISO-2022-JP (ICU4C's jpCharsetMasks): version 1 adds JIS X 0212,
+                // version 2 and up ISO-8859-7, GB 2312 and KS C 5601.
                 loaded = ["Shift-JIS"]
-                if mask & CS.mask(CS.iso88597) != 0 { loaded.append("ISO8859_7") }
-                if mask & CS.mask(CS.jisx212) != 0 { loaded.append("jisx-212") }
-                if mask & CS.mask(CS.gb2312) != 0 { loaded.append("ibm-5478") }
-                if mask & CS.mask(CS.ksc5601) != 0 { loaded.append("ksc_5601") }
+                if pieces.version >= 2 { loaded.append("ISO8859_7") }
+                if pieces.version >= 1 { loaded.append("jisx-212") }
+                if pieces.version >= 2 { loaded += ["ibm-5478", "ksc_5601"] }
             case .kr?: loaded = [pieces.version == 1 ? "icu-internal-25546" : "ibm-949"]
             case .cn?: loaded = ["ibm-5478", "cns-11643-1992"] + (pieces.version >= 1 ? ["iso-ir-165"] : [])
             case nil: break
@@ -370,3 +377,35 @@ extension ConverterNames {
     }
 }
 
+// The parts of ICU4C's converter API that read the names (overnight T11: moved from the product Converters).
+extension Converter {
+    /// ucnv_getCCSID: the codepage of the static data, or else the number of the converter's IBM name ("ibm-5054").
+    public func ccsid(names: ConverterNames?) -> Int {
+        if info.codepage != 0 { return info.codepage }
+        guard let names, let standard = names.standardName(of: name, standard: "IBM"), let dash = standard.firstIndex(of: "-") else { return 0 }
+        // atol: the digits after the dash, up to the first other character.
+        return Int(standard[standard.index(after: dash)...].prefix { $0.isASCII && $0.isNumber }) ?? 0
+    }
+
+    /// ucnv_openCCSID: the converter of a codepage number, by the name "ibm-<number>" (platform 0, IBM) or
+    /// "<number>" (any other platform).
+    public init?(ccsid: Int, platform: Int = 0, names: ConverterNames, tables: ConverterTables? = nil) {
+        self.init(named: (platform == 0 ? "ibm-" : "") + String(ccsid), names: names, tables: tables)
+    }
+
+    /// ucnv_compareNames: compares two names as the alias table does (letters without case, no other characters
+    /// but digits, no leading zeros): less than 0, 0, or greater than 0.
+    public static func compareNames(_ a: String, _ b: String) -> Int {
+        let x = AliasTable.stripped(Array(a.utf8)), y = AliasTable.stripped(Array(b.utf8))
+        for (p, q) in zip(x, y) where p != q { return Int(p) - Int(q) }
+        return x.count - y.count
+    }
+}
+
+extension Converter {
+    /// ucnv_countAvailable and ucnv_getAvailableName: the converters of ICU4C's list of names that open, with their
+    /// canonical names, in the order of the list.
+    public static func available(names: ConverterNames, tables: ConverterTables?) -> [String] {
+        names.allNames.filter { Converter(named: $0, names: names, tables: tables) != nil }
+    }
+}

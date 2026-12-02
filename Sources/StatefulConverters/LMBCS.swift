@@ -3,6 +3,8 @@
 // (the tables of other converters, which an app with LMBCS gets with it), or 0x14 and UTF-16. ICU4C's
 // conversion from Unicode never fails: what no group has goes to the Unicode group.
 
+import Converters
+import TableConverters
 enum LMBCS {
     static let groupCTRL = 0x0F, groupUnicode = 0x14, groupExcept = 0, doubleOptGroupStart = 0x10, groupLast = 0x13
     static let ambiguousSBCS = 0x80, ambiguousMBCS = 0x81, ambiguousAll = 0x82
@@ -145,13 +147,13 @@ struct LMBCSToUnicode: ToUnicodeMachine {
             guard enough(1) else { return (0xffff, .truncatedCharacter) }
             let next = source[at]
             at += 1
-            if next >= 0x80 { return (table.stateTable[Int(next)] & 0xffff, nil) }
+            if next >= 0x80 { return (table.states[Int(next)] & 0xffff, nil) }
             return (setup.tables[LMBCS.groupExcept]!.simpleGetNextUChar(UInt8(byte), next, count: 2) & 0xffff, nil)
         }
         // A byte of 0x80 and more: the optimization group.
         let table = setup.tables[setup.optGroup]!
         if setup.optGroup >= LMBCS.doubleOptGroupStart {
-            if table.stateTable[byte] & 0x80000000 != 0 {
+            if table.states[byte] & 0x80000000 != 0 {
                 return (table.simpleGetNextUChar(UInt8(byte), count: 1) & 0xffff, nil)
             }
             guard enough(1) else { return (0xffff, .truncatedCharacter) }
@@ -159,7 +161,7 @@ struct LMBCSToUnicode: ToUnicodeMachine {
             at += 1
             return (unit & 0xffff, nil)
         }
-        return (table.stateTable[byte] & 0xffff, nil)
+        return (table.states[byte] & 0xffff, nil)
     }
 
     mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {

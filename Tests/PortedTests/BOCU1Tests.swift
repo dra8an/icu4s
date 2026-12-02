@@ -3,6 +3,8 @@
 
 import Testing
 @testable import Converters
+@testable import StatefulConverters
+@testable import TableConverters
 
 /// The reference implementation of bocu1tst.c, written as it is there.
 enum BOCU1Reference {

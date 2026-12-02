@@ -1,7 +1,7 @@
 // One case of the comparison of the converters with ICU4C, as "icu4s-verify convert" and the tests run it.
 
 import Core
-import Converters
+import AllConverters
 
 private func hex2(_ value: UInt8) -> String { (value < 16 ? "0" : "") + String(value, radix: 16, uppercase: false) }
 private func hex4(_ value: UInt16) -> String { String(repeating: "0", count: 4 - String(value, radix: 16).count) + String(value, radix: 16) }
@@ -40,7 +40,8 @@ public let conversionErrorNames: [ConversionError: String] = [.illegalCharacter:
 public func conversionCase(_ line: String, tables: ConverterTables? = nil) -> String {
     let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
     let name = String(fields[0]), swap = name.hasSuffix(",swaplfnl")
-    guard var converter = Converter.algorithmic(named: name) ?? tables?.converter(named: swap ? String(name.dropLast(9)) : name, swapLFNL: swap) else {
+    // The algorithmic converters with states (UTF-7, SCSU, ...) are in the product StatefulConverters (overnight T11).
+    guard var converter = Converter.algorithmic(named: name) ?? Converter.stateful(named: name, tables: tables) ?? tables?.converter(named: swap ? String(name.dropLast(9)) : name, swapLFNL: swap) else {
         return line + "\tno converter"
     }
     let step = Int(fields[3])!

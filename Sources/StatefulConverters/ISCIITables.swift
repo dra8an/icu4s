@@ -1,6 +1,8 @@
 // The tables of ICU4C's ISCII converter (common/ucnvisci.cpp), taken out of its source by a script; not to be
 // edited by hand. (The validity table has 114 entries in the source; C fills the rest of its 128 with zeros.)
 
+import Converters
+import TableConverters
 enum ISCIITables {
     /// validityTable: for each code point of the Devanagari block (0x900 + i), the scripts that have it (masks).
     static let validity: [UInt8] = [

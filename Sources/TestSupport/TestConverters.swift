@@ -2,7 +2,7 @@
 // by the data build's port of makeconv (Verification/test_converters.py, Tests/Golden/icu4c-test-converters.tsv).
 
 import Foundation
-import Converters
+import AllConverters
 
 public enum TestConverters {
     /// The bytes of each test converter, in memory that stays for the run.

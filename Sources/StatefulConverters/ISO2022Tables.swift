@@ -1,6 +1,8 @@
 // The tables of ICU4C's ISO-2022 converters (common/ucnv2022.cpp), taken out of its source by a script; not to be
 // edited by hand.
 
+import Converters
+import TableConverters
 enum ISO2022Tables {
     /// normalize_esq_chars_2022: the number of a byte in an escape sequence (0: not in one).
     static let normalizedEscapeBytes: [Int] = [

@@ -475,6 +475,15 @@ def header(args):
             "const uint8_t * _Nullable compat, const uint32_t * _Nonnull text, int32_t count, int32_t start, int32_t end, int32_t * _Nonnull breaks, int32_t capacity);",
             "extern icu4s_dictionary_breaks_function _Nullable icu4s_dictionary_breaks_hook(void);",
             "",
+            "// The converters with states (overnight T11): the product StatefulConverters opens one by its name (with the",
+            "// tables of the data, or none for the algorithmic ones) into `out`, a Converter? of Swift, and gives 1; 0 when",
+            "// it has none of that name. The data of an app defines the hook: the opener when the app links the product.",
+            "typedef int32_t (*icu4s_stateful_converter_function)(const char * _Nonnull name, const uint8_t * _Nullable table, "
+            "const uint8_t * _Nullable locales, void * _Nonnull out);",
+            "extern int32_t icu4s_stateful_converter(const char * _Nonnull name, const uint8_t * _Nullable table, "
+            "const uint8_t * _Nullable locales, void * _Nonnull out);",
+            "extern icu4s_stateful_converter_function _Nullable icu4s_stateful_converters_hook(void);",
+            "",
             "// The Unicode properties that the data of an app has (decision 144). The data of an app defines the hook: it lists",
             "// the property tables of the data by their kind codes, so that PropertySource.shipped (the properties of patterns",
             "// and transliteration) links only those. The data tool chooses them.",

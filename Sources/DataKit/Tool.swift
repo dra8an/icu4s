@@ -59,7 +59,7 @@ public struct Tool {
     /// The languages with ICU4C's dictionary of Chinese and Japanese (cjdict): entries of the kind segmentation/dictionaries.
     static let cjDictionaryLanguages = ["ja", "zh", "zh-Hant", "yue", "yue-Hans"]
 
-    static let libraryModules = ["Core", "NumberingSystems", "PluralDigits", "LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "SentenceAbbreviations", "Titlecasing", "PersonNames", "PropertyTables", "Durations", "RegionalPreferences", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeNames", "UnicodeSetsRegex", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
+    static let libraryModules = ["Core", "NumberingSystems", "PluralDigits", "LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "SentenceAbbreviations", "Titlecasing", "PersonNames", "PropertyTables", "Durations", "TableConverters", "StatefulConverters", "AllConverters", "RegionalPreferences", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeNames", "UnicodeSetsRegex", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
                                  "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters",
                                  "DateTimeFormats", "CompactNumbers", "Currencies", "NumberSkeletons"]
 
@@ -299,7 +299,7 @@ public struct Tool {
             // Not RuleNumbers: the app's data reaches it through its hook (decision 91), when the data has a numbering
             // system written by rules; that depends on the data that this update writes, not on the code.
             let unused = (products[target] ?? []).filter { product in
-                product != "RuleNumbers" && product != "LikelySubtags" && product != "SegmentationDictionaries" && product != "SegmentationDictionariesCJ"
+                product != "RuleNumbers" && product != "LikelySubtags" && product != "SegmentationDictionaries" && product != "SegmentationDictionariesCJ" && product != "StatefulConverters"
                     && listed.contains(product)
                     && !reached.contains(product)
                     && Tool.reexports(module: product, objects: byModule[product] ?? []).isDisjoint(with: named)
@@ -684,6 +684,13 @@ public struct Tool {
                 result.kinds["segmentation/dictionaries"]!.locales = Dictionary(uniqueKeysWithValues: kept.map { ($0, ["code"]) })
             }
         }
+        // The converters with states (overnight T11): the hook of the data names the opener of the product
+        // StatefulConverters only for an app that links it (the manifest's key "stateful" of the kind converters).
+        if result.kinds["converters"] != nil {
+            var kindKeys = result.kinds["converters"]!.keys ?? [:]
+            kindKeys["stateful"] = [links("StatefulConverters") || links("AllConverters") ? "on" : "off"]
+            result.kinds["converters"]!.keys = kindKeys
+        }
         // Words of Chinese and Japanese (overnight T6 step 2): ICU4C's engine matches a run in NFKC, so an app with their
         // dictionary gets the tables of NFKC (the hook of the dictionaries hands them to the engine).
         if result.kinds["segmentation/dictionaries"] != nil, linksCJ,
@@ -1016,6 +1023,18 @@ public struct Tool {
             dictionaryHook += "icu4s_dictionary_breaks_function icu4s_dictionary_breaks_hook(void) { return 0; }\n"
         }
         try Tool.write(dictionaryHook, target + "/dictionary_breaks.c")
+        // The hook of the converters with states (overnight T11): the opener of the product StatefulConverters when the
+        // app links it (the manifest says so), else NULL; the product TableConverters asks it for ISO-2022, UTF-7, ...
+        var statefulHook = Tool.note + "#include <stdint.h>\n"
+            + "typedef int32_t (*icu4s_stateful_converter_function)(const char *name, const uint8_t *table, const uint8_t *locales, void *out);\n"
+        if manifest.kinds["converters"]?.keys?["stateful"] == ["on"] {
+            statefulHook += "// The opener is in the product StatefulConverters, which the app links.\n"
+                + "extern int32_t icu4s_stateful_converter(const char *name, const uint8_t *table, const uint8_t *locales, void *out);\n"
+                + "icu4s_stateful_converter_function icu4s_stateful_converters_hook(void) { return icu4s_stateful_converter; }\n"
+        } else {
+            statefulHook += "icu4s_stateful_converter_function icu4s_stateful_converters_hook(void) { return 0; }\n"
+        }
+        try Tool.write(statefulHook, target + "/stateful_converters.c")
         // The hook of the properties (decision 144): the property tables of the data, for PropertySource.shipped.
         try Tool.write(Tool.propertyHook(smaller.tables.keys.filter { Registry.propertyKindSet.contains($0) }), target + "/property_source.c")
         report.append("\(Tool.padded("in total", 14)) \(Tool.right(Tool.grouped(total), 9)) bytes")

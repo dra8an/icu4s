@@ -2,6 +2,8 @@
 // nothing. ICU4C: common/ucnvhz.cpp. The GB 2312 characters come from the table of ICU4C's "GBK"
 // (windows-936-2000), which an app with HZ gets with it.
 
+import Converters
+import TableConverters
 struct HZToUnicode: ToUnicodeMachine {
     let gb: MBCSTable
     var pending: [UInt8] = []

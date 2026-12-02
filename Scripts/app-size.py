@@ -82,7 +82,34 @@ print(mapper.lowercase(CommandLine.arguments.last!, locale: "tr"), mapper.upperc
     "relative": (["RelativeDates"], '''import RelativeDates
 print(RelativeTimeFormatter(unit: .day, numeric: .auto, locale: CommandLine.arguments.last!).format(-1))
 ''', []),
-    "converter": (["Converters"], '''import Converters
+    # Overnight T11: the 3 apps of the split of the converters (UTF-8 only; windows-1252 by name; ISO-2022-JP by name).
+    "converter-utf8": (["Converters"], '''import Converters
+print(try! Converter.utf8.decode(Array(CommandLine.arguments.last!.utf8)))
+''', []),
+    "converter-1252": (["TableConverters"], '''import TableConverters
+import Core
+let converter = Converter(named: "windows-1252", names: ConverterNames.table, tables: ConverterTables.table)!
+print(try! converter.decode(Array(CommandLine.arguments.last!.utf8)))
+''', []),
+    "converter-iso2022jp": (["TableConverters", "StatefulConverters"], '''import TableConverters
+import StatefulConverters
+import Core
+let converter = Converter(named: "ISO-2022-JP", names: ConverterNames.table, tables: ConverterTables.table)!
+print(try! converter.encode(CommandLine.arguments.last!))
+''', []),
+    "converter-loop": (["TableConverters", "StatefulConverters"], '''import TableConverters
+import StatefulConverters
+import Core
+let converter = Converter(named: CommandLine.arguments[1], names: ConverterNames.table, tables: ConverterTables.table)!
+var lines: [String] = []
+var line = ""
+for c in CommandLine.arguments[2].unicodeScalars { line.unicodeScalars.append(c) }
+for k in 0..<20 { lines.append(line + String(k)) }
+var total = 0
+for _ in 0..<Int(CommandLine.arguments.last!)! { for l in lines { total &+= (try? converter.encode(l))?.count ?? 0 } }
+print(total)
+''', []),
+    "converter": (["TableConverters"], '''import TableConverters
 let converter = Converter(named: CommandLine.arguments.last!)!
 print(try! converter.encode("Grüße"), try! converter.decode([0x47, 0x72, 0xFC]))
 ''', []),

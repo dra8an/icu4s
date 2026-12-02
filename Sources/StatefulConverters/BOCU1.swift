@@ -2,6 +2,8 @@
 // the character before it, in 1 to 4 bytes, so that text of one small script is one byte for each character and
 // the bytes sort as the code points do. Controls and the space are themselves.
 
+import Converters
+import TableConverters
 enum BOCU1 {
     static let asciiPrev = 0x40, min = 0x21, middle = 0x90, reset = 0xFF
     static let trailControlsCount = 20, trailByteOffset = 13, trailCount = 243

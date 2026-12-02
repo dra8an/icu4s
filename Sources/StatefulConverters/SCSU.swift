@@ -3,6 +3,8 @@
 // define and quote windows. In Unicode mode a character is 2 bytes. The encoder is ICU4C's, with its simple rules
 // for choosing windows, so that the bytes are the same.
 
+import Converters
+import TableConverters
 enum SCSU {
     // The commands of single-byte mode and of Unicode mode.
     static let SQ0: UInt32 = 0x01, SQ7: UInt32 = 0x08, SDX: UInt32 = 0x0B, SQU: UInt32 = 0x0E, SCU: UInt32 = 0x0F

@@ -3,6 +3,8 @@
 // data beyond its own tables (`ISCIITables`). As in ICU4C, an offset can be below -1: ICU4C writes a character that
 // it held back with the place of its byte relative to the call, and ucnv_toUnicode keeps a negative one as it is.
 
+import Converters
+import TableConverters
 enum ISCII {
     static let delta: UInt32 = 0x80, pnjDelta: UInt32 = 0x100, teluguDelta: UInt32 = 0x300
     static let nukta: UInt8 = 0xE9, halant: UInt8 = 0xE8, danda: UInt8 = 0xEA, inv: UInt8 = 0xD9, vowelSignE: UInt8 = 0xE0

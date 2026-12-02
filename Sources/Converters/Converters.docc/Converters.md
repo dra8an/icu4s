@@ -1,24 +1,23 @@
 # ``Converters``
 
-Converters between Unicode and ICU4C's other charsets (`Converter(named:)`: windows-1252, Shift_JIS, GB18030, ISO-2022, SCSU, BOCU-1, ...), with ICU4C's mapping tables as data.
+The `Converter` type, its conversions, callbacks and settings, and the forms of Unicode (UTF-8, UTF-16, UTF-32,
+CESU-8), Latin-1 and ASCII.
 
 ## Overview
 
-Converters between Unicode and the other charsets of ICU4C (`Converter`): the single-byte code pages, Shift_JIS,
-GB18030, Big5, EUC, ISO-2022, UTF-7, SCSU, BOCU-1 and the others, with ICU4C's mapping tables and its substitution,
-fallbacks and errors; and `ConverterSelector`, which finds the converters that can encode a text.
+A converter between Unicode and a charset, with ICU4C's substitution, fallbacks and errors (`Converter`). This product
+has the converters that need no data and no states: an app that only reads or writes Unicode text links it alone. The
+converters with a mapping table (windows-1252, Shift_JIS, ...) and opening a converter by its name are the product
+TableConverters; ISO-2022, HZ, ISCII, LMBCS, compound text, SCSU, BOCU-1, UTF-7 and IMAP are StatefulConverters;
+AllConverters imports all three (overnight T11, decision 211).
 
 ```swift
-import Core
 import Converters
 
-let converter = Converter(named: "windows-1252", names: ConverterNames.table, tables: ConverterTables.table)!
-print(try converter.decode([0x47, 0x72, 0xFC, 0xDF, 0x65]))   // Grüße
-print(try converter.encode("€5"))   // [128, 53]
+print(try Converter.utf8.decode([0x47, 0x72, 0xC3, 0xBC, 0xC3, 0x9F, 0x65]))   // Grüße
+print(try Converter.latin1.encode("Grüße"))   // [71, 114, 252, 223, 101]
 ```
 
 ### Data
 
-The tables of the converters (converters) and their names (converters/names). A converter that the code names by
-a literal name ships its table; a name known only at run time ships every table (about 5 MB), unless `icu-data.json`
-lists them: `{"keys": {"converter": ["windows-1252", "Shift_JIS"]}}`.
+None.

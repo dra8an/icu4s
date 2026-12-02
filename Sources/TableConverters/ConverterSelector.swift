@@ -5,6 +5,7 @@
 // ranges, and a text is checked against each of them; the answers are the same. ucnvsel_serialize has no
 // counterpart: a selector is made again from the converters, which an app has anyway.
 
+import Converters
 import Core
 
 /// Which of some converters can convert all of a text (ICU4C's UConverterSelector): made from the converters and the

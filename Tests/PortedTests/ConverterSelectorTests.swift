@@ -6,6 +6,8 @@
 import Foundation
 import Testing
 @testable import Converters
+@testable import StatefulConverters
+@testable import TableConverters
 import TestSupport
 
 @Suite struct ConverterSelectorTests {

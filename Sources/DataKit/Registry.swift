@@ -363,7 +363,7 @@ public enum Registry {
         "collation": (true, ["type", "root"]),
         "break/rules": (true, []),
         "break/dictionaries": (false, ["script"]),
-        "converters": (false, ["encoding"]),
+        "converters": (false, ["encoding", "stateful"]),
         "converters/names": (false, []),
     ].merging(propertyManifestKinds) { own, _ in own }
 }

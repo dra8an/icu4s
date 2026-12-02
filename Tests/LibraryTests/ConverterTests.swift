@@ -3,6 +3,8 @@
 import Foundation
 import Testing
 @testable import Converters
+@testable import StatefulConverters
+@testable import TableConverters
 import TestSupport
 
 @Suite struct ConverterTests {
@@ -71,7 +73,9 @@ import TestSupport
     }
 
     @Test func namesOfTheConverters() {
-        #expect(Converter.algorithmic.count == 20 && Set(Converter.algorithmic.map(\.name)).count == 20)
+        // 14 in the product Converters; the 6 with states (UTF-7, IMAP, BOCU-1, SCSU) in StatefulConverters (overnight T11).
+        #expect(Converter.algorithmic.count == 14 && Set(Converter.algorithmic.map(\.name)).count == 14)
+        #expect(Converter.statefulAlgorithmic.count == 6 && Converter.utf7.name == "UTF-7")
         #expect(Converter.algorithmic(named: "UTF-16BE")?.name == "UTF-16BE" && Converter.algorithmic(named: "no-such") == nil)
     }
 
@@ -164,7 +168,7 @@ import TestSupport
         var checked = 0, direct = 0
         for name in names.allNames {
             guard var converter = Converter(named: name, names: names, tables: tables), let table = converter.mbcs,
-                  [MBCS.output1, MBCS.output2, MBCS.output3, MBCS.output4].contains(table.outputType) else { continue }
+                  [MBCS.output1, MBCS.output2, MBCS.output3, MBCS.output4].contains(table.outputKind) else { continue }
             let mapped = converter.unicodeSet(.roundtrip).ranges.flatMap { $0.lowerBound...min($0.upperBound, $0.lowerBound + 40) }
                 .filter { $0 < 0x10000 && Unicode.Scalar($0) != nil }
             guard !mapped.isEmpty else { continue }
@@ -234,7 +238,7 @@ import TestSupport
         var checked = 0, direct = 0
         for name in names.allNames {
             guard let converter = Converter(named: name, names: names, tables: tables), let table = converter.mbcs,
-                  [MBCS.output1, MBCS.output2, MBCS.output3, MBCS.output4].contains(table.outputType) else { continue }
+                  [MBCS.output1, MBCS.output2, MBCS.output3, MBCS.output4].contains(table.outputKind) else { continue }
             let mapped = converter.unicodeSet(.roundtrip).ranges.flatMap { $0.lowerBound...min($0.upperBound, $0.lowerBound + 40) }
                 .filter { $0 < 0x10000 && Unicode.Scalar($0) != nil }
             guard !mapped.isEmpty else { continue }

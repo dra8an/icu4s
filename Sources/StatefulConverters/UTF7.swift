@@ -1,6 +1,8 @@
 // UTF-7 (RFC 2152; ICU4C: common/ucnv_u7.cpp). ASCII letters, digits and some signs are themselves; all else is
 // UTF-16 in base64 between "+" and "-". "version=1" also writes the signs of the RFC's set O in base64.
 
+import Converters
+import TableConverters
 /// The tables of ICU4C's UTF-7.
 enum UTF7 {
     static let plus: UInt8 = 43, minus: UInt8 = 45

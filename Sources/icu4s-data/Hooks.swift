@@ -7,6 +7,10 @@ import CData
 @_cdecl("icu4s_rule_numbers_hook")
 public func icu4sRuleNumbersHook() -> icu4s_rule_numbers_function? { nil }
 
+/// The hook of the converters with states, for the tool: none.
+@_cdecl("icu4s_stateful_converters_hook")
+public func icu4sStatefulConvertersHook() -> icu4s_stateful_converter_function? { nil }
+
 /// The hook of the dictionaries of word and line breaking, for the tool: none.
 @_cdecl("icu4s_dictionary_breaks_hook")
 public func icu4sDictionaryBreaksHook() -> icu4s_dictionary_breaks_function? { nil }

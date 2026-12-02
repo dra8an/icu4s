@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: T11 (the converters in 3 products), step 1: the plan of the split.
-- Background job: none.
-- Last update: 23:38.
+- Task: T11 (the converters in 3 products), step 2: the split builds and the converter tests pass; the whole converter comparison runs.
+- Background job: `Scripts/verify-icu4c.sh converters` (task b4mdvnf24), started 23:49, a few minutes.
+- Last update: 23:49.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->

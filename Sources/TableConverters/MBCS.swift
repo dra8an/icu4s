@@ -8,29 +8,30 @@
 // a text whose characters a single- or double-byte table all maps; it shares the lookup with the machine). Not ported: the options KEIS, JEF and JIPS (no data of ICU4C has
 // such a converter).
 
+import Converters
 import Core
 
 /// A reader of little-endian numbers in place.
-struct RawBytes: @unchecked Sendable {
-    let base: UnsafeRawPointer
-    func u8(_ at: Int) -> Int { Int(base.load(fromByteOffset: at, as: UInt8.self)) }
-    func u16(_ at: Int) -> Int { Int(UInt16(littleEndian: base.loadUnaligned(fromByteOffset: at, as: UInt16.self))) }
-    func u32(_ at: Int) -> UInt32 { UInt32(littleEndian: base.loadUnaligned(fromByteOffset: at, as: UInt32.self)) }
-    func advanced(by count: Int) -> RawBytes { RawBytes(base: base + count) }
+package struct RawBytes: @unchecked Sendable {
+    package let base: UnsafeRawPointer
+    package func u8(_ at: Int) -> Int { Int(base.load(fromByteOffset: at, as: UInt8.self)) }
+    package func u16(_ at: Int) -> Int { Int(UInt16(littleEndian: base.loadUnaligned(fromByteOffset: at, as: UInt16.self))) }
+    package func u32(_ at: Int) -> UInt32 { UInt32(littleEndian: base.loadUnaligned(fromByteOffset: at, as: UInt32.self)) }
+    package func advanced(by count: Int) -> RawBytes { RawBytes(base: base + count) }
 }
 
-enum MBCS {
-    static let validDirect16 = 0, validDirect20 = 1, fallbackDirect16 = 2, fallbackDirect20 = 3, valid16 = 4, valid16Pair = 5
-    static let unassigned = 6, illegal = 7, changeOnly = 8
-    static let output1 = 0, output2 = 1, output3 = 2, output4 = 3, output3EUC = 8, output4EUC = 9, output2SISO = 12, outputExtOnly = 14
-    static let outputDBCSOnly = 0xdb
-    static let hasSupplementary = 1, hasSurrogates = 2
-    static let si: UInt8 = 0x0f, so: UInt8 = 0x0e
+package enum MBCS {
+    package static let validDirect16 = 0, validDirect20 = 1, fallbackDirect16 = 2, fallbackDirect20 = 3, valid16 = 4, valid16Pair = 5
+    package static let unassigned = 6, illegal = 7, changeOnly = 8
+    package static let output1 = 0, output2 = 1, output3 = 2, output4 = 3, output3EUC = 8, output4EUC = 9, output2SISO = 12, outputExtOnly = 14
+    package static let outputDBCSOnly = 0xdb
+    package static let hasSupplementary = 1, hasSurrogates = 2
+    package static let si: UInt8 = 0x0f, so: UInt8 = 0x0e
 
-    static func isPrivateUse(_ c: UInt32) -> Bool { c &- 0xe000 < 0x1900 || c &- 0xf0000 < 0x20000 }
+    package static func isPrivateUse(_ c: UInt32) -> Bool { c &- 0xe000 < 0x1900 || c &- 0xf0000 < 0x20000 }
 
     /// The ranges of GB 18030 that are 4-byte sequences in a row: Unicode start, end; linear start, end.
-    static let gb18030Ranges: [(UInt32, UInt32, UInt32, UInt32)] = {
+    package static let gb18030Ranges: [(UInt32, UInt32, UInt32, UInt32)] = {
         func linear(_ x: UInt32) -> UInt32 { ((((x >> 24) * 10 + ((x >> 16) & 0xff)) * 126 + ((x >> 8) & 0xff)) * 10) + (x & 0xff) }
         return [(0x10000, 0x10FFFF, linear(0x90308130), linear(0xE3329A35)), (0x9FA6, 0xD7FF, linear(0x82358F33), linear(0x8336C738)),
                 (0x0452, 0x1E3E, linear(0x8130D330), linear(0x8135F436)), (0x1E40, 0x200F, linear(0x8135F438), linear(0x8136A531)),
@@ -40,7 +41,7 @@ enum MBCS {
                 (0x4160, 0x4336, linear(0x8232C937), linear(0x8232F837)), (0x478E, 0x4946, linear(0x8233E838), linear(0x82349638)),
                 (0x44D7, 0x464B, linear(0x8233A339), linear(0x8233C931)), (0xFFE6, 0xFFFF, linear(0x8431A234), linear(0x8431A439))]
     }()
-    static let linearBase: UInt32 = (((0x81 * 10 + 0x30) * 126 + 0x81) * 10) + 0x30
+    package static let linearBase: UInt32 = (((0x81 * 10 + 0x30) * 126 + 0x81) * 10) + 0x30
 }
 
 /// One converter's tables (ICU4C's UConverterStaticData and UConverterMBCSTable). A class (S2, 2026-11-24): every
@@ -48,25 +49,30 @@ enum MBCS {
 /// (on a new table, before any converter has it) change it.
 package final class MBCSTable: @unchecked Sendable {
     // The static data.
-    let name: String
-    let staticType: Int, minBytes: Int, maxBytes: Int, codepage: Int, platform: Int
-    let subChar: [UInt8], subChar1: UInt8
+    package let name: String
+    package let staticType: Int, minBytes: Int, maxBytes: Int, codepage: Int, platform: Int
+    package let subChar: [UInt8], subChar1: UInt8
     // The tables.
     var outputType: Int
     var stateTable: [UInt32]
     var countStates: Int
     var dbcsOnlyState = 0
-    let toUFallbacks: RawBytes, countToUFallbacks: Int
-    let unicodeCodeUnits: RawBytes
-    let fromUTable: RawBytes
+    package let toUFallbacks: RawBytes, countToUFallbacks: Int
+    package let unicodeCodeUnits: RawBytes
+    package let fromUTable: RawBytes
     var fromUBytes: RawBytes
-    let unicodeMask: Int
-    let ext: RawBytes?
+    package let unicodeMask: Int
+    package let ext: RawBytes?
     /// With the option swaplfnl: the places of the results from Unicode of LF and NL, which are swapped.
     var swappedResults: (lf: Int, nl: Int)?
 
+    /// The state table and the output type, for the converters with states (overnight T11: the stored properties stay
+    /// internal, so that the optimizer drops the dynamic checks of exclusive access on them).
+    package var states: [UInt32] { stateTable }
+    package var outputKind: Int { outputType }
+
     /// The data of a converter; `base`: for an extension-only converter, the data of the converter that it extends.
-    init?(_ data: RawBytes, base: (String) -> RawBytes?) {
+    package init?(_ data: RawBytes, base: (String) -> RawBytes?) {
         var nameBytes: [UInt8] = []
         for i in 0..<60 {
             let byte = UInt8(data.u8(4 + i))
@@ -133,7 +139,7 @@ package final class MBCSTable: @unchecked Sendable {
     /// (The converters with states read the bytes of their character sets with it.)
     /// The bytes are values, not an array (S2, 2026-11-28: an array of 1 to 3 bytes was made for each character of
     /// ISO-2022, HZ and LMBCS): `count` of `b0`, `b1`, `b2`.
-    func simpleGetNextUChar(_ b0: UInt8, _ b1: UInt8 = 0, _ b2: UInt8 = 0, count: Int) -> UInt32 {
+    package func simpleGetNextUChar(_ b0: UInt8, _ b1: UInt8 = 0, _ b2: UInt8 = 0, count: Int) -> UInt32 {
         guard count > 0 else { return 0xffff }
         var offset = 0, state = dbcsOnlyState, i = 0
         var c: UInt32
@@ -189,7 +195,7 @@ package final class MBCSTable: @unchecked Sendable {
 
     /// ucnv_MBCSFromUChar32: the bytes of a code point as a number, and their count; 0: none, -1: a table type that
     /// ICU4C does not do here.
-    func fromUChar32(_ c: UInt32, useFallback: Bool) -> (length: Int, value: UInt32) {
+    package func fromUChar32(_ c: UInt32, useFallback: Bool) -> (length: Int, value: UInt32) {
         if c <= 0xffff || unicodeMask & MBCS.hasSupplementary != 0 {
             if outputType == MBCS.output1 {
                 let value = singleResult(c)
@@ -213,7 +219,7 @@ package final class MBCSTable: @unchecked Sendable {
     }
 
     /// ucnv_MBCSGetFallback: the fallback to Unicode at an offset, or 0xfffe.
-    func fallback(_ offset: Int) -> UInt32 {
+    package func fallback(_ offset: Int) -> UInt32 {
         var start = 0, limit = countToUFallbacks
         guard limit > 0 else { return 0xfffe }
         while start < limit - 1 {
@@ -223,24 +229,24 @@ package final class MBCSTable: @unchecked Sendable {
         return Int(toUFallbacks.u32(8 * start)) == offset ? toUFallbacks.u32(8 * start + 4) : 0xfffe
     }
 
-    func stage2(_ c: UInt32) -> UInt32 {
+    package func stage2(_ c: UInt32) -> UInt32 {
         let i1 = fromUTable.u16(2 * Int(c >> 10))
         return fromUTable.u32(4 * (i1 + Int((c >> 4) & 0x3f)))
     }
-    func index2(_ stage2Entry: UInt32, _ c: UInt32) -> Int { 16 * Int(stage2Entry & 0xffff) + Int(c & 0xf) }
-    func value2(_ stage2Entry: UInt32, _ c: UInt32) -> UInt32 { result(index2(stage2Entry, c)) }
-    func singleIndex(_ c: UInt32) -> Int {
+    package func index2(_ stage2Entry: UInt32, _ c: UInt32) -> Int { 16 * Int(stage2Entry & 0xffff) + Int(c & 0xf) }
+    package func value2(_ stage2Entry: UInt32, _ c: UInt32) -> UInt32 { result(index2(stage2Entry, c)) }
+    package func singleIndex(_ c: UInt32) -> Int {
         let i1 = fromUTable.u16(2 * Int(c >> 10))
         return fromUTable.u16(2 * (i1 + Int((c >> 4) & 0x3f))) + Int(c & 0xf)
     }
-    func singleResult(_ c: UInt32) -> UInt32 { result(singleIndex(c)) }
+    package func singleResult(_ c: UInt32) -> UInt32 { result(singleIndex(c)) }
 
     /// The bytes of a code point in a table of one byte (output1) or of one to two, three or four bytes (output2, 3, 4), with the
     /// fallbacks when `useFallback` (ucnv_MBCSFromUnicodeWithOffsets for these types): the value and its length; nil
     /// for any other table, or for a code point that the table does not map (the machine then tries the extension,
     /// GB 18030 and the callback). The machine and `encodeMapped` both use it.
     @inline(__always)
-    func simpleBytes(_ c: UInt32, useFallback: Bool) -> (value: UInt32, length: Int)? {
+    package func simpleBytes(_ c: UInt32, useFallback: Bool) -> (value: UInt32, length: Int)? {
         if outputType == MBCS.output1 {
             let result = singleResult(c)
             return result >= (useFallback ? 0x800 : 0xc00) ? (result & 0xff, 1) : nil
@@ -267,7 +273,7 @@ package final class MBCSTable: @unchecked Sendable {
     /// The UTF-16 unit of a final entry of the state table whose action is validDirect16, or valid16 with a unit below
     /// U+FFFE at `offset` (the offset of the character so far) plus the entry's; nil for any other entry.
     @inline(__always)
-    func directUnit(_ entry: UInt32, _ offset: Int) -> UInt16? {
+    package func directUnit(_ entry: UInt32, _ offset: Int) -> UInt16? {
         switch Int((entry >> 20) & 0xf) {
         case MBCS.validDirect16:
             return UInt16(entry & 0xffff)
@@ -282,7 +288,7 @@ package final class MBCSTable: @unchecked Sendable {
     /// The text of bytes in a table of 1 to 4 bytes when every character is one that `directUnit` gives and is not a
     /// surrogate, written straight as UTF-8 (the fast path of `Converter.decode`, S2, 2026-11-24); nil at the first
     /// other one (the conversion then starts again from the start, with the callback) or at a character cut at the end.
-    func decodeMapped(_ bytes: [UInt8]) -> String? {
+    package func decodeMapped(_ bytes: [UInt8]) -> String? {
         guard outputType == MBCS.output1 || outputType == MBCS.output2 || outputType == MBCS.output3 || outputType == MBCS.output4,
               dbcsOnlyState == 0 else { return nil }
         var failed = false
@@ -317,7 +323,7 @@ package final class MBCSTable: @unchecked Sendable {
     /// with the callback. A table of these outputs keeps no state between characters, so the conversion of the rest
     /// gives what the conversion of the whole text gives there. nil: the table has another output, or the UTF-8 is not
     /// contiguous.
-    func encodeMapped(_ text: String, useFallback: Bool) -> (bytes: [UInt8], end: Int)? {
+    package func encodeMapped(_ text: String, useFallback: Bool) -> (bytes: [UInt8], end: Int)? {
         guard isStatelessOutput else { return nil }
         return text.utf8.withContiguousStorageIfAvailable { bytes -> (bytes: [UInt8], end: Int) in
             var out: [UInt8] = []
@@ -329,12 +335,12 @@ package final class MBCSTable: @unchecked Sendable {
 
     /// The substitution bytes for a character that has none (ucnv_MBCSWriteSub, before the shift bytes): <subchar1> for a
     /// character below U+0100 (in a table with an extension: when the extension asked for it), else <subchar>.
-    func substituteBytes(subChar: [UInt8], subChar1: UInt8, firstUnit: UInt16, useSubChar1: Bool) -> [UInt8] {
+    package func substituteBytes(subChar: [UInt8], subChar1: UInt8, firstUnit: UInt16, useSubChar1: Bool) -> [UInt8] {
         subChar1 != 0 && (ext != nil ? useSubChar1 : firstUnit <= 0xff) ? [subChar1] : subChar
     }
 
     /// Tables of 1 to 4 bytes with no shift state: what `encodeMapped` works on.
-    var isStatelessOutput: Bool {
+    package var isStatelessOutput: Bool {
         outputType == MBCS.output1 || outputType == MBCS.output2 || outputType == MBCS.output3 || outputType == MBCS.output4
     }
 
@@ -342,7 +348,7 @@ package final class MBCSTable: @unchecked Sendable {
     /// is the result (`bytes.count` at the end).
     /// Inlined: on a local array its appends need no check that the array is unique (8% of `encode` on mapped text).
     @inline(__always)
-    func encodeMapped(_ bytes: UnsafeBufferPointer<UInt8>, from start: Int, useFallback: Bool, into out: inout [UInt8]) -> Int {
+    package func encodeMapped(_ bytes: UnsafeBufferPointer<UInt8>, from start: Int, useFallback: Bool, into out: inout [UInt8]) -> Int {
         var i = start
         while i < bytes.count {
             let (c, length) = decodeValidUTF8(bytes, i)
@@ -353,7 +359,7 @@ package final class MBCSTable: @unchecked Sendable {
         return i
     }
     /// A 16-bit result from Unicode, at its place.
-    func result(_ index: Int) -> UInt32 {
+    package func result(_ index: Int) -> UInt32 {
         if let swapped = swappedResults {
             let lf: UInt32 = outputType == MBCS.output1 ? 0xF25 : 0x25, nl: UInt32 = outputType == MBCS.output1 ? 0xF15 : 0x15
             if index == swapped.lf { return nl }
@@ -364,7 +370,7 @@ package final class MBCSTable: @unchecked Sendable {
 
     /// The option swaplfnl (_EBCDICSwapLFNL of ICU4C): an EBCDIC table that reads 0x25 as LF and 0x15 as NL reads and
     /// writes them the other way round. false: the option does not apply to the table, which stays as it is.
-    func swapLFNL() -> Bool {
+    package func swapLFNL() -> Bool {
         let lf = 0x25, nl = 0x15
         func direct(_ c: UInt32) -> UInt32 { 0x80000000 | UInt32(MBCS.validDirect16) << 20 | c }
         guard outputType == MBCS.output1 || outputType == MBCS.output2SISO, stateTable[lf] == direct(0x0A), stateTable[nl] == direct(0x85) else {
@@ -386,8 +392,8 @@ package final class MBCSTable: @unchecked Sendable {
         swappedResults = places
         return true
     }
-    func value4(_ stage2Entry: UInt32, _ c: UInt32) -> UInt32 { fromUBytes.u32(4 * index2(stage2Entry, c)) }
-    func value3(_ stage2Entry: UInt32, _ c: UInt32) -> UInt32 {
+    package func value4(_ stage2Entry: UInt32, _ c: UInt32) -> UInt32 { fromUBytes.u32(4 * index2(stage2Entry, c)) }
+    package func value3(_ stage2Entry: UInt32, _ c: UInt32) -> UInt32 {
         let at = 3 * index2(stage2Entry, c)
         return UInt32(fromUBytes.u8(at)) << 16 | UInt32(fromUBytes.u8(at + 1)) << 8 | UInt32(fromUBytes.u8(at + 2))
     }
@@ -395,13 +401,14 @@ package final class MBCSTable: @unchecked Sendable {
 
 // MARK: - The extension table (ucnv_ext.cpp)
 
-struct ExtensionTable {
-    let cx: RawBytes
-    func index(_ i: Int) -> Int { Int(cx.u32(4 * i)) }
-    func array(_ i: Int) -> RawBytes { cx.advanced(by: index(i)) }
+package struct ExtensionTable {
+    package let cx: RawBytes
+    package init(cx: RawBytes) { self.cx = cx }
+    package func index(_ i: Int) -> Int { Int(cx.u32(4 * i)) }
+    package func array(_ i: Int) -> RawBytes { cx.advanced(by: index(i)) }
 
     /// ucnv_extFindToU.
-    func findToU(_ section: RawBytes, _ length: Int, _ byte: UInt8) -> UInt32 {
+    package func findToU(_ section: RawBytes, _ length: Int, _ byte: UInt8) -> UInt32 {
         let start0 = Int(section.u32(0) >> 24), limit0 = Int(section.u32(4 * (length - 1)) >> 24)
         let b = Int(byte)
         if b < start0 || limit0 < b { return 0 }
@@ -431,7 +438,7 @@ struct ExtensionTable {
     }
 
     /// ucnv_extMatchToU: the length of the match (negative: a partial match), and its value.
-    func matchToU(sisoState: Int, pre: [UInt8], src: ArraySlice<UInt8>, flush given: Bool) -> (Int, UInt32) {
+    package func matchToU(sisoState: Int, pre: [UInt8], src: ArraySlice<UInt8>, flush given: Bool) -> (Int, UInt32) {
         guard index(2) > 0 else { return (0, 0) }
         let toUTable = array(1)
         var flush = given
@@ -482,7 +489,7 @@ struct ExtensionTable {
     }
 
     /// ucnv_extWriteToU.
-    func writeToU(_ value: UInt32, _ offset: Int, _ out: inout UnicodeOutput) {
+    package func writeToU(_ value: UInt32, _ offset: Int, _ out: inout UnicodeOutput) {
         if value <= 0x2fffff {
             out.append(codePoint: value - 0x1f0000, offset)
         } else {
@@ -492,12 +499,12 @@ struct ExtensionTable {
         }
     }
 
-    static func useMapping(_ useFallback: Bool, _ value: UInt32, _ firstCP: UInt32) -> Bool {
+    package static func useMapping(_ useFallback: Bool, _ value: UInt32, _ firstCP: UInt32) -> Bool {
         (value & 0xc0000000 != 0 || useFallback || MBCS.isPrivateUse(firstCP)) && value & 0x20000000 == 0
     }
 
     /// ucnv_extFindFromU.
-    func findFromU(_ section: RawBytes, _ length: Int, _ u: UInt16) -> Int {
+    package func findFromU(_ section: RawBytes, _ length: Int, _ u: UInt16) -> Int {
         var start = 0, limit = length
         func at(_ k: Int) -> UInt16 { UInt16(section.u16(2 * k)) }
         while true {
@@ -520,7 +527,7 @@ struct ExtensionTable {
 
     /// The value of a code point in the stage tables from Unicode (UCNV_EXT_FROM_U): 0 none; below 0x1f0000 the index of
     /// a section of the sequences that start with it; else its own mapping.
-    func fromUValue(_ c: UInt32) -> UInt32 {
+    package func fromUValue(_ c: UInt32) -> UInt32 {
         let index = Int(c >> 10)
         if index >= self.index(11) { return 0 }
         let stage12 = array(10), stage3 = array(13), stage3b = array(15)
@@ -529,14 +536,14 @@ struct ExtensionTable {
     }
 
     /// True when a sequence of more than one code point may start with `c` (a match can take the characters after it).
-    func startsSequences(_ c: UInt32) -> Bool {
+    package func startsSequences(_ c: UInt32) -> Bool {
         let value = fromUValue(c)
         return value != 0 && value < 0x1f0000
     }
 
     /// ucnv_extMatchFromU: >1 the match length (2 for the first code point alone), 1 a request for <subchar1>,
     /// 0 no match, <0 a partial match.
-    func matchFromU(firstCP: UInt32, pre: [UInt16], src: ArraySlice<UInt16>, useFallback: Bool, flush: Bool) -> (Int, UInt32) {
+    package func matchFromU(firstCP: UInt32, pre: [UInt16], src: ArraySlice<UInt16>, useFallback: Bool, flush: Bool) -> (Int, UInt32) {
         var value = fromUValue(firstCP), index = 0
         if value == 0 { return (0, 0) }
         var matchValue: UInt32 = 0, matchLength = 0
@@ -587,7 +594,7 @@ struct ExtensionTable {
     }
 
     /// The bytes of a fromUnicode value.
-    func fromUBytes(_ value: UInt32) -> [UInt8] {
+    package func fromUBytes(_ value: UInt32) -> [UInt8] {
         let length = Int((value >> 24) & 0x1f), data = value & 0xffffff
         if length <= 3 { return (0..<length).map { UInt8((data >> UInt32(8 * (length - 1 - $0))) & 0xff) } }
         let bytes = array(8)
@@ -597,31 +604,31 @@ struct ExtensionTable {
 
 // MARK: - To Unicode
 
-struct MBCSToUnicode: ToUnicodeMachine {
-    let table: MBCSTable
-    let gb18030: Bool
-    var pending: [UInt8] = []
+package struct MBCSToUnicode: ToUnicodeMachine {
+    package let table: MBCSTable
+    package let gb18030: Bool
+    package var pending: [UInt8] = []
     /// ICU4C's toUnicodeStatus (the offset of a character so far) and mode (the state of the state table).
-    var offset = 0, mode = 0
+    package var offset = 0, mode = 0
     /// Bytes of a partial match in the extension table, and the length of the first character in them.
-    var preToU: [UInt8] = [], preToUFirstLength = 0
+    package var preToU: [UInt8] = [], preToUFirstLength = 0
     /// Bytes to read again before the next input.
-    var replay: [UInt8] = []
-    var leavesStaleOffset: Bool { table.countStates == 1 && table.unicodeMask & MBCS.hasSupplementary == 0 }
+    package var replay: [UInt8] = []
+    package var leavesStaleOffset: Bool { table.countStates == 1 && table.unicodeMask & MBCS.hasSupplementary == 0 }
 
-    init(_ table: MBCSTable, gb18030: Bool) {
+    package init(_ table: MBCSTable, gb18030: Bool) {
         (self.table, self.gb18030) = (table, gb18030)
     }
 
-    mutating func reset() {
+    package mutating func reset() {
         (pending, offset, mode, preToU, preToUFirstLength, replay) = ([], 0, 0, [], 0, [])
     }
 
-    var sisoState: Int {
+    package var sisoState: Int {
         table.outputType == MBCS.output2SISO ? mode : table.outputType == MBCS.outputDBCSOnly ? 1 : -1
     }
 
-    func hasValidTrailBytes(_ state: Int) -> Bool {
+    package func hasValidTrailBytes(_ state: Int) -> Bool {
         let row = state * 256
         for b in [0xa1, 0x41] + Array(0...0xff) {
             let entry = table.stateTable[row + b]
@@ -634,7 +641,7 @@ struct MBCSToUnicode: ToUnicodeMachine {
         return false
     }
 
-    func isSingleOrLead(_ state: Int, _ isDBCSOnly: Bool, _ b: UInt8) -> Bool {
+    package func isSingleOrLead(_ state: Int, _ isDBCSOnly: Bool, _ b: UInt8) -> Bool {
         let entry = table.stateTable[state * 256 + Int(b)]
         if entry & 0x80000000 == 0 { return hasValidTrailBytes(Int(entry >> 24)) }
         let action = Int((entry >> 20) & 0xf)
@@ -642,7 +649,7 @@ struct MBCSToUnicode: ToUnicodeMachine {
         return action != MBCS.illegal
     }
 
-    mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
+    package mutating func toUnicode(_ source: [UInt8], _ position: inout Int, flush: Bool, _ out: inout UnicodeOutput) -> ConversionError? {
         let first = position
         var input = joined(replay, source, from: position)
         var base = replay.count
@@ -853,7 +860,7 @@ struct MBCSToUnicode: ToUnicodeMachine {
     /// illegal byte it writes the offsets since `lastSource` twice. The extra offsets push the next ones back.
     /// `events`: the extension mappings (the index of the byte, the units written, the further bytes taken);
     /// `failure`: the byte where the call stopped, and whether it is illegal (else: unassigned).
-    static func icuOffsets(_ events: [(at: Int, units: Int, extra: Int)], _ failure: (at: Int, illegal: Bool)?, end: Int) -> [Int] {
+    package static func icuOffsets(_ events: [(at: Int, units: Int, extra: Int)], _ failure: (at: Int, illegal: Bool)?, end: Int) -> [Int] {
         var offsets: [Int] = [], lastSource = 0, sourceIndex = 0
         func write(_ count: Int) {
             for _ in 0..<max(0, count) {
@@ -881,29 +888,29 @@ struct MBCSToUnicode: ToUnicodeMachine {
 
 // MARK: - From Unicode
 
-struct MBCSFromUnicode: FromUnicodeMachine {
-    let table: MBCSTable
-    let gb18030: Bool
-    let useFallback: Bool
-    var pending: UInt32 = 0
+package struct MBCSFromUnicode: FromUnicodeMachine {
+    package let table: MBCSTable
+    package let gb18030: Bool
+    package let useFallback: Bool
+    package var pending: UInt32 = 0
     /// The state of SI/SO: 1 single-byte, 2 double-byte (ICU4C's fromUnicodeStatus, prevLength).
-    var prevLength = 0
-    var preFromU: [UInt16] = [], preFromUFirstCP: Int = -1
-    var replay: [UInt16] = []
-    var useSubChar1 = false
+    package var prevLength = 0
+    package var preFromU: [UInt16] = [], preFromUFirstCP: Int = -1
+    package var replay: [UInt16] = []
+    package var useSubChar1 = false
 
-    init(_ table: MBCSTable, gb18030: Bool, useFallback: Bool) {
+    package init(_ table: MBCSTable, gb18030: Bool, useFallback: Bool) {
         (self.table, self.gb18030, self.useFallback) = (table, gb18030, useFallback)
         reset()
     }
 
-    mutating func reset() {
+    package mutating func reset() {
         (pending, preFromU, preFromUFirstCP, replay, useSubChar1) = (0, [], -1, [], false)
         prevLength = table.outputType == MBCS.output2SISO ? 1 : 0
     }
 
     /// ucnv_extWriteFromU, with the shift bytes of SI/SO.
-    mutating func writeExtension(_ ext: ExtensionTable, _ value: UInt32, _ offset: Int, _ out: inout BytesOutput) {
+    package mutating func writeExtension(_ ext: ExtensionTable, _ value: UInt32, _ offset: Int, _ out: inout BytesOutput) {
         var result = ext.fromUBytes(value)
         if prevLength != 0 {
             if prevLength > 1 && result.count == 1 {
@@ -917,9 +924,9 @@ struct MBCSFromUnicode: FromUnicodeMachine {
         for byte in result { out.append(byte, offset) }
     }
 
-    var leavesStaleOffset: Bool { table.outputType == MBCS.output1 && table.unicodeMask & (MBCS.hasSupplementary | MBCS.hasSurrogates) == 0 }
+    package var leavesStaleOffset: Bool { table.outputType == MBCS.output1 && table.unicodeMask & (MBCS.hasSupplementary | MBCS.hasSurrogates) == 0 }
 
-    mutating func writeSubstitute(subChar: [UInt8], subChar1: UInt8, invalid: [UInt16], offset: Int, out: inout BytesOutput) -> Bool {
+    package mutating func writeSubstitute(subChar: [UInt8], subChar1: UInt8, invalid: [UInt16], offset: Int, out: inout BytesOutput) -> Bool {
         var bytes = table.substituteBytes(subChar: subChar, subChar1: subChar1, firstUnit: invalid[0], useSubChar1: useSubChar1)
         useSubChar1 = false
         if table.outputType == MBCS.output2SISO {
@@ -941,7 +948,7 @@ struct MBCSFromUnicode: FromUnicodeMachine {
         return true
     }
 
-    mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
+    package mutating func fromUnicode(_ source: [UInt16], _ position: inout Int, flush: Bool, _ out: inout BytesOutput) -> ConversionError? {
         let first = position
         // Nothing kept from the last call: the source itself from `position` on, so that the call after each callback
         // does not copy the rest of the text (S2, 2026-11-24: a text with many unmapped characters, as Chinese in Big5,

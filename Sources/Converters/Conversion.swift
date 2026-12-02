@@ -53,7 +53,7 @@ public enum ConversionCallback: Sendable, Equatable {
 /// The input of a machine's call: what it kept from the last call, then the source from `position`. With nothing kept
 /// and from the start, the source itself, with no copy (S2, 2026-11-24: the copy was made on every call).
 @inline(__always)
-func joined<Element>(_ kept: [Element], _ source: [Element], from position: Int) -> [Element] {
+package func joined<Element>(_ kept: [Element], _ source: [Element], from position: Int) -> [Element] {
     kept.isEmpty && position == 0 ? source : kept + source[position...]
 }
 
@@ -67,14 +67,17 @@ package struct UnicodeOutput: Sendable {
     /// append for each unit).
     package let keepsOffsets: Bool
 
+    @inlinable
     package init(keepsOffsets: Bool = true) { self.keepsOffsets = keepsOffsets }
 
+    @inlinable
     package mutating func append(_ unit: UInt16, _ offset: Int) {
         units.append(unit)
         if keepsOffsets { offsets.append(Int32(max(offset, -1))) }
     }
 
     /// A code point as 1 or 2 units.
+    @inlinable
     package mutating func append(codePoint: UInt32, _ offset: Int) {
         if codePoint <= 0xFFFF {
             append(UInt16(codePoint), offset)
@@ -94,8 +97,10 @@ package struct BytesOutput: Sendable {
     /// False: no offsets are written (`encode` and `encodeUnits` need none).
     package let keepsOffsets: Bool
 
+    @inlinable
     package init(keepsOffsets: Bool = true) { self.keepsOffsets = keepsOffsets }
 
+    @inlinable
     package mutating func append(_ byte: UInt8, _ offset: Int) {
         bytes.append(byte)
         if keepsOffsets { offsets.append(Int32(max(offset, -1))) }
@@ -290,14 +295,15 @@ package struct ToUnicodeConversion: Sendable {
 }
 
 /// A number in capital hexadecimal digits, with zeros up to `width` digits.
-func hex(_ value: UInt32, _ width: Int) -> String {
+package func hex(_ value: UInt32, _ width: Int) -> String {
     let digits = String(value, radix: 16, uppercase: true)
     return String(repeating: "0", count: max(0, width - digits.count)) + digits
 }
 
 /// The code points that the callbacks leave out when a charset does not have them (ICU4C's
 /// IS_DEFAULT_IGNORABLE_CODE_POINT, a list in its code).
-func isDefaultIgnorable(_ c: UInt32) -> Bool {
+@inlinable
+package func isDefaultIgnorable(_ c: UInt32) -> Bool {
     c == 0x00AD || c == 0x034F || c == 0x061C || c == 0x115F || c == 0x1160 || (0x17B4...0x17B5).contains(c) || (0x180B...0x180F).contains(c)
         || (0x200B...0x200F).contains(c) || (0x202A...0x202E).contains(c) || (0x2060...0x206F).contains(c) || c == 0x3164
         || (0xFE00...0xFE0F).contains(c) || c == 0xFEFF || c == 0xFFA0 || (0xFFF0...0xFFF8).contains(c) || (0x1BCA0...0x1BCA3).contains(c)
@@ -407,4 +413,19 @@ package struct FromUnicodeConversion: Sendable {
             }
         }
     }
+}
+
+/// The fast paths and the machines of a converter with a mapping table (the product TableConverters, overnight T11):
+/// what `Converter` asks a table for, so that the type does not need the code of the tables.
+package protocol ConverterTablePaths: Sendable {
+    /// The text of bytes that the table maps plainly, straight to UTF-8; nil when some byte sequence does not.
+    func decodeMapped(_ bytes: [UInt8]) -> String?
+    /// The bytes of a text up to the first character that the table does not map plainly, and where it stopped (in
+    /// bytes of UTF-8); nil when the table has no such fast path.
+    func encodeMapped(_ text: String, useFallback: Bool) -> ([UInt8], Int)?
+    /// `Converter.encode` on from there: character by character where it can, else by the converter's machine; nil
+    /// when the text has no contiguous UTF-8.
+    func encodeByCharacters(_ text: String, _ converter: Converter, _ start: [UInt8], _ end: Int) throws(ConversionError) -> [UInt8]?
+    /// The machine from Unicode, with or without the fallbacks.
+    func fromUnicodeMachine(useFallback: Bool) -> @Sendable () -> any FromUnicodeMachine
 }

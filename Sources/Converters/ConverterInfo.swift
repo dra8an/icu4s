@@ -77,18 +77,18 @@ public enum ConverterType: Int, Sendable {
 }
 
 /// The static data of a converter that these functions read.
-struct ConverterInfo: Sendable {
-    var type: ConverterType
-    var minCharSize: Int, maxCharSize: Int
+package struct ConverterInfo: Sendable {
+    package var type: ConverterType
+    package var minCharSize: Int, maxCharSize: Int
     /// The codepage of the static data; 0: none (then ICU4C takes the number of the converter's IBM name).
-    var codepage: Int
+    package var codepage: Int
     /// 0: IBM, -1: unknown (UConverterPlatform).
-    var platform: Int
+    package var platform: Int
     /// The lead bytes of a converter with a table (ucnv_getStarters); nil: the converter has none to give.
-    var starters: [Bool]? = nil
+    package var starters: [Bool]? = nil
 
     /// ICU4C's static data of the converters with no table, by their base name.
-    static let fixed: [String: ConverterInfo] = [
+    package static let fixed: [String: ConverterInfo] = [
         "UTF-8": .init(type: .utf8, minCharSize: 1, maxCharSize: 3, codepage: 1208, platform: 0),
         "CESU-8": .init(type: .cesu8, minCharSize: 1, maxCharSize: 3, codepage: 9400, platform: -1),
         "ISO-8859-1": .init(type: .latin1, minCharSize: 1, maxCharSize: 1, codepage: 819, platform: 0),
@@ -109,7 +109,7 @@ struct ConverterInfo: Sendable {
     ]
 
     /// The static data of a converter with no table, by its name (with options).
-    static func fixed(named name: String) -> ConverterInfo? {
+    package static func fixed(named name: String) -> ConverterInfo? {
         let base = String(name.split(separator: ",", maxSplits: 1, omittingEmptySubsequences: false)[0])
         if let info = fixed[base] { return info }
         if base == "ISO_2022" {
@@ -123,29 +123,7 @@ struct ConverterInfo: Sendable {
         return nil
     }
 
-    /// From the static data of a table, with ucnv_MBCSGetType and the size that ucnv_MBCSOpen works out.
-    init(table: MBCSTable) {
-        let staticType = table.staticType
-        if staticType == 2 {
-            type = table.countStates == 1 ? .sbcs : table.outputType == MBCS.output2SISO ? .ebcdicStateful
-                : table.minBytes == 2 && table.maxBytes == 2 ? .dbcs : .mbcs
-        } else {
-            type = ConverterType(rawValue: staticType) ?? .mbcs
-        }
-        minCharSize = table.minBytes
-        maxCharSize = table.maxBytes
-        if table.outputType == MBCS.output2SISO { maxCharSize = 3 }
-        if let ext = table.ext {
-            var extMax = ExtensionTable(cx: ext).index(17) & 0xff
-            if table.outputType == MBCS.output2SISO { extMax += 1 }
-            maxCharSize = max(maxCharSize, extMax)
-        }
-        codepage = table.codepage
-        platform = table.platform
-        starters = (0..<256).map { table.stateTable[table.dbcsOnlyState * 256 + $0] & 0x80000000 == 0 }
-    }
-
-    init(type: ConverterType, minCharSize: Int, maxCharSize: Int, codepage: Int, platform: Int) {
+    package init(type: ConverterType, minCharSize: Int, maxCharSize: Int, codepage: Int, platform: Int) {
         (self.type, self.minCharSize, self.maxCharSize, self.codepage, self.platform) = (type, minCharSize, maxCharSize, codepage, platform)
     }
 }
@@ -164,20 +142,6 @@ extension Converter {
     /// ucnv_getStarters: for each byte, whether it starts a character of more than one byte; nil for a converter
     /// with no table (ICU4C: U_ILLEGAL_ARGUMENT_ERROR).
     public var starters: [Bool]? { info.starters }
-
-    /// ucnv_getCCSID: the codepage of the static data, or else the number of the converter's IBM name ("ibm-5054").
-    public func ccsid(names: ConverterNames?) -> Int {
-        if info.codepage != 0 { return info.codepage }
-        guard let names, let standard = names.standardName(of: name, standard: "IBM"), let dash = standard.firstIndex(of: "-") else { return 0 }
-        // atol: the digits after the dash, up to the first other character.
-        return Int(standard[standard.index(after: dash)...].prefix { $0.isASCII && $0.isNumber }) ?? 0
-    }
-
-    /// ucnv_openCCSID: the converter of a codepage number, by the name "ibm-<number>" (platform 0, IBM) or
-    /// "<number>" (any other platform).
-    public init?(ccsid: Int, platform: Int = 0, names: ConverterNames, tables: ConverterTables? = nil) {
-        self.init(named: (platform == 0 ? "ibm-" : "") + String(ccsid), names: names, tables: tables)
-    }
 
     /// ucnv_setSubstChars: sets the substitution bytes, if there are at least minCharSize and at most maxCharSize of
     /// them (else ICU4C gives U_ILLEGAL_ARGUMENT_ERROR, here false, and nothing changes). A substitution text is
@@ -207,14 +171,6 @@ extension Converter {
         return true
     }
 
-    /// ucnv_compareNames: compares two names as the alias table does (letters without case, no other characters
-    /// but digits, no leading zeros): less than 0, 0, or greater than 0.
-    public static func compareNames(_ a: String, _ b: String) -> Int {
-        let x = AliasTable.stripped(Array(a.utf8)), y = AliasTable.stripped(Array(b.utf8))
-        for (p, q) in zip(x, y) where p != q { return Int(p) - Int(q) }
-        return x.count - y.count
-    }
-
     /// ucnv_getSubstChars: the substitution bytes; none while a substitution text is set (SCSU has one from the start).
     public var substituteChars: [UInt8] { substituteText == nil ? substitute : [] }
 
@@ -231,14 +187,6 @@ extension Converter {
     public func fixFileSeparator(_ text: inout [UInt16]) {
         guard let sign = Converter.ambiguous[name] else { return }
         for i in text.indices where text[i] == sign { text[i] = 0x5c }
-    }
-}
-
-extension Converter {
-    /// ucnv_countAvailable and ucnv_getAvailableName: the converters of ICU4C's list of names that open, with their
-    /// canonical names, in the order of the list.
-    public static func available(names: ConverterNames, tables: ConverterTables?) -> [String] {
-        names.allNames.filter { Converter(named: $0, names: names, tables: tables) != nil }
     }
 }
 

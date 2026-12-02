@@ -2,6 +2,9 @@
 // common/ucnv2022.cpp, without its generic ISO-2022, which ICU4C builds without too. The double-byte character sets
 // come from the tables of other converters (`ISO2022Setup`), which an app with ISO-2022 gets with it.
 
+import Converters
+import TableConverters
+
 /// The tables of an ISO-2022 converter by ICU4C's numbers of its character sets, in an array (S2, 2026-11-24: a
 /// dictionary was hashed for each character); nil for a number that has none, as the dictionary gave. Made once, then
 /// only read: a final class with only constants (the project's rule; it was a struct of an array).
@@ -62,7 +65,7 @@ enum CS {
 /// What an ISO-2022 converter reads and never changes: a final class, so that each machine holds one reference (S2,
 /// 2026-11-24: a struct with a string and the tables, copied into every machine).
 final class ISO2022Setup: Sendable {
-    enum Kind: Sendable { case jp, kr, cn }
+    typealias Kind = ISO2022Kind
     let kind: Kind, version: Int, name: String
     let tables: CharsetTables
     /// ISO-2022-KR: the converter of its bytes (ibm-949, or for version 1 icu-internal-25546).
@@ -92,17 +95,8 @@ final class ISO2022Setup: Sendable {
         }
     }
 
-    /// _ISO2022Open: the kind from the locale ("ja", "jp", "ko", "kr", "zh", "cn", alone or before "_"), and the
-    /// version; nil where ICU4C gives an error.
-    static func kind(locale: String, version: Int) -> Kind? {
-        let l = Array(locale.utf8.prefix(6))
-        func at(_ i: Int) -> UInt8 { i < l.count ? l[i] : 0 }
-        guard at(2) == 0x5F || at(2) == 0 else { return nil }
-        if at(0) == 0x6A && (at(1) == 0x61 || at(1) == 0x70) { return version <= 4 ? .jp : nil }
-        if at(0) == 0x6B && (at(1) == 0x6F || at(1) == 0x72) { return version <= 1 ? .kr : nil }
-        if (at(0) == 0x7A && at(1) == 0x68) || (at(0) == 0x63 && at(1) == 0x6E) { return version <= 2 ? .cn : nil }
-        return nil
-    }
+    /// _ISO2022Open: the kind from the locale and the version (ISO2022Kind of TableConverters, whose names need it too).
+    static func kind(locale: String, version: Int) -> Kind? { ISO2022Kind(locale: locale, version: version) }
 }
 
 extension MBCSTable {
@@ -415,7 +409,7 @@ struct ISO2022ToUnicode: ToUnicodeMachine {
                             if char <= 0x7f { unit = char + 0x80 }
                             state.g = state.prevG
                         case CS.iso88597:
-                            if char <= 0x7f { unit = setup.tables[CS.iso88597]!.stateTable[Int(char + 0x80)] & 0xffff }
+                            if char <= 0x7f { unit = setup.tables[CS.iso88597]!.states[Int(char + 0x80)] & 0xffff }
                             state.g = state.prevG
                         case CS.jisx201:
                             if char <= 0x7f { unit = char == 0x5c ? 0xa5 : char == 0x7e ? 0x203e : char }

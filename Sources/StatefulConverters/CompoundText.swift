@@ -6,6 +6,8 @@
 // their piece of input, one after the other from the start of the call on (ICU4C's copy of the arguments for
 // them moves on with what they write, and not with the Latin-1 between them).
 
+import Converters
+import TableConverters
 enum CompoundText {
     static let tableNames: [Int: String] = [1: "icu-internal-compound-s1", 2: "icu-internal-compound-s2", 3: "icu-internal-compound-s3",
                                             4: "icu-internal-compound-d1", 5: "icu-internal-compound-d2", 6: "icu-internal-compound-d3",

@@ -12,7 +12,7 @@ import Spoof
 import SpoofBidi
 import StringPrep
 import Transliteration
-import Converters
+import AllConverters
 import CharsetDetection
 
 /// All the code points of all the corpora, in order, as many as there are (repeats too).
