@@ -735,6 +735,12 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 
 ## Open, in the order they will be shown
 
+### Next, high (the user, 2026-12-01: "Make that high on next-to-do list, but lets finish with groups first")
+
+| # | Question | From |
+|---|---|---|
+| 49 | **The fallback of the 7 identifiers of decision 93 and likely subtags at run time.** Every difference left in the comparisons of all identifiers (dates, zones, lists, and the keywords `rg` and `fw`: 4,536 = 7 × 3 × 216 lines with `fw`; 9,288 = 7 × 6 × 216 + 216 with `rg`) comes from two choices: (1) `sr-RO`, `sr-TR`, `ky-TR` have a likely script in CLDR 49 (Latin) that ICU 80's `localefallback_data.h` lacks, so ICU4C truncates them (`sr`, `ky`) where icu4s follows CLDR; `ku-AM`, `ku-AZ`, `ku-GE`, `ku-TM` (Kurdish in Cyrillic, no data) fall back to the process's default locale in ICU4C, to root in icu4s; (2) root with a keyword (`und-u-rg-zzzzzz`, `und-u-hc-h11`): ICU4C finds a region by likely subtags at run time (en-US), icu4s takes the world's (question 30). Follow ICU4C in (1) and add likely subtags at run time for (2)? To be shown after the review of the decisions alone, groups 3–6 | the review of decision 197, 2026-12-01 |
+
 ### A. The second unattended run (decisions 130–143)
 
 | # | Question | From |
