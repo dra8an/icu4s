@@ -115,6 +115,24 @@ for _ in 0..<Int(CommandLine.arguments[3])! {
 }
 print(total)
 ''', []),
+    "case-loop": (["CaseMapping"], '''import CaseMapping
+let mapper = CaseMapper()
+let lines = CommandLine.arguments[2].split(separator: "|").map(String.init)
+var total = 0
+for _ in 0..<Int(CommandLine.arguments[3])! {
+    for l in lines { total &+= (CommandLine.arguments[1] == "l" ? mapper.lowercase(l, locale: "ru") : mapper.uppercase(l, locale: "el")).utf8.count }
+}
+print(total)
+''', []),
+    "zone-loop": (["DatePatterns"], '''import DatePatterns
+let zones = ["Europe/Berlin", "America/New_York", "America/Los_Angeles", "Asia/Kolkata", "Australia/Sydney", "America/Sao_Paulo",
+             "Africa/Cairo", "America/Indiana/Knox"].map { TimeZoneRules(identifier: $0)! }
+let formatter = DatePatternFormatter(pattern: CommandLine.arguments[1], calendar: .gregorian, locale: "de")
+let moments: [Double] = (0..<125).map { 631_152_000 + Double($0) * 1_580_123.0 }
+var total = 0
+for _ in 0..<Int(CommandLine.arguments[2])! { for zone in zones { for m in moments { total &+= formatter.format(secondsSince1970: m, in: zone).utf8.count } } }
+print(total)
+''', []),
     "converter-loop": (["TableConverters", "StatefulConverters"], '''import TableConverters
 import StatefulConverters
 import Core

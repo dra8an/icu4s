@@ -10,7 +10,9 @@ extension LocaleIdentifier: @unchecked @retroactive Sendable {}
 
 /// A reader of bytes in place. All numbers are little-endian.
 package struct Bytes: @unchecked Sendable {
-    let base: UnsafeRawPointer
+    @usableFromInline let base: UnsafeRawPointer
+    /// The address of the bytes, which tells two tables apart (a cache keyed by its table).
+    @inlinable package var address: UInt { UInt(bitPattern: base) }
 
     package func u8(_ offset: Int) -> Int { Int(base.load(fromByteOffset: offset, as: UInt8.self)) }
     package func u16(_ offset: Int) -> Int { Int(UInt16(littleEndian: base.loadUnaligned(fromByteOffset: offset, as: UInt16.self))) }
