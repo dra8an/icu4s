@@ -721,6 +721,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | 47 | `NumberOptionsFormatter` and `DatePatternFormatter` as one final class each (no copies when read from outside) | S2 2026-11-24 | Yes, on the overnight list as T3 (decision 194, 2026-12-01) |
 | 48 | ar-LY/ar-SA's wide night: ICU4C follows CLDR's production form (logical groups written out) | decided-alone group 2, 2026-12-01 | Done the same day: the data build reads CLDR's production files (decision 197); the night and 4 other known differences fixed, nothing worse |
 | 49 | The 7 identifiers of decision 93, and likely subtags at run time (all of the `rg`/`fw` differences) | the review of decision 197, 2026-12-01 | Keep CLDR for the 7 (ICU's generator drops `language_REGION → Latn` entries: an ICU bug, Jira draft ready); likely subtags at run time as overnight T5 (decision 202) |
+| 19 | Normalization: the quick check; not built: UTS #46 mappings, NFKC_Casefold, UTF-8 in place, appending | d125, §2 | The quick check done (decision 170), `QuickCheckResult` kept; the 4 others deferred (decision 203, 2026-12-01) |
 
 ## Deferred
 
@@ -735,6 +736,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | D62 | The pending counts of the converter C API (`ucnv_fromUCountPending`, `ucnv_toUCountPending`): how much input a converter holds between calls of a streaming conversion. icu4s has no public streaming API (`decode` and `encode` take the whole input), so nothing is pending for a caller; only with a streaming API, if question 26 (the converters API) adds one; 2 tests of `ccapitst.c` wait | group D, decision 62 | 2026-11-24, "yes, not now, add it to deferred" | about 1 day |
 | R2 | One trie for IDNA's label check (the UTS #46 mapping and NFC's quick check in one lookup, as ICU4C's "uts46" normalizer): the last lever for toUnicode, 2.3–2.4× ICU4C (ru, ar, ja) | the evening's S2, 2026-11-29 | 2026-12-01, "agreed on R2, not now" | About 2 hours; a change of the idna data, so more bytes in every IDNA app. IDNA is a small module and the gap is 2.3× of about 600 ns |
 | 46 | The converters' machines: a conversion holds its machine as `any FromUnicodeMachine`; generic conversions would end the boxing but add code per machine type. ISO-2022-JP encoding ▼ 3.48× slower than ICU4C (the only row over 3×), decoding ▼ 2.07×, Big5 encoding ▼ 1.73× | S2 2026-11-24 | 2026-12-01, "I would add this to deffered list" | ISO-2022-JP is a legacy encoding (mostly old Japanese mail); 244 ns an operation. Linked: question 26 (the converters API); measure the generic form for the stateful families only, against decision 190, if it comes back |
+| 19b | Normalization: the UTS #46 mapping as a normalizer, NFKC_Casefold, normalizing UTF-8 in place, appending (`normalizeSecondAndAppend`) | d125, §2 (q19) | 2026-12-01, "yes, go with your recommendation" | NFKC_Casefold is the one most likely to be wanted (identifiers, UTS #31/#39): new data, to be measured |
 
 ## Open, in the order they will be shown
 
@@ -753,7 +755,6 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 
 | # | Question | From |
 |---|---|---|
-| 19 | Normalization: a quick check for `isNormalized` (faster, a few KB of data); not built: UTS #46 mappings, NFKC_Casefold, UTF-8 in place, appending | d125, §2 |
 | 20 | Segmentation: boundaries as `[String.Index]` or an iterator; dictionaries for Thai, Lao, Khmer, Burmese, Chinese, Japanese (ICU4C's are large; ICU4X has small LSTM models) — the cause of the 56 Thai transliteration differences; sentence exceptions after abbreviations | d126, §3 |
 | 21 | Case mapping: the locale at initialization or in each call; title casing of a text with word boundaries in a convenience module; not built: edits, case closure, simple mappings | d127, §4 |
 | 22 | Line breaking: read `-u-lb-` and `-u-lw-` from the identifier (every line-breaking app would ship the styles); ICU4X's keep-all | d128, §5 |
