@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: T3 (the two large formatters as final classes), step 1: read the fields and the places that change a copy.
-- Background job: none.
-- Last update: 18:04.
+- Task: T3, step 3: sizes before and after (both formatters refactored, tests pass, benchmark: intervals −19 to −25%, relative date styles −14 to −25%, units with a usage −9%; not committed yet). If this is read after a stop: `git stash list` — a stash "WIP on main: d6ebb49" holds T3's changes while the "before" sizes are measured; pop it.
+- Background job: /tmp/overnight-2026-12-01/t3-sizes.sh (bench-numbers and app-size, before and after), expected about 20 min, until about 18:31 (log /tmp/overnight-2026-12-01/t3-sizes.log).
+- Last update: 18:11.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
