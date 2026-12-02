@@ -305,4 +305,16 @@ private func scalarToPseudo(_ s: Unicode.Scalar) -> Character {
         let rtl = resolver.resolve(text, direction: .rightToLeft)
         #expect((26..<32).allSatisfy { rtl.lineLevels(0..<rtl.count)[$0] == 1 })
     }
+
+    /// A closing angle bracket after a pair of angle brackets with no strong type inside (found 2026-12-02 by the random
+    /// comparison with MONKEY_SEED=20261203). U+232A and U+3009 are canonically equivalent, and BD16 pairs an opening
+    /// bracket once: the later bracket is a lone neutral between two R, level 1. ICU4C 80 pairs it with the opening a
+    /// second time and gives 0 (`Verification/known-differences.md`, Bidi; an ICU4C bug, Jira draft #33).
+    @Test func angleBracketSynonymAfterAnEmptyPair() {
+        for (text, levels) in [("\u{3008}\u{3009}\u{5D0}\u{232A}\u{5D1}", [0, 0, 1, 1, 1]), ("\u{3008}\u{3009}\u{5D0}\u{3009}\u{5D1}", [0, 0, 1, 1, 1]),
+                               ("\u{3008}b\u{3009}\u{5D0}\u{232A}\u{5D1}", [0, 0, 0, 1, 1, 1]), ("\u{2329}\u{232A}\u{5D0}\u{3009}\u{5D1}", [0, 0, 1, 1, 1])] as [(String, [UInt8])] {
+            let resolved = resolver.resolve(text, direction: .leftToRight)
+            #expect(resolved.lineLevels(0..<resolved.count) == levels, "\(text.unicodeScalars.map { String($0.value, radix: 16) })")
+        }
+    }
 }
