@@ -80,3 +80,36 @@ On the way: the split first made the table rows +10–80% slower. Samples showed
 again (with package getters for the two that the stateful converters read), windows-1252 encode went from +76% to
 −1%. ISO-2022's constants (`CS`), cross-module, cost ISO-2022-JP encode +46%; moved back into StatefulConverters,
 +11%.
+
+## After the queue: speed (fallback item 4)
+
+The benchmark's rows of Thai, Japanese and Chinese words now link the dictionary products (before, they were rules-only
+and their outputs differed from ICU4C). Speed against the first run with the products, ns for one line:
+
+| Row | Before | After | | ICU4C | Against ICU4C | Commits |
+|---|---:|---:|---|---:|---|---|
+| segmentation.word.th | 812.7 | 484.5 | ▲ 1.68× faster | 357.8 | ▼ 1.35× slower | 0faacee, 0d60907 |
+| segmentation.word.ja | 1416 | 733.8 | ▲ 1.93× faster | 601.4 | ▼ 1.22× slower | 0faacee, 3533133, ac8531e |
+| segmentation.word.zh | 1283 | 645.3 | ▲ 1.99× faster | 452.9 | ▼ 1.42× slower | 0faacee, 3533133, ac8531e |
+| date.zone.short.en | 530.9 | 387.6 | ▲ 1.37× faster | 303.7 | ▼ 1.28× slower | 8a5a056 |
+| date.zone.short.de | 572.1 | 403.1 | ▲ 1.42× faster | 310.2 | ▼ 1.30× slower | 8a5a056 |
+| date.zone.short.ja | 628.9 | 430.9 | ▲ 1.46× faster | 318.8 | ▼ 1.35× slower | 8a5a056 |
+| date.zone.location.en | 394.5 | 338.6 | ▲ 1.17× faster | 217.3 | ▼ 1.56× slower | 8a5a056 |
+
+"After" is the whole benchmark of c23852f; "ICU4C" is its time with the conversion to and from UTF-16 (the base of
+the ratio, `Tests/Benchmark/method.md`).
+
+What changed: the dictionary engine read the text in place and looks up a dictionary only for the script of a run (it
+copied the text and looked up all 9 every call); the NFKC normalizer of Chinese and Japanese is made once per data,
+under a Mutex (+1.7 KB in a Japanese app); the arrays of a run sit in one buffer on the stack (Thai app −1.8 KB); the
+names of zones (the locale resolved, the GMT format, the parsed offset patterns) are made once per formatter and table
+(+3.6 KB in every date app; as a struct the cache cost +7.9 KB, as a final class +3.6 KB).
+
+Size of the zone-name change (content of a release app, bytes): interval 476,033 → 479,666 (+3,633); message with a
+zone 577,673 → 581,435 (+3,762); zone loop 318,920 → 322,563 (+3,643); words 86,628 → 86,636 (+8, a getter in Core).
+
+Tried and reverted: the decomposition of NFC written into the array's own buffer (the normalization rows 5–17% slower,
++1.7 KB); MessageFormat's plural keywords compared by ASCII bytes (1–3% faster, inside the noise of about 5%).
+
+The whole benchmark after this work (c23852f): 271 rows, all with ICU4C's outputs; 38 rows over 1.5× ICU4C's time
+(40 before), 134 at most its time.

@@ -14,7 +14,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Temporary files: /tmp/overnight-2026-12-01/.
 - Task: the final checks from 07:30 (full `swift test`, then the full `Scripts/verify-icu4c.sh`); until then the morning summary.
 - Background job: none.
-- Last update: 06:38.
+- Last update: 06:31.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
@@ -154,6 +154,20 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 Comparisons with ICU4C after each task: nothing worse anywhere; better counts in dates (T5). The full checks after the queue (00:23–01:13): `swift test` 981 + 208 + 29 tests pass; `Scripts/verify-icu4c.sh` every count as before, plus the 3 new comparisons. The measured details: `Verification/benchmarks/overnight-2026-12-01-report.md`. One finding not from tonight's work: decision 209 (this afternoon) reaches message arguments too (156 lines per message check, all the 4-digit rule).
 
+**After the queue** (the fallback list, 01:13 to 07:30):
+
+| Work | Status | Numbers | Commit |
+|---|---|---|---|
+| CLDR's rbnf test data (11 numbering systems) | done | 1,209 of 1,232 as CLDR (23 known cases of the hand-written systems); found and fixed: Hebrew numerals 298, 304, 344, 698, 744 in the wrong order (years 5744, 5698) | a1de364 |
+| CLDR's grapheme cluster tests | done | 221 of 221 texts of 6 Indic scripts | fee8833 |
+| ICU4X's code point trie and UCharsTrie test data | done | 34 of 34 tries; 91 of 91 UCharsTrie entries; found and fixed: a 32-bit trie value is signed (cjdict's costs) | a0dd67e, 35fd184 |
+| Speed of the dictionaries | done | Thai words 812.7 → 484.5 ns (▲ 1.68× faster; now ▼ 1.35× slower than ICU4C), Japanese 1416 → 733.8 (▲ 1.93×; ▼ 1.22×), Chinese 1283 → 645.3 (▲ 1.99×; ▼ 1.42×); Thai app −1.8 KB, Japanese app +1.9 KB | 0faacee, 3533133, 0d60907, ac8531e |
+| Speed of zone names | done | short names ▲ 1.37–1.46× faster (en 530.9 → 387.6 ns, now ▼ 1.28× slower than ICU4C), locations ▲ 1.14–1.18×; +3.6 KB in every date app | 8a5a056 |
+| The whole benchmark again | done | 271 rows, all with ICU4C's outputs; 38 over 1.5× ICU4C's time (40 before), 134 at most its time | c23852f |
+| Speed tried and reverted | — | NFC decomposition into one buffer (5–17% slower); message keywords by bytes (1–3%, noise); IDNA, case mapping, bidi reorder, sort keys looked at: no single waste | 36c67d9 |
+| Overview examples | done | 50 of 50 build and print what they say (14 did not link: the hook products of a shared data target) | 3136182 |
+| Seeded comparisons (5 full runs, seeds 20261202–20261206) | done | every difference in a known kind but two: a new ICU4C bidi bug (an angle bracket paired twice with its synonym after a pair with no strong type; not copied, Jira draft #33, test `BidiTests.angleBracketSynonymAfterAnEmptyPair`) and a non-FCD random name in the alphaindex monkey (the generator now writes FCD, as the collation monkey's) | f083942, e326edf |
+
 **For the user to decide** (rows in `QUESTIONS.md`, "Decided alone during the overnight run of 2026-12-01"):
 1. Decision 209 in MessageFormat's number arguments ("1234,5" where ICU4C's MessageFormat writes "1 234,5"): kept.
 2. T4: plural selection 1.5 ns slower for 2 KB less in apps without plurals: kept.
@@ -169,6 +183,7 @@ Comparisons with ICU4C after each task: nothing worse anywhere; better counts in
 12. Fallback 3 (a fix, no choice): Hebrew numerals 298, 304, 344, 698, 744 reordered as CLDR and ICU4C (Hebrew years 5744, 5698 were wrong).
 13. Hooks and several targets on one data target: a package whose targets share one data target but link different hook products does not link (found by the overview examples; the script links all hook products now).
 14. Zone names cached per formatter (short names ▲ 1.37×, +3.6 KB in every date app, also those whose patterns have no zone).
+15. The alphaindex monkey writes its random names as FCD (as the collation monkey; 4 of 400 committed names change; still 831,216 of 831,216).
 
 ## Run log
 
