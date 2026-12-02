@@ -42,13 +42,17 @@ package struct Digits: Sendable {
 
     /// A number in Hebrew letters, as the rules of CLDR for "hebr" write it: a geresh after one letter,
     /// gershayim before the last of more letters; 15 and 16 are 9 + 6 and 9 + 7; the last of more letters
-    /// has its final form; the thousands come first, with a geresh after them. From 0 to 999,999.
+    /// has its final form; the thousands come first, with a geresh after them; 298, 304, 344, 698, 744 in CLDR's other
+    /// order (found 2026-12-02 by CLDR's test data). From 0 to 999,999.
     static func hebrew(_ value: Int) -> String? {
         // 0: the item 0 (gershayim) and a geresh, as the rule "0: =%hebrew-item=׳" of CLDR.
         if value == 0 { return "\u{05F4}\u{05F3}" }
         guard value >= 1 && value <= 999_999 else { return nil }
         /// The letters of a number from 1 to 999, with the marks. A single letter gets a geresh only when `alone`.
         func letters(_ value: Int, alone: Bool) -> String {
+            // The numbers whose letters would spell a word of ill omen, which CLDR's rules write in another order (298
+            // not "רצח", 344 not "שמד", ...), with the gershayim and without a final form.
+            if let reordered = [298: "רח״צ", 304: "ד״ש", 344: "שד״מ", 698: "תרח״צ", 744: "תשד״מ"][value] { return reordered }
             let hundreds = ["", "ק", "ר", "ש", "ת", "תק", "תר", "תש", "תת", "תתק"]
             let tens = ["", "י", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "צ"]
             let ones = ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"]

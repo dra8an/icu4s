@@ -258,7 +258,7 @@ The likely scripts in the data have the languages of the Latin script only when 
 
 | What | Why |
 |---|---|
-| The 5 numbering systems that the library writes by hand (`roman`, `romanlow`, `hebr`, `jpanyear`, `hanidays`) in a number style (`-u-nu-hebr` with `formatter(style:)`): numbers that dates do not have | ICU4C's NumberFormat writes them with its rules; the library's functions cover what dates need: `hebr` 1 to 999,999 without the word for exact thousands from 4,000 ("ד׳ אלפים"), `hanidays` 1 to 30, whole numbers only. The other 14 systems written by rules are done with the rules of CLDR (decisions 90, 91), the same as ICU4C. These 5 have no rules in the data, so that an app with Hawaiian dates (its months are `roman`) does not need the engine. |
+| The 5 numbering systems that the library writes by hand (`roman`, `romanlow`, `hebr`, `jpanyear`, `hanidays`) in a number style (`-u-nu-hebr` with `formatter(style:)`): numbers that dates do not have | ICU4C's NumberFormat writes them with its rules; the library's functions cover what dates need: `hebr` 1 to 999,999 without the words for exact thousands ("אלף", "אלפיים", "ד׳ אלפים"; with the reordered 298, 304, 344, 698, 744 since 2026-12-02), `hanidays` 1 to 30, whole numbers only. The other 14 systems written by rules are done with the rules of CLDR (decisions 90, 91), the same as ICU4C. CLDR 49's test data of these rules (`RuleNumbersTests.cldrTestData`): all as CLDR but the 23 cases of numbers that dates do not have. These 5 have no rules in the data, so that an app with Hawaiian dates (its months are `roman`) does not need the engine. |
 
 ## 4. Not compared
 

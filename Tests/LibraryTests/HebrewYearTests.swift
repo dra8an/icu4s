@@ -21,6 +21,16 @@ import TestSupport
         #expect(try text("d MMMM y", "hebr") == "ט׳ כסלו תשפ״ו")
     }
 
+    /// The years whose letters CLDR's rules write in another order (5744 not "תשמ״ד", 5698 not "תרצ״ח"; found
+    /// 2026-12-02 by CLDR's test data of the rules). ICU4C 80, he-u-nu-hebr with the Hebrew calendar.
+    @Test func reorderedYears() throws {
+        let formatter = try #require(full.dateFormat.formatter(pattern: "d MMMM y", calendarIdentifier: "hebrew", among: allCalendars,
+                                                               inLocaleIdentifier: "he-u-nu-hebr"))
+        #expect(formatter.format(secondsSince1970: 441_763_200, offsetFromUTC: 0) == "כ״ו טבת ה׳תשד״מ")
+        #expect(formatter.format(secondsSince1970: -1_017_619_200, offsetFromUTC: 0) == "כ״ח תשרי ה׳תרח״צ")
+        #expect(formatter.format(secondsSince1970: 2_140_000_000, offsetFromUTC: 0) == "ט״ו חשוון ה׳תשצ״ח")
+    }
+
     @Test func oneField() throws {
         #expect(try text("y", "y=hebr") == "ה׳תשפ״ו")
         #expect(try text("yy", "y=hebr") == "ה׳תשפ״ו")

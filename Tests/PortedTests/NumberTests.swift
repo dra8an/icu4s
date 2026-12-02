@@ -416,6 +416,36 @@ import TestSupport
         #expect(same == 1_764)
     }
 
+    /// CLDR 49's test data of the numbering systems written by rules (common/testData/rbnf, the lines "number" of
+    /// root's rule sets armenian-upper, roman-lower, hebrew, tamil, ...: Tests/Golden/cldr-rbnf-numbering-systems.tsv,
+    /// the rule set as its numbering system). Not: georgian-upper, hebrew-item, zz-default, which no system uses.
+    @Test func cldrTestData() throws {
+        let format = full.numberFormat
+        let table = NumbersTable(table: TableReader(table: format.numbers, locales: format.locales, kind: 3, name: "numbers"))
+        let start = LocaleStart(table: table.table, kind: "numbers", identifier: "und").start
+        var same = 0, wrong: [String] = []
+        var setAside = 0
+        for line in golden("cldr-rbnf-numbering-systems.tsv") {
+            let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            // The systems written by hand cover what dates need (known-differences.md): no negative numbers, fractions,
+            // exact thousands in words (hebr "אלף") or numbers from a million.
+            let value = Double(fields[1])!
+            if ["roman", "romanlow", "hebr"].contains(fields[0]),
+               value < 0 || value != value.rounded() || (fields[0] == "hebr" && value >= 1000 && value.truncatingRemainder(dividingBy: 1000) == 0)
+                || value >= 1_000_000 {
+                setAside += 1
+                continue
+            }
+            // The systems written by hand (roman, romanlow, hebr; known-differences.md) through the number style.
+            let text = ["roman", "romanlow", "hebr"].contains(fields[0])
+                ? format.formatter(style: .decimal, inLocaleIdentifier: "und-u-nu-" + fields[0]).format(Double(fields[1])!)
+                : table.formatByRules(Double(fields[1])!, system: fields[0], from: start)
+            if text == fields[2] { same += 1 } else { wrong.append("\(fields[0]) \(fields[1]): \(text ?? "nil"), CLDR \(fields[2])") }
+        }
+        #expect(wrong.isEmpty, "\(wrong.count): \(wrong)")
+        #expect(same + wrong.count + setAside == 1_232 && setAside == 23, "\(setAside) set aside")
+    }
+
     /// The decimal style of a locale with the keyword nu of such a system gives the same texts, as ICU4C's
     /// NumberFormat::createInstance (the golden file is of NumberFormat with "@numbers=").
     @Test func styleWithKeyword() throws {
