@@ -31,6 +31,11 @@
       ]
     },
     "regions/preferences": {
+      "keys": {
+        "likely": [
+          "off"
+        ]
+      },
       "sources": [
         "code"
       ]

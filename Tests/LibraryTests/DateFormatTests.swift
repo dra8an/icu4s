@@ -118,6 +118,20 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         #expect(try text("af-u-fw-mon", -12_244_046_400) == "1581 52 4 5 5 4 356 1581 Vrydag")
     }
 
+    /// The week of an identifier with no region that the data does not have: that of its likely region, as ICU4C's
+    /// addLikelySubtags gives it (overnight T5; values of ICU4C 80's SimpleDateFormat, 2024-01-05 09:07:03 UTC).
+    @Test func weekOfTheLikelyRegion() throws {
+        func fields(_ locale: String) throws -> String {
+            try #require(full.dateFormat.formatter(pattern: "Y w W e c F D u", calendarIdentifier: "gregorian", among: allCalendars,
+                                                   inLocaleIdentifier: locale)).format(secondsSince1970: 1_704_445_623)
+        }
+        let cases = ["dv": "2024 2 2 1 1 1 5 2024", "und-Thaa": "2024 2 2 1 1 1 5 2024", "und-Hira": "2024 1 1 6 6 1 5 2024",
+                     "en-Shaw": "2024 1 1 5 5 1 5 2024", "und-Latn": "2024 1 1 6 6 1 5 2024",
+                     // Root with a keyword: ICU4C reads it as an empty language, en-Latn-US. A language CLDR does not know: the world.
+                     "und-u-rg-zzzzzz": "2024 1 1 6 6 1 5 2024", "zz": "2024 1 1 5 5 1 5 2024"]
+        for (identifier, expected) in cases { #expect(try fields(identifier) == expected, "\(identifier)") }
+    }
+
     /// The calendar that an identifier asks for (values of ICU4C 80; all identifiers in Scripts/verify-icu4c.sh dates).
     @Test func calendarOfLocale() {
         let cases = ["en-u-ca-xyz": "gregorian", "en-u-ca-ethioaa": "ethiopic-amete-alem", "fa": "persian", "fa-u-ca-japanese": "japanese",

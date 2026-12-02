@@ -11,8 +11,11 @@ import Core
 package struct RegionPreferences {
     let table: TableReader
     let root: Int?
+    /// The table's bytes, for the hook of the likely regions (the offsets of a table count from its start).
+    let pointer: UnsafePointer<UInt8>
 
     package init(table pointer: UnsafePointer<UInt8>, locales: UnsafePointer<UInt8>) {
+        self.pointer = pointer
         table = TableReader(table: pointer, locales: locales, kind: 19, name: "regions/preferences")
         root = table.locales.locale("und".utf8)
     }
@@ -63,11 +66,38 @@ package struct RegionPreferences {
             guard !isExact else { return nil }
             // A region that the table has (a cut has the regions of the app's configuration); or a subtag that is not a
             // valid region ("XZ"), which has the values of the world in ICU4C. A valid region that a cut left out: nil.
-            if (0...3).contains(where: { text(subtag, $0) != nil }) { return subtag }
+            if hasRegion(subtag) { return subtag }
             if text(0) != nil, region(ofKeyword: subtag.lowercased() + "zzzz") == nil { return subtag }
             return nil
         }
-        return subdivision ? region(ofKeyword: keywords["sd"]) : nil
+        if subdivision, let region = region(ofKeyword: keywords["sd"]) { return region }
+        // The likely region (overnight T5, decision 202): ICU4C maximizes an identifier with no region (addLikelySubtags)
+        // to find its region. The data's own locales have that region's values already; an identifier that the data does
+        // not have exactly ("dv", "und-Hira", "en-Shaw") gets those of its likely region, and so does root with keywords,
+        // which ICU4C reads as an empty language ("und-u-rg-zzzzzz" has the week of the US). Only with the likely regions
+        // in the data and the product LikelySubtags (the hook), and only a region that the table has.
+        // (`parts` is of the canonical form, which has no extensions: root with keywords is longer than "und".)
+        guard !isExact || (parts.first == "und" && identifier.utf8.count > 4), let likely = likelyRegion(identifier) else { return nil }
+        return hasRegion(likely) ? likely : nil
+    }
+
+    /// True when the table has a value of the region.
+    @inline(never)
+    func hasRegion(_ region: String) -> Bool { (0...3).contains(where: { text(region, $0) != nil }) }
+
+    /// The likely region of an identifier (CLDR's likely subtags, key 1), through the hook that the app's data defines
+    /// (the product LikelySubtags). nil when the data does not have them, or the app does not link the product.
+    @inline(never)
+    func likelyRegion(_ identifier: String) -> String? {
+        guard let engine = icu4s_likely_subtags_hook(), let root, let reference = table.reference(locale: root, key: 1) else { return nil }
+        var packed = UInt32(identifier.withCString { engine(pointer + table.value(reference).at, $0) })
+        guard packed > 0 else { return nil }
+        var region = ""
+        while packed != 0 {
+            region.unicodeScalars.append(Unicode.Scalar(UInt8(packed & 255)))
+            packed >>= 8
+        }
+        return region
     }
 
     /// The week rule of a region, else of the world (Calendar::setWeekData).

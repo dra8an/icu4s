@@ -305,7 +305,7 @@ public enum Registry {
         "dates/names": (true, ["calendar"]),
         "dates/patterns": (true, ["calendar"]),
         "dates/intervals": (true, ["calendar"]),
-        "regions/preferences": (false, ["region"]),
+        "regions/preferences": (false, ["region", "likely"]),
         "dates/relative": (true, []),
         "numbers": (true, ["numbering-system"]),
         "numbers/spellout": (true, []),

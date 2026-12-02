@@ -16,6 +16,16 @@ A key is 16 bits: region << 2 | item.
     key 0       the regions that ICU4C accepts in the keyword rg (RegionValidateMap): 676 bits, one for each region of 2
                 letters ("AA" is bit 0), as 169 hexadecimal digits, the lowest bits first. These are the regions of
                 CLDR's territory containment that are neither deprecated nor groupings (257 in CLDR 49).
+    key 1       the likely region of a language, a language and a script, or a script alone (CLDR's likely subtags, for
+                ICU4C's addLikelySubtags at run time: the week and the hour cycle of an identifier with no region that
+                the data does not have, "dv" is MV, "und-Hira" JP, "en-Shaw" GB; overnight T5, decision 202), in bytes:
+                u16 count R of regions, then R regions of 3 bytes (2 ASCII letters and a 0, or 3 digits: "001"); u16 the region of "und" (index); 676 bytes, one
+                for each language of 2 letters ("aa" first; 0: none, else 1 + the index of its region); a bitmap of the
+                17,576 languages of 3 letters ("aaa" is bit 0; 275 words of 64 bits, the lowest bits first), u16 the
+                count of bits set before each word (275), and 1 + the index of the region of each language whose bit is
+                set, in order; u16 count S, then S records of 8 bytes, sorted: the language (3 bytes, "und" or the code
+                with 0 after it), the script (4 bytes), 1 + the index of the region. Only the apps whose configuration
+                asks for it get this key ({"keys": {"likely-subtags": ["on"]}}; the cut leaves it out otherwise).
 
 No section.
 """
@@ -74,6 +84,7 @@ class RegionPreferences:
             bits |= 1 << ((ord(code[0]) - 65) * 26 + ord(code[1]) - 65)
         self.entries[0] = "".join("%x" % (bits >> (4 * i) & 15) for i in range(169))
         self.valid = valid
+        self.entries[1] = likely_regions(os.path.join(cldr_folder, "supplemental", "likelySubtags.xml"))
 
     def read(self, locale, root):
         pass
@@ -83,3 +94,50 @@ class RegionPreferences:
         table.entries = {"und": self.entries}
         print("regions/preferences: %d entries, %d regions valid for rg" % (len(self.entries), len(self.valid)))
         return table
+
+
+def likely_regions(path):
+    """Key 1: the likely region of each language, language and script, and script alone (see the head of this file)."""
+    import struct
+    root = ElementTree.parse(path).getroot()
+    language_region, script_region = {}, {}
+    und = None
+    for element in root.findall("./likelySubtags/likelySubtag"):
+        source, target = element.get("from").split("_"), element.get("to").split("_")
+        region = target[-1]
+        if len(source) == 1:
+            if source[0] == "und":
+                und = region
+            else:
+                language_region[source[0]] = region
+        elif len(source) == 2 and len(source[1]) == 4:
+            script_region[(source[0], source[1])] = region
+    regions = sorted(set(language_region.values()) | set(script_region.values()) | {und})
+    assert all((len(r) == 2 and r.isalpha()) or (len(r) == 3 and r.isdigit()) for r in regions), regions
+    index = {r: i for i, r in enumerate(regions)}
+    out = bytearray(struct.pack("<H", len(regions)) + b"".join(r.encode("ascii").ljust(3, b"\0") for r in regions)
+                    + struct.pack("<H", index[und]))
+    two = bytearray(676)
+    bits = [0] * 275
+    three = {}
+    for language, region in language_region.items():
+        if len(language) == 2 and language.isalpha():
+            two[(ord(language[0]) - 97) * 26 + ord(language[1]) - 97] = index[region] + 1
+        elif len(language) == 3 and language.isalpha():
+            n = (ord(language[0]) - 97) * 676 + (ord(language[1]) - 97) * 26 + ord(language[2]) - 97
+            bits[n >> 6] |= 1 << (n & 63)
+            three[n] = index[region] + 1
+    out += two
+    for word in bits:
+        out += struct.pack("<Q", word)
+    before = 0
+    for word in bits:
+        out += struct.pack("<H", before)
+        before += bin(word).count("1")
+    out += bytes(three[n] for n in sorted(three))
+    records = sorted(script_region.items())
+    out += struct.pack("<H", len(records))
+    for (language, script), region in records:
+        assert len(language) <= 3 and len(script) == 4
+        out += language.encode("ascii").ljust(3, b"\0") + script.encode("ascii") + bytes([index[region] + 1])
+    return bytes(out)

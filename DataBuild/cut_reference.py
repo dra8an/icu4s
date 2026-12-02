@@ -19,9 +19,9 @@ DATES = ["dates/names", "dates/patterns", "numbers"]
 
 
 def request(locales, calendars=None, zones=None, currencies=None, units=None, converters=None, regions=None, recent_zones=None, types=None, ids=None,
-            root=None):
+            root=None, likely=None):
     return {"locales": locales, "calendars": calendars, "zones": zones, "currencies": currencies, "units": units, "converters": converters,
-            "regions": regions, "recent_zones": recent_zones, "types": types, "ids": ids, "root": root}
+            "regions": regions, "recent_zones": recent_zones, "types": types, "ids": ids, "root": root, "likely": likely}
 
 
 def measures(locales, units):
@@ -112,10 +112,12 @@ CUTS = [
     {"dates/relative": request(["de"])},
     {"dates/relative": request(["en-GB", "pt-AO", "sr-Latn-BA"]), "plurals": request(["en-GB", "pt-AO", "sr-Latn-BA"])},
     # The preferences of regions (the keyword rg): some regions, none (an empty table), all; with date formatting.
-    {"regions/preferences": request(None, regions=["GB", "TH", "ES"])},
-    {"regions/preferences": request(None, regions=[])},
-    {"regions/preferences": request(None)},
-    dict(formatting(["de"], ["gregorian"]), **{"regions/preferences": request(None, regions=["DE", "001", "XX"])}),
+    {"regions/preferences": request(None, regions=["GB", "TH", "ES"], likely=False)},
+    {"regions/preferences": request(None, regions=[], likely=False)},
+    {"regions/preferences": request(None, likely=False)},
+    {"regions/preferences": request(None, likely=True)},
+    {"regions/preferences": request(None, regions=["GB"], likely=True)},
+    dict(formatting(["de"], ["gregorian"]), **{"regions/preferences": request(None, regions=["DE", "001", "XX"], likely=False)}),
     # Lists: one locale; locales with their parents (es-MX: es-419 and es; he: the Hebrew rule; en-IN: en-001); all.
     {"lists": request(["de"])},
     {"lists": request(["es-MX", "he", "en-IN"])},

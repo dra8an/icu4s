@@ -138,20 +138,20 @@ compared: 485 values. The same: 485. Different: 0
 
 == the keyword rg: every identifier with gbzzzz, uszzzz, thzzzz, irzzzz, dezzzz and zzzzzz (not a region): the calendar, the styles, the best pattern for skeletons, the week fields ==
 calendars compared: 5994. Different: 0
-compared: 167832 (locales: 5994). The same: 166848. Different: 984
-    locales with a difference: 47. ku-AM-u-rg-uszzzz 28, ku-AZ-u-rg-uszzzz 28, ku-GE-u-rg-uszzzz 28, ku-TM-u-rg-uszzzz 28, ky-TR-u-rg-uszzzz 28, ku-AM-u-rg-dezzzz 24, ku-AM-u-rg-gbzzzz 24, ku-AM-u-rg-irzzzz 24, ku-AM-u-rg-thzzzz 24, ku-AM-u-rg-zzzzzz 24, ku-AZ-u-rg-dezzzz 24, ku-AZ-u-rg-gbzzzz 24, k
-    by style: d0 84, d0t2 94, d0t3 94, d1 84, d1t2 94, d1t3 94, d2 60, d2t2 70, d2t3 70, d3 60, d3t2 70, d3t3 70, t2 20, t3 20
-compared: 527472 (locales: 5994). The same: 526047. Different: 1425
-    locales with a difference: 47. ku-AM-u-rg-uszzzz 53, ku-AZ-u-rg-uszzzz 53, ku-GE-u-rg-uszzzz 53, ku-TM-u-rg-uszzzz 53, ky-TR-u-rg-uszzzz 51, ku-AM-u-rg-dezzzz 42, ku-AM-u-rg-gbzzzz 42, ku-AM-u-rg-irzzzz 42, ku-AM-u-rg-thzzzz 42, ku-AM-u-rg-zzzzzz 42, ku-AZ-u-rg-dezzzz 42, ku-AZ-u-rg-gbzzzz 42, k
-    by style: C 5, CCCm 10, Cm 10, EEEEjm 10, Ed 24, Ehm 30, Ejm 10, GGGGyMd 24, Gy 30, GyMMM 30, GyMMMEd 30, GyMMMd 30, J 5, Jm 5, MEd 30, MMMEd 30, MMMMEEEEd 24, MMMMd 6, MMMd 6, MMMdjm 35, MMdd 30, Md 30, dMMMMy 30, hhmm 30, hm 30, hms 30, hmsz 30, j 5, jj 5, jjmm 10, jm 10, jmmss 10, jms 10, jms
+compared: 167832 (locales: 5994). The same: 166868. Different: 964
+    locales with a difference: 46. ku-AM-u-rg-uszzzz 28, ku-AZ-u-rg-uszzzz 28, ku-GE-u-rg-uszzzz 28, ku-TM-u-rg-uszzzz 28, ky-TR-u-rg-uszzzz 28, ku-AM-u-rg-dezzzz 24, ku-AM-u-rg-gbzzzz 24, ku-AM-u-rg-irzzzz 24, ku-AM-u-rg-thzzzz 24, ku-AM-u-rg-zzzzzz 24, ku-AZ-u-rg-dezzzz 24, ku-AZ-u-rg-gbzzzz 24, k
+    by style: d0 84, d0t2 92, d0t3 92, d1 84, d1t2 92, d1t3 92, d2 60, d2t2 68, d2t3 68, d3 60, d3t2 68, d3t3 68, t2 18, t3 18
+compared: 527472 (locales: 5994). The same: 526068. Different: 1404
+    locales with a difference: 46. ku-AM-u-rg-uszzzz 53, ku-AZ-u-rg-uszzzz 53, ku-GE-u-rg-uszzzz 53, ku-TM-u-rg-uszzzz 53, ky-TR-u-rg-uszzzz 51, ku-AM-u-rg-dezzzz 42, ku-AM-u-rg-gbzzzz 42, ku-AM-u-rg-irzzzz 42, ku-AM-u-rg-thzzzz 42, ku-AM-u-rg-zzzzzz 42, ku-AZ-u-rg-dezzzz 42, ku-AZ-u-rg-gbzzzz 42, k
+    by style: C 4, CCCm 9, Cm 9, EEEEjm 9, Ed 24, Ehm 30, Ejm 9, GGGGyMd 24, Gy 30, GyMMM 30, GyMMMEd 30, GyMMMd 30, J 4, Jm 4, MEd 30, MMMEd 30, MMMMEEEEd 24, MMMMd 6, MMMd 6, MMMdjm 34, MMdd 30, Md 30, dMMMMy 30, hhmm 30, hm 30, hms 30, hmsz 30, j 4, jj 4, jjmm 9, jm 9, jmmss 9, jms 9, jmsSSS 14, 
 
 == the keyword hc: every identifier with h11, h12, h23, h24; the date and time styles, and the best pattern for 88 skeletons ==
 compared: 111888 (locales: 3996). The same: 111272. Different: 616
     locales with a difference: 28. ku-AM-u-hc-h11 28, ku-AM-u-hc-h12 28, ku-AZ-u-hc-h11 28, ku-AZ-u-hc-h12 28, ku-GE-u-hc-h11 28, ku-GE-u-hc-h12 28, ku-TM-u-hc-h11 28, ku-TM-u-hc-h12 28, ky-TR-u-hc-h11 28, ky-TR-u-hc-h12 28, ku-AM-u-hc-h23 24, ku-AM-u-hc-h24 24, ku-AZ-u-hc-h23 24, ku-AZ-u-hc-h24 24,
     by style: d0 56, d0t2 56, d0t3 56, d1 56, d1t2 56, d1t3 56, d2 40, d2t2 40, d2t3 40, d3 40, d3t2 40, d3t3 40, t2 20, t3 20
-compared: 351648 (locales: 3996). The same: 350704. Different: 944
-    locales with a difference: 32. ku-AM-u-hc-h11 51, ku-AM-u-hc-h12 51, ku-AZ-u-hc-h11 51, ku-AZ-u-hc-h12 51, ku-GE-u-hc-h11 51, ku-GE-u-hc-h12 51, ku-TM-u-hc-h11 51, ku-TM-u-hc-h12 51, ky-TR-u-hc-h11 49, ky-TR-u-hc-h12 49, ku-AM-u-hc-h23 42, ku-AM-u-hc-h24 42, ku-AZ-u-hc-h23 42, ku-AZ-u-hc-h24 42,
-    by style: C 4, CCCm 4, Cm 4, EEEEjm 10, Ed 16, Ehm 20, Ejm 10, GGGGyMd 16, Gy 20, GyMMM 20, GyMMMEd 20, GyMMMd 20, MEd 20, MMMEd 20, MMMMEEEEd 16, MMMMd 4, MMMd 4, MMMdjm 20, MMdd 20, Md 20, dMMMMy 20, hhmm 20, hm 20, hms 20, hmsz 20, jjmm 10, jm 10, jmmss 10, jms 10, jmsSSS 12, jmv 10, jmz 10, 
+compared: 351648 (locales: 3996). The same: 350716. Different: 932
+    locales with a difference: 28. ku-AM-u-hc-h11 51, ku-AM-u-hc-h12 51, ku-AZ-u-hc-h11 51, ku-AZ-u-hc-h12 51, ku-GE-u-hc-h11 51, ku-GE-u-hc-h12 51, ku-TM-u-hc-h11 51, ku-TM-u-hc-h12 51, ky-TR-u-hc-h11 49, ky-TR-u-hc-h12 49, ku-AM-u-hc-h23 42, ku-AM-u-hc-h24 42, ku-AZ-u-hc-h23 42, ku-AZ-u-hc-h24 42,
+    by style: EEEEjm 10, Ed 16, Ehm 20, Ejm 10, GGGGyMd 16, Gy 20, GyMMM 20, GyMMMEd 20, GyMMMd 20, MEd 20, MMMEd 20, MMMMEEEEd 16, MMMMd 4, MMMd 4, MMMdjm 20, MMdd 20, Md 20, dMMMMy 20, hhmm 20, hm 20, hms 20, hmsz 20, jjmm 10, jm 10, jmmss 10, jms 10, jmsSSS 12, jmv 10, jmz 10, yD 28, yM 16, yMEd 
 
 == date formatting: the calendar iso8601, 4 date styles, 30 points in time ==
 compared: 120000 (locales: 1000). The same: 119370. Different: 630
@@ -266,9 +266,9 @@ compared: 216000 (locales: 1000). The same: 216000. Different: 0
 compared: 216000 (locales: 1000). The same: 216000. Different: 0
 
 == the keyword rg: the pattern "Y w W e c F D u EEEE", every identifier with 6 values of rg, the Gregorian calendar ==
-compared: 1294704 (locales: 5994). The same: 1285416. Different: 9288
-    locales with a difference: 43. ku-AM-u-rg-dezzzz 216, ku-AM-u-rg-gbzzzz 216, ku-AM-u-rg-irzzzz 216, ku-AM-u-rg-thzzzz 216, ku-AM-u-rg-uszzzz 216, ku-AM-u-rg-zzzzzz 216, ku-AZ-u-rg-dezzzz 216, ku-AZ-u-rg-gbzzzz 216, ku-AZ-u-rg-irzzzz 216, ku-AZ-u-rg-thzzzz 216, ku-AZ-u-rg-uszzzz 216, ku-AZ-u-rg-zzzzzz 216, ku-GE-u-rg-dezzzz 216, ku-GE-u-rg-gbzzzz 216, ku-GE-u-rg-irzzzz 216, ku-GE-u-rg-thzzzz 216, ku-GE-u-rg-uszzzz 216, ku-GE-u-rg-zzzzzz 216, ku-TM-u-rg-dezzzz 216, ku-TM-u-rg-gbzzzz 216, ku-TM-u-rg-irzzzz 216, ku-TM-u-rg-thzzzz 216, ku-TM-u-rg-uszzzz 216, ku-TM-u-rg-zzzzzz 216, ky-TR-u-rg-dezzzz 216, ky-TR-u-rg-gbzzzz 216, ky-TR-u-rg-irzzzz 216, ky-TR-u-rg-thzzzz 216, ky-TR-u-rg-uszzzz 216, ky-TR-u-rg-zzzzzz 216, sr-RO-u-rg-dezzzz 216, sr-RO-u-rg-gbzzzz 216, sr-RO-u-rg-irzzzz 216, sr-RO-u-rg-thzzzz 216, sr-RO-u-rg-uszzzz 216, sr-RO-u-rg-zzzzzz 216, sr-TR-u-rg-dezzzz 216, sr-TR-u-rg-gbzzzz 216, sr-TR-u-rg-irzzzz 216, sr-TR-u-rg-thzzzz 216
-    by style: Y w W e c F D u EEEE 9288
+compared: 1294704 (locales: 5994). The same: 1285632. Different: 9072
+    locales with a difference: 42. ku-AM-u-rg-dezzzz 216, ku-AM-u-rg-gbzzzz 216, ku-AM-u-rg-irzzzz 216, ku-AM-u-rg-thzzzz 216, ku-AM-u-rg-uszzzz 216, ku-AM-u-rg-zzzzzz 216, ku-AZ-u-rg-dezzzz 216, ku-AZ-u-rg-gbzzzz 216, ku-AZ-u-rg-irzzzz 216, ku-AZ-u-rg-thzzzz 216, ku-AZ-u-rg-uszzzz 216, ku-AZ-u-rg-zzzzzz 216, ku-GE-u-rg-dezzzz 216, ku-GE-u-rg-gbzzzz 216, ku-GE-u-rg-irzzzz 216, ku-GE-u-rg-thzzzz 216, ku-GE-u-rg-uszzzz 216, ku-GE-u-rg-zzzzzz 216, ku-TM-u-rg-dezzzz 216, ku-TM-u-rg-gbzzzz 216, ku-TM-u-rg-irzzzz 216, ku-TM-u-rg-thzzzz 216, ku-TM-u-rg-uszzzz 216, ku-TM-u-rg-zzzzzz 216, ky-TR-u-rg-dezzzz 216, ky-TR-u-rg-gbzzzz 216, ky-TR-u-rg-irzzzz 216, ky-TR-u-rg-thzzzz 216, ky-TR-u-rg-uszzzz 216, ky-TR-u-rg-zzzzzz 216, sr-RO-u-rg-dezzzz 216, sr-RO-u-rg-gbzzzz 216, sr-RO-u-rg-irzzzz 216, sr-RO-u-rg-thzzzz 216, sr-RO-u-rg-uszzzz 216, sr-RO-u-rg-zzzzzz 216, sr-TR-u-rg-dezzzz 216, sr-TR-u-rg-gbzzzz 216, sr-TR-u-rg-irzzzz 216, sr-TR-u-rg-thzzzz 216
+    by style: Y w W e c F D u EEEE 9072
 
 == identifiers outside the data: each language with 9 regions; the calendar, the week fields, the best patterns, the styles ==
 calendars compared: 2194. Different: 0
@@ -286,9 +286,9 @@ compared: 647352 (locales: 2997). The same: 642816. Different: 4536
     by style: Y w W e c F D u EEEE 4536
 calendars compared: 2997. Different: 0
 -- the same with fw and rg in the ISO 8601 calendar (Monday, unless the locale has fw or rg):
-compared: 1942056 (locales: 8991). The same: 1928232. Different: 13824
-    locales with a difference: 64. ku-AM-u-fw-mon 216, ku-AM-u-fw-sat 216, ku-AM-u-fw-sun 216, ku-AM-u-rg-dezzzz 216, ku-AM-u-rg-gbzzzz 216, ku-AM-u-rg-irzzzz 216, ku-AM-u-rg-thzzzz 216, ku-AM-u-rg-uszzzz 216, ku-AM-u-rg-zzzzzz 216, ku-AZ-u-fw-mon 216, ku-AZ-u-fw-sat 216, ku-AZ-u-fw-sun 216, ku-AZ-u-rg-dezzzz 216, ku-AZ-u-rg-gbzzzz 216, ku-AZ-u-rg-irzzzz 216, ku-AZ-u-rg-thzzzz 216, ku-AZ-u-rg-uszzzz 216, ku-AZ-u-rg-zzzzzz 216, ku-GE-u-fw-mon 216, ku-GE-u-fw-sat 216, ku-GE-u-fw-sun 216, ku-GE-u-rg-dezzzz 216, ku-GE-u-rg-gbzzzz 216, ku-GE-u-rg-irzzzz 216, ku-GE-u-rg-thzzzz 216, ku-GE-u-rg-uszzzz 216, ku-GE-u-rg-zzzzzz 216, ku-TM-u-fw-mon 216, ku-TM-u-fw-sat 216, ku-TM-u-fw-sun 216, ku-TM-u-rg-dezzzz 216, ku-TM-u-rg-gbzzzz 216, ku-TM-u-rg-irzzzz 216, ku-TM-u-rg-thzzzz 216, ku-TM-u-rg-uszzzz 216, ku-TM-u-rg-zzzzzz 216, ky-TR-u-fw-mon 216, ky-TR-u-fw-sat 216, ky-TR-u-fw-sun 216, ky-TR-u-rg-dezzzz 216
-    by style: Y w W e c F D u EEEE 13824
+compared: 1942056 (locales: 8991). The same: 1928448. Different: 13608
+    locales with a difference: 63. ku-AM-u-fw-mon 216, ku-AM-u-fw-sat 216, ku-AM-u-fw-sun 216, ku-AM-u-rg-dezzzz 216, ku-AM-u-rg-gbzzzz 216, ku-AM-u-rg-irzzzz 216, ku-AM-u-rg-thzzzz 216, ku-AM-u-rg-uszzzz 216, ku-AM-u-rg-zzzzzz 216, ku-AZ-u-fw-mon 216, ku-AZ-u-fw-sat 216, ku-AZ-u-fw-sun 216, ku-AZ-u-rg-dezzzz 216, ku-AZ-u-rg-gbzzzz 216, ku-AZ-u-rg-irzzzz 216, ku-AZ-u-rg-thzzzz 216, ku-AZ-u-rg-uszzzz 216, ku-AZ-u-rg-zzzzzz 216, ku-GE-u-fw-mon 216, ku-GE-u-fw-sat 216, ku-GE-u-fw-sun 216, ku-GE-u-rg-dezzzz 216, ku-GE-u-rg-gbzzzz 216, ku-GE-u-rg-irzzzz 216, ku-GE-u-rg-thzzzz 216, ku-GE-u-rg-uszzzz 216, ku-GE-u-rg-zzzzzz 216, ku-TM-u-fw-mon 216, ku-TM-u-fw-sat 216, ku-TM-u-fw-sun 216, ku-TM-u-rg-dezzzz 216, ku-TM-u-rg-gbzzzz 216, ku-TM-u-rg-irzzzz 216, ku-TM-u-rg-thzzzz 216, ku-TM-u-rg-uszzzz 216, ku-TM-u-rg-zzzzzz 216, ky-TR-u-fw-mon 216, ky-TR-u-fw-sat 216, ky-TR-u-fw-sun 216, ky-TR-u-rg-dezzzz 216
+    by style: Y w W e c F D u EEEE 13608
 
 == skeletons: the best pattern for 88 skeletons, the calendar gregorian ==
 compared: 88000 (locales: 1000). The same: 87789. Different: 211

@@ -37,6 +37,7 @@ let package = Package(
         .library(name: "NumberSkeletons", targets: ["NumberSkeletons"]),
         .library(name: "NumberRanges", targets: ["NumberRanges"]),
         .library(name: "RuleNumbers", targets: ["RuleNumbers"]),
+        .library(name: "LikelySubtags", targets: ["LikelySubtags"]),
         .library(name: "Units", targets: ["Units"]),
         .library(name: "MeasureUnits", targets: ["MeasureUnits"]),
         .library(name: "RelativeDates", targets: ["RelativeDates"]),
@@ -121,6 +122,7 @@ let package = Package(
         // Numbering systems written by rules ("hant", "armn"): the engine, a product of its own (decision 91). The data of
         // an app refers to it only when the app has such a system.
         .target(name: "RuleNumbers"),
+        .target(name: "LikelySubtags"),
         // Ranges of numbers ("3–5 kg"): a product of its own (decision 74).
         .target(name: "NumberRanges", dependencies: ["Core", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberingSystems"]),
         // Numbers with a unit of measure. A product of its own, as number formatting is.
@@ -155,7 +157,7 @@ let package = Package(
             dependencies: ["icu4s-data"]
         ),
         // For tests and for the comparison with ICU4C: the library on a data set that is loaded at run time.
-        .target(name: "TestSupport", dependencies: ["Core", "UnicodeNames", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Calendars", "Dates", "DateTimeFormats", "DateIntervals", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "RelativeDates", "RelativeDateStyles", "DisplayNames", "LocaleNames", "Converters", "DataKit"]),
+        .target(name: "TestSupport", dependencies: ["Core", "UnicodeNames", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Calendars", "Dates", "DateTimeFormats", "DateIntervals", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "LikelySubtags", "Units", "RelativeDates", "RelativeDateStyles", "DisplayNames", "LocaleNames", "Converters", "DataKit"]),
         // Prints what the library gives, in the form of the ICU4C programs of Verification/oracle.
         .executableTarget(name: "icu4s-verify", dependencies: ["Core", "UnicodeSetsRegex", "UnicodeNames", "CollationSearch", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "TestSupport", "Plurals", "NumberingSystems"]),
         .testTarget(name: "DataKitTests", dependencies: ["DataKit"]),

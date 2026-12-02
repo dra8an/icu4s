@@ -320,6 +320,16 @@ public struct Table: Equatable, Sendable {
         return fields.count > 3 ? fields[3].split(separator: " ").map(String.init) : []
     }
 
+    /// regions/preferences without key 1, the likely regions of languages, which only an app that asks for them gets.
+    public func withoutLikelyRegions() -> Table {
+        var result = Table(kind: kind)
+        for (locale, own) in entries {
+            let left = own.filter { $0.key != 1 }
+            if !left.isEmpty { result.entries[locale] = left }
+        }
+        return result
+    }
+
     /// regions/preferences: the table with these regions and the world (001), and the regions valid for rg (key 0).
     /// With no region at all, the table is empty: the keyword rg then changes nothing.
     public func cutRegions(_ regions: [String]) -> Table {
@@ -631,6 +641,9 @@ public struct CutRequest: Sendable {
     public var converters: [String]?
     /// For the kind of region preferences: the regions to ship ("GB", "001"). nil means all; none, an empty table.
     public var regions: [String]?
+    /// For the kind of region preferences: the likely regions of languages (key 1, 12.9 KB; overnight T5), for the week
+    /// and hour cycle of an identifier with no region that the data does not have. false: left out; nil: kept (all).
+    public var likelySubtags: Bool?
     /// For collation/types: the collation types to ship (ICU4C's names: "phonebook", "pinyin"). nil means all.
     public var collationTypes: [String]?
     // Decision 168.
@@ -755,6 +768,7 @@ public struct DataSet: Sendable {
             if let ids = request.transliterators, kind == "transliteration" { table = table.cutTransliteration(ids) }
             if let patterns = request.patterns, kind == Registry.patternKind, let resolved = try? resolvedPatterns(patterns) { table = resolved }
             if let regions = request.regions, Registry.regionKinds.contains(kind) { table = table.cutRegions(regions) }
+            if Registry.regionKinds.contains(kind), request.likelySubtags == false { table = table.withoutLikelyRegions() }
             if let currencies = request.currencies, Registry.currencyKinds.contains(kind) { table = table.cutCurrencies(currencies) }
             if let converters = request.converters, Registry.converterKinds.contains(kind) {
                 table = table.cutConverters(converters, aliases: tables["converters/names"]?.entries["und"]?[0])

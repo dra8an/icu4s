@@ -103,6 +103,7 @@ let cutCases: [CutCase] = {
             one.requests[kind]!.collationTypes = value["types"] as? [String]
             one.requests[kind]!.transliterators = value["ids"] as? [String]
             one.requests[kind]!.collationRoot = value["root"] as? String
+            one.requests[kind]!.likelySubtags = value["likely"] as? Bool
         }
         one.list = item["list"] as! Int
         one.helpers = item["helpers"] as! Int
@@ -138,7 +139,7 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
             if kind == "collation", one.requests[kind]!.collationRoot == "implicithan" {
                 table = table.withCollationRoot(full.tables["collation/implicithan"]!.entries["und"]![0]!)
             }
-            let keys: [Int]
+            var keys: [Int]
             if Registry.calendarKinds.contains(kind) {
                 // Every set and every item of the calendars of the cut (all calendars: every third locale below).
                 let calendars = one.requests[kind]!.calendars ?? Registry.calendars.keys.sorted()
@@ -181,6 +182,11 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
                 keys = Set(table.entries.values.flatMap(\.keys)).filter { numbers.contains($0 >> 16) }.sorted()
             } else {
                 keys = Set(table.entries.values.flatMap(\.keys)).sorted()
+            }
+            // The likely regions (key 1 of regions/preferences, overnight T5): only in a cut that asks for them.
+            if Registry.regionKinds.contains(kind), one.requests[kind]!.likelySubtags == false {
+                keys.removeAll { $0 == 1 }
+                #expect(smaller.entries.values.allSatisfy { $0[1] == nil })
             }
             let sparse = keys.count > 20_000
             var wrong = 0, compared = 0

@@ -701,6 +701,16 @@ class Table:
             result.entries["und"] = left
         return result
 
+    def without_likely_regions(self):
+        """regions/preferences without key 1, the likely regions of languages (12.9 KB), which only an app that asks for
+        them gets (the request's "likely": False leaves them out, None keeps all, as for the other lists; overnight T5)."""
+        result = Table(self.kind)
+        for locale, entries in self.entries.items():
+            left = {key: value for key, value in entries.items() if key != 1}
+            if left:
+                result.entries[locale] = left
+        return result
+
     def cut_regions(self, regions):
         """regions/preferences: the table with these regions and the world (001), and the regions valid for rg (key 0).
         With no region at all, the table is empty: the keyword rg then changes nothing."""
@@ -878,7 +888,13 @@ class Table:
             (length,) = struct.unpack_from("<I" if large else "<H", data, pool_at + ref)
             start = pool_at + ref + (4 if large else 2)
             value = data[start:start + length]
-            return bytes(value) if KIND_NAMES[kind] in BINARY_KINDS else value.decode("utf-8")
+            if KIND_NAMES[kind] in BINARY_KINDS:
+                return bytes(value)
+            # A kind of text can have one value of bytes: regions/preferences key 1, the likely regions (overnight T5).
+            try:
+                return value.decode("utf-8")
+            except UnicodeDecodeError:
+                return bytes(value)
 
         table = Table(KIND_NAMES[kind])
         key_format = "<H" if size == 2 else "<I"
@@ -1002,6 +1018,8 @@ class DataSet:
                 table = table.cut_transliteration(request["ids"])
             if request.get("regions") is not None and kind in REGION_KINDS:
                 table = table.cut_regions(request["regions"])
+            if kind in REGION_KINDS and request.get("likely") is False:
+                table = table.without_likely_regions()
             if request.get("currencies") is not None and kind in CURRENCY_KINDS:
                 table = table.cut_currencies(request["currencies"])
             if request.get("converters") is not None and kind in CONVERTER_KINDS:

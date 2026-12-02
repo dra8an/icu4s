@@ -20,7 +20,9 @@
 //     configuration   the file icu-data.json of the package:
 //                     {"locales": ["sv", ...], "keys": {"calendar": ["japanese", ...], "zone": ["Europe/Berlin", ...]}}
 //                     (the key "transliterator": the identifiers of the transliterators that the app makes, decision 142;
-//                     the key "collation-root": ["implicithan"], ICU4C's smaller root of collation, decision 168)
+//                     the key "collation-root": ["implicithan"], ICU4C's smaller root of collation, decision 168;
+//                     the key "likely-subtags": ["on"], the likely regions of languages, 12.9 KB, for the week and the hour
+//                     cycle of an identifier with no region that the data does not have, as ICU4C; overnight T5)
 //
 // Files in the app package:
 //     icu-data.json             the configuration, written by a person (optional)
@@ -54,7 +56,7 @@ public struct Tool {
     static let runTimeTransliterator = "Transliterator.init(_: Swift.String, direction:"
     static let runTimePattern = "UnicodeSet.init(pattern:"
     // The modules of the library. A function of the library is "Module.Type.function(...)" in a demangled name.
-    static let libraryModules = ["Core", "NumberingSystems", "PluralDigits", "RegionalPreferences", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeNames", "UnicodeSetsRegex", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
+    static let libraryModules = ["Core", "NumberingSystems", "PluralDigits", "LikelySubtags", "RegionalPreferences", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeNames", "UnicodeSetsRegex", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
                                  "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters",
                                  "DateTimeFormats", "CompactNumbers", "Currencies", "NumberSkeletons"]
 
@@ -294,7 +296,7 @@ public struct Tool {
             // Not RuleNumbers: the app's data reaches it through its hook (decision 91), when the data has a numbering
             // system written by rules; that depends on the data that this update writes, not on the code.
             let unused = (products[target] ?? []).filter { product in
-                product != "RuleNumbers" && listed.contains(product) && !reached.contains(product)
+                product != "RuleNumbers" && product != "LikelySubtags" && listed.contains(product) && !reached.contains(product)
                     && Tool.reexports(module: product, objects: byModule[product] ?? []).isDisjoint(with: named)
             }
             if unused.isEmpty { continue }
@@ -600,6 +602,25 @@ public struct Tool {
             }
         }
 
+        // The likely regions of languages (overnight T5): {"keys": {"likely-subtags": ["on"]}} in the configuration gives
+        // the kind of region preferences the key likely, and the cut keeps them (12.9 KB): the week and the hour cycle of an
+        // identifier with no region that the data does not have ("dv", "und-Hira") are then those of its likely region,
+        // as in ICU4C. Without it, such an identifier has those of the locale it falls back to.
+        var likely = false
+        if let text = try? String(contentsOfFile: configurationPath, encoding: .utf8),
+           case .object(let configuration) = try JSON.parse(text), case .object(let keys)? = configuration["keys"],
+           case .array(let items)? = keys["likely-subtags"] {
+            let values = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
+            guard values == ["on"] || values == ["off"] else { throw Stop("\(Tool.configurationFile): the key likely-subtags is [\"on\"] or [\"off\"] (the default)") }
+            likely = values == ["on"]
+        }
+        // Every app's manifest says it: off unless the configuration asks (a manifest without it keeps them, as "all").
+        for kind in result.kinds.keys where Registry.regionKinds.contains(kind) {
+            var kindKeys = result.kinds[kind]!.keys ?? [:]
+            kindKeys["likely"] = [likely ? "on" : "off"]
+            result.kinds[kind]!.keys = kindKeys
+        }
+
         // The properties of PropertySource.shipped (decision 144): what the app's patterns and transliterators read at run
         // time. A transliterator of the data needs the property kinds of its "deps:" value; rules or patterns that the
         // app makes at run time can name any property, and so can a transliterator that the data has no list for.
@@ -679,6 +700,7 @@ public struct Tool {
             request.recentZones = entry.keys?["zone-recent"]
             request.currencies = entry.keys?["currency"]
             request.regions = entry.keys?["region"]
+            request.likelySubtags = entry.keys?["likely"].map { $0 == ["on"] }
             request.converters = entry.keys?["encoding"]
             if let types = entry.keys?["type"] {
                 let missing = types.filter { !Registry.collationTypes.contains($0) }
@@ -927,6 +949,19 @@ public struct Tool {
             report.append("Numbering systems written by rules: \(names.joined(separator: " ")) (the app needs the product RuleNumbers).")
         }
         try Tool.write(hook, target + "/rule_numbers.c")
+        // The hook of the likely regions (overnight T5): the engine of the product LikelySubtags when the data has them
+        // (the configuration asks: {"keys": {"likely-subtags": ["on"]}}), else NULL. So only such an app links it.
+        var likelyHook = Tool.note + "#include <stdint.h>\n"
+            + "typedef int32_t (*icu4s_likely_region_function)(const uint8_t *table, const char *identifier);\n"
+        if smaller.tables.values.contains(where: { Registry.regionKinds.contains($0.kind) && $0.entries["und"]?[1] != nil }) {
+            likelyHook += "// The engine is in the product LikelySubtags: the app asks for the likely regions of languages.\n"
+                + "extern int32_t icu4s_likely_region(const uint8_t *table, const char *identifier);\n"
+                + "icu4s_likely_region_function icu4s_likely_subtags_hook(void) { return icu4s_likely_region; }\n"
+            report.append("The likely regions of languages (the app needs the product LikelySubtags).")
+        } else {
+            likelyHook += "icu4s_likely_region_function icu4s_likely_subtags_hook(void) { return 0; }\n"
+        }
+        try Tool.write(likelyHook, target + "/likely_subtags.c")
         // The hook of the properties (decision 144): the property tables of the data, for PropertySource.shipped.
         try Tool.write(Tool.propertyHook(smaller.tables.keys.filter { Registry.propertyKindSet.contains($0) }), target + "/property_source.c")
         report.append("\(Tool.padded("in total", 14)) \(Tool.right(Tool.grouped(total), 9)) bytes")

@@ -1333,6 +1333,12 @@ typedef int32_t (*icu4s_rule_numbers_function)(const char * _Nonnull rules, cons
 extern int32_t icu4s_rule_numbers_format(const char * _Nonnull rules, const char * _Nonnull symbols, double value, char * _Nullable out, int32_t capacity);
 extern icu4s_rule_numbers_function _Nullable icu4s_rule_numbers_hook(void);
 
+// The likely regions of languages (overnight T5, decision 202). The data of an app defines the hook: it returns the
+// engine of the product LikelySubtags when the data has the likely regions (an app asks for them), else NULL.
+typedef int32_t (*icu4s_likely_region_function)(const uint8_t * _Nonnull table, const char * _Nonnull identifier);
+extern int32_t icu4s_likely_region(const uint8_t * _Nonnull table, const char * _Nonnull identifier);
+extern icu4s_likely_region_function _Nullable icu4s_likely_subtags_hook(void);
+
 // The Unicode properties that the data of an app has (decision 144). The data of an app defines the hook: it lists
 // the property tables of the data by their kind codes, so that PropertySource.shipped (the properties of patterns
 // and transliteration) links only those. The data tool chooses them.

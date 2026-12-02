@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: T5, step 5: the dates comparison (the likely regions built: key 1 of regions/preferences, 12,917 bytes, only for apps that ask; the lookup in RegionalPreferences; both cuts; tests, DataKit, check-example pass; not committed yet).
-- Background job: `Scripts/verify-icu4c.sh dates`, expected about 28 min, until about 20:10 (log /tmp/overnight-2026-12-01/verify-t5.log).
-- Last update: 19:42.
+- Task: T6 (dictionaries), step 1: ICU4C's DictionaryBreakEngine and the .dict format; the plan of the port.
+- Background job: none.
+- Last update: 20:35.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
@@ -59,7 +59,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T5. Likely subtags at run time
 
-- Status: running (since 19:16, expected end about 23:15)
+- Status: done (20:35): opt-in key 1 of regions/preferences (12,917 bytes) and the product LikelySubtags behind a hook; the identifiers outside the data and root with keywords have ICU4C's week; +640 bytes of code in every date app (for the user)
 - From: q49, q30, d202
 - Estimate: about 3–5 h
 - Where it stopped: —
@@ -68,7 +68,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T6. Dictionaries for the scripts without spaces, as ICU4C
 
-- Status: to do
+- Status: running (since 20:35, expected end about 03:00 for both steps)
 - From: q20, d204
 - Estimate: step 1 about 4–6 h, step 2 about 3–4 h
 - Where it stopped: —
@@ -153,3 +153,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 18:58 T4 started.
 - 19:16 T4 done. (1) The plural operands of digits (`PluralOperands.init(digits:...)` and its fast value, +176 and +48 bytes of the speed work, and the rest of that code) left Core for a package-only module `PluralDigits`, which Numbers and Plurals link: content (bytes) reference, list and idna apps −2,024; relative, unit-identifier, message +198, interval +182 (a module's own overhead; emitting the code into Numbers and Plurals instead cost +1,416 there, one copy in each: measured and dropped). Plural selection 3–7% slower (about 1.5 ns of 24; the call is no longer inlined); the other plural, relative, unit, number and message rows the same (median −0.4%). Kept: size first; a decided-alone row for the user. (2) The UnicodeSet piece (+52 bytes in every app): the `@usableFromInline` fields of Core's trie that let the run walk be compiled into UnicodeProperties; moving the walk out would export its four helpers from Core, more than 52 bytes in every app: kept, not measured further. The numbers comparison as committed; the plural, number, unit, relative, message, DataKit tests pass.
 - 19:16 T5 started.
+- 20:35 T5 done. ICU4C 80 checked first (ucal and udatpg): "und" and "root" differ in ICU4C (plain "und" in the oracle is root), root with keywords is en-Latn-US, an unknown language ("zz", "tlh") the world. CLDR's likely subtags (7,505 entries needed) as key 1 of regions/preferences, 12,917 bytes (pruning to regions with preferences of their own saves nothing: 7,409); both cuts leave it out unless the request asks (no request: kept, as "all"); the data tool writes "likely: on/off" into the manifest from `{"keys": {"likely-subtags": ["on"]}}`. The lookup is the product LikelySubtags (@_cdecl `icu4s_likely_region`), reached through `icu4s_likely_subtags_hook` that the app's data defines (as RuleNumbers): date apps +640 bytes of code (measured: first +3,952, then +1,862, +1,604, +1,284, +640). The 18 test identifiers all have ICU4C's week; the dates comparison: 5 counts better (the rg week 9,288 → 9,072), none worse; a new test (`weekOfTheLikelyRegion`), DataKit's reference cuts with and without the key (byte-identical), check-example, the overview page's example, the docs coverage (2,571 of 2,571).
+- 20:35 T6 started.

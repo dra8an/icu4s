@@ -70,6 +70,8 @@ A numbering system written by rules ("hant": 一千二百三十四, "armn", ...)
 
 The region preferences of a locale's keyword rg ("en-US-u-rg-gbzzzz": 24 hours, Monday first) need the preferences of that region: an app that takes locales at run time gets those of all regions (4 KB) unless `icu-data.json` lists some (`{"keys": {"region": ["GB", "US"]}}`), and the tool says so in a note; an app whose locales are all fixed gets none.
 
+An identifier with no region that the data does not have ("dv", "und-Hira", "en-Shaw") takes the week and the hour cycle of the locale it falls back to. ICU4C takes those of its likely region (the Maldives, Japan, the United Kingdom) from the likely subtags of CLDR. An app that wants that asks for them in `icu-data.json`: `{"keys": {"likely-subtags": ["on"]}}` (12.9 KB more).
+
 The library depends on nothing but the Swift standard library and the C library (decision 114): no Foundation.
 
 Relative dates ("in 3 days", "yesterday") are the product `RelativeDates`; the relative styles of the date format ("today, 10:30") are the product `RelativeDateStyles`; date intervals ("Jan 10 – 20, 2007") are the product `DateIntervals` (`DateIntervalSkeletonFormatter(skeleton: "yMMMd", among: [.gregorian], locale: "de")`). Each is a product of its own because the linker keeps all public code of a module that an app links.
