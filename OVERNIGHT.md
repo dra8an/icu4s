@@ -134,9 +134,22 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 ## Morning summary
 
-No run yet. (The latest run's one-table summary goes here: each task with its result, size and speed in numbers,
-the decisions made alone (rows in `QUESTIONS.md` for the user's review), what is parked and why; the measured report
-is in `Verification/`.)
+**The run of 2026-12-01 17:44 to 09:00** (kept current during the run; the run log below has the details).
+
+| Task | Status | Numbers | Commit |
+|---|---|---|---|
+| T1 the early drops | done | the week steps: generic zone names at current dates ▲ about 8% faster, +348 bytes in date apps; the city of a zone was already redone on 11-28 | b390d07 |
+| T2 NFC_QC in the trie | done | Hindi NFC −34% (now ▼ 1.05× slower than ICU4C), NFKC −34%, isNFC −36%; Korean decomposed −23%; StringPrep −11 to −14%; every normalization app smaller (−323 to −624 bytes), data −52 bytes | d6ebb49 |
+| T3 the two formatters as final classes | done | intervals −19 to −25%, relative date styles −14 to −25%, units with a usage −9%; units app −17.5 KB of code, message apps −15.1 KB, interval −13.9 KB, relative −9.5 KB | 5abfe4a |
+| T4 Core's code out of every app | done | the plural operands in a package-only module: apps without plurals −2,024 bytes, apps with plurals +182 to +198, plural selection 3–7% slower (1.5 ns); the UnicodeSet piece (52 bytes) stays | c76618e |
+| T5 likely subtags at run time | done | opt-in (12.9 KB data + the product LikelySubtags); identifiers outside the data and root with keywords have ICU4C's week (the `rg` check 9,288 → 9,072); +640 bytes of code in every date app | ab64d43 |
+
+Comparisons with ICU4C after each task: nothing worse anywhere; better counts in dates (T5). One finding not from tonight's work: decision 209 (this afternoon) reaches message arguments too (156 lines per message check, all the 4-digit rule).
+
+**For the user to decide** (rows in `QUESTIONS.md`, "Decided alone during the overnight run of 2026-12-01"):
+1. Decision 209 in MessageFormat's number arguments ("1234,5" where ICU4C's MessageFormat writes "1 234,5"): kept.
+2. T4: plural selection 1.5 ns slower for 2 KB less in apps without plurals: kept.
+3. T5: +640 bytes of code in every date app for the opt-in likely regions: kept (near decision 190's line).
 
 ## Run log
 
