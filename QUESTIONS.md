@@ -733,7 +733,10 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | 35 | Person names (ICU4C has none; ICU4J's PersonNameFormatter; CLDR's personNames): wanted, and in what shape? | overview 2026-11-23 | Yes, after T1–T8: a module PersonNames, checked against CLDR's personNameTest (overnight T9; decision 207, 2026-12-01) |
 | 36 | Duration formatting as a formatter of its own | overview 2026-11-23 | Yes: `DurationFormatter` with a digital style from CLDR's durationUnits, against ICU4C's MeasureFormat (overnight T10; decision 208, 2026-12-01) |
 | 40 | Point 42 of group D: a number style and the locale's rule for numbers with 4 digits (es "1234") | group D review, 2026-11-24 | The style follows the locale, as the main API, NumberFormatter and ICU4X; a known difference from ICU4C's DecimalFormat (decision 209, 2026-12-01) |
-
+| 41 | Point 72 of group D: where a locale's preferred calendars are stored (per locale, or the region data) | group D review, 2026-11-24 | Per locale, as it is: ICU4C's default calendars in every comparison (Thai buddhist, Persian persian; Saudi Arabic gregorian in ICU4C 80, not Islamic as the question said) (decision 210, 2026-12-01) |
+| 37 | Split Core (the digits of numbering systems in every app) | overnight D13, 2026-11-23 | Decided 2026-11-24, done as overnight H1 (decision 185) |
+| 38 | Normalization's speed (NFC 21×, NFD 9×, isNormalized 79× ICU4C) | overnight D14, 2026-11-23 | Decided 2026-11-24, done in the speed work S2 (NFC of English ▲ 3.9× faster than ICU4C on 11-29) |
+| 39 | RuleNumbers could not be used in an app (`numbering-system` not read from `icu-data.json`) | D1, 2026-11-24 | Fixed 2026-11-24 (decision 182) |
 ## Deferred
 
 | # | Question | From | Deferred | Notes |
@@ -763,15 +766,6 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 
 | # | Question | From |
 |---|---|---|
-
-### A3. Found in the overview of 2026-11-23 (not on any list before)
-
-| # | Question | From |
-|---|---|---|
-| 37 | **Decided 2026-11-24: split Core, overnight H1 (with H2).** Core in every app is 65 KB, about 10 KB of it the digits of numbering systems (roman, hebrew, by rules) that an app which only names a region does not use: split Core, or cut the path from locale identifiers to numbering systems? (measured: Verification/benchmarks/code-size-d13.md) | overnight D13, 2026-11-23 |
-| 38 | **Decided 2026-11-24: part of the overnight work on speed (S0–S2).** Normalization's speed: NFC 21×, NFD 9× and isNormalized of a decomposed text 79× ICU4C's time (the composer builds arrays and appends scalars one at a time; a "maybe" recomposes the whole text). A rewrite of the composing loop on ICU4C's model (a reordering buffer, recomposing only around a "maybe" segment): about 2–3 hours, so for the overnight list if wanted. Collation compare (2.6–2.8×) is the next one | overnight D14, 2026-11-23 |
-| 39 | **Answered 2026-11-24 ("fix it now"), fixed (decision 182).** **RuleNumbers cannot be used in an app made with the data tool** (found 2026-11-24 while checking the examples of D1). A numbering system written by rules ("hant", "roman", "armn") ships only when the manifest of the kind numbers has the key `numbering-system`, and nothing sets it: the code cannot name a numbering system, and the tool reads only `calendar`, `zone`, `currency`, `region` and `unit` from `icu-data.json`. So `DecimalFormatter(locale: "zh-u-nu-hant")` writes "1,234" in an app (the full data: 一千二百三十四). A fix: read `{"keys": {"numbering-system": ["hant"]}}` as the other keys (about 30–60 minutes with a case in `Scripts/check-example.sh`), and perhaps a note when the code takes a locale at run time. Do it, and when? | D1, 2026-11-24 |
-| 41 | **Point 72 of group D, left open by the user (2026-11-24: "this one I am not sure. add it to open issues").** Where a locale's preferred calendars are stored (Thai: Buddhist; Saudi Arabic: Islamic). Today per locale, in the kind dates/names (item 4): 2,216 bytes in the full pack, 98 in the example app; it comes with the locale, so an app needs no configuration; compared with ICU4C for 4,795 identifiers, all the same. The other place is the region data (`regions/preferences`, decision 73), which `-u-rg-` reads: then every date app ships the region data of its locales. Keep per locale (the brief's recommendation: small, no configuration, decision 112), or move to the region data? Linked: question 24 (the default calendar of `DateTimeFormatter`) and point 73 (the default of the region data) | group D review, 2026-11-24 |
 
 ### C. Older open questions
 
