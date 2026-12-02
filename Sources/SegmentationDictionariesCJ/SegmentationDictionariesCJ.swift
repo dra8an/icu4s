@@ -10,6 +10,7 @@
 import CData
 import Core
 import Normalization
+internal import Synchronization
 
 /// ICU4C's UCharsTrie (common/ucharstrie.cpp), read in place: the state of one match (for Chinese and Japanese).
 struct UCharsTrie {
@@ -231,9 +232,14 @@ struct CjkEngine {
         // fragment (from a character with a boundary before it to the next) maps to the fragment's start.
         var run = text[rangeStart..<rangeEnd]
         var map: [Int]?
-        var scalars = String.UnicodeScalarView()
-        for c in run { scalars.append(Unicode.Scalar(c)!) }
-        if let nfkc, !nfkc.isNormalized(String(scalars)) {
+        // The quick check on the code points first; a String only when it says no or maybe.
+        func isNormalized(_ nfkc: ComposingNormalizer) -> Bool {
+            if nfkc.checkScalars(run) == .yes { return true }
+            var scalars = String.UnicodeScalarView()
+            for c in run { scalars.append(Unicode.Scalar(c)!) }
+            return nfkc.isNormalized(String(scalars))
+        }
+        if let nfkc, !isNormalized(nfkc) {
             var normalized: [UInt32] = [], places: [Int] = []
             var i = rangeStart
             while i < rangeEnd {
@@ -302,6 +308,20 @@ struct CjkEngine {
     }
 }
 
+/// The NFKC normalizer of the data, made once for its tables (each call made it again: 4 lookups of root in the list of
+/// locales, a tenth of the time of a Japanese text).
+private let normalizers = Mutex<(canonical: UInt, compat: UInt, locales: UInt, normalizer: ComposingNormalizer)?>(nil)
+
+func nfkcNormalizer(_ canonical: UnsafePointer<UInt8>, _ compat: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>) -> ComposingNormalizer {
+    let key = (UInt(bitPattern: canonical), UInt(bitPattern: compat), UInt(bitPattern: locales))
+    return normalizers.withLock { cached in
+        if let cached, (cached.canonical, cached.compat, cached.locales) == key { return cached.normalizer }
+        let made = CompatibilityNormalization(canonical: canonical, compat: compat, locales: locales).composingNormalizer()
+        cached = (key.0, key.1, key.2, made)
+        return made
+    }
+}
+
 /// The breaks inside a run of Chinese or Japanese characters (`count` code points at `text`), as ICU4C's CjkBreakEngine
 /// finds them (without phrase breaking): offsets in the run, not 0 or `count`, at most `capacity` of them written into
 /// `breaks`; returns their count. `trie`: cjdict's UCharsTrie in the app's data (the kind segmentation/dictionaries);
@@ -312,9 +332,7 @@ struct CjkEngine {
                                                      _ compat: UnsafePointer<UInt8>?, _ text: UnsafePointer<UInt32>, _ count: Int32,
                                                      _ breaks: UnsafeMutablePointer<Int32>, _ capacity: Int32) -> Int32 {
     let engine = CjkEngine(trie: trie)
-    let nfkc = canonical.flatMap { canonical in
-        compat.map { CompatibilityNormalization(canonical: canonical, compat: $0, locales: locales).composingNormalizer() }
-    }
+    let nfkc = canonical.flatMap { canonical in compat.map { nfkcNormalizer(canonical, $0, locales) } }
     var found: [Int] = []
     engine.divideUp(Array(UnsafeBufferPointer(start: text, count: Int(count))), 0, Int(count), nfkc, into: &found)
     let written = min(found.count, Int(capacity))
