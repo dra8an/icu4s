@@ -458,6 +458,21 @@ compared: 56000 (locales: 1000). The same: 55642. Different: 358
     locales with a difference: 8. ky-TR 52, sr-RO 45, sr-TR 45, ku-AM 44, ku-AZ 44, ku-GE 44, ku-TM 44, sr-Cyrl-ME 40
     by style: -4.7 hour, 23 minute, 16.25 second 32, 0 hour, 0 minute, 7 second 24, 1 foot, 1 inch 26, 1 hour, 30 second 24, 1 year, 2 month, 3 week, 4 day 32, 1234.5 meter 19, 12345 hour, 2 minute 25, 2 mile, 1 foot, 2.3 inch 28, 2 minute, 5.25 second 25, 3 hour, 5 minute, 47.5 second 25, 3 kilogra
 
+== durations (DurationFormatter, MeasureFormat::formatMeasures): 36 durations, 4 styles ==
+compared: 144000 (locales: 1000). The same: 142964. Different: 1036
+    locales with a difference: 8. ky-TR 138, ku-AM 130, ku-AZ 130, ku-GE 130, ku-TM 130, sr-Cyrl-ME 126, sr-RO 126, sr-TR 126
+    by style: 1 32, 10 25, 11 24, 12 25, 13 28, 14 19, 15 32, 16 19, 17 19, 18 32, 19 32, 2 24, 20 32, 21 32, 22 32, 23 32, 24 32, 25 32, 26 32, 27 32, 28 32, 29 32, 3 24, 30 28, 31 32, 32 32, 33 32, 34 24, 35 32, 36 32, 4 24, 5 24, 6 32, 7 32, 8 25, 9 32
+    ku-AM digital 1: ours '0 s', ICU4C '0s'
+    ku-AM digital 13: ours '2.5 min', ICU4C '2.5m'
+    ku-AM digital 14: ours '250 ms', ICU4C '250ms'
+    ku-AM digital 15: ours '1 s, 500 ms', ICU4C '1s 500ms'
+    ku-AM digital 16: ours '12 μs', ICU4C '12μs'
+    ku-AM digital 17: ours '999 ns', ICU4C '999ns'
+    ku-AM digital 18: ours '2 d', ICU4C '2d'
+    ku-AM digital 19: ours '2 d, 6 h', ICU4C '2d 6h'
+    ku-AM digital 20: ours '1 d, 2 h, 3 min, 4 s', ICU4C '1d 2h 3m 4s'
+    ku-AM digital 21: ours '1 w', ICU4C '1w'
+
 ######## names
 == names/regions ==
 names compared: 159890. Different: 0
@@ -580,6 +595,10 @@ texts compared: 1183857. Different: 0
 ######## segmentation
 == segmentation: grapheme clusters, words, sentences, 24 texts (Verification/segment-texts.txt) ==
 compared: 96000 (locales: 1000). The same: 96000. Different: 0
+== segmentation with dictionaries: 749 texts of Thai, Lao, Burmese, Khmer, Chinese, Japanese (Verification/segment_dictionary_texts.py), en th lo km my ja zh zh-Hant ==
+compared: 23968 (locales: 8). The same: 23968. Different: 0
+== sentences after abbreviations (ss=standard): 4545 texts (Verification/sentence_abbreviation_texts.py), 13 locales and en without it ==
+compared: 63630 (locales: 14). The same: 63630. Different: 0
 == segmentation monkey: 2000 random texts (Verification/segment_monkey_texts.py), en ==
 compared: 8004 (locales: 1). The same: 8004. Different: 0
 

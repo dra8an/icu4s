@@ -1,4 +1,8 @@
 == segmentation: grapheme clusters, words, sentences, 24 texts (Verification/segment-texts.txt) ==
 compared: 96000 (locales: 1000). The same: 96000. Different: 0
+== segmentation with dictionaries: 749 texts of Thai, Lao, Burmese, Khmer, Chinese, Japanese (Verification/segment_dictionary_texts.py), en th lo km my ja zh zh-Hant ==
+compared: 23968 (locales: 8). The same: 23968. Different: 0
+== sentences after abbreviations (ss=standard): 4545 texts (Verification/sentence_abbreviation_texts.py), 13 locales and en without it ==
+compared: 63630 (locales: 14). The same: 63630. Different: 0
 == segmentation monkey: 2000 random texts (Verification/segment_monkey_texts.py), en ==
 compared: 8004 (locales: 1). The same: 8004. Different: 0
