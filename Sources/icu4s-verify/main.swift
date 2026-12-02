@@ -9,6 +9,7 @@ import Core
 import Lists
 import Normalization
 import Segmentation
+import SentenceAbbreviations
 import CaseMapping
 import Collation
 import CollationSearch
@@ -980,10 +981,15 @@ case "segment":
     }
     func utf16Offsets(_ text: String, _ indexes: [String.Index]) -> [Int] { indexes.map { text.utf16.distance(from: text.startIndex, to: $0) } }
     let grapheme = data.graphemeSegmentation.segmenter()
-    while let locale = readLine() {
+    while let line = readLine() {
         var out = ""
-        let word = data.wordSegmentation.segmenter(inLocaleIdentifier: locale), sentence = data.sentenceSegmentation.segmenter(inLocaleIdentifier: locale)
-        let line = data.lineSegmentation.segmenter(inLocaleIdentifier: locale)
+        // "en@ss=standard": no sentence break after the abbreviations of en (overnight T7), as the oracle's locale keyword.
+        let locale = line, base = String(line.prefix { $0 != "@" }), abbreviations = line.hasSuffix("@ss=standard")
+        let word = data.wordSegmentation.segmenter(inLocaleIdentifier: base)
+        let sentence = abbreviations
+            ? data.sentenceAbbreviationSegmentation.segmenter(inLocaleIdentifier: base, breaksAfterAbbreviations: false)
+            : data.sentenceSegmentation.segmenter(inLocaleIdentifier: base)
+        let line = data.lineSegmentation.segmenter(inLocaleIdentifier: base)
         for (number, text) in texts.enumerated() {
             out += "\(locale)\tgrapheme\t\(number + 1)\t\(utf16Offsets(text, grapheme.segment(text)).map(String.init).joined(separator: " "))\n"
             let statuses = [0] + word.ruleStatuses(text)

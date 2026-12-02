@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: T7 (no sentence break after abbreviations), step 1: the data (ICU4C's brkitr exceptions) and the filter of FilteredBreakIteratorBuilder.
+- Task: T8 (title-casing a whole text), step 1: ICU4C's u_strToTitle with no break iterator, and the plan of the module.
 - Background job: none.
-- Last update: 21:49.
+- Last update: 22:23.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
@@ -77,7 +77,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T7. No sentence break after abbreviations
 
-- Status: running (since 21:49, expected end about 00:30)
+- Status: done (22:23): 63,630 of 63,630 sentence lines as ICU4C in 14 locales; rbbitst's 5 ss=standard cases pass
 - From: q20, d204
 - Estimate: about 2–3 h
 - Where it stopped: —
@@ -86,7 +86,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T8. Title-casing a whole text
 
-- Status: to do
+- Status: running (since 22:23, expected end about 23:30)
 - From: q21, d205
 - Estimate: about 1 h
 - Where it stopped: —
@@ -144,7 +144,8 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T4 Core's code out of every app | done | the plural operands in a package-only module: apps without plurals −2,024 bytes, apps with plurals +182 to +198, plural selection 3–7% slower (1.5 ns); the UnicodeSet piece (52 bytes) stays | c76618e |
 | T5 likely subtags at run time | done | opt-in (12.9 KB data + the product LikelySubtags); identifiers outside the data and root with keywords have ICU4C's week (the `rg` check 9,288 → 9,072); +640 bytes of code in every date app | ab64d43 |
 | T6 step 1 dictionaries: Thai, Lao, Burmese, Khmer | done | words and lines as ICU4C (6,120 of 6,120 boundaries; rbbitst's 58 cases); transliteration 56 → 0; a dictionary ships with its language (Thai 126 KB); +2.1 KB of code in word, line and transliteration apps without one | dcc7ea1 |
-| T6 step 2 dictionaries: Chinese, Japanese | done | words and lines as ICU4C (23,968 of 23,968 boundaries in 8 locales; rbbitst +43 word, +26 line); a product of its own, SegmentationDictionariesCJ; Thai app +1,172 bytes, apps without a dictionary 0; Japanese phrases (lw=phrase) not ported | (this commit) |
+| T6 step 2 dictionaries: Chinese, Japanese | done | words and lines as ICU4C (23,968 of 23,968 boundaries in 8 locales; rbbitst +43 word, +26 line); a product of its own, SegmentationDictionariesCJ; Thai app +1,172 bytes, apps without a dictionary 0; Japanese phrases (lw=phrase) not ported | 1c3b1ea |
+| T7 no sentence break after abbreviations | done | 63,630 of 63,630 sentence lines as ICU4C (14 locales); rbbitst +5; product SentenceAbbreviations; +950 bytes in every segmentation app, +7.7 KB in an app that uses it | (this commit) |
 
 Comparisons with ICU4C after each task: nothing worse anywhere; better counts in dates (T5). One finding not from tonight's work: decision 209 (this afternoon) reaches message arguments too (156 lines per message check, all the 4-digit rule).
 
@@ -154,6 +155,7 @@ Comparisons with ICU4C after each task: nothing worse anywhere; better counts in
 3. T5: +640 bytes of code in every date app for the opt-in likely regions: kept (near decision 190's line).
 4. T6: +2.1 KB of code in every word, line and transliteration app for the hand-off to the dictionaries (the engine itself is behind a hook): kept.
 5. T6 step 2: Chinese and Japanese as a second product (SegmentationDictionariesCJ, it needs NFKC); +1,172 bytes in Thai/Lao/Burmese/Khmer apps; Japanese phrase breaking (MlBreakEngine) not ported.
+6. T7: the API `SentenceSegmenter(locale:breaksAfterAbbreviations:)` in a product SentenceAbbreviations; the lists from ICU4C's brkitr files; +950 bytes in every segmentation app.
 
 ## Run log
 
@@ -176,3 +178,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 21:15 T6 step 2 started.
 - 21:49 T6 step 2 done. ICU4C's cjdict (UCharsTrie with costs, 2.0 MB, key 2 of ja, zh, zh-Hant, yue, yue-Hans) and CjkBreakEngine with its NFKC step, in the product SegmentationDictionariesCJ (own product: it needs Normalization, +41 KB in a Thai app as one product); the engine of SegmentationDictionaries finds the Chinese and Japanese runs and calls it through the app's data hook, which also passes the NFKC tables (the data tool ships normalization and normalization/compat with a ja, zh or yue locale). Checked: the dictionary comparison now 749 texts in 8 locales, 23,968 of 23,968 as ICU4C (was 1 text off until the NFKC step: ﾍﾞ in 芽キャﾍﾞツ); rbbitst word 90 → 133, line 174 → 200, all pass, 33 Japanese phrase cases set aside; transliteration 46,996 and 303,200 lines the same; tests; reference cuts; check-example; docs 2,577 of 2,577. Size: word app without dictionary 0, Thai app +1,172 bytes, Japanese word app 2,219,894 bytes content. Note: the verify script was edited while it ran (a syntax error after its translit section, harmless); never edit it during a run.
 - 21:49 T7 started.
+- 22:23 T7 done. The kind segmentation/sentence/abbreviations (code 56: ICU4C's brkitr exceptions of de en es fr it pt ru, split as FilteredBreakIteratorBuilder does, 6 KB) and the product SentenceAbbreviations (`SentenceSegmenter(locale:breaksAfterAbbreviations:)`), which hands Segmentation a C check and a pointer to the lists. Checked: rbbitst sent 36 → 41 (the 5 ss=standard cases pass); a new comparison (`Verification/sentence_abbreviation_texts.py`, 4,545 texts, 13 locales with ss=standard and en without) 63,630 of 63,630 as ICU4C, now in `Scripts/verify-icu4c.sh segmentation`; the filter changes 409 en and 1,024 de texts, none in ja; tests; reference cuts; check-example; docs 2,587 of 2,587. Size: +7.5 KB in every segmentation app at first (all in Segmentation), then a product, a tuple and the shared boundary loop: +950 bytes; an app with it +7.7 KB over a sentence app.
+- 22:23 T8 started.

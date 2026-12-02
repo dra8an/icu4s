@@ -1,0 +1,4545 @@
+Wir sehen Port. Weber heute. Gut.
+Port. Kurz gesagt. Ja.
+Am Ende Port.
+WortPort. Nächste Zeile.
+Hier Port.  Zwei Leerzeichen.
+Zeile Port.\nNeue Zeile.
+Wir sehen Alt. Weber heute. Gut.
+Alt. Kurz gesagt. Ja.
+Am Ende Alt.
+WortAlt. Nächste Zeile.
+Hier Alt.  Zwei Leerzeichen.
+Zeile Alt.\nNeue Zeile.
+Wir sehen Di. Weber heute. Gut.
+Di. Kurz gesagt. Ja.
+Am Ende Di.
+WortDi. Nächste Zeile.
+Hier Di.  Zwei Leerzeichen.
+Zeile Di.\nNeue Zeile.
+Wir sehen Ges. Weber heute. Gut.
+Ges. Kurz gesagt. Ja.
+Am Ende Ges.
+WortGes. Nächste Zeile.
+Hier Ges.  Zwei Leerzeichen.
+Zeile Ges.\nNeue Zeile.
+Wir sehen frz. Weber heute. Gut.
+frz. Kurz gesagt. Ja.
+Am Ende frz.
+Wortfrz. Nächste Zeile.
+Hier frz.  Zwei Leerzeichen.
+Zeile frz.\nNeue Zeile.
+Wir sehen entspr. Weber heute. Gut.
+entspr. Kurz gesagt. Ja.
+Am Ende entspr.
+Wortentspr. Nächste Zeile.
+Hier entspr.  Zwei Leerzeichen.
+Zeile entspr.\nNeue Zeile.
+Wir sehen Gebr. Weber heute. Gut.
+Gebr. Kurz gesagt. Ja.
+Am Ende Gebr.
+WortGebr. Nächste Zeile.
+Hier Gebr.  Zwei Leerzeichen.
+Zeile Gebr.\nNeue Zeile.
+Wir sehen erw. Weber heute. Gut.
+erw. Kurz gesagt. Ja.
+Am Ende erw.
+Worterw. Nächste Zeile.
+Hier erw.  Zwei Leerzeichen.
+Zeile erw.\nNeue Zeile.
+Wir sehen Frl. Weber heute. Gut.
+Frl. Kurz gesagt. Ja.
+Am Ende Frl.
+WortFrl. Nächste Zeile.
+Hier Frl.  Zwei Leerzeichen.
+Zeile Frl.\nNeue Zeile.
+Wir sehen Inh. Weber heute. Gut.
+Inh. Kurz gesagt. Ja.
+Am Ende Inh.
+WortInh. Nächste Zeile.
+Hier Inh.  Zwei Leerzeichen.
+Zeile Inh.\nNeue Zeile.
+Wir sehen k.u.k. Weber heute. Gut.
+k.u.k. Kurz gesagt. Ja.
+Am Ende k.u.k.
+Wortk.u.k. Nächste Zeile.
+Hier k.u.k.  Zwei Leerzeichen.
+Zeile k.u.k.\nNeue Zeile.
+Ein k. u.k. Dann weiter. Ende.
+Ein k. Dann.
+Wir sehen Ca. Weber heute. Gut.
+Ca. Kurz gesagt. Ja.
+Am Ende Ca.
+WortCa. Nächste Zeile.
+Hier Ca.  Zwei Leerzeichen.
+Zeile Ca.\nNeue Zeile.
+Wir sehen J.D. Weber heute. Gut.
+J.D. Kurz gesagt. Ja.
+Am Ende J.D.
+WortJ.D. Nächste Zeile.
+Hier J.D.  Zwei Leerzeichen.
+Zeile J.D.\nNeue Zeile.
+Ein J. D. Dann weiter. Ende.
+Ein J. Dann.
+Wir sehen Ausg. Weber heute. Gut.
+Ausg. Kurz gesagt. Ja.
+Am Ende Ausg.
+WortAusg. Nächste Zeile.
+Hier Ausg.  Zwei Leerzeichen.
+Zeile Ausg.\nNeue Zeile.
+Wir sehen evtl. Weber heute. Gut.
+evtl. Kurz gesagt. Ja.
+Am Ende evtl.
+Wortevtl. Nächste Zeile.
+Hier evtl.  Zwei Leerzeichen.
+Zeile evtl.\nNeue Zeile.
+Wir sehen So. Weber heute. Gut.
+So. Kurz gesagt. Ja.
+Am Ende So.
+WortSo. Nächste Zeile.
+Hier So.  Zwei Leerzeichen.
+Zeile So.\nNeue Zeile.
+Wir sehen i.B. Weber heute. Gut.
+i.B. Kurz gesagt. Ja.
+Am Ende i.B.
+Worti.B. Nächste Zeile.
+Hier i.B.  Zwei Leerzeichen.
+Zeile i.B.\nNeue Zeile.
+Ein i. B. Dann weiter. Ende.
+Ein i. Dann.
+Wir sehen s.a. Weber heute. Gut.
+s.a. Kurz gesagt. Ja.
+Am Ende s.a.
+Worts.a. Nächste Zeile.
+Hier s.a.  Zwei Leerzeichen.
+Zeile s.a.\nNeue Zeile.
+Ein s. a. Dann weiter. Ende.
+Ein s. Dann.
+Wir sehen kgl. Weber heute. Gut.
+kgl. Kurz gesagt. Ja.
+Am Ende kgl.
+Wortkgl. Nächste Zeile.
+Hier kgl.  Zwei Leerzeichen.
+Zeile kgl.\nNeue Zeile.
+Wir sehen Sept. Weber heute. Gut.
+Sept. Kurz gesagt. Ja.
+Am Ende Sept.
+WortSept. Nächste Zeile.
+Hier Sept.  Zwei Leerzeichen.
+Zeile Sept.\nNeue Zeile.
+Wir sehen o.B. Weber heute. Gut.
+o.B. Kurz gesagt. Ja.
+Am Ende o.B.
+Worto.B. Nächste Zeile.
+Hier o.B.  Zwei Leerzeichen.
+Zeile o.B.\nNeue Zeile.
+Ein o. B. Dann weiter. Ende.
+Ein o. Dann.
+Wir sehen Sa. Weber heute. Gut.
+Sa. Kurz gesagt. Ja.
+Am Ende Sa.
+WortSa. Nächste Zeile.
+Hier Sa.  Zwei Leerzeichen.
+Zeile Sa.\nNeue Zeile.
+Wir sehen ev. Weber heute. Gut.
+ev. Kurz gesagt. Ja.
+Am Ende ev.
+Wortev. Nächste Zeile.
+Hier ev.  Zwei Leerzeichen.
+Zeile ev.\nNeue Zeile.
+Wir sehen Dez. Weber heute. Gut.
+Dez. Kurz gesagt. Ja.
+Am Ende Dez.
+WortDez. Nächste Zeile.
+Hier Dez.  Zwei Leerzeichen.
+Zeile Dez.\nNeue Zeile.
+Wir sehen am. Weber heute. Gut.
+am. Kurz gesagt. Ja.
+Am Ende am.
+Wortam. Nächste Zeile.
+Hier am.  Zwei Leerzeichen.
+Zeile am.\nNeue Zeile.
+Wir sehen i.R. Weber heute. Gut.
+i.R. Kurz gesagt. Ja.
+Am Ende i.R.
+Worti.R. Nächste Zeile.
+Hier i.R.  Zwei Leerzeichen.
+Zeile i.R.\nNeue Zeile.
+Ein i. R. Dann weiter. Ende.
+Wir sehen eigtl. Weber heute. Gut.
+eigtl. Kurz gesagt. Ja.
+Am Ende eigtl.
+Worteigtl. Nächste Zeile.
+Hier eigtl.  Zwei Leerzeichen.
+Zeile eigtl.\nNeue Zeile.
+Wir sehen i.J. Weber heute. Gut.
+i.J. Kurz gesagt. Ja.
+Am Ende i.J.
+Worti.J. Nächste Zeile.
+Hier i.J.  Zwei Leerzeichen.
+Zeile i.J.\nNeue Zeile.
+Ein i. J. Dann weiter. Ende.
+Wir sehen u.U. Weber heute. Gut.
+u.U. Kurz gesagt. Ja.
+Am Ende u.U.
+Wortu.U. Nächste Zeile.
+Hier u.U.  Zwei Leerzeichen.
+Zeile u.U.\nNeue Zeile.
+Ein u. U. Dann weiter. Ende.
+Ein u. Dann.
+Wir sehen G. Weber heute. Gut.
+G. Kurz gesagt. Ja.
+Am Ende G.
+WortG. Nächste Zeile.
+Hier G.  Zwei Leerzeichen.
+Zeile G.\nNeue Zeile.
+Wir sehen z.Hd. Weber heute. Gut.
+z.Hd. Kurz gesagt. Ja.
+Am Ende z.Hd.
+Wortz.Hd. Nächste Zeile.
+Hier z.Hd.  Zwei Leerzeichen.
+Zeile z.Hd.\nNeue Zeile.
+Ein z. Hd. Dann weiter. Ende.
+Ein z. Dann.
+Wir sehen u.A.w.g. Weber heute. Gut.
+u.A.w.g. Kurz gesagt. Ja.
+Am Ende u.A.w.g.
+Wortu.A.w.g. Nächste Zeile.
+Hier u.A.w.g.  Zwei Leerzeichen.
+Zeile u.A.w.g.\nNeue Zeile.
+Ein u. A.w.g. Dann weiter. Ende.
+Wir sehen Kl. Weber heute. Gut.
+Kl. Kurz gesagt. Ja.
+Am Ende Kl.
+WortKl. Nächste Zeile.
+Hier Kl.  Zwei Leerzeichen.
+Zeile Kl.\nNeue Zeile.
+Wir sehen Spezif. Weber heute. Gut.
+Spezif. Kurz gesagt. Ja.
+Am Ende Spezif.
+WortSpezif. Nächste Zeile.
+Hier Spezif.  Zwei Leerzeichen.
+Zeile Spezif.\nNeue Zeile.
+Wir sehen Obj. Weber heute. Gut.
+Obj. Kurz gesagt. Ja.
+Am Ende Obj.
+WortObj. Nächste Zeile.
+Hier Obj.  Zwei Leerzeichen.
+Zeile Obj.\nNeue Zeile.
+Wir sehen Ing. Weber heute. Gut.
+Ing. Kurz gesagt. Ja.
+Am Ende Ing.
+WortIng. Nächste Zeile.
+Hier Ing.  Zwei Leerzeichen.
+Zeile Ing.\nNeue Zeile.
+Wir sehen D. h. Weber heute. Gut.
+D. h. Kurz gesagt. Ja.
+Am Ende D. h.
+WortD. h. Nächste Zeile.
+Hier D. h.  Zwei Leerzeichen.
+Zeile D. h.\nNeue Zeile.
+Ein D.  h. Dann weiter. Ende.
+Ein D. Dann.
+Wir sehen Folg. Weber heute. Gut.
+Folg. Kurz gesagt. Ja.
+Am Ende Folg.
+WortFolg. Nächste Zeile.
+Hier Folg.  Zwei Leerzeichen.
+Zeile Folg.\nNeue Zeile.
+Wir sehen Akt. Weber heute. Gut.
+Akt. Kurz gesagt. Ja.
+Am Ende Akt.
+WortAkt. Nächste Zeile.
+Hier Akt.  Zwei Leerzeichen.
+Zeile Akt.\nNeue Zeile.
+Wir sehen i.A. Weber heute. Gut.
+i.A. Kurz gesagt. Ja.
+Am Ende i.A.
+Worti.A. Nächste Zeile.
+Hier i.A.  Zwei Leerzeichen.
+Zeile i.A.\nNeue Zeile.
+Ein i. A. Dann weiter. Ende.
+Wir sehen Msp. Weber heute. Gut.
+Msp. Kurz gesagt. Ja.
+Am Ende Msp.
+WortMsp. Nächste Zeile.
+Hier Msp.  Zwei Leerzeichen.
+Zeile Msp.\nNeue Zeile.
+Wir sehen U.U. Weber heute. Gut.
+U.U. Kurz gesagt. Ja.
+Am Ende U.U.
+WortU.U. Nächste Zeile.
+Hier U.U.  Zwei Leerzeichen.
+Zeile U.U.\nNeue Zeile.
+Ein U. U. Dann weiter. Ende.
+Ein U. Dann.
+Wir sehen Chr. Weber heute. Gut.
+Chr. Kurz gesagt. Ja.
+Am Ende Chr.
+WortChr. Nächste Zeile.
+Hier Chr.  Zwei Leerzeichen.
+Zeile Chr.\nNeue Zeile.
+Wir sehen R. Weber heute. Gut.
+R. Kurz gesagt. Ja.
+Am Ende R.
+WortR. Nächste Zeile.
+Hier R.  Zwei Leerzeichen.
+Zeile R.\nNeue Zeile.
+Wir sehen Einh. Weber heute. Gut.
+Einh. Kurz gesagt. Ja.
+Am Ende Einh.
+WortEinh. Nächste Zeile.
+Hier Einh.  Zwei Leerzeichen.
+Zeile Einh.\nNeue Zeile.
+Wir sehen schwäb. Weber heute. Gut.
+schwäb. Kurz gesagt. Ja.
+Am Ende schwäb.
+Wortschwäb. Nächste Zeile.
+Hier schwäb.  Zwei Leerzeichen.
+Zeile schwäb.\nNeue Zeile.
+Wir sehen Vgl. Weber heute. Gut.
+Vgl. Kurz gesagt. Ja.
+Am Ende Vgl.
+WortVgl. Nächste Zeile.
+Hier Vgl.  Zwei Leerzeichen.
+Zeile Vgl.\nNeue Zeile.
+Wir sehen Aug. Weber heute. Gut.
+Aug. Kurz gesagt. Ja.
+Am Ende Aug.
+WortAug. Nächste Zeile.
+Hier Aug.  Zwei Leerzeichen.
+Zeile Aug.\nNeue Zeile.
+Wir sehen Dipl.-Ing. Weber heute. Gut.
+Dipl.-Ing. Kurz gesagt. Ja.
+Am Ende Dipl.-Ing.
+WortDipl.-Ing. Nächste Zeile.
+Hier Dipl.-Ing.  Zwei Leerzeichen.
+Zeile Dipl.-Ing.\nNeue Zeile.
+Ein Dipl. -Ing. Dann weiter. Ende.
+Ein Dipl. Dann.
+Wir sehen W. Weber heute. Gut.
+W. Kurz gesagt. Ja.
+Am Ende W.
+WortW. Nächste Zeile.
+Hier W.  Zwei Leerzeichen.
+Zeile W.\nNeue Zeile.
+Wir sehen B. Weber heute. Gut.
+B. Kurz gesagt. Ja.
+Am Ende B.
+WortB. Nächste Zeile.
+Hier B.  Zwei Leerzeichen.
+Zeile B.\nNeue Zeile.
+Wir sehen U. U. Weber heute. Gut.
+U. U. Kurz gesagt. Ja.
+Am Ende U. U.
+WortU. U. Nächste Zeile.
+Hier U. U.  Zwei Leerzeichen.
+Zeile U. U.\nNeue Zeile.
+Ein U.  U. Dann weiter. Ende.
+Wir sehen J. Weber heute. Gut.
+J. Kurz gesagt. Ja.
+Am Ende J.
+WortJ. Nächste Zeile.
+Hier J.  Zwei Leerzeichen.
+Zeile J.\nNeue Zeile.
+Wir sehen Fa. Weber heute. Gut.
+Fa. Kurz gesagt. Ja.
+Am Ende Fa.
+WortFa. Nächste Zeile.
+Hier Fa.  Zwei Leerzeichen.
+Zeile Fa.\nNeue Zeile.
+Wir sehen Mo. Weber heute. Gut.
+Mo. Kurz gesagt. Ja.
+Am Ende Mo.
+WortMo. Nächste Zeile.
+Hier Mo.  Zwei Leerzeichen.
+Zeile Mo.\nNeue Zeile.
+Wir sehen n.u.Z. Weber heute. Gut.
+n.u.Z. Kurz gesagt. Ja.
+Am Ende n.u.Z.
+Wortn.u.Z. Nächste Zeile.
+Hier n.u.Z.  Zwei Leerzeichen.
+Zeile n.u.Z.\nNeue Zeile.
+Ein n. u.Z. Dann weiter. Ende.
+Ein n. Dann.
+Wir sehen Op. Weber heute. Gut.
+Op. Kurz gesagt. Ja.
+Am Ende Op.
+WortOp. Nächste Zeile.
+Hier Op.  Zwei Leerzeichen.
+Zeile Op.\nNeue Zeile.
+Wir sehen Mrd. Weber heute. Gut.
+Mrd. Kurz gesagt. Ja.
+Am Ende Mrd.
+WortMrd. Nächste Zeile.
+Hier Mrd.  Zwei Leerzeichen.
+Zeile Mrd.\nNeue Zeile.
+Wir sehen e.h. Weber heute. Gut.
+e.h. Kurz gesagt. Ja.
+Am Ende e.h.
+Worte.h. Nächste Zeile.
+Hier e.h.  Zwei Leerzeichen.
+Zeile e.h.\nNeue Zeile.
+Ein e. h. Dann weiter. Ende.
+Ein e. Dann.
+Wir sehen Hr. Weber heute. Gut.
+Hr. Kurz gesagt. Ja.
+Am Ende Hr.
+WortHr. Nächste Zeile.
+Hier Hr.  Zwei Leerzeichen.
+Zeile Hr.\nNeue Zeile.
+Wir sehen Hrn. Weber heute. Gut.
+Hrn. Kurz gesagt. Ja.
+Am Ende Hrn.
+WortHrn. Nächste Zeile.
+Hier Hrn.  Zwei Leerzeichen.
+Zeile Hrn.\nNeue Zeile.
+Wir sehen Ztr. Weber heute. Gut.
+Ztr. Kurz gesagt. Ja.
+Am Ende Ztr.
+WortZtr. Nächste Zeile.
+Hier Ztr.  Zwei Leerzeichen.
+Zeile Ztr.\nNeue Zeile.
+Wir sehen k. u. k. Weber heute. Gut.
+k. u. k. Kurz gesagt. Ja.
+Am Ende k. u. k.
+Wortk. u. k. Nächste Zeile.
+Hier k. u. k.  Zwei Leerzeichen.
+Zeile k. u. k.\nNeue Zeile.
+Ein k.  u. k. Dann weiter. Ende.
+Wir sehen Bibl. Weber heute. Gut.
+Bibl. Kurz gesagt. Ja.
+Am Ende Bibl.
+WortBibl. Nächste Zeile.
+Hier Bibl.  Zwei Leerzeichen.
+Zeile Bibl.\nNeue Zeile.
+Wir sehen d.Ä. Weber heute. Gut.
+d.Ä. Kurz gesagt. Ja.
+Am Ende d.Ä.
+Wortd.Ä. Nächste Zeile.
+Hier d.Ä.  Zwei Leerzeichen.
+Zeile d.Ä.\nNeue Zeile.
+Ein d. Ä. Dann weiter. Ende.
+Ein d. Dann.
+Wir sehen b. Weber heute. Gut.
+b. Kurz gesagt. Ja.
+Am Ende b.
+Wortb. Nächste Zeile.
+Hier b.  Zwei Leerzeichen.
+Zeile b.\nNeue Zeile.
+Wir sehen M. Weber heute. Gut.
+M. Kurz gesagt. Ja.
+Am Ende M.
+WortM. Nächste Zeile.
+Hier M.  Zwei Leerzeichen.
+Zeile M.\nNeue Zeile.
+Wir sehen i.H. Weber heute. Gut.
+i.H. Kurz gesagt. Ja.
+Am Ende i.H.
+Worti.H. Nächste Zeile.
+Hier i.H.  Zwei Leerzeichen.
+Zeile i.H.\nNeue Zeile.
+Ein i. H. Dann weiter. Ende.
+Wir sehen v.R.w. Weber heute. Gut.
+v.R.w. Kurz gesagt. Ja.
+Am Ende v.R.w.
+Wortv.R.w. Nächste Zeile.
+Hier v.R.w.  Zwei Leerzeichen.
+Zeile v.R.w.\nNeue Zeile.
+Ein v. R.w. Dann weiter. Ende.
+Ein v. Dann.
+Wir sehen o.A. Weber heute. Gut.
+o.A. Kurz gesagt. Ja.
+Am Ende o.A.
+Worto.A. Nächste Zeile.
+Hier o.A.  Zwei Leerzeichen.
+Zeile o.A.\nNeue Zeile.
+Ein o. A. Dann weiter. Ende.
+Wir sehen St. Weber heute. Gut.
+St. Kurz gesagt. Ja.
+Am Ende St.
+WortSt. Nächste Zeile.
+Hier St.  Zwei Leerzeichen.
+Zeile St.\nNeue Zeile.
+Wir sehen Dr. Weber heute. Gut.
+Dr. Kurz gesagt. Ja.
+Am Ende Dr.
+WortDr. Nächste Zeile.
+Hier Dr.  Zwei Leerzeichen.
+Zeile Dr.\nNeue Zeile.
+Wir sehen Fn. Weber heute. Gut.
+Fn. Kurz gesagt. Ja.
+Am Ende Fn.
+WortFn. Nächste Zeile.
+Hier Fn.  Zwei Leerzeichen.
+Zeile Fn.\nNeue Zeile.
+Wir sehen Abs. Weber heute. Gut.
+Abs. Kurz gesagt. Ja.
+Am Ende Abs.
+WortAbs. Nächste Zeile.
+Hier Abs.  Zwei Leerzeichen.
+Zeile Abs.\nNeue Zeile.
+Wir sehen Rd. Weber heute. Gut.
+Rd. Kurz gesagt. Ja.
+Am Ende Rd.
+WortRd. Nächste Zeile.
+Hier Rd.  Zwei Leerzeichen.
+Zeile Rd.\nNeue Zeile.
+Wir sehen Dtzd. Weber heute. Gut.
+Dtzd. Kurz gesagt. Ja.
+Am Ende Dtzd.
+WortDtzd. Nächste Zeile.
+Hier Dtzd.  Zwei Leerzeichen.
+Zeile Dtzd.\nNeue Zeile.
+Wir sehen Jahrh. Weber heute. Gut.
+Jahrh. Kurz gesagt. Ja.
+Am Ende Jahrh.
+WortJahrh. Nächste Zeile.
+Hier Jahrh.  Zwei Leerzeichen.
+Zeile Jahrh.\nNeue Zeile.
+Wir sehen Z. Weber heute. Gut.
+Z. Kurz gesagt. Ja.
+Am Ende Z.
+WortZ. Nächste Zeile.
+Hier Z.  Zwei Leerzeichen.
+Zeile Z.\nNeue Zeile.
+Wir sehen Std. Weber heute. Gut.
+Std. Kurz gesagt. Ja.
+Am Ende Std.
+WortStd. Nächste Zeile.
+Hier Std.  Zwei Leerzeichen.
+Zeile Std.\nNeue Zeile.
+Wir sehen n. Chr. Weber heute. Gut.
+n. Chr. Kurz gesagt. Ja.
+Am Ende n. Chr.
+Wortn. Chr. Nächste Zeile.
+Hier n. Chr.  Zwei Leerzeichen.
+Zeile n. Chr.\nNeue Zeile.
+Ein n.  Chr. Dann weiter. Ende.
+Wir sehen möbl. Weber heute. Gut.
+möbl. Kurz gesagt. Ja.
+Am Ende möbl.
+Wortmöbl. Nächste Zeile.
+Hier möbl.  Zwei Leerzeichen.
+Zeile möbl.\nNeue Zeile.
+Wir sehen tägl. Weber heute. Gut.
+tägl. Kurz gesagt. Ja.
+Am Ende tägl.
+Worttägl. Nächste Zeile.
+Hier tägl.  Zwei Leerzeichen.
+Zeile tägl.\nNeue Zeile.
+Wir sehen gest. Weber heute. Gut.
+gest. Kurz gesagt. Ja.
+Am Ende gest.
+Wortgest. Nächste Zeile.
+Hier gest.  Zwei Leerzeichen.
+Zeile gest.\nNeue Zeile.
+Wir sehen gesch. Weber heute. Gut.
+gesch. Kurz gesagt. Ja.
+Am Ende gesch.
+Wortgesch. Nächste Zeile.
+Hier gesch.  Zwei Leerzeichen.
+Zeile gesch.\nNeue Zeile.
+Wir sehen z.B. Weber heute. Gut.
+z.B. Kurz gesagt. Ja.
+Am Ende z.B.
+Wortz.B. Nächste Zeile.
+Hier z.B.  Zwei Leerzeichen.
+Zeile z.B.\nNeue Zeile.
+Ein z. B. Dann weiter. Ende.
+Wir sehen Hbf. Weber heute. Gut.
+Hbf. Kurz gesagt. Ja.
+Am Ende Hbf.
+WortHbf. Nächste Zeile.
+Hier Hbf.  Zwei Leerzeichen.
+Zeile Hbf.\nNeue Zeile.
+Wir sehen Abt. Weber heute. Gut.
+Abt. Kurz gesagt. Ja.
+Am Ende Abt.
+WortAbt. Nächste Zeile.
+Hier Abt.  Zwei Leerzeichen.
+Zeile Abt.\nNeue Zeile.
+Wir sehen A.M. Weber heute. Gut.
+A.M. Kurz gesagt. Ja.
+Am Ende A.M.
+WortA.M. Nächste Zeile.
+Hier A.M.  Zwei Leerzeichen.
+Zeile A.M.\nNeue Zeile.
+Ein A. M. Dann weiter. Ende.
+Ein A. Dann.
+Wir sehen e.Wz. Weber heute. Gut.
+e.Wz. Kurz gesagt. Ja.
+Am Ende e.Wz.
+Worte.Wz. Nächste Zeile.
+Hier e.Wz.  Zwei Leerzeichen.
+Zeile e.Wz.\nNeue Zeile.
+Ein e. Wz. Dann weiter. Ende.
+Wir sehen v.T. Weber heute. Gut.
+v.T. Kurz gesagt. Ja.
+Am Ende v.T.
+Wortv.T. Nächste Zeile.
+Hier v.T.  Zwei Leerzeichen.
+Zeile v.T.\nNeue Zeile.
+Ein v. T. Dann weiter. Ende.
+Wir sehen Nov. Weber heute. Gut.
+Nov. Kurz gesagt. Ja.
+Am Ende Nov.
+WortNov. Nächste Zeile.
+Hier Nov.  Zwei Leerzeichen.
+Zeile Nov.\nNeue Zeile.
+Wir sehen z. Weber heute. Gut.
+z. Kurz gesagt. Ja.
+Am Ende z.
+Wortz. Nächste Zeile.
+Hier z.  Zwei Leerzeichen.
+Zeile z.\nNeue Zeile.
+Wir sehen Prot. Weber heute. Gut.
+Prot. Kurz gesagt. Ja.
+Am Ende Prot.
+WortProt. Nächste Zeile.
+Hier Prot.  Zwei Leerzeichen.
+Zeile Prot.\nNeue Zeile.
+Wir sehen U.S. Weber heute. Gut.
+U.S. Kurz gesagt. Ja.
+Am Ende U.S.
+WortU.S. Nächste Zeile.
+Hier U.S.  Zwei Leerzeichen.
+Zeile U.S.\nNeue Zeile.
+Ein U. S. Dann weiter. Ende.
+Wir sehen Wg. Weber heute. Gut.
+Wg. Kurz gesagt. Ja.
+Am Ende Wg.
+WortWg. Nächste Zeile.
+Hier Wg.  Zwei Leerzeichen.
+Zeile Wg.\nNeue Zeile.
+Wir sehen u.v.a. Weber heute. Gut.
+u.v.a. Kurz gesagt. Ja.
+Am Ende u.v.a.
+Wortu.v.a. Nächste Zeile.
+Hier u.v.a.  Zwei Leerzeichen.
+Zeile u.v.a.\nNeue Zeile.
+Ein u. v.a. Dann weiter. Ende.
+Wir sehen Adr. Weber heute. Gut.
+Adr. Kurz gesagt. Ja.
+Am Ende Adr.
+WortAdr. Nächste Zeile.
+Hier Adr.  Zwei Leerzeichen.
+Zeile Adr.\nNeue Zeile.
+Wir sehen App. Weber heute. Gut.
+App. Kurz gesagt. Ja.
+Am Ende App.
+WortApp. Nächste Zeile.
+Hier App.  Zwei Leerzeichen.
+Zeile App.\nNeue Zeile.
+Wir sehen ggf. Weber heute. Gut.
+ggf. Kurz gesagt. Ja.
+Am Ende ggf.
+Wortggf. Nächste Zeile.
+Hier ggf.  Zwei Leerzeichen.
+Zeile ggf.\nNeue Zeile.
+Wir sehen ggfs. Weber heute. Gut.
+ggfs. Kurz gesagt. Ja.
+Am Ende ggfs.
+Wortggfs. Nächste Zeile.
+Hier ggfs.  Zwei Leerzeichen.
+Zeile ggfs.\nNeue Zeile.
+Wir sehen Jan. Weber heute. Gut.
+Jan. Kurz gesagt. Ja.
+Am Ende Jan.
+WortJan. Nächste Zeile.
+Hier Jan.  Zwei Leerzeichen.
+Zeile Jan.\nNeue Zeile.
+Wir sehen O. Weber heute. Gut.
+O. Kurz gesagt. Ja.
+Am Ende O.
+WortO. Nächste Zeile.
+Hier O.  Zwei Leerzeichen.
+Zeile O.\nNeue Zeile.
+Wir sehen Rel. Weber heute. Gut.
+Rel. Kurz gesagt. Ja.
+Am Ende Rel.
+WortRel. Nächste Zeile.
+Hier Rel.  Zwei Leerzeichen.
+Zeile Rel.\nNeue Zeile.
+Wir sehen od. Weber heute. Gut.
+od. Kurz gesagt. Ja.
+Am Ende od.
+Wortod. Nächste Zeile.
+Hier od.  Zwei Leerzeichen.
+Zeile od.\nNeue Zeile.
+Wir sehen Pfd. Weber heute. Gut.
+Pfd. Kurz gesagt. Ja.
+Am Ende Pfd.
+WortPfd. Nächste Zeile.
+Hier Pfd.  Zwei Leerzeichen.
+Zeile Pfd.\nNeue Zeile.
+Wir sehen a.a.O. Weber heute. Gut.
+a.a.O. Kurz gesagt. Ja.
+Am Ende a.a.O.
+Worta.a.O. Nächste Zeile.
+Hier a.a.O.  Zwei Leerzeichen.
+Zeile a.a.O.\nNeue Zeile.
+Ein a. a.O. Dann weiter. Ende.
+Ein a. Dann.
+Wir sehen p.Adr. Weber heute. Gut.
+p.Adr. Kurz gesagt. Ja.
+Am Ende p.Adr.
+Wortp.Adr. Nächste Zeile.
+Hier p.Adr.  Zwei Leerzeichen.
+Zeile p.Adr.\nNeue Zeile.
+Ein p. Adr. Dann weiter. Ende.
+Ein p. Dann.
+Wir sehen P. Weber heute. Gut.
+P. Kurz gesagt. Ja.
+Am Ende P.
+WortP. Nächste Zeile.
+Hier P.  Zwei Leerzeichen.
+Zeile P.\nNeue Zeile.
+Wir sehen Gem. Weber heute. Gut.
+Gem. Kurz gesagt. Ja.
+Am Ende Gem.
+WortGem. Nächste Zeile.
+Hier Gem.  Zwei Leerzeichen.
+Zeile Gem.\nNeue Zeile.
+Wir sehen v. Chr. Weber heute. Gut.
+v. Chr. Kurz gesagt. Ja.
+Am Ende v. Chr.
+Wortv. Chr. Nächste Zeile.
+Hier v. Chr.  Zwei Leerzeichen.
+Zeile v. Chr.\nNeue Zeile.
+Ein v.  Chr. Dann weiter. Ende.
+Wir sehen Art. Weber heute. Gut.
+Art. Kurz gesagt. Ja.
+Am Ende Art.
+WortArt. Nächste Zeile.
+Hier Art.  Zwei Leerzeichen.
+Zeile Art.\nNeue Zeile.
+Wir sehen z.Z. Weber heute. Gut.
+z.Z. Kurz gesagt. Ja.
+Am Ende z.Z.
+Wortz.Z. Nächste Zeile.
+Hier z.Z.  Zwei Leerzeichen.
+Zeile z.Z.\nNeue Zeile.
+Ein z. Z. Dann weiter. Ende.
+Wir sehen S.A. Weber heute. Gut.
+S.A. Kurz gesagt. Ja.
+Am Ende S.A.
+WortS.A. Nächste Zeile.
+Hier S.A.  Zwei Leerzeichen.
+Zeile S.A.\nNeue Zeile.
+Ein S. A. Dann weiter. Ende.
+Ein S. Dann.
+Wir sehen i.V. Weber heute. Gut.
+i.V. Kurz gesagt. Ja.
+Am Ende i.V.
+Worti.V. Nächste Zeile.
+Hier i.V.  Zwei Leerzeichen.
+Zeile i.V.\nNeue Zeile.
+Ein i. V. Dann weiter. Ende.
+Wir sehen verh. Weber heute. Gut.
+verh. Kurz gesagt. Ja.
+Am Ende verh.
+Wortverh. Nächste Zeile.
+Hier verh.  Zwei Leerzeichen.
+Zeile verh.\nNeue Zeile.
+Wir sehen Ausschl. Weber heute. Gut.
+Ausschl. Kurz gesagt. Ja.
+Am Ende Ausschl.
+WortAusschl. Nächste Zeile.
+Hier Ausschl.  Zwei Leerzeichen.
+Zeile Ausschl.\nNeue Zeile.
+Wir sehen m.W. Weber heute. Gut.
+m.W. Kurz gesagt. Ja.
+Am Ende m.W.
+Wortm.W. Nächste Zeile.
+Hier m.W.  Zwei Leerzeichen.
+Zeile m.W.\nNeue Zeile.
+Ein m. W. Dann weiter. Ende.
+Ein m. Dann.
+Wir sehen Dir. Weber heute. Gut.
+Dir. Kurz gesagt. Ja.
+Am Ende Dir.
+WortDir. Nächste Zeile.
+Hier Dir.  Zwei Leerzeichen.
+Zeile Dir.\nNeue Zeile.
+Wir sehen Verf. Weber heute. Gut.
+Verf. Kurz gesagt. Ja.
+Am Ende Verf.
+WortVerf. Nächste Zeile.
+Hier Verf.  Zwei Leerzeichen.
+Zeile Verf.\nNeue Zeile.
+Wir sehen Sek. Weber heute. Gut.
+Sek. Kurz gesagt. Ja.
+Am Ende Sek.
+WortSek. Nächste Zeile.
+Hier Sek.  Zwei Leerzeichen.
+Zeile Sek.\nNeue Zeile.
+Wir sehen r. Weber heute. Gut.
+r. Kurz gesagt. Ja.
+Am Ende r.
+Wortr. Nächste Zeile.
+Hier r.  Zwei Leerzeichen.
+Zeile r.\nNeue Zeile.
+Wir sehen Chin. Weber heute. Gut.
+Chin. Kurz gesagt. Ja.
+Am Ende Chin.
+WortChin. Nächste Zeile.
+Hier Chin.  Zwei Leerzeichen.
+Zeile Chin.\nNeue Zeile.
+Wir sehen Feb. Weber heute. Gut.
+Feb. Kurz gesagt. Ja.
+Am Ende Feb.
+WortFeb. Nächste Zeile.
+Hier Feb.  Zwei Leerzeichen.
+Zeile Feb.\nNeue Zeile.
+Wir sehen Int. Weber heute. Gut.
+Int. Kurz gesagt. Ja.
+Am Ende Int.
+WortInt. Nächste Zeile.
+Hier Int.  Zwei Leerzeichen.
+Zeile Int.\nNeue Zeile.
+Wir sehen Sep. Weber heute. Gut.
+Sep. Kurz gesagt. Ja.
+Am Ende Sep.
+WortSep. Nächste Zeile.
+Hier Sep.  Zwei Leerzeichen.
+Zeile Sep.\nNeue Zeile.
+Wir sehen Gesch. Weber heute. Gut.
+Gesch. Kurz gesagt. Ja.
+Am Ende Gesch.
+WortGesch. Nächste Zeile.
+Hier Gesch.  Zwei Leerzeichen.
+Zeile Gesch.\nNeue Zeile.
+Wir sehen schweiz. Weber heute. Gut.
+schweiz. Kurz gesagt. Ja.
+Am Ende schweiz.
+Wortschweiz. Nächste Zeile.
+Hier schweiz.  Zwei Leerzeichen.
+Zeile schweiz.\nNeue Zeile.
+Wir sehen Bed. Weber heute. Gut.
+Bed. Kurz gesagt. Ja.
+Am Ende Bed.
+WortBed. Nächste Zeile.
+Hier Bed.  Zwei Leerzeichen.
+Zeile Bed.\nNeue Zeile.
+Wir sehen a.Rh. Weber heute. Gut.
+a.Rh. Kurz gesagt. Ja.
+Am Ende a.Rh.
+Worta.Rh. Nächste Zeile.
+Hier a.Rh.  Zwei Leerzeichen.
+Zeile a.Rh.\nNeue Zeile.
+Ein a. Rh. Dann weiter. Ende.
+Wir sehen jew. Weber heute. Gut.
+jew. Kurz gesagt. Ja.
+Am Ende jew.
+Wortjew. Nächste Zeile.
+Hier jew.  Zwei Leerzeichen.
+Zeile jew.\nNeue Zeile.
+Wir sehen vgl. Weber heute. Gut.
+vgl. Kurz gesagt. Ja.
+Am Ende vgl.
+Wortvgl. Nächste Zeile.
+Hier vgl.  Zwei Leerzeichen.
+Zeile vgl.\nNeue Zeile.
+Wir sehen a.M. Weber heute. Gut.
+a.M. Kurz gesagt. Ja.
+Am Ende a.M.
+Worta.M. Nächste Zeile.
+Hier a.M.  Zwei Leerzeichen.
+Zeile a.M.\nNeue Zeile.
+Ein a. M. Dann weiter. Ende.
+Wir sehen Str. Weber heute. Gut.
+Str. Kurz gesagt. Ja.
+Am Ende Str.
+WortStr. Nächste Zeile.
+Hier Str.  Zwei Leerzeichen.
+Zeile Str.\nNeue Zeile.
+Wir sehen exkl. Weber heute. Gut.
+exkl. Kurz gesagt. Ja.
+Am Ende exkl.
+Wortexkl. Nächste Zeile.
+Hier exkl.  Zwei Leerzeichen.
+Zeile exkl.\nNeue Zeile.
+Wir sehen gek. Weber heute. Gut.
+gek. Kurz gesagt. Ja.
+Am Ende gek.
+Wortgek. Nächste Zeile.
+Hier gek.  Zwei Leerzeichen.
+Zeile gek.\nNeue Zeile.
+Wir sehen Erf. Weber heute. Gut.
+Erf. Kurz gesagt. Ja.
+Am Ende Erf.
+WortErf. Nächste Zeile.
+Hier Erf.  Zwei Leerzeichen.
+Zeile Erf.\nNeue Zeile.
+Wir sehen u.Ä. Weber heute. Gut.
+u.Ä. Kurz gesagt. Ja.
+Am Ende u.Ä.
+Wortu.Ä. Nächste Zeile.
+Hier u.Ä.  Zwei Leerzeichen.
+Zeile u.Ä.\nNeue Zeile.
+Ein u. Ä. Dann weiter. Ende.
+Wir sehen ehem. Weber heute. Gut.
+ehem. Kurz gesagt. Ja.
+Am Ende ehem.
+Wortehem. Nächste Zeile.
+Hier ehem.  Zwei Leerzeichen.
+Zeile ehem.\nNeue Zeile.
+Wir sehen näml. Weber heute. Gut.
+näml. Kurz gesagt. Ja.
+Am Ende näml.
+Wortnäml. Nächste Zeile.
+Hier näml.  Zwei Leerzeichen.
+Zeile näml.\nNeue Zeile.
+Wir sehen u. Z. Weber heute. Gut.
+u. Z. Kurz gesagt. Ja.
+Am Ende u. Z.
+Wortu. Z. Nächste Zeile.
+Hier u. Z.  Zwei Leerzeichen.
+Zeile u. Z.\nNeue Zeile.
+Ein u.  Z. Dann weiter. Ende.
+Wir sehen v. u. Z. Weber heute. Gut.
+v. u. Z. Kurz gesagt. Ja.
+Am Ende v. u. Z.
+Wortv. u. Z. Nächste Zeile.
+Hier v. u. Z.  Zwei Leerzeichen.
+Zeile v. u. Z.\nNeue Zeile.
+Ein v.  u. Z. Dann weiter. Ende.
+Wir sehen sog. Weber heute. Gut.
+sog. Kurz gesagt. Ja.
+Am Ende sog.
+Wortsog. Nächste Zeile.
+Hier sog.  Zwei Leerzeichen.
+Zeile sog.\nNeue Zeile.
+Wir sehen C. Weber heute. Gut.
+C. Kurz gesagt. Ja.
+Am Ende C.
+WortC. Nächste Zeile.
+Hier C.  Zwei Leerzeichen.
+Zeile C.\nNeue Zeile.
+Wir sehen Dipl.-Kfm. Weber heute. Gut.
+Dipl.-Kfm. Kurz gesagt. Ja.
+Am Ende Dipl.-Kfm.
+WortDipl.-Kfm. Nächste Zeile.
+Hier Dipl.-Kfm.  Zwei Leerzeichen.
+Zeile Dipl.-Kfm.\nNeue Zeile.
+Ein Dipl. -Kfm. Dann weiter. Ende.
+Wir sehen mtl. Weber heute. Gut.
+mtl. Kurz gesagt. Ja.
+Am Ende mtl.
+Wortmtl. Nächste Zeile.
+Hier mtl.  Zwei Leerzeichen.
+Zeile mtl.\nNeue Zeile.
+Wir sehen Hrsg. Weber heute. Gut.
+Hrsg. Kurz gesagt. Ja.
+Am Ende Hrsg.
+WortHrsg. Nächste Zeile.
+Hier Hrsg.  Zwei Leerzeichen.
+Zeile Hrsg.\nNeue Zeile.
+Wir sehen Qu. Weber heute. Gut.
+Qu. Kurz gesagt. Ja.
+Am Ende Qu.
+WortQu. Nächste Zeile.
+Hier Qu.  Zwei Leerzeichen.
+Zeile Qu.\nNeue Zeile.
+Wir sehen röm. Weber heute. Gut.
+röm. Kurz gesagt. Ja.
+Am Ende röm.
+Wortröm. Nächste Zeile.
+Hier röm.  Zwei Leerzeichen.
+Zeile röm.\nNeue Zeile.
+Wir sehen u. Weber heute. Gut.
+u. Kurz gesagt. Ja.
+Am Ende u.
+Wortu. Nächste Zeile.
+Hier u.  Zwei Leerzeichen.
+Zeile u.\nNeue Zeile.
+Wir sehen U. Weber heute. Gut.
+U. Kurz gesagt. Ja.
+Am Ende U.
+WortU. Nächste Zeile.
+Hier U.  Zwei Leerzeichen.
+Zeile U.\nNeue Zeile.
+Wir sehen Adj. Weber heute. Gut.
+Adj. Kurz gesagt. Ja.
+Am Ende Adj.
+WortAdj. Nächste Zeile.
+Hier Adj.  Zwei Leerzeichen.
+Zeile Adj.\nNeue Zeile.
+Wir sehen Kap. Weber heute. Gut.
+Kap. Kurz gesagt. Ja.
+Am Ende Kap.
+WortKap. Nächste Zeile.
+Hier Kap.  Zwei Leerzeichen.
+Zeile Kap.\nNeue Zeile.
+Wir sehen hpts. Weber heute. Gut.
+hpts. Kurz gesagt. Ja.
+Am Ende hpts.
+Worthpts. Nächste Zeile.
+Hier hpts.  Zwei Leerzeichen.
+Zeile hpts.\nNeue Zeile.
+Wir sehen a.D. Weber heute. Gut.
+a.D. Kurz gesagt. Ja.
+Am Ende a.D.
+Worta.D. Nächste Zeile.
+Hier a.D.  Zwei Leerzeichen.
+Zeile a.D.\nNeue Zeile.
+Ein a. D. Dann weiter. Ende.
+Wir sehen gedr. Weber heute. Gut.
+gedr. Kurz gesagt. Ja.
+Am Ende gedr.
+Wortgedr. Nächste Zeile.
+Hier gedr.  Zwei Leerzeichen.
+Zeile gedr.\nNeue Zeile.
+Wir sehen Best. Weber heute. Gut.
+Best. Kurz gesagt. Ja.
+Am Ende Best.
+WortBest. Nächste Zeile.
+Hier Best.  Zwei Leerzeichen.
+Zeile Best.\nNeue Zeile.
+Wir sehen N. Weber heute. Gut.
+N. Kurz gesagt. Ja.
+Am Ende N.
+WortN. Nächste Zeile.
+Hier N.  Zwei Leerzeichen.
+Zeile N.\nNeue Zeile.
+Wir sehen v.u.Z. Weber heute. Gut.
+v.u.Z. Kurz gesagt. Ja.
+Am Ende v.u.Z.
+Wortv.u.Z. Nächste Zeile.
+Hier v.u.Z.  Zwei Leerzeichen.
+Zeile v.u.Z.\nNeue Zeile.
+Ein v. u.Z. Dann weiter. Ende.
+Wir sehen Phys. Weber heute. Gut.
+Phys. Kurz gesagt. Ja.
+Am Ende Phys.
+WortPhys. Nächste Zeile.
+Hier Phys.  Zwei Leerzeichen.
+Zeile Phys.\nNeue Zeile.
+Wir sehen Fr. Weber heute. Gut.
+Fr. Kurz gesagt. Ja.
+Am Ende Fr.
+WortFr. Nächste Zeile.
+Hier Fr.  Zwei Leerzeichen.
+Zeile Fr.\nNeue Zeile.
+Wir sehen d.J. Weber heute. Gut.
+d.J. Kurz gesagt. Ja.
+Am Ende d.J.
+Wortd.J. Nächste Zeile.
+Hier d.J.  Zwei Leerzeichen.
+Zeile d.J.\nNeue Zeile.
+Ein d. J. Dann weiter. Ende.
+Wir sehen Reg.-Bez. Weber heute. Gut.
+Reg.-Bez. Kurz gesagt. Ja.
+Am Ende Reg.-Bez.
+WortReg.-Bez. Nächste Zeile.
+Hier Reg.-Bez.  Zwei Leerzeichen.
+Zeile Reg.-Bez.\nNeue Zeile.
+Ein Reg. -Bez. Dann weiter. Ende.
+Ein Reg. Dann.
+Wir sehen m.E. Weber heute. Gut.
+m.E. Kurz gesagt. Ja.
+Am Ende m.E.
+Wortm.E. Nächste Zeile.
+Hier m.E.  Zwei Leerzeichen.
+Zeile m.E.\nNeue Zeile.
+Ein m. E. Dann weiter. Ende.
+Wir sehen schles. Weber heute. Gut.
+schles. Kurz gesagt. Ja.
+Am Ende schles.
+Wortschles. Nächste Zeile.
+Hier schles.  Zwei Leerzeichen.
+Zeile schles.\nNeue Zeile.
+Wir sehen Max. Weber heute. Gut.
+Max. Kurz gesagt. Ja.
+Am Ende Max.
+WortMax. Nächste Zeile.
+Hier Max.  Zwei Leerzeichen.
+Zeile Max.\nNeue Zeile.
+Wir sehen Ltd. Weber heute. Gut.
+Ltd. Kurz gesagt. Ja.
+Am Ende Ltd.
+WortLtd. Nächste Zeile.
+Hier Ltd.  Zwei Leerzeichen.
+Zeile Ltd.\nNeue Zeile.
+Wir sehen südd. Weber heute. Gut.
+südd. Kurz gesagt. Ja.
+Am Ende südd.
+Wortsüdd. Nächste Zeile.
+Hier südd.  Zwei Leerzeichen.
+Zeile südd.\nNeue Zeile.
+Wir sehen inkl. Weber heute. Gut.
+inkl. Kurz gesagt. Ja.
+Am Ende inkl.
+Wortinkl. Nächste Zeile.
+Hier inkl.  Zwei Leerzeichen.
+Zeile inkl.\nNeue Zeile.
+Wir sehen geb. Weber heute. Gut.
+geb. Kurz gesagt. Ja.
+Am Ende geb.
+Wortgeb. Nächste Zeile.
+Hier geb.  Zwei Leerzeichen.
+Zeile geb.\nNeue Zeile.
+Wir sehen Ggf. Weber heute. Gut.
+Ggf. Kurz gesagt. Ja.
+Am Ende Ggf.
+WortGgf. Nächste Zeile.
+Hier Ggf.  Zwei Leerzeichen.
+Zeile Ggf.\nNeue Zeile.
+Wir sehen Inc. Weber heute. Gut.
+Inc. Kurz gesagt. Ja.
+Am Ende Inc.
+WortInc. Nächste Zeile.
+Hier Inc.  Zwei Leerzeichen.
+Zeile Inc.\nNeue Zeile.
+Wir sehen kath. Weber heute. Gut.
+kath. Kurz gesagt. Ja.
+Am Ende kath.
+Wortkath. Nächste Zeile.
+Hier kath.  Zwei Leerzeichen.
+Zeile kath.\nNeue Zeile.
+Wir sehen kfm. Weber heute. Gut.
+kfm. Kurz gesagt. Ja.
+Am Ende kfm.
+Wortkfm. Nächste Zeile.
+Hier kfm.  Zwei Leerzeichen.
+Zeile kfm.\nNeue Zeile.
+Wir sehen Nr. Weber heute. Gut.
+Nr. Kurz gesagt. Ja.
+Am Ende Nr.
+WortNr. Nächste Zeile.
+Hier Nr.  Zwei Leerzeichen.
+Zeile Nr.\nNeue Zeile.
+Wir sehen Proz. Weber heute. Gut.
+Proz. Kurz gesagt. Ja.
+Am Ende Proz.
+WortProz. Nächste Zeile.
+Hier Proz.  Zwei Leerzeichen.
+Zeile Proz.\nNeue Zeile.
+Wir sehen Dim. Weber heute. Gut.
+Dim. Kurz gesagt. Ja.
+Am Ende Dim.
+WortDim. Nächste Zeile.
+Hier Dim.  Zwei Leerzeichen.
+Zeile Dim.\nNeue Zeile.
+Wir sehen verw. Weber heute. Gut.
+verw. Kurz gesagt. Ja.
+Am Ende verw.
+Wortverw. Nächste Zeile.
+Hier verw.  Zwei Leerzeichen.
+Zeile verw.\nNeue Zeile.
+Wir sehen Reg. Weber heute. Gut.
+Reg. Kurz gesagt. Ja.
+Am Ende Reg.
+WortReg. Nächste Zeile.
+Hier Reg.  Zwei Leerzeichen.
+Zeile Reg.\nNeue Zeile.
+Wir sehen Dat. Weber heute. Gut.
+Dat. Kurz gesagt. Ja.
+Am Ende Dat.
+WortDat. Nächste Zeile.
+Hier Dat.  Zwei Leerzeichen.
+Zeile Dat.\nNeue Zeile.
+Wir sehen Evtl. Weber heute. Gut.
+Evtl. Kurz gesagt. Ja.
+Am Ende Evtl.
+WortEvtl. Nächste Zeile.
+Hier Evtl.  Zwei Leerzeichen.
+Zeile Evtl.\nNeue Zeile.
+Wir sehen led. Weber heute. Gut.
+led. Kurz gesagt. Ja.
+Am Ende led.
+Wortled. Nächste Zeile.
+Hier led.  Zwei Leerzeichen.
+Zeile led.\nNeue Zeile.
+Wir sehen F. Weber heute. Gut.
+F. Kurz gesagt. Ja.
+Am Ende F.
+WortF. Nächste Zeile.
+Hier F.  Zwei Leerzeichen.
+Zeile F.\nNeue Zeile.
+Wir sehen Test. Weber heute. Gut.
+Test. Kurz gesagt. Ja.
+Am Ende Test.
+WortTest. Nächste Zeile.
+Hier Test.  Zwei Leerzeichen.
+Zeile Test.\nNeue Zeile.
+Wir sehen Schr. Weber heute. Gut.
+Schr. Kurz gesagt. Ja.
+Am Ende Schr.
+WortSchr. Nächste Zeile.
+Hier Schr.  Zwei Leerzeichen.
+Zeile Schr.\nNeue Zeile.
+Wir sehen Do. Weber heute. Gut.
+Do. Kurz gesagt. Ja.
+Am Ende Do.
+WortDo. Nächste Zeile.
+Hier Do.  Zwei Leerzeichen.
+Zeile Do.\nNeue Zeile.
+Wir sehen PIN. Weber heute. Gut.
+PIN. Kurz gesagt. Ja.
+Am Ende PIN.
+WortPIN. Nächste Zeile.
+Hier PIN.  Zwei Leerzeichen.
+Zeile PIN.\nNeue Zeile.
+Wir sehen Z. Zt. Weber heute. Gut.
+Z. Zt. Kurz gesagt. Ja.
+Am Ende Z. Zt.
+WortZ. Zt. Nächste Zeile.
+Hier Z. Zt.  Zwei Leerzeichen.
+Zeile Z. Zt.\nNeue Zeile.
+Ein Z.  Zt. Dann weiter. Ende.
+Ein Z. Dann.
+Wir sehen v.Chr. Weber heute. Gut.
+v.Chr. Kurz gesagt. Ja.
+Am Ende v.Chr.
+Wortv.Chr. Nächste Zeile.
+Hier v.Chr.  Zwei Leerzeichen.
+Zeile v.Chr.\nNeue Zeile.
+Ein v. Chr. Dann weiter. Ende.
+Wir sehen Tägl. Weber heute. Gut.
+Tägl. Kurz gesagt. Ja.
+Am Ende Tägl.
+WortTägl. Nächste Zeile.
+Hier Tägl.  Zwei Leerzeichen.
+Zeile Tägl.\nNeue Zeile.
+Wir sehen s. Weber heute. Gut.
+s. Kurz gesagt. Ja.
+Am Ende s.
+Worts. Nächste Zeile.
+Hier s.  Zwei Leerzeichen.
+Zeile s.\nNeue Zeile.
+Wir sehen amtl. Weber heute. Gut.
+amtl. Kurz gesagt. Ja.
+Am Ende amtl.
+Wortamtl. Nächste Zeile.
+Hier amtl.  Zwei Leerzeichen.
+Zeile amtl.\nNeue Zeile.
+Wir sehen Temp. Weber heute. Gut.
+Temp. Kurz gesagt. Ja.
+Am Ende Temp.
+WortTemp. Nächste Zeile.
+Hier Temp.  Zwei Leerzeichen.
+Zeile Temp.\nNeue Zeile.
+Wir sehen Mind. Weber heute. Gut.
+Mind. Kurz gesagt. Ja.
+Am Ende Mind.
+WortMind. Nächste Zeile.
+Hier Mind.  Zwei Leerzeichen.
+Zeile Mind.\nNeue Zeile.
+Wir sehen e.V. Weber heute. Gut.
+e.V. Kurz gesagt. Ja.
+Am Ende e.V.
+Worte.V. Nächste Zeile.
+Hier e.V.  Zwei Leerzeichen.
+Zeile e.V.\nNeue Zeile.
+Ein e. V. Dann weiter. Ende.
+Wir sehen Abw. Weber heute. Gut.
+Abw. Kurz gesagt. Ja.
+Am Ende Abw.
+WortAbw. Nächste Zeile.
+Hier Abw.  Zwei Leerzeichen.
+Zeile Abw.\nNeue Zeile.
+Wir sehen P.M. Weber heute. Gut.
+P.M. Kurz gesagt. Ja.
+Am Ende P.M.
+WortP.M. Nächste Zeile.
+Hier P.M.  Zwei Leerzeichen.
+Zeile P.M.\nNeue Zeile.
+Ein P. M. Dann weiter. Ende.
+Ein P. Dann.
+Wir sehen F.f. Weber heute. Gut.
+F.f. Kurz gesagt. Ja.
+Am Ende F.f.
+WortF.f. Nächste Zeile.
+Hier F.f.  Zwei Leerzeichen.
+Zeile F.f.\nNeue Zeile.
+Ein F. f. Dann weiter. Ende.
+Ein F. Dann.
+Wir sehen a.a.S. Weber heute. Gut.
+a.a.S. Kurz gesagt. Ja.
+Am Ende a.a.S.
+Worta.a.S. Nächste Zeile.
+Hier a.a.S.  Zwei Leerzeichen.
+Zeile a.a.S.\nNeue Zeile.
+Ein a. a.S. Dann weiter. Ende.
+Wir sehen Mod. Weber heute. Gut.
+Mod. Kurz gesagt. Ja.
+Am Ende Mod.
+WortMod. Nächste Zeile.
+Hier Mod.  Zwei Leerzeichen.
+Zeile Mod.\nNeue Zeile.
+Wir sehen Co. Weber heute. Gut.
+Co. Kurz gesagt. Ja.
+Am Ende Co.
+WortCo. Nächste Zeile.
+Hier Co.  Zwei Leerzeichen.
+Zeile Co.\nNeue Zeile.
+Wir sehen Min. Weber heute. Gut.
+Min. Kurz gesagt. Ja.
+Am Ende Min.
+WortMin. Nächste Zeile.
+Hier Min.  Zwei Leerzeichen.
+Zeile Min.\nNeue Zeile.
+Wir sehen Allg. Weber heute. Gut.
+Allg. Kurz gesagt. Ja.
+Am Ende Allg.
+WortAllg. Nächste Zeile.
+Hier Allg.  Zwei Leerzeichen.
+Zeile Allg.\nNeue Zeile.
+Wir sehen Geograph. Weber heute. Gut.
+Geograph. Kurz gesagt. Ja.
+Am Ende Geograph.
+WortGeograph. Nächste Zeile.
+Hier Geograph.  Zwei Leerzeichen.
+Zeile Geograph.\nNeue Zeile.
+Wir sehen Jr. Weber heute. Gut.
+Jr. Kurz gesagt. Ja.
+Am Ende Jr.
+WortJr. Nächste Zeile.
+Hier Jr.  Zwei Leerzeichen.
+Zeile Jr.\nNeue Zeile.
+Wir sehen Urspr. Weber heute. Gut.
+Urspr. Kurz gesagt. Ja.
+Am Ende Urspr.
+WortUrspr. Nächste Zeile.
+Hier Urspr.  Zwei Leerzeichen.
+Zeile Urspr.\nNeue Zeile.
+Wir sehen Apr. Weber heute. Gut.
+Apr. Kurz gesagt. Ja.
+Am Ende Apr.
+WortApr. Nächste Zeile.
+Hier Apr.  Zwei Leerzeichen.
+Zeile Apr.\nNeue Zeile.
+Wir sehen Z. B. Weber heute. Gut.
+Z. B. Kurz gesagt. Ja.
+Am Ende Z. B.
+WortZ. B. Nächste Zeile.
+Hier Z. B.  Zwei Leerzeichen.
+Zeile Z. B.\nNeue Zeile.
+Ein Z.  B. Dann weiter. Ende.
+Wir sehen v.H. Weber heute. Gut.
+v.H. Kurz gesagt. Ja.
+Am Ende v.H.
+Wortv.H. Nächste Zeile.
+Hier v.H.  Zwei Leerzeichen.
+Zeile v.H.\nNeue Zeile.
+Ein v. H. Dann weiter. Ende.
+Wir sehen A. Weber heute. Gut.
+A. Kurz gesagt. Ja.
+Am Ende A.
+WortA. Nächste Zeile.
+Hier A.  Zwei Leerzeichen.
+Zeile A.\nNeue Zeile.
+Wir sehen einschl. Weber heute. Gut.
+einschl. Kurz gesagt. Ja.
+Am Ende einschl.
+Worteinschl. Nächste Zeile.
+Hier einschl.  Zwei Leerzeichen.
+Zeile einschl.\nNeue Zeile.
+Wir sehen Trans. Weber heute. Gut.
+Trans. Kurz gesagt. Ja.
+Am Ende Trans.
+WortTrans. Nächste Zeile.
+Hier Trans.  Zwei Leerzeichen.
+Zeile Trans.\nNeue Zeile.
+Wir sehen zzgl. Weber heute. Gut.
+zzgl. Kurz gesagt. Ja.
+Am Ende zzgl.
+Wortzzgl. Nächste Zeile.
+Hier zzgl.  Zwei Leerzeichen.
+Zeile zzgl.\nNeue Zeile.
+Wir sehen StR. Weber heute. Gut.
+StR. Kurz gesagt. Ja.
+Am Ende StR.
+WortStR. Nächste Zeile.
+Hier StR.  Zwei Leerzeichen.
+Zeile StR.\nNeue Zeile.
+Wir sehen Fam. Weber heute. Gut.
+Fam. Kurz gesagt. Ja.
+Am Ende Fam.
+WortFam. Nächste Zeile.
+Hier Fam.  Zwei Leerzeichen.
+Zeile Fam.\nNeue Zeile.
+Wir sehen I. Weber heute. Gut.
+I. Kurz gesagt. Ja.
+Am Ende I.
+WortI. Nächste Zeile.
+Hier I.  Zwei Leerzeichen.
+Zeile I.\nNeue Zeile.
+Wir sehen jhrl. Weber heute. Gut.
+jhrl. Kurz gesagt. Ja.
+Am Ende jhrl.
+Wortjhrl. Nächste Zeile.
+Hier jhrl.  Zwei Leerzeichen.
+Zeile jhrl.\nNeue Zeile.
+Wir sehen u.a. Weber heute. Gut.
+u.a. Kurz gesagt. Ja.
+Am Ende u.a.
+Wortu.a. Nächste Zeile.
+Hier u.a.  Zwei Leerzeichen.
+Zeile u.a.\nNeue Zeile.
+Ein u. a. Dann weiter. Ende.
+Wir sehen Ben. Weber heute. Gut.
+Ben. Kurz gesagt. Ja.
+Am Ende Ben.
+WortBen. Nächste Zeile.
+Hier Ben.  Zwei Leerzeichen.
+Zeile Ben.\nNeue Zeile.
+Wir sehen o.g. Weber heute. Gut.
+o.g. Kurz gesagt. Ja.
+Am Ende o.g.
+Worto.g. Nächste Zeile.
+Hier o.g.  Zwei Leerzeichen.
+Zeile o.g.\nNeue Zeile.
+Ein o. g. Dann weiter. Ende.
+Wir sehen Kfm. Weber heute. Gut.
+Kfm. Kurz gesagt. Ja.
+Am Ende Kfm.
+WortKfm. Nächste Zeile.
+Hier Kfm.  Zwei Leerzeichen.
+Zeile Kfm.\nNeue Zeile.
+Wir sehen Konv. Weber heute. Gut.
+Konv. Kurz gesagt. Ja.
+Am Ende Konv.
+WortKonv. Nächste Zeile.
+Hier Konv.  Zwei Leerzeichen.
+Zeile Konv.\nNeue Zeile.
+Wir sehen Mi. Weber heute. Gut.
+Mi. Kurz gesagt. Ja.
+Am Ende Mi.
+WortMi. Nächste Zeile.
+Hier Mi.  Zwei Leerzeichen.
+Zeile Mi.\nNeue Zeile.
+Wir sehen L. Weber heute. Gut.
+L. Kurz gesagt. Ja.
+Am Ende L.
+WortL. Nächste Zeile.
+Hier L.  Zwei Leerzeichen.
+Zeile L.\nNeue Zeile.
+Wir sehen beil. Weber heute. Gut.
+beil. Kurz gesagt. Ja.
+Am Ende beil.
+Wortbeil. Nächste Zeile.
+Hier beil.  Zwei Leerzeichen.
+Zeile beil.\nNeue Zeile.
+Wir sehen T. Weber heute. Gut.
+T. Kurz gesagt. Ja.
+Am Ende T.
+WortT. Nächste Zeile.
+Hier T.  Zwei Leerzeichen.
+Zeile T.\nNeue Zeile.
+Wir sehen Ursprüngl. Weber heute. Gut.
+Ursprüngl. Kurz gesagt. Ja.
+Am Ende Ursprüngl.
+WortUrsprüngl. Nächste Zeile.
+Hier Ursprüngl.  Zwei Leerzeichen.
+Zeile Ursprüngl.\nNeue Zeile.
+Wir sehen röm.-kath. Weber heute. Gut.
+röm.-kath. Kurz gesagt. Ja.
+Am Ende röm.-kath.
+Wortröm.-kath. Nächste Zeile.
+Hier röm.-kath.  Zwei Leerzeichen.
+Zeile röm.-kath.\nNeue Zeile.
+Ein röm. -kath. Dann weiter. Ende.
+Ein röm. Dann.
+Wir sehen Okt. Weber heute. Gut.
+Okt. Kurz gesagt. Ja.
+Am Ende Okt.
+WortOkt. Nächste Zeile.
+Hier Okt.  Zwei Leerzeichen.
+Zeile Okt.\nNeue Zeile.
+Wir sehen u.ä. Weber heute. Gut.
+u.ä. Kurz gesagt. Ja.
+Am Ende u.ä.
+Wortu.ä. Nächste Zeile.
+Hier u.ä.  Zwei Leerzeichen.
+Zeile u.ä.\nNeue Zeile.
+Ein u. ä. Dann weiter. Ende.
+Wir sehen Tel. Weber heute. Gut.
+Tel. Kurz gesagt. Ja.
+Am Ende Tel.
+WortTel. Nächste Zeile.
+Hier Tel.  Zwei Leerzeichen.
+Zeile Tel.\nNeue Zeile.
+Wir sehen D. Weber heute. Gut.
+D. Kurz gesagt. Ja.
+Am Ende D.
+WortD. Nächste Zeile.
+Hier D.  Zwei Leerzeichen.
+Zeile D.\nNeue Zeile.
+Wir sehen Ber. Weber heute. Gut.
+Ber. Kurz gesagt. Ja.
+Am Ende Ber.
+WortBer. Nächste Zeile.
+Hier Ber.  Zwei Leerzeichen.
+Zeile Ber.\nNeue Zeile.
+Wir sehen Kop. Weber heute. Gut.
+Kop. Kurz gesagt. Ja.
+Am Ende Kop.
+WortKop. Nächste Zeile.
+Hier Kop.  Zwei Leerzeichen.
+Zeile Kop.\nNeue Zeile.
+Wir sehen Mio. Weber heute. Gut.
+Mio. Kurz gesagt. Ja.
+Am Ende Mio.
+WortMio. Nächste Zeile.
+Hier Mio.  Zwei Leerzeichen.
+Zeile Mio.\nNeue Zeile.
+Wir sehen Y. Weber heute. Gut.
+Y. Kurz gesagt. Ja.
+Am Ende Y.
+WortY. Nächste Zeile.
+Hier Y.  Zwei Leerzeichen.
+Zeile Y.\nNeue Zeile.
+Wir sehen U.S.A. Weber heute. Gut.
+U.S.A. Kurz gesagt. Ja.
+Am Ende U.S.A.
+WortU.S.A. Nächste Zeile.
+Hier U.S.A.  Zwei Leerzeichen.
+Zeile U.S.A.\nNeue Zeile.
+Ein U. S.A. Dann weiter. Ende.
+Wir sehen v. H. Weber heute. Gut.
+v. H. Kurz gesagt. Ja.
+Am Ende v. H.
+Wortv. H. Nächste Zeile.
+Hier v. H.  Zwei Leerzeichen.
+Zeile v. H.\nNeue Zeile.
+Ein v.  H. Dann weiter. Ende.
+Wir sehen Forts. f. Weber heute. Gut.
+Forts. f. Kurz gesagt. Ja.
+Am Ende Forts. f.
+WortForts. f. Nächste Zeile.
+Hier Forts. f.  Zwei Leerzeichen.
+Zeile Forts. f.\nNeue Zeile.
+Ein Forts.  f. Dann weiter. Ende.
+Ein Forts. Dann.
+Wir sehen Rep. Weber heute. Gut.
+Rep. Kurz gesagt. Ja.
+Am Ende Rep.
+WortRep. Nächste Zeile.
+Hier Rep.  Zwei Leerzeichen.
+Zeile Rep.\nNeue Zeile.
+Wir sehen Hptst. Weber heute. Gut.
+Hptst. Kurz gesagt. Ja.
+Am Ende Hptst.
+WortHptst. Nächste Zeile.
+Hier Hptst.  Zwei Leerzeichen.
+Zeile Hptst.\nNeue Zeile.
+Wir sehen österr. Weber heute. Gut.
+österr. Kurz gesagt. Ja.
+Am Ende österr.
+Wortösterr. Nächste Zeile.
+Hier österr.  Zwei Leerzeichen.
+Zeile österr.\nNeue Zeile.
+Wir sehen L.P. Weber heute. Gut.
+L.P. Kurz gesagt. Ja.
+Am Ende L.P.
+WortL.P. Nächste Zeile.
+Hier L.P.  Zwei Leerzeichen.
+Zeile L.P.\nNeue Zeile.
+Ein L. P. Dann weiter. Ende.
+Ein L. Dann.
+Wir sehen Approx. Weber heute. Gut.
+Approx. Kurz gesagt. Ja.
+Am Ende Approx.
+WortApprox. Nächste Zeile.
+Hier Approx.  Zwei Leerzeichen.
+Zeile Approx.\nNeue Zeile.
+Wir sehen E.G. Weber heute. Gut.
+E.G. Kurz gesagt. Ja.
+Am Ende E.G.
+WortE.G. Nächste Zeile.
+Hier E.G.  Zwei Leerzeichen.
+Zeile E.G.\nNeue Zeile.
+Ein E. G. Dann weiter. Ende.
+Ein E. Dann.
+Wir sehen Maj. Weber heute. Gut.
+Maj. Kurz gesagt. Ja.
+Am Ende Maj.
+WortMaj. Nächste Zeile.
+Hier Maj.  Zwei Leerzeichen.
+Zeile Maj.\nNeue Zeile.
+Wir sehen Misc. Weber heute. Gut.
+Misc. Kurz gesagt. Ja.
+Am Ende Misc.
+WortMisc. Nächste Zeile.
+Hier Misc.  Zwei Leerzeichen.
+Zeile Misc.\nNeue Zeile.
+Wir sehen P.O. Weber heute. Gut.
+P.O. Kurz gesagt. Ja.
+Am Ende P.O.
+WortP.O. Nächste Zeile.
+Hier P.O.  Zwei Leerzeichen.
+Zeile P.O.\nNeue Zeile.
+Ein P. O. Dann weiter. Ende.
+Wir sehen Jam. Weber heute. Gut.
+Jam. Kurz gesagt. Ja.
+Am Ende Jam.
+WortJam. Nächste Zeile.
+Hier Jam.  Zwei Leerzeichen.
+Zeile Jam.\nNeue Zeile.
+Wir sehen Card. Weber heute. Gut.
+Card. Kurz gesagt. Ja.
+Am Ende Card.
+WortCard. Nächste Zeile.
+Hier Card.  Zwei Leerzeichen.
+Zeile Card.\nNeue Zeile.
+Wir sehen Dec. Weber heute. Gut.
+Dec. Kurz gesagt. Ja.
+Am Ende Dec.
+WortDec. Nächste Zeile.
+Hier Dec.  Zwei Leerzeichen.
+Zeile Dec.\nNeue Zeile.
+Wir sehen MR. Weber heute. Gut.
+MR. Kurz gesagt. Ja.
+Am Ende MR.
+WortMR. Nächste Zeile.
+Hier MR.  Zwei Leerzeichen.
+Zeile MR.\nNeue Zeile.
+Wir sehen Long. Weber heute. Gut.
+Long. Kurz gesagt. Ja.
+Am Ende Long.
+WortLong. Nächste Zeile.
+Hier Long.  Zwei Leerzeichen.
+Zeile Long.\nNeue Zeile.
+Wir sehen Hat. Weber heute. Gut.
+Hat. Kurz gesagt. Ja.
+Am Ende Hat.
+WortHat. Nächste Zeile.
+Hier Hat.  Zwei Leerzeichen.
+Zeile Hat.\nNeue Zeile.
+Wir sehen Link. Weber heute. Gut.
+Link. Kurz gesagt. Ja.
+Am Ende Link.
+WortLink. Nächste Zeile.
+Hier Link.  Zwei Leerzeichen.
+Zeile Link.\nNeue Zeile.
+Wir sehen DC. Weber heute. Gut.
+DC. Kurz gesagt. Ja.
+Am Ende DC.
+WortDC. Nächste Zeile.
+Hier DC.  Zwei Leerzeichen.
+Zeile DC.\nNeue Zeile.
+Wir sehen D.C. Weber heute. Gut.
+D.C. Kurz gesagt. Ja.
+Am Ende D.C.
+WortD.C. Nächste Zeile.
+Hier D.C.  Zwei Leerzeichen.
+Zeile D.C.\nNeue Zeile.
+Ein D. C. Dann weiter. Ende.
+Wir sehen M.T. Weber heute. Gut.
+M.T. Kurz gesagt. Ja.
+Am Ende M.T.
+WortM.T. Nächste Zeile.
+Hier M.T.  Zwei Leerzeichen.
+Zeile M.T.\nNeue Zeile.
+Ein M. T. Dann weiter. Ende.
+Ein M. Dann.
+Wir sehen Hz. Weber heute. Gut.
+Hz. Kurz gesagt. Ja.
+Am Ende Hz.
+WortHz. Nächste Zeile.
+Hier Hz.  Zwei Leerzeichen.
+Zeile Hz.\nNeue Zeile.
+Wir sehen Mrs. Weber heute. Gut.
+Mrs. Kurz gesagt. Ja.
+Am Ende Mrs.
+WortMrs. Nächste Zeile.
+Hier Mrs.  Zwei Leerzeichen.
+Zeile Mrs.\nNeue Zeile.
+Wir sehen By. Weber heute. Gut.
+By. Kurz gesagt. Ja.
+Am Ende By.
+WortBy. Nächste Zeile.
+Hier By.  Zwei Leerzeichen.
+Zeile By.\nNeue Zeile.
+Wir sehen Act. Weber heute. Gut.
+Act. Kurz gesagt. Ja.
+Am Ende Act.
+WortAct. Nächste Zeile.
+Hier Act.  Zwei Leerzeichen.
+Zeile Act.\nNeue Zeile.
+Wir sehen Var. Weber heute. Gut.
+Var. Kurz gesagt. Ja.
+Am Ende Var.
+WortVar. Nächste Zeile.
+Hier Var.  Zwei Leerzeichen.
+Zeile Var.\nNeue Zeile.
+Wir sehen N.V. Weber heute. Gut.
+N.V. Kurz gesagt. Ja.
+Am Ende N.V.
+WortN.V. Nächste Zeile.
+Hier N.V.  Zwei Leerzeichen.
+Zeile N.V.\nNeue Zeile.
+Ein N. V. Dann weiter. Ende.
+Ein N. Dann.
+Wir sehen Up. Weber heute. Gut.
+Up. Kurz gesagt. Ja.
+Am Ende Up.
+WortUp. Nächste Zeile.
+Hier Up.  Zwei Leerzeichen.
+Zeile Up.\nNeue Zeile.
+Wir sehen Job. Weber heute. Gut.
+Job. Kurz gesagt. Ja.
+Am Ende Job.
+WortJob. Nächste Zeile.
+Hier Job.  Zwei Leerzeichen.
+Zeile Job.\nNeue Zeile.
+Wir sehen Num. Weber heute. Gut.
+Num. Kurz gesagt. Ja.
+Am Ende Num.
+WortNum. Nächste Zeile.
+Hier Num.  Zwei Leerzeichen.
+Zeile Num.\nNeue Zeile.
+Wir sehen M.I.T. Weber heute. Gut.
+M.I.T. Kurz gesagt. Ja.
+Am Ende M.I.T.
+WortM.I.T. Nächste Zeile.
+Hier M.I.T.  Zwei Leerzeichen.
+Zeile M.I.T.\nNeue Zeile.
+Ein M. I.T. Dann weiter. Ende.
+Wir sehen Ok. Weber heute. Gut.
+Ok. Kurz gesagt. Ja.
+Am Ende Ok.
+WortOk. Nächste Zeile.
+Hier Ok.  Zwei Leerzeichen.
+Zeile Ok.\nNeue Zeile.
+Wir sehen Org. Weber heute. Gut.
+Org. Kurz gesagt. Ja.
+Am Ende Org.
+WortOrg. Nächste Zeile.
+Hier Org.  Zwei Leerzeichen.
+Zeile Org.\nNeue Zeile.
+Wir sehen Ex. Weber heute. Gut.
+Ex. Kurz gesagt. Ja.
+Am Ende Ex.
+WortEx. Nächste Zeile.
+Hier Ex.  Zwei Leerzeichen.
+Zeile Ex.\nNeue Zeile.
+Wir sehen Cont. Weber heute. Gut.
+Cont. Kurz gesagt. Ja.
+Am Ende Cont.
+WortCont. Nächste Zeile.
+Hier Cont.  Zwei Leerzeichen.
+Zeile Cont.\nNeue Zeile.
+Wir sehen Mart. Weber heute. Gut.
+Mart. Kurz gesagt. Ja.
+Am Ende Mart.
+WortMart. Nächste Zeile.
+Hier Mart.  Zwei Leerzeichen.
+Zeile Mart.\nNeue Zeile.
+Wir sehen Lt. Weber heute. Gut.
+Lt. Kurz gesagt. Ja.
+Am Ende Lt.
+WortLt. Nächste Zeile.
+Hier Lt.  Zwei Leerzeichen.
+Zeile Lt.\nNeue Zeile.
+Wir sehen OK. Weber heute. Gut.
+OK. Kurz gesagt. Ja.
+Am Ende OK.
+WortOK. Nächste Zeile.
+Hier OK.  Zwei Leerzeichen.
+Zeile OK.\nNeue Zeile.
+Wir sehen E. Weber heute. Gut.
+E. Kurz gesagt. Ja.
+Am Ende E.
+WortE. Nächste Zeile.
+Hier E.  Zwei Leerzeichen.
+Zeile E.\nNeue Zeile.
+Wir sehen Kb. Weber heute. Gut.
+Kb. Kurz gesagt. Ja.
+Am Ende Kb.
+WortKb. Nächste Zeile.
+Hier Kb.  Zwei Leerzeichen.
+Zeile Kb.\nNeue Zeile.
+Wir sehen Est. Weber heute. Gut.
+Est. Kurz gesagt. Ja.
+Am Ende Est.
+WortEst. Nächste Zeile.
+Hier Est.  Zwei Leerzeichen.
+Zeile Est.\nNeue Zeile.
+Wir sehen L.A. Weber heute. Gut.
+L.A. Kurz gesagt. Ja.
+Am Ende L.A.
+WortL.A. Nächste Zeile.
+Hier L.A.  Zwei Leerzeichen.
+Zeile L.A.\nNeue Zeile.
+Ein L. A. Dann weiter. Ende.
+Wir sehen Prof. Weber heute. Gut.
+Prof. Kurz gesagt. Ja.
+Am Ende Prof.
+WortProf. Nächste Zeile.
+Hier Prof.  Zwei Leerzeichen.
+Zeile Prof.\nNeue Zeile.
+Wir sehen Ph.D. Weber heute. Gut.
+Ph.D. Kurz gesagt. Ja.
+Am Ende Ph.D.
+WortPh.D. Nächste Zeile.
+Hier Ph.D.  Zwei Leerzeichen.
+Zeile Ph.D.\nNeue Zeile.
+Ein Ph. D. Dann weiter. Ende.
+Ein Ph. Dann.
+Wir sehen Mar. Weber heute. Gut.
+Mar. Kurz gesagt. Ja.
+Am Ende Mar.
+WortMar. Nächste Zeile.
+Hier Mar.  Zwei Leerzeichen.
+Zeile Mar.\nNeue Zeile.
+Wir sehen I.T. Weber heute. Gut.
+I.T. Kurz gesagt. Ja.
+Am Ende I.T.
+WortI.T. Nächste Zeile.
+Hier I.T.  Zwei Leerzeichen.
+Zeile I.T.\nNeue Zeile.
+Ein I. T. Dann weiter. Ende.
+Ein I. Dann.
+Wir sehen exec. Weber heute. Gut.
+exec. Kurz gesagt. Ja.
+Am Ende exec.
+Wortexec. Nächste Zeile.
+Hier exec.  Zwei Leerzeichen.
+Zeile exec.\nNeue Zeile.
+Wir sehen N.Y. Weber heute. Gut.
+N.Y. Kurz gesagt. Ja.
+Am Ende N.Y.
+WortN.Y. Nächste Zeile.
+Hier N.Y.  Zwei Leerzeichen.
+Zeile N.Y.\nNeue Zeile.
+Ein N. Y. Dann weiter. Ende.
+Wir sehen X. Weber heute. Gut.
+X. Kurz gesagt. Ja.
+Am Ende X.
+WortX. Nächste Zeile.
+Hier X.  Zwei Leerzeichen.
+Zeile X.\nNeue Zeile.
+Wir sehen Md. Weber heute. Gut.
+Md. Kurz gesagt. Ja.
+Am Ende Md.
+WortMd. Nächste Zeile.
+Hier Md.  Zwei Leerzeichen.
+Zeile Md.\nNeue Zeile.
+Wir sehen vs. Weber heute. Gut.
+vs. Kurz gesagt. Ja.
+Am Ende vs.
+Wortvs. Nächste Zeile.
+Hier vs.  Zwei Leerzeichen.
+Zeile vs.\nNeue Zeile.
+Wir sehen D.A. Weber heute. Gut.
+D.A. Kurz gesagt. Ja.
+Am Ende D.A.
+WortD.A. Nächste Zeile.
+Hier D.A.  Zwei Leerzeichen.
+Zeile D.A.\nNeue Zeile.
+Ein D. A. Dann weiter. Ende.
+Wir sehen A.D. Weber heute. Gut.
+A.D. Kurz gesagt. Ja.
+Am Ende A.D.
+WortA.D. Nächste Zeile.
+Hier A.D.  Zwei Leerzeichen.
+Zeile A.D.\nNeue Zeile.
+Ein A. D. Dann weiter. Ende.
+Wir sehen R.L. Weber heute. Gut.
+R.L. Kurz gesagt. Ja.
+Am Ende R.L.
+WortR.L. Nächste Zeile.
+Hier R.L.  Zwei Leerzeichen.
+Zeile R.L.\nNeue Zeile.
+Ein R. L. Dann weiter. Ende.
+Ein R. Dann.
+Wir sehen Or. Weber heute. Gut.
+Or. Kurz gesagt. Ja.
+Am Ende Or.
+WortOr. Nächste Zeile.
+Hier Or.  Zwei Leerzeichen.
+Zeile Or.\nNeue Zeile.
+Wir sehen M.R. Weber heute. Gut.
+M.R. Kurz gesagt. Ja.
+Am Ende M.R.
+WortM.R. Nächste Zeile.
+Hier M.R.  Zwei Leerzeichen.
+Zeile M.R.\nNeue Zeile.
+Ein M. R. Dann weiter. Ende.
+Wir sehen Cap. Weber heute. Gut.
+Cap. Kurz gesagt. Ja.
+Am Ende Cap.
+WortCap. Nächste Zeile.
+Hier Cap.  Zwei Leerzeichen.
+Zeile Cap.\nNeue Zeile.
+Wir sehen PC. Weber heute. Gut.
+PC. Kurz gesagt. Ja.
+Am Ende PC.
+WortPC. Nächste Zeile.
+Hier PC.  Zwei Leerzeichen.
+Zeile PC.\nNeue Zeile.
+Wir sehen Exec. Weber heute. Gut.
+Exec. Kurz gesagt. Ja.
+Am Ende Exec.
+WortExec. Nächste Zeile.
+Hier Exec.  Zwei Leerzeichen.
+Zeile Exec.\nNeue Zeile.
+Wir sehen I.e. Weber heute. Gut.
+I.e. Kurz gesagt. Ja.
+Am Ende I.e.
+WortI.e. Nächste Zeile.
+Hier I.e.  Zwei Leerzeichen.
+Zeile I.e.\nNeue Zeile.
+Ein I. e. Dann weiter. Ende.
+Wir sehen Gb. Weber heute. Gut.
+Gb. Kurz gesagt. Ja.
+Am Ende Gb.
+WortGb. Nächste Zeile.
+Hier Gb.  Zwei Leerzeichen.
+Zeile Gb.\nNeue Zeile.
+Wir sehen K. Weber heute. Gut.
+K. Kurz gesagt. Ja.
+Am Ende K.
+WortK. Nächste Zeile.
+Hier K.  Zwei Leerzeichen.
+Zeile K.\nNeue Zeile.
+Wir sehen U.S.C. Weber heute. Gut.
+U.S.C. Kurz gesagt. Ja.
+Am Ende U.S.C.
+WortU.S.C. Nächste Zeile.
+Hier U.S.C.  Zwei Leerzeichen.
+Zeile U.S.C.\nNeue Zeile.
+Ein U. S.C. Dann weiter. Ende.
+Wir sehen Mt. Weber heute. Gut.
+Mt. Kurz gesagt. Ja.
+Am Ende Mt.
+WortMt. Nächste Zeile.
+Hier Mt.  Zwei Leerzeichen.
+Zeile Mt.\nNeue Zeile.
+Wir sehen S. Weber heute. Gut.
+S. Kurz gesagt. Ja.
+Am Ende S.
+WortS. Nächste Zeile.
+Hier S.  Zwei Leerzeichen.
+Zeile S.\nNeue Zeile.
+Wir sehen A.S. Weber heute. Gut.
+A.S. Kurz gesagt. Ja.
+Am Ende A.S.
+WortA.S. Nächste Zeile.
+Hier A.S.  Zwei Leerzeichen.
+Zeile A.S.\nNeue Zeile.
+Ein A. S. Dann weiter. Ende.
+Wir sehen C.O.D. Weber heute. Gut.
+C.O.D. Kurz gesagt. Ja.
+Am Ende C.O.D.
+WortC.O.D. Nächste Zeile.
+Hier C.O.D.  Zwei Leerzeichen.
+Zeile C.O.D.\nNeue Zeile.
+Ein C. O.D. Dann weiter. Ende.
+Ein C. Dann.
+Wir sehen Capt. Weber heute. Gut.
+Capt. Kurz gesagt. Ja.
+Am Ende Capt.
+WortCapt. Nächste Zeile.
+Hier Capt.  Zwei Leerzeichen.
+Zeile Capt.\nNeue Zeile.
+Wir sehen Col. Weber heute. Gut.
+Col. Kurz gesagt. Ja.
+Am Ende Col.
+WortCol. Nächste Zeile.
+Hier Col.  Zwei Leerzeichen.
+Zeile Col.\nNeue Zeile.
+Wir sehen In. Weber heute. Gut.
+In. Kurz gesagt. Ja.
+Am Ende In.
+WortIn. Nächste Zeile.
+Hier In.  Zwei Leerzeichen.
+Zeile In.\nNeue Zeile.
+Wir sehen C.F. Weber heute. Gut.
+C.F. Kurz gesagt. Ja.
+Am Ende C.F.
+WortC.F. Nächste Zeile.
+Hier C.F.  Zwei Leerzeichen.
+Zeile C.F.\nNeue Zeile.
+Ein C. F. Dann weiter. Ende.
+Wir sehen AD. Weber heute. Gut.
+AD. Kurz gesagt. Ja.
+Am Ende AD.
+WortAD. Nächste Zeile.
+Hier AD.  Zwei Leerzeichen.
+Zeile AD.\nNeue Zeile.
+Wir sehen I.D. Weber heute. Gut.
+I.D. Kurz gesagt. Ja.
+Am Ende I.D.
+WortI.D. Nächste Zeile.
+Hier I.D.  Zwei Leerzeichen.
+Zeile I.D.\nNeue Zeile.
+Ein I. D. Dann weiter. Ende.
+Wir sehen Mgr. Weber heute. Gut.
+Mgr. Kurz gesagt. Ja.
+Am Ende Mgr.
+WortMgr. Nächste Zeile.
+Hier Mgr.  Zwei Leerzeichen.
+Zeile Mgr.\nNeue Zeile.
+Wir sehen R.T. Weber heute. Gut.
+R.T. Kurz gesagt. Ja.
+Am Ende R.T.
+WortR.T. Nächste Zeile.
+Hier R.T.  Zwei Leerzeichen.
+Zeile R.T.\nNeue Zeile.
+Ein R. T. Dann weiter. Ende.
+Wir sehen B.V. Weber heute. Gut.
+B.V. Kurz gesagt. Ja.
+Am Ende B.V.
+WortB.V. Nächste Zeile.
+Hier B.V.  Zwei Leerzeichen.
+Zeile B.V.\nNeue Zeile.
+Ein B. V. Dann weiter. Ende.
+Ein B. Dann.
+Wir sehen Conn. Weber heute. Gut.
+Conn. Kurz gesagt. Ja.
+Am Ende Conn.
+WortConn. Nächste Zeile.
+Hier Conn.  Zwei Leerzeichen.
+Zeile Conn.\nNeue Zeile.
+Wir sehen Yr. Weber heute. Gut.
+Yr. Kurz gesagt. Ja.
+Am Ende Yr.
+WortYr. Nächste Zeile.
+Hier Yr.  Zwei Leerzeichen.
+Zeile Yr.\nNeue Zeile.
+Wir sehen Rev. Weber heute. Gut.
+Rev. Kurz gesagt. Ja.
+Am Ende Rev.
+WortRev. Nächste Zeile.
+Hier Rev.  Zwei Leerzeichen.
+Zeile Rev.\nNeue Zeile.
+Wir sehen pp. Weber heute. Gut.
+pp. Kurz gesagt. Ja.
+Am Ende pp.
+Wortpp. Nächste Zeile.
+Hier pp.  Zwei Leerzeichen.
+Zeile pp.\nNeue Zeile.
+Wir sehen Ms. Weber heute. Gut.
+Ms. Kurz gesagt. Ja.
+Am Ende Ms.
+WortMs. Nächste Zeile.
+Hier Ms.  Zwei Leerzeichen.
+Zeile Ms.\nNeue Zeile.
+Wir sehen To. Weber heute. Gut.
+To. Kurz gesagt. Ja.
+Am Ende To.
+WortTo. Nächste Zeile.
+Hier To.  Zwei Leerzeichen.
+Zeile To.\nNeue Zeile.
+Wir sehen Sgt. Weber heute. Gut.
+Sgt. Kurz gesagt. Ja.
+Am Ende Sgt.
+WortSgt. Nächste Zeile.
+Hier Sgt.  Zwei Leerzeichen.
+Zeile Sgt.\nNeue Zeile.
+Wir sehen J.K. Weber heute. Gut.
+J.K. Kurz gesagt. Ja.
+Am Ende J.K.
+WortJ.K. Nächste Zeile.
+Hier J.K.  Zwei Leerzeichen.
+Zeile J.K.\nNeue Zeile.
+Ein J. K. Dann weiter. Ende.
+Wir sehen Jun. Weber heute. Gut.
+Jun. Kurz gesagt. Ja.
+Am Ende Jun.
+WortJun. Nächste Zeile.
+Hier Jun.  Zwei Leerzeichen.
+Zeile Jun.\nNeue Zeile.
+Wir sehen Fri. Weber heute. Gut.
+Fri. Kurz gesagt. Ja.
+Am Ende Fri.
+WortFri. Nächste Zeile.
+Hier Fri.  Zwei Leerzeichen.
+Zeile Fri.\nNeue Zeile.
+Wir sehen S.A.R. Weber heute. Gut.
+S.A.R. Kurz gesagt. Ja.
+Am Ende S.A.R.
+WortS.A.R. Nächste Zeile.
+Hier S.A.R.  Zwei Leerzeichen.
+Zeile S.A.R.\nNeue Zeile.
+Ein S. A.R. Dann weiter. Ende.
+Wir sehen Lev. Weber heute. Gut.
+Lev. Kurz gesagt. Ja.
+Am Ende Lev.
+WortLev. Nächste Zeile.
+Hier Lev.  Zwei Leerzeichen.
+Zeile Lev.\nNeue Zeile.
+Wir sehen Lt.Cdr. Weber heute. Gut.
+Lt.Cdr. Kurz gesagt. Ja.
+Am Ende Lt.Cdr.
+WortLt.Cdr. Nächste Zeile.
+Hier Lt.Cdr.  Zwei Leerzeichen.
+Zeile Lt.Cdr.\nNeue Zeile.
+Ein Lt. Cdr. Dann weiter. Ende.
+Ein Lt. Dann.
+Wir sehen Def. Weber heute. Gut.
+Def. Kurz gesagt. Ja.
+Am Ende Def.
+WortDef. Nächste Zeile.
+Hier Def.  Zwei Leerzeichen.
+Zeile Def.\nNeue Zeile.
+Wir sehen Joe. Weber heute. Gut.
+Joe. Kurz gesagt. Ja.
+Am Ende Joe.
+WortJoe. Nächste Zeile.
+Hier Joe.  Zwei Leerzeichen.
+Zeile Joe.\nNeue Zeile.
+Wir sehen Id. Weber heute. Gut.
+Id. Kurz gesagt. Ja.
+Am Ende Id.
+WortId. Nächste Zeile.
+Hier Id.  Zwei Leerzeichen.
+Zeile Id.\nNeue Zeile.
+Wir sehen Mr. Weber heute. Gut.
+Mr. Kurz gesagt. Ja.
+Am Ende Mr.
+WortMr. Nächste Zeile.
+Hier Mr.  Zwei Leerzeichen.
+Zeile Mr.\nNeue Zeile.
+Wir sehen Dept. Weber heute. Gut.
+Dept. Kurz gesagt. Ja.
+Am Ende Dept.
+WortDept. Nächste Zeile.
+Hier Dept.  Zwei Leerzeichen.
+Zeile Dept.\nNeue Zeile.
+Wir sehen Is. Weber heute. Gut.
+Is. Kurz gesagt. Ja.
+Am Ende Is.
+WortIs. Nächste Zeile.
+Hier Is.  Zwei Leerzeichen.
+Zeile Is.\nNeue Zeile.
+Wir sehen Pvt. Weber heute. Gut.
+Pvt. Kurz gesagt. Ja.
+Am Ende Pvt.
+WortPvt. Nächste Zeile.
+Hier Pvt.  Zwei Leerzeichen.
+Zeile Pvt.\nNeue Zeile.
+Wir sehen Diff. Weber heute. Gut.
+Diff. Kurz gesagt. Ja.
+Am Ende Diff.
+WortDiff. Nächste Zeile.
+Hier Diff.  Zwei Leerzeichen.
+Zeile Diff.\nNeue Zeile.
+Wir sehen Hon.B.A. Weber heute. Gut.
+Hon.B.A. Kurz gesagt. Ja.
+Am Ende Hon.B.A.
+WortHon.B.A. Nächste Zeile.
+Hier Hon.B.A.  Zwei Leerzeichen.
+Zeile Hon.B.A.\nNeue Zeile.
+Ein Hon. B.A. Dann weiter. Ende.
+Ein Hon. Dann.
+Wir sehen Q. Weber heute. Gut.
+Q. Kurz gesagt. Ja.
+Am Ende Q.
+WortQ. Nächste Zeile.
+Hier Q.  Zwei Leerzeichen.
+Zeile Q.\nNeue Zeile.
+Wir sehen Mb. Weber heute. Gut.
+Mb. Kurz gesagt. Ja.
+Am Ende Mb.
+WortMb. Nächste Zeile.
+Hier Mb.  Zwei Leerzeichen.
+Zeile Mb.\nNeue Zeile.
+Wir sehen On. Weber heute. Gut.
+On. Kurz gesagt. Ja.
+Am Ende On.
+WortOn. Nächste Zeile.
+Hier On.  Zwei Leerzeichen.
+Zeile On.\nNeue Zeile.
+Wir sehen J.B. Weber heute. Gut.
+J.B. Kurz gesagt. Ja.
+Am Ende J.B.
+WortJ.B. Nächste Zeile.
+Hier J.B.  Zwei Leerzeichen.
+Zeile J.B.\nNeue Zeile.
+Ein J. B. Dann weiter. Ende.
+Wir sehen Ed. Weber heute. Gut.
+Ed. Kurz gesagt. Ja.
+Am Ende Ed.
+WortEd. Nächste Zeile.
+Hier Ed.  Zwei Leerzeichen.
+Zeile Ed.\nNeue Zeile.
+Wir sehen AB. Weber heute. Gut.
+AB. Kurz gesagt. Ja.
+Am Ende AB.
+WortAB. Nächste Zeile.
+Hier AB.  Zwei Leerzeichen.
+Zeile AB.\nNeue Zeile.
+Wir sehen S.p.A. Weber heute. Gut.
+S.p.A. Kurz gesagt. Ja.
+Am Ende S.p.A.
+WortS.p.A. Nächste Zeile.
+Hier S.p.A.  Zwei Leerzeichen.
+Zeile S.p.A.\nNeue Zeile.
+Ein S. p.A. Dann weiter. Ende.
+Wir sehen a.m. Weber heute. Gut.
+a.m. Kurz gesagt. Ja.
+Am Ende a.m.
+Worta.m. Nächste Zeile.
+Hier a.m.  Zwei Leerzeichen.
+Zeile a.m.\nNeue Zeile.
+Ein a. m. Dann weiter. Ende.
+Wir sehen Comm. Weber heute. Gut.
+Comm. Kurz gesagt. Ja.
+Am Ende Comm.
+WortComm. Nächste Zeile.
+Hier Comm.  Zwei Leerzeichen.
+Zeile Comm.\nNeue Zeile.
+Wir sehen Go. Weber heute. Gut.
+Go. Kurz gesagt. Ja.
+Am Ende Go.
+WortGo. Nächste Zeile.
+Hier Go.  Zwei Leerzeichen.
+Zeile Go.\nNeue Zeile.
+Wir sehen VS. Weber heute. Gut.
+VS. Kurz gesagt. Ja.
+Am Ende VS.
+WortVS. Nächste Zeile.
+Hier VS.  Zwei Leerzeichen.
+Zeile VS.\nNeue Zeile.
+Wir sehen All. Weber heute. Gut.
+All. Kurz gesagt. Ja.
+Am Ende All.
+WortAll. Nächste Zeile.
+Hier All.  Zwei Leerzeichen.
+Zeile All.\nNeue Zeile.
+Wir sehen PP. Weber heute. Gut.
+PP. Kurz gesagt. Ja.
+Am Ende PP.
+WortPP. Nächste Zeile.
+Hier PP.  Zwei Leerzeichen.
+Zeile PP.\nNeue Zeile.
+Wir sehen P.V. Weber heute. Gut.
+P.V. Kurz gesagt. Ja.
+Am Ende P.V.
+WortP.V. Nächste Zeile.
+Hier P.V.  Zwei Leerzeichen.
+Zeile P.V.\nNeue Zeile.
+Ein P. V. Dann weiter. Ende.
+Wir sehen K.R. Weber heute. Gut.
+K.R. Kurz gesagt. Ja.
+Am Ende K.R.
+WortK.R. Nächste Zeile.
+Hier K.R.  Zwei Leerzeichen.
+Zeile K.R.\nNeue Zeile.
+Ein K. R. Dann weiter. Ende.
+Ein K. Dann.
+Wir sehen Etc. Weber heute. Gut.
+Etc. Kurz gesagt. Ja.
+Am Ende Etc.
+WortEtc. Nächste Zeile.
+Hier Etc.  Zwei Leerzeichen.
+Zeile Etc.\nNeue Zeile.
+Wir sehen Adv. Weber heute. Gut.
+Adv. Kurz gesagt. Ja.
+Am Ende Adv.
+WortAdv. Nächste Zeile.
+Hier Adv.  Zwei Leerzeichen.
+Zeile Adv.\nNeue Zeile.
+Wir sehen Lib. Weber heute. Gut.
+Lib. Kurz gesagt. Ja.
+Am Ende Lib.
+WortLib. Nächste Zeile.
+Hier Lib.  Zwei Leerzeichen.
+Zeile Lib.\nNeue Zeile.
+Wir sehen E.g. Weber heute. Gut.
+E.g. Kurz gesagt. Ja.
+Am Ende E.g.
+WortE.g. Nächste Zeile.
+Hier E.g.  Zwei Leerzeichen.
+Zeile E.g.\nNeue Zeile.
+Ein E. g. Dann weiter. Ende.
+Wir sehen Pro. Weber heute. Gut.
+Pro. Kurz gesagt. Ja.
+Am Ende Pro.
+WortPro. Nächste Zeile.
+Hier Pro.  Zwei Leerzeichen.
+Zeile Pro.\nNeue Zeile.
+Wir sehen S.E. Weber heute. Gut.
+S.E. Kurz gesagt. Ja.
+Am Ende S.E.
+WortS.E. Nächste Zeile.
+Hier S.E.  Zwei Leerzeichen.
+Zeile S.E.\nNeue Zeile.
+Ein S. E. Dann weiter. Ende.
+Wir sehen AA. Weber heute. Gut.
+AA. Kurz gesagt. Ja.
+Am Ende AA.
+WortAA. Nächste Zeile.
+Hier AA.  Zwei Leerzeichen.
+Zeile AA.\nNeue Zeile.
+Wir sehen Sq. Weber heute. Gut.
+Sq. Kurz gesagt. Ja.
+Am Ende Sq.
+WortSq. Nächste Zeile.
+Hier Sq.  Zwei Leerzeichen.
+Zeile Sq.\nNeue Zeile.
+Wir sehen As. Weber heute. Gut.
+As. Kurz gesagt. Ja.
+Am Ende As.
+WortAs. Nächste Zeile.
+Hier As.  Zwei Leerzeichen.
+Zeile As.\nNeue Zeile.
+Wir sehen Rdos. Weber heute. Gut.
+Rdos. Kurz gesagt. Ja.
+Am Ende Rdos.
+WortRdos. Nächste Zeile.
+Hier Rdos.  Zwei Leerzeichen.
+Zeile Rdos.\nNeue Zeile.
+Wir sehen JJ.OO. Weber heute. Gut.
+JJ.OO. Kurz gesagt. Ja.
+Am Ende JJ.OO.
+WortJJ.OO. Nächste Zeile.
+Hier JJ.OO.  Zwei Leerzeichen.
+Zeile JJ.OO.\nNeue Zeile.
+Ein JJ. OO. Dann weiter. Ende.
+Ein JJ. Dann.
+Wir sehen Sres. Weber heute. Gut.
+Sres. Kurz gesagt. Ja.
+Am Ende Sres.
+WortSres. Nächste Zeile.
+Hier Sres.  Zwei Leerzeichen.
+Zeile Sres.\nNeue Zeile.
+Wir sehen fig. Weber heute. Gut.
+fig. Kurz gesagt. Ja.
+Am Ende fig.
+Wortfig. Nächste Zeile.
+Hier fig.  Zwei Leerzeichen.
+Zeile fig.\nNeue Zeile.
+Wir sehen may. Weber heute. Gut.
+may. Kurz gesagt. Ja.
+Am Ende may.
+Wortmay. Nächste Zeile.
+Hier may.  Zwei Leerzeichen.
+Zeile may.\nNeue Zeile.
+Wir sehen RR.HH. Weber heute. Gut.
+RR.HH. Kurz gesagt. Ja.
+Am Ende RR.HH.
+WortRR.HH. Nächste Zeile.
+Hier RR.HH.  Zwei Leerzeichen.
+Zeile RR.HH.\nNeue Zeile.
+Ein RR. HH. Dann weiter. Ende.
+Ein RR. Dann.
+Wir sehen oct. Weber heute. Gut.
+oct. Kurz gesagt. Ja.
+Am Ende oct.
+Wortoct. Nächste Zeile.
+Hier oct.  Zwei Leerzeichen.
+Zeile oct.\nNeue Zeile.
+Wir sehen cap. Weber heute. Gut.
+cap. Kurz gesagt. Ja.
+Am Ende cap.
+Wortcap. Nächste Zeile.
+Hier cap.  Zwei Leerzeichen.
+Zeile cap.\nNeue Zeile.
+Wir sehen mié. Weber heute. Gut.
+mié. Kurz gesagt. Ja.
+Am Ende mié.
+Wortmié. Nächste Zeile.
+Hier mié.  Zwei Leerzeichen.
+Zeile mié.\nNeue Zeile.
+Wir sehen doc. Weber heute. Gut.
+doc. Kurz gesagt. Ja.
+Am Ende doc.
+Wortdoc. Nächste Zeile.
+Hier doc.  Zwei Leerzeichen.
+Zeile doc.\nNeue Zeile.
+Wir sehen Excmo. Weber heute. Gut.
+Excmo. Kurz gesagt. Ja.
+Am Ende Excmo.
+WortExcmo. Nächste Zeile.
+Hier Excmo.  Zwei Leerzeichen.
+Zeile Excmo.\nNeue Zeile.
+Wir sehen Trab. Weber heute. Gut.
+Trab. Kurz gesagt. Ja.
+Am Ende Trab.
+WortTrab. Nächste Zeile.
+Hier Trab.  Zwei Leerzeichen.
+Zeile Trab.\nNeue Zeile.
+Wir sehen Excmos. Weber heute. Gut.
+Excmos. Kurz gesagt. Ja.
+Am Ende Excmos.
+WortExcmos. Nächste Zeile.
+Hier Excmos.  Zwei Leerzeichen.
+Zeile Excmos.\nNeue Zeile.
+Wir sehen Kit. Weber heute. Gut.
+Kit. Kurz gesagt. Ja.
+Am Ende Kit.
+WortKit. Nächste Zeile.
+Hier Kit.  Zwei Leerzeichen.
+Zeile Kit.\nNeue Zeile.
+Wir sehen FF.CC. Weber heute. Gut.
+FF.CC. Kurz gesagt. Ja.
+Am Ende FF.CC.
+WortFF.CC. Nächste Zeile.
+Hier FF.CC.  Zwei Leerzeichen.
+Zeile FF.CC.\nNeue Zeile.
+Ein FF. CC. Dann weiter. Ende.
+Ein FF. Dann.
+Wir sehen ago. Weber heute. Gut.
+ago. Kurz gesagt. Ja.
+Am Ende ago.
+Wortago. Nächste Zeile.
+Hier ago.  Zwei Leerzeichen.
+Zeile ago.\nNeue Zeile.
+Wir sehen trad. Weber heute. Gut.
+trad. Kurz gesagt. Ja.
+Am Ende trad.
+Worttrad. Nächste Zeile.
+Hier trad.  Zwei Leerzeichen.
+Zeile trad.\nNeue Zeile.
+Wir sehen SA. Weber heute. Gut.
+SA. Kurz gesagt. Ja.
+Am Ende SA.
+WortSA. Nächste Zeile.
+Hier SA.  Zwei Leerzeichen.
+Zeile SA.\nNeue Zeile.
+Wir sehen Rvdos. Weber heute. Gut.
+Rvdos. Kurz gesagt. Ja.
+Am Ende Rvdos.
+WortRvdos. Nächste Zeile.
+Hier Rvdos.  Zwei Leerzeichen.
+Zeile Rvdos.\nNeue Zeile.
+Wir sehen ed. Weber heute. Gut.
+ed. Kurz gesagt. Ja.
+Am Ende ed.
+Worted. Nächste Zeile.
+Hier ed.  Zwei Leerzeichen.
+Zeile ed.\nNeue Zeile.
+Wir sehen Exmo. Weber heute. Gut.
+Exmo. Kurz gesagt. Ja.
+Am Ende Exmo.
+WortExmo. Nächste Zeile.
+Hier Exmo.  Zwei Leerzeichen.
+Zeile Exmo.\nNeue Zeile.
+Wir sehen jul. Weber heute. Gut.
+jul. Kurz gesagt. Ja.
+Am Ende jul.
+Wortjul. Nächste Zeile.
+Hier jul.  Zwei Leerzeichen.
+Zeile jul.\nNeue Zeile.
+Wir sehen col. Weber heute. Gut.
+col. Kurz gesagt. Ja.
+Am Ende col.
+Wortcol. Nächste Zeile.
+Hier col.  Zwei Leerzeichen.
+Zeile col.\nNeue Zeile.
+Wir sehen RAM. Weber heute. Gut.
+RAM. Kurz gesagt. Ja.
+Am Ende RAM.
+WortRAM. Nächste Zeile.
+Hier RAM.  Zwei Leerzeichen.
+Zeile RAM.\nNeue Zeile.
+Wir sehen Srtas. Weber heute. Gut.
+Srtas. Kurz gesagt. Ja.
+Am Ende Srtas.
+WortSrtas. Nächste Zeile.
+Hier Srtas.  Zwei Leerzeichen.
+Zeile Srtas.\nNeue Zeile.
+Wir sehen ene. Weber heute. Gut.
+ene. Kurz gesagt. Ja.
+Am Ende ene.
+Wortene. Nächste Zeile.
+Hier ene.  Zwei Leerzeichen.
+Zeile ene.\nNeue Zeile.
+Wir sehen Rol. Weber heute. Gut.
+Rol. Kurz gesagt. Ja.
+Am Ende Rol.
+WortRol. Nächste Zeile.
+Hier Rol.  Zwei Leerzeichen.
+Zeile Rol.\nNeue Zeile.
+Wir sehen Fabric. Weber heute. Gut.
+Fabric. Kurz gesagt. Ja.
+Am Ende Fabric.
+WortFabric. Nächste Zeile.
+Hier Fabric.  Zwei Leerzeichen.
+Zeile Fabric.\nNeue Zeile.
+Wir sehen vid. Weber heute. Gut.
+vid. Kurz gesagt. Ja.
+Am Ende vid.
+Wortvid. Nächste Zeile.
+Hier vid.  Zwei Leerzeichen.
+Zeile vid.\nNeue Zeile.
+Wir sehen Da. Weber heute. Gut.
+Da. Kurz gesagt. Ja.
+Am Ende Da.
+WortDa. Nächste Zeile.
+Hier Da.  Zwei Leerzeichen.
+Zeile Da.\nNeue Zeile.
+Wir sehen dic. Weber heute. Gut.
+dic. Kurz gesagt. Ja.
+Am Ende dic.
+Wortdic. Nächste Zeile.
+Hier dic.  Zwei Leerzeichen.
+Zeile dic.\nNeue Zeile.
+Wir sehen ss. Weber heute. Gut.
+ss. Kurz gesagt. Ja.
+Am Ende ss.
+Wortss. Nächste Zeile.
+Hier ss.  Zwei Leerzeichen.
+Zeile ss.\nNeue Zeile.
+Wir sehen abr. Weber heute. Gut.
+abr. Kurz gesagt. Ja.
+Am Ende abr.
+Wortabr. Nächste Zeile.
+Hier abr.  Zwei Leerzeichen.
+Zeile abr.\nNeue Zeile.
+Wir sehen ntra. Weber heute. Gut.
+ntra. Kurz gesagt. Ja.
+Am Ende ntra.
+Wortntra. Nächste Zeile.
+Hier ntra.  Zwei Leerzeichen.
+Zeile ntra.\nNeue Zeile.
+Wir sehen Sra. Weber heute. Gut.
+Sra. Kurz gesagt. Ja.
+Am Ende Sra.
+WortSra. Nächste Zeile.
+Hier Sra.  Zwei Leerzeichen.
+Zeile Sra.\nNeue Zeile.
+Wir sehen dtor. Weber heute. Gut.
+dtor. Kurz gesagt. Ja.
+Am Ende dtor.
+Wortdtor. Nächste Zeile.
+Hier dtor.  Zwei Leerzeichen.
+Zeile dtor.\nNeue Zeile.
+Wir sehen cf. Weber heute. Gut.
+cf. Kurz gesagt. Ja.
+Am Ende cf.
+Wortcf. Nächste Zeile.
+Hier cf.  Zwei Leerzeichen.
+Zeile cf.\nNeue Zeile.
+Wir sehen dom. Weber heute. Gut.
+dom. Kurz gesagt. Ja.
+Am Ende dom.
+Wortdom. Nächste Zeile.
+Hier dom.  Zwei Leerzeichen.
+Zeile dom.\nNeue Zeile.
+Wir sehen prov. Weber heute. Gut.
+prov. Kurz gesagt. Ja.
+Am Ende prov.
+Wortprov. Nächste Zeile.
+Hier prov.  Zwei Leerzeichen.
+Zeile prov.\nNeue Zeile.
+Wir sehen Emm. Weber heute. Gut.
+Emm. Kurz gesagt. Ja.
+Am Ende Emm.
+WortEmm. Nächste Zeile.
+Hier Emm.  Zwei Leerzeichen.
+Zeile Emm.\nNeue Zeile.
+Wir sehen Sr. Weber heute. Gut.
+Sr. Kurz gesagt. Ja.
+Am Ende Sr.
+WortSr. Nächste Zeile.
+Hier Sr.  Zwei Leerzeichen.
+Zeile Sr.\nNeue Zeile.
+Wir sehen licdo. Weber heute. Gut.
+licdo. Kurz gesagt. Ja.
+Am Ende licdo.
+Wortlicdo. Nächste Zeile.
+Hier licdo.  Zwei Leerzeichen.
+Zeile licdo.\nNeue Zeile.
+Wir sehen p.ej. Weber heute. Gut.
+p.ej. Kurz gesagt. Ja.
+Am Ende p.ej.
+Wortp.ej. Nächste Zeile.
+Hier p.ej.  Zwei Leerzeichen.
+Zeile p.ej.\nNeue Zeile.
+Ein p. ej. Dann weiter. Ende.
+Wir sehen bol. Weber heute. Gut.
+bol. Kurz gesagt. Ja.
+Am Ende bol.
+Wortbol. Nächste Zeile.
+Hier bol.  Zwei Leerzeichen.
+Zeile bol.\nNeue Zeile.
+Wir sehen figs. Weber heute. Gut.
+figs. Kurz gesagt. Ja.
+Am Ende figs.
+Wortfigs. Nächste Zeile.
+Hier figs.  Zwei Leerzeichen.
+Zeile figs.\nNeue Zeile.
+Wir sehen Vda. Weber heute. Gut.
+Vda. Kurz gesagt. Ja.
+Am Ende Vda.
+WortVda. Nächste Zeile.
+Hier Vda.  Zwei Leerzeichen.
+Zeile Vda.\nNeue Zeile.
+Wir sehen ntro. Weber heute. Gut.
+ntro. Kurz gesagt. Ja.
+Am Ende ntro.
+Wortntro. Nächste Zeile.
+Hier ntro.  Zwei Leerzeichen.
+Zeile ntro.\nNeue Zeile.
+Wir sehen Desv. Weber heute. Gut.
+Desv. Kurz gesagt. Ja.
+Am Ende Desv.
+WortDesv. Nächste Zeile.
+Hier Desv.  Zwei Leerzeichen.
+Zeile Desv.\nNeue Zeile.
+Wir sehen O.M. Weber heute. Gut.
+O.M. Kurz gesagt. Ja.
+Am Ende O.M.
+WortO.M. Nächste Zeile.
+Hier O.M.  Zwei Leerzeichen.
+Zeile O.M.\nNeue Zeile.
+Ein O. M. Dann weiter. Ende.
+Ein O. Dann.
+Wir sehen Ldo. Weber heute. Gut.
+Ldo. Kurz gesagt. Ja.
+Am Ende Ldo.
+WortLdo. Nächste Zeile.
+Hier Ldo.  Zwei Leerzeichen.
+Zeile Ldo.\nNeue Zeile.
+Wir sehen Drs. Weber heute. Gut.
+Drs. Kurz gesagt. Ja.
+Am Ende Drs.
+WortDrs. Nächste Zeile.
+Hier Drs.  Zwei Leerzeichen.
+Zeile Drs.\nNeue Zeile.
+Wir sehen sáb. Weber heute. Gut.
+sáb. Kurz gesagt. Ja.
+Am Ende sáb.
+Wortsáb. Nächste Zeile.
+Hier sáb.  Zwei Leerzeichen.
+Zeile sáb.\nNeue Zeile.
+Wir sehen feb. Weber heute. Gut.
+feb. Kurz gesagt. Ja.
+Am Ende feb.
+Wortfeb. Nächste Zeile.
+Hier feb.  Zwei Leerzeichen.
+Zeile feb.\nNeue Zeile.
+Wir sehen Ltda. Weber heute. Gut.
+Ltda. Kurz gesagt. Ja.
+Am Ende Ltda.
+WortLtda. Nächste Zeile.
+Hier Ltda.  Zwei Leerzeichen.
+Zeile Ltda.\nNeue Zeile.
+Wir sehen Lcda. Weber heute. Gut.
+Lcda. Kurz gesagt. Ja.
+Am Ende Lcda.
+WortLcda. Nächste Zeile.
+Hier Lcda.  Zwei Leerzeichen.
+Zeile Lcda.\nNeue Zeile.
+Wir sehen Exma. Weber heute. Gut.
+Exma. Kurz gesagt. Ja.
+Am Ende Exma.
+WortExma. Nächste Zeile.
+Hier Exma.  Zwei Leerzeichen.
+Zeile Exma.\nNeue Zeile.
+Wir sehen C.V. Weber heute. Gut.
+C.V. Kurz gesagt. Ja.
+Am Ende C.V.
+WortC.V. Nächste Zeile.
+Hier C.V.  Zwei Leerzeichen.
+Zeile C.V.\nNeue Zeile.
+Ein C. V. Dann weiter. Ende.
+Wir sehen SS.MM. Weber heute. Gut.
+SS.MM. Kurz gesagt. Ja.
+Am Ende SS.MM.
+WortSS.MM. Nächste Zeile.
+Hier SS.MM.  Zwei Leerzeichen.
+Zeile SS.MM.\nNeue Zeile.
+Ein SS. MM. Dann weiter. Ende.
+Ein SS. Dann.
+Wir sehen Lda. Weber heute. Gut.
+Lda. Kurz gesagt. Ja.
+Am Ende Lda.
+WortLda. Nächste Zeile.
+Hier Lda.  Zwei Leerzeichen.
+Zeile Lda.\nNeue Zeile.
+Wir sehen hnos. Weber heute. Gut.
+hnos. Kurz gesagt. Ja.
+Am Ende hnos.
+Worthnos. Nächste Zeile.
+Hier hnos.  Zwei Leerzeichen.
+Zeile hnos.\nNeue Zeile.
+Wir sehen R.D. Weber heute. Gut.
+R.D. Kurz gesagt. Ja.
+Am Ende R.D.
+WortR.D. Nächste Zeile.
+Hier R.D.  Zwei Leerzeichen.
+Zeile R.D.\nNeue Zeile.
+Ein R. D. Dann weiter. Ende.
+Wir sehen Korn. Weber heute. Gut.
+Korn. Kurz gesagt. Ja.
+Am Ende Korn.
+WortKorn. Nächste Zeile.
+Hier Korn.  Zwei Leerzeichen.
+Zeile Korn.\nNeue Zeile.
+Wir sehen v.gr. Weber heute. Gut.
+v.gr. Kurz gesagt. Ja.
+Am Ende v.gr.
+Wortv.gr. Nächste Zeile.
+Hier v.gr.  Zwei Leerzeichen.
+Zeile v.gr.\nNeue Zeile.
+Ein v. gr. Dann weiter. Ende.
+Wir sehen Ilmas. Weber heute. Gut.
+Ilmas. Kurz gesagt. Ja.
+Am Ende Ilmas.
+WortIlmas. Nächste Zeile.
+Hier Ilmas.  Zwei Leerzeichen.
+Zeile Ilmas.\nNeue Zeile.
+Wir sehen Rdo. Weber heute. Gut.
+Rdo. Kurz gesagt. Ja.
+Am Ende Rdo.
+WortRdo. Nächste Zeile.
+Hier Rdo.  Zwei Leerzeichen.
+Zeile Rdo.\nNeue Zeile.
+Wir sehen ej. Weber heute. Gut.
+ej. Kurz gesagt. Ja.
+Am Ende ej.
+Wortej. Nächste Zeile.
+Hier ej.  Zwei Leerzeichen.
+Zeile ej.\nNeue Zeile.
+Wir sehen vie. Weber heute. Gut.
+vie. Kurz gesagt. Ja.
+Am Ende vie.
+Wortvie. Nächste Zeile.
+Hier vie.  Zwei Leerzeichen.
+Zeile vie.\nNeue Zeile.
+Wir sehen jue. Weber heute. Gut.
+jue. Kurz gesagt. Ja.
+Am Ende jue.
+Wortjue. Nächste Zeile.
+Hier jue.  Zwei Leerzeichen.
+Zeile jue.\nNeue Zeile.
+Wir sehen a. C. Weber heute. Gut.
+a. C. Kurz gesagt. Ja.
+Am Ende a. C.
+Worta. C. Nächste Zeile.
+Hier a. C.  Zwei Leerzeichen.
+Zeile a. C.\nNeue Zeile.
+Ein a.  C. Dann weiter. Ende.
+Wir sehen Ilmos. Weber heute. Gut.
+Ilmos. Kurz gesagt. Ja.
+Am Ende Ilmos.
+WortIlmos. Nächste Zeile.
+Hier Ilmos.  Zwei Leerzeichen.
+Zeile Ilmos.\nNeue Zeile.
+Wir sehen e. c. Weber heute. Gut.
+e. c. Kurz gesagt. Ja.
+Am Ende e. c.
+Worte. c. Nächste Zeile.
+Hier e. c.  Zwei Leerzeichen.
+Zeile e. c.\nNeue Zeile.
+Ein e.  c. Dann weiter. Ende.
+Wir sehen Excma. Weber heute. Gut.
+Excma. Kurz gesagt. Ja.
+Am Ende Excma.
+WortExcma. Nächste Zeile.
+Hier Excma.  Zwei Leerzeichen.
+Zeile Excma.\nNeue Zeile.
+Wir sehen afma. Weber heute. Gut.
+afma. Kurz gesagt. Ja.
+Am Ende afma.
+Wortafma. Nächste Zeile.
+Hier afma.  Zwei Leerzeichen.
+Zeile afma.\nNeue Zeile.
+Wir sehen licda. Weber heute. Gut.
+licda. Kurz gesagt. Ja.
+Am Ende licda.
+Wortlicda. Nächste Zeile.
+Hier licda.  Zwei Leerzeichen.
+Zeile licda.\nNeue Zeile.
+Wir sehen Em. Weber heute. Gut.
+Em. Kurz gesagt. Ja.
+Am Ende Em.
+WortEm. Nächste Zeile.
+Hier Em.  Zwei Leerzeichen.
+Zeile Em.\nNeue Zeile.
+Wir sehen sras. Weber heute. Gut.
+sras. Kurz gesagt. Ja.
+Am Ende sras.
+Wortsras. Nächste Zeile.
+Hier sras.  Zwei Leerzeichen.
+Zeile sras.\nNeue Zeile.
+Wir sehen MM. Weber heute. Gut.
+MM. Kurz gesagt. Ja.
+Am Ende MM.
+WortMM. Nächste Zeile.
+Hier MM.  Zwei Leerzeichen.
+Zeile MM.\nNeue Zeile.
+Wir sehen fund. Weber heute. Gut.
+fund. Kurz gesagt. Ja.
+Am Ende fund.
+Wortfund. Nächste Zeile.
+Hier fund.  Zwei Leerzeichen.
+Zeile fund.\nNeue Zeile.
+Wir sehen Mons. Weber heute. Gut.
+Mons. Kurz gesagt. Ja.
+Am Ende Mons.
+WortMons. Nächste Zeile.
+Hier Mons.  Zwei Leerzeichen.
+Zeile Mons.\nNeue Zeile.
+Wir sehen Lcdo. Weber heute. Gut.
+Lcdo. Kurz gesagt. Ja.
+Am Ende Lcdo.
+WortLcdo. Nächste Zeile.
+Hier Lcdo.  Zwei Leerzeichen.
+Zeile Lcdo.\nNeue Zeile.
+Wir sehen afmo. Weber heute. Gut.
+afmo. Kurz gesagt. Ja.
+Am Ende afmo.
+Wortafmo. Nächste Zeile.
+Hier afmo.  Zwei Leerzeichen.
+Zeile afmo.\nNeue Zeile.
+Wir sehen A.C. Weber heute. Gut.
+A.C. Kurz gesagt. Ja.
+Am Ende A.C.
+WortA.C. Nächste Zeile.
+Hier A.C.  Zwei Leerzeichen.
+Zeile A.C.\nNeue Zeile.
+Ein A. C. Dann weiter. Ende.
+Wir sehen dptos. Weber heute. Gut.
+dptos. Kurz gesagt. Ja.
+Am Ende dptos.
+Wortdptos. Nächste Zeile.
+Hier dptos.  Zwei Leerzeichen.
+Zeile dptos.\nNeue Zeile.
+Wir sehen Srta. Weber heute. Gut.
+Srta. Kurz gesagt. Ja.
+Am Ende Srta.
+WortSrta. Nächste Zeile.
+Hier Srta.  Zwei Leerzeichen.
+Zeile Srta.\nNeue Zeile.
+Wir sehen Av. Weber heute. Gut.
+Av. Kurz gesagt. Ja.
+Am Ende Av.
+WortAv. Nächste Zeile.
+Hier Av.  Zwei Leerzeichen.
+Zeile Av.\nNeue Zeile.
+Wir sehen Ant. Weber heute. Gut.
+Ant. Kurz gesagt. Ja.
+Am Ende Ant.
+WortAnt. Nächste Zeile.
+Hier Ant.  Zwei Leerzeichen.
+Zeile Ant.\nNeue Zeile.
+Wir sehen depto. Weber heute. Gut.
+depto. Kurz gesagt. Ja.
+Am Ende depto.
+Wortdepto. Nächste Zeile.
+Hier depto.  Zwei Leerzeichen.
+Zeile depto.\nNeue Zeile.
+Wir sehen H.P. Weber heute. Gut.
+H.P. Kurz gesagt. Ja.
+Am Ende H.P.
+WortH.P. Nächste Zeile.
+Hier H.P.  Zwei Leerzeichen.
+Zeile H.P.\nNeue Zeile.
+Ein H. P. Dann weiter. Ende.
+Ein H. Dann.
+Wir sehen C.P. Weber heute. Gut.
+C.P. Kurz gesagt. Ja.
+Am Ende C.P.
+WortC.P. Nächste Zeile.
+Hier C.P.  Zwei Leerzeichen.
+Zeile C.P.\nNeue Zeile.
+Ein C. P. Dann weiter. Ende.
+Wir sehen Rvdmos. Weber heute. Gut.
+Rvdmos. Kurz gesagt. Ja.
+Am Ende Rvdmos.
+WortRvdmos. Nächste Zeile.
+Hier Rvdmos.  Zwei Leerzeichen.
+Zeile Rvdmos.\nNeue Zeile.
+Wir sehen Ilmo. Weber heute. Gut.
+Ilmo. Kurz gesagt. Ja.
+Am Ende Ilmo.
+WortIlmo. Nächste Zeile.
+Hier Ilmo.  Zwei Leerzeichen.
+Zeile Ilmo.\nNeue Zeile.
+Wir sehen afmos. Weber heute. Gut.
+afmos. Kurz gesagt. Ja.
+Am Ende afmos.
+Wortafmos. Nächste Zeile.
+Hier afmos.  Zwei Leerzeichen.
+Zeile afmos.\nNeue Zeile.
+Wir sehen afmas. Weber heute. Gut.
+afmas. Kurz gesagt. Ja.
+Am Ende afmas.
+Wortafmas. Nächste Zeile.
+Hier afmas.  Zwei Leerzeichen.
+Zeile afmas.\nNeue Zeile.
+Wir sehen prof. Weber heute. Gut.
+prof. Kurz gesagt. Ja.
+Am Ende prof.
+Wortprof. Nächste Zeile.
+Hier prof.  Zwei Leerzeichen.
+Zeile prof.\nNeue Zeile.
+Wir sehen lun. Weber heute. Gut.
+lun. Kurz gesagt. Ja.
+Am Ende lun.
+Wortlun. Nächste Zeile.
+Hier lun.  Zwei Leerzeichen.
+Zeile lun.\nNeue Zeile.
+Wir sehen SS.AA. Weber heute. Gut.
+SS.AA. Kurz gesagt. Ja.
+Am Ende SS.AA.
+WortSS.AA. Nächste Zeile.
+Hier SS.AA.  Zwei Leerzeichen.
+Zeile SS.AA.\nNeue Zeile.
+Ein SS. AA. Dann weiter. Ende.
+Wir sehen Sol. Weber heute. Gut.
+Sol. Kurz gesagt. Ja.
+Am Ende Sol.
+WortSol. Nächste Zeile.
+Hier Sol.  Zwei Leerzeichen.
+Zeile Sol.\nNeue Zeile.
+Wir sehen nov. Weber heute. Gut.
+nov. Kurz gesagt. Ja.
+Am Ende nov.
+Wortnov. Nächste Zeile.
+Hier nov.  Zwei Leerzeichen.
+Zeile nov.\nNeue Zeile.
+Wir sehen mss. Weber heute. Gut.
+mss. Kurz gesagt. Ja.
+Am Ende mss.
+Wortmss. Nächste Zeile.
+Hier mss.  Zwei Leerzeichen.
+Zeile mss.\nNeue Zeile.
+Wir sehen Dña. Weber heute. Gut.
+Dña. Kurz gesagt. Ja.
+Am Ende Dña.
+WortDña. Nächste Zeile.
+Hier Dña.  Zwei Leerzeichen.
+Zeile Dña.\nNeue Zeile.
+Wir sehen Seg. Weber heute. Gut.
+Seg. Kurz gesagt. Ja.
+Am Ende Seg.
+WortSeg. Nächste Zeile.
+Hier Seg.  Zwei Leerzeichen.
+Zeile Seg.\nNeue Zeile.
+Wir sehen mar. Weber heute. Gut.
+mar. Kurz gesagt. Ja.
+Am Ende mar.
+Wortmar. Nächste Zeile.
+Hier mar.  Zwei Leerzeichen.
+Zeile mar.\nNeue Zeile.
+Wir sehen Rvdmo. Weber heute. Gut.
+Rvdmo. Kurz gesagt. Ja.
+Am Ende Rvdmo.
+WortRvdmo. Nächste Zeile.
+Hier Rvdmo.  Zwei Leerzeichen.
+Zeile Rvdmo.\nNeue Zeile.
+Wir sehen ms. Weber heute. Gut.
+ms. Kurz gesagt. Ja.
+Am Ende ms.
+Wortms. Nächste Zeile.
+Hier ms.  Zwei Leerzeichen.
+Zeile ms.\nNeue Zeile.
+Wir sehen Sras. Weber heute. Gut.
+Sras. Kurz gesagt. Ja.
+Am Ende Sras.
+WortSras. Nächste Zeile.
+Hier Sras.  Zwei Leerzeichen.
+Zeile Sras.\nNeue Zeile.
+Wir sehen sres. Weber heute. Gut.
+sres. Kurz gesagt. Ja.
+Am Ende sres.
+Wortsres. Nächste Zeile.
+Hier sres.  Zwei Leerzeichen.
+Zeile sres.\nNeue Zeile.
+Wir sehen Sta. Weber heute. Gut.
+Sta. Kurz gesagt. Ja.
+Am Ende Sta.
+WortSta. Nächste Zeile.
+Hier Sta.  Zwei Leerzeichen.
+Zeile Sta.\nNeue Zeile.
+Wir sehen Sdad. Weber heute. Gut.
+Sdad. Kurz gesagt. Ja.
+Am Ende Sdad.
+WortSdad. Nächste Zeile.
+Hier Sdad.  Zwei Leerzeichen.
+Zeile Sdad.\nNeue Zeile.
+Wir sehen Dra. Weber heute. Gut.
+Dra. Kurz gesagt. Ja.
+Am Ende Dra.
+WortDra. Nächste Zeile.
+Hier Dra.  Zwei Leerzeichen.
+Zeile Dra.\nNeue Zeile.
+Wir sehen srs. Weber heute. Gut.
+srs. Kurz gesagt. Ja.
+Am Ende srs.
+Wortsrs. Nächste Zeile.
+Hier srs.  Zwei Leerzeichen.
+Zeile srs.\nNeue Zeile.
+Wir sehen R.U. Weber heute. Gut.
+R.U. Kurz gesagt. Ja.
+Am Ende R.U.
+WortR.U. Nächste Zeile.
+Hier R.U.  Zwei Leerzeichen.
+Zeile R.U.\nNeue Zeile.
+Ein R. U. Dann weiter. Ende.
+Wir sehen deptos. Weber heute. Gut.
+deptos. Kurz gesagt. Ja.
+Am Ende deptos.
+Wortdeptos. Nächste Zeile.
+Hier deptos.  Zwei Leerzeichen.
+Zeile deptos.\nNeue Zeile.
+Wir sehen dpto. Weber heute. Gut.
+dpto. Kurz gesagt. Ja.
+Am Ende dpto.
+Wortdpto. Nächste Zeile.
+Hier dpto.  Zwei Leerzeichen.
+Zeile dpto.\nNeue Zeile.
+Wir sehen jun. Weber heute. Gut.
+jun. Kurz gesagt. Ja.
+Am Ende jun.
+Wortjun. Nächste Zeile.
+Hier jun.  Zwei Leerzeichen.
+Zeile jun.\nNeue Zeile.
+Wir sehen bco. Weber heute. Gut.
+bco. Kurz gesagt. Ja.
+Am Ende bco.
+Wortbco. Nächste Zeile.
+Hier bco.  Zwei Leerzeichen.
+Zeile bco.\nNeue Zeile.
+Wir sehen Cía. Weber heute. Gut.
+Cía. Kurz gesagt. Ja.
+Am Ende Cía.
+WortCía. Nächste Zeile.
+Hier Cía.  Zwei Leerzeichen.
+Zeile Cía.\nNeue Zeile.
+Wir sehen e.g. Weber heute. Gut.
+e.g. Kurz gesagt. Ja.
+Am Ende e.g.
+Worte.g. Nächste Zeile.
+Hier e.g.  Zwei Leerzeichen.
+Zeile e.g.\nNeue Zeile.
+Ein e. g. Dann weiter. Ende.
+Wir sehen C.S. Weber heute. Gut.
+C.S. Kurz gesagt. Ja.
+Am Ende C.S.
+WortC.S. Nächste Zeile.
+Hier C.S.  Zwei Leerzeichen.
+Zeile C.S.\nNeue Zeile.
+Ein C. S. Dann weiter. Ende.
+Wir sehen Excmas. Weber heute. Gut.
+Excmas. Kurz gesagt. Ja.
+Am Ende Excmas.
+WortExcmas. Nächste Zeile.
+Hier Excmas.  Zwei Leerzeichen.
+Zeile Excmas.\nNeue Zeile.
+Wir sehen Dª. Weber heute. Gut.
+Dª. Kurz gesagt. Ja.
+Am Ende Dª.
+WortDª. Nächste Zeile.
+Hier Dª.  Zwei Leerzeichen.
+Zeile Dª.\nNeue Zeile.
+Wir sehen Rvdo. Weber heute. Gut.
+Rvdo. Kurz gesagt. Ja.
+Am Ende Rvdo.
+WortRvdo. Nächste Zeile.
+Hier Rvdo.  Zwei Leerzeichen.
+Zeile Rvdo.\nNeue Zeile.
+Wir sehen Lic. Weber heute. Gut.
+Lic. Kurz gesagt. Ja.
+Am Ende Lic.
+WortLic. Nächste Zeile.
+Hier Lic.  Zwei Leerzeichen.
+Zeile Lic.\nNeue Zeile.
+Wir sehen cfr. Weber heute. Gut.
+cfr. Kurz gesagt. Ja.
+Am Ende cfr.
+Wortcfr. Nächste Zeile.
+Hier cfr.  Zwei Leerzeichen.
+Zeile cfr.\nNeue Zeile.
+Wir sehen Corp. Weber heute. Gut.
+Corp. Kurz gesagt. Ja.
+Am Ende Corp.
+WortCorp. Nächste Zeile.
+Hier Corp.  Zwei Leerzeichen.
+Zeile Corp.\nNeue Zeile.
+Wir sehen Dto. Weber heute. Gut.
+Dto. Kurz gesagt. Ja.
+Am Ende Dto.
+WortDto. Nächste Zeile.
+Hier Dto.  Zwei Leerzeichen.
+Zeile Dto.\nNeue Zeile.
+Wir sehen Ilma. Weber heute. Gut.
+Ilma. Kurz gesagt. Ja.
+Am Ende Ilma.
+WortIlma. Nächste Zeile.
+Hier Ilma.  Zwei Leerzeichen.
+Zeile Ilma.\nNeue Zeile.
+Wir sehen d. C. Weber heute. Gut.
+d. C. Kurz gesagt. Ja.
+Am Ende d. C.
+Wortd. C. Nächste Zeile.
+Hier d. C.  Zwei Leerzeichen.
+Zeile d. C.\nNeue Zeile.
+Ein d.  C. Dann weiter. Ende.
+Wir sehen Ltdo. Weber heute. Gut.
+Ltdo. Kurz gesagt. Ja.
+Am Ende Ltdo.
+WortLtdo. Nächste Zeile.
+Hier Ltdo.  Zwei Leerzeichen.
+Zeile Ltdo.\nNeue Zeile.
+Wir sehen mtro. Weber heute. Gut.
+mtro. Kurz gesagt. Ja.
+Am Ende mtro.
+Wortmtro. Nächste Zeile.
+Hier mtro.  Zwei Leerzeichen.
+Zeile mtro.\nNeue Zeile.
+Wir sehen Desc. Weber heute. Gut.
+Desc. Kurz gesagt. Ja.
+Am Ende Desc.
+WortDesc. Nächste Zeile.
+Hier Desc.  Zwei Leerzeichen.
+Zeile Desc.\nNeue Zeile.
+Wir sehen Avda. Weber heute. Gut.
+Avda. Kurz gesagt. Ja.
+Am Ende Avda.
+WortAvda. Nächste Zeile.
+Hier Avda.  Zwei Leerzeichen.
+Zeile Avda.\nNeue Zeile.
+Wir sehen Exmas. Weber heute. Gut.
+Exmas. Kurz gesagt. Ja.
+Am Ende Exmas.
+WortExmas. Nächste Zeile.
+Hier Exmas.  Zwei Leerzeichen.
+Zeile Exmas.\nNeue Zeile.
+Wir sehen a. e. c. Weber heute. Gut.
+a. e. c. Kurz gesagt. Ja.
+Am Ende a. e. c.
+Worta. e. c. Nächste Zeile.
+Hier a. e. c.  Zwei Leerzeichen.
+Zeile a. e. c.\nNeue Zeile.
+Ein a.  e. c. Dann weiter. Ende.
+Wir sehen Bien. Weber heute. Gut.
+Bien. Kurz gesagt. Ja.
+Am Ende Bien.
+WortBien. Nächste Zeile.
+Hier Bien.  Zwei Leerzeichen.
+Zeile Bien.\nNeue Zeile.
+Wir sehen Exmos. Weber heute. Gut.
+Exmos. Kurz gesagt. Ja.
+Am Ende Exmos.
+WortExmos. Nächste Zeile.
+Hier Exmos.  Zwei Leerzeichen.
+Zeile Exmos.\nNeue Zeile.
+Wir sehen Sto. Weber heute. Gut.
+Sto. Kurz gesagt. Ja.
+Am Ende Sto.
+WortSto. Nächste Zeile.
+Hier Sto.  Zwei Leerzeichen.
+Zeile Sto.\nNeue Zeile.
+Wir sehen CA. Weber heute. Gut.
+CA. Kurz gesagt. Ja.
+Am Ende CA.
+WortCA. Nächste Zeile.
+Hier CA.  Zwei Leerzeichen.
+Zeile CA.\nNeue Zeile.
+Wir sehen sept. Weber heute. Gut.
+sept. Kurz gesagt. Ja.
+Am Ende sept.
+Wortsept. Nächste Zeile.
+Hier sept.  Zwei Leerzeichen.
+Zeile sept.\nNeue Zeile.
+Wir sehen Exc. Weber heute. Gut.
+Exc. Kurz gesagt. Ja.
+Am Ende Exc.
+WortExc. Nächste Zeile.
+Hier Exc.  Zwei Leerzeichen.
+Zeile Exc.\nNeue Zeile.
+Wir sehen c/c. Weber heute. Gut.
+c/c. Kurz gesagt. Ja.
+Am Ende c/c.
+Wortc/c. Nächste Zeile.
+Hier c/c.  Zwei Leerzeichen.
+Zeile c/c.\nNeue Zeile.
+Wir sehen aux. Weber heute. Gut.
+aux. Kurz gesagt. Ja.
+Am Ende aux.
+Wortaux. Nächste Zeile.
+Hier aux.  Zwei Leerzeichen.
+Zeile aux.\nNeue Zeile.
+Wir sehen config. Weber heute. Gut.
+config. Kurz gesagt. Ja.
+Am Ende config.
+Wortconfig. Nächste Zeile.
+Hier config.  Zwei Leerzeichen.
+Zeile config.\nNeue Zeile.
+Wir sehen collab. Weber heute. Gut.
+collab. Kurz gesagt. Ja.
+Am Ende collab.
+Wortcollab. Nächste Zeile.
+Hier collab.  Zwei Leerzeichen.
+Zeile collab.\nNeue Zeile.
+Wir sehen dim. Weber heute. Gut.
+dim. Kurz gesagt. Ja.
+Am Ende dim.
+Wortdim. Nächste Zeile.
+Hier dim.  Zwei Leerzeichen.
+Zeile dim.\nNeue Zeile.
+Wir sehen imprim. Weber heute. Gut.
+imprim. Kurz gesagt. Ja.
+Am Ende imprim.
+Wortimprim. Nächste Zeile.
+Hier imprim.  Zwei Leerzeichen.
+Zeile imprim.\nNeue Zeile.
+Wir sehen syst. Weber heute. Gut.
+syst. Kurz gesagt. Ja.
+Am Ende syst.
+Wortsyst. Nächste Zeile.
+Hier syst.  Zwei Leerzeichen.
+Zeile syst.\nNeue Zeile.
+Wir sehen bull. Weber heute. Gut.
+bull. Kurz gesagt. Ja.
+Am Ende bull.
+Wortbull. Nächste Zeile.
+Hier bull.  Zwei Leerzeichen.
+Zeile bull.\nNeue Zeile.
+Wir sehen hôp. Weber heute. Gut.
+hôp. Kurz gesagt. Ja.
+Am Ende hôp.
+Worthôp. Nächste Zeile.
+Hier hôp.  Zwei Leerzeichen.
+Zeile hôp.\nNeue Zeile.
+Wir sehen juil. Weber heute. Gut.
+juil. Kurz gesagt. Ja.
+Am Ende juil.
+Wortjuil. Nächste Zeile.
+Hier juil.  Zwei Leerzeichen.
+Zeile juil.\nNeue Zeile.
+Wir sehen broch. Weber heute. Gut.
+broch. Kurz gesagt. Ja.
+Am Ende broch.
+Wortbroch. Nächste Zeile.
+Hier broch.  Zwei Leerzeichen.
+Zeile broch.\nNeue Zeile.
+Wir sehen adr. Weber heute. Gut.
+adr. Kurz gesagt. Ja.
+Am Ende adr.
+Wortadr. Nächste Zeile.
+Hier adr.  Zwei Leerzeichen.
+Zeile adr.\nNeue Zeile.
+Wir sehen symb. Weber heute. Gut.
+symb. Kurz gesagt. Ja.
+Am Ende symb.
+Wortsymb. Nächste Zeile.
+Hier symb.  Zwei Leerzeichen.
+Zeile symb.\nNeue Zeile.
+Wir sehen anc. Weber heute. Gut.
+anc. Kurz gesagt. Ja.
+Am Ende anc.
+Wortanc. Nächste Zeile.
+Hier anc.  Zwei Leerzeichen.
+Zeile anc.\nNeue Zeile.
+Wir sehen voit. Weber heute. Gut.
+voit. Kurz gesagt. Ja.
+Am Ende voit.
+Wortvoit. Nächste Zeile.
+Hier voit.  Zwei Leerzeichen.
+Zeile voit.\nNeue Zeile.
+Wir sehen graph. Weber heute. Gut.
+graph. Kurz gesagt. Ja.
+Am Ende graph.
+Wortgraph. Nächste Zeile.
+Hier graph.  Zwei Leerzeichen.
+Zeile graph.\nNeue Zeile.
+Wir sehen dir. Weber heute. Gut.
+dir. Kurz gesagt. Ja.
+Am Ende dir.
+Wortdir. Nächste Zeile.
+Hier dir.  Zwei Leerzeichen.
+Zeile dir.\nNeue Zeile.
+Wir sehen éd. Weber heute. Gut.
+éd. Kurz gesagt. Ja.
+Am Ende éd.
+Wortéd. Nächste Zeile.
+Hier éd.  Zwei Leerzeichen.
+Zeile éd.\nNeue Zeile.
+Wir sehen édit. Weber heute. Gut.
+édit. Kurz gesagt. Ja.
+Am Ende édit.
+Wortédit. Nächste Zeile.
+Hier édit.  Zwei Leerzeichen.
+Zeile édit.\nNeue Zeile.
+Wir sehen niv. Weber heute. Gut.
+niv. Kurz gesagt. Ja.
+Am Ende niv.
+Wortniv. Nächste Zeile.
+Hier niv.  Zwei Leerzeichen.
+Zeile niv.\nNeue Zeile.
+Wir sehen quart. Weber heute. Gut.
+quart. Kurz gesagt. Ja.
+Am Ende quart.
+Wortquart. Nächste Zeile.
+Hier quart.  Zwei Leerzeichen.
+Zeile quart.\nNeue Zeile.
+Wir sehen cam. Weber heute. Gut.
+cam. Kurz gesagt. Ja.
+Am Ende cam.
+Wortcam. Nächste Zeile.
+Hier cam.  Zwei Leerzeichen.
+Zeile cam.\nNeue Zeile.
+Wir sehen éval. Weber heute. Gut.
+éval. Kurz gesagt. Ja.
+Am Ende éval.
+Wortéval. Nächste Zeile.
+Hier éval.  Zwei Leerzeichen.
+Zeile éval.\nNeue Zeile.
+Wir sehen anon. Weber heute. Gut.
+anon. Kurz gesagt. Ja.
+Am Ende anon.
+Wortanon. Nächste Zeile.
+Hier anon.  Zwei Leerzeichen.
+Zeile anon.\nNeue Zeile.
+Wir sehen réf. Weber heute. Gut.
+réf. Kurz gesagt. Ja.
+Am Ende réf.
+Wortréf. Nächste Zeile.
+Hier réf.  Zwei Leerzeichen.
+Zeile réf.\nNeue Zeile.
+Wir sehen févr. Weber heute. Gut.
+févr. Kurz gesagt. Ja.
+Am Ende févr.
+Wortfévr. Nächste Zeile.
+Hier févr.  Zwei Leerzeichen.
+Zeile févr.\nNeue Zeile.
+Wir sehen indus. Weber heute. Gut.
+indus. Kurz gesagt. Ja.
+Am Ende indus.
+Wortindus. Nächste Zeile.
+Hier indus.  Zwei Leerzeichen.
+Zeile indus.\nNeue Zeile.
+Wir sehen équiv. Weber heute. Gut.
+équiv. Kurz gesagt. Ja.
+Am Ende équiv.
+Wortéquiv. Nächste Zeile.
+Hier équiv.  Zwei Leerzeichen.
+Zeile équiv.\nNeue Zeile.
+Wir sehen illustr. Weber heute. Gut.
+illustr. Kurz gesagt. Ja.
+Am Ende illustr.
+Wortillustr. Nächste Zeile.
+Hier illustr.  Zwei Leerzeichen.
+Zeile illustr.\nNeue Zeile.
+Wir sehen acoust. Weber heute. Gut.
+acoust. Kurz gesagt. Ja.
+Am Ende acoust.
+Wortacoust. Nächste Zeile.
+Hier acoust.  Zwei Leerzeichen.
+Zeile acoust.\nNeue Zeile.
+Wir sehen S.M.A.R.T. Weber heute. Gut.
+S.M.A.R.T. Kurz gesagt. Ja.
+Am Ende S.M.A.R.T.
+WortS.M.A.R.T. Nächste Zeile.
+Hier S.M.A.R.T.  Zwei Leerzeichen.
+Zeile S.M.A.R.T.\nNeue Zeile.
+Ein S. M.A.R.T. Dann weiter. Ende.
+Wir sehen avr. Weber heute. Gut.
+avr. Kurz gesagt. Ja.
+Am Ende avr.
+Wortavr. Nächste Zeile.
+Hier avr.  Zwei Leerzeichen.
+Zeile avr.\nNeue Zeile.
+Wir sehen jeu. Weber heute. Gut.
+jeu. Kurz gesagt. Ja.
+Am Ende jeu.
+Wortjeu. Nächste Zeile.
+Hier jeu.  Zwei Leerzeichen.
+Zeile jeu.\nNeue Zeile.
+Wir sehen dest. Weber heute. Gut.
+dest. Kurz gesagt. Ja.
+Am Ende dest.
+Wortdest. Nächste Zeile.
+Hier dest.  Zwei Leerzeichen.
+Zeile dest.\nNeue Zeile.
+Wir sehen P.-D. G. Weber heute. Gut.
+P.-D. G. Kurz gesagt. Ja.
+Am Ende P.-D. G.
+WortP.-D. G. Nächste Zeile.
+Hier P.-D. G.  Zwei Leerzeichen.
+Zeile P.-D. G.\nNeue Zeile.
+Ein P. -D. G. Dann weiter. Ende.
+Wir sehen ill. Weber heute. Gut.
+ill. Kurz gesagt. Ja.
+Am Ende ill.
+Wortill. Nächste Zeile.
+Hier ill.  Zwei Leerzeichen.
+Zeile ill.\nNeue Zeile.
+Wir sehen coll. Weber heute. Gut.
+coll. Kurz gesagt. Ja.
+Am Ende coll.
+Wortcoll. Nächste Zeile.
+Hier coll.  Zwei Leerzeichen.
+Zeile coll.\nNeue Zeile.
+Wir sehen encycl. Weber heute. Gut.
+encycl. Kurz gesagt. Ja.
+Am Ende encycl.
+Wortencycl. Nächste Zeile.
+Hier encycl.  Zwei Leerzeichen.
+Zeile encycl.\nNeue Zeile.
+Wir sehen mer. Weber heute. Gut.
+mer. Kurz gesagt. Ja.
+Am Ende mer.
+Wortmer. Nächste Zeile.
+Hier mer.  Zwei Leerzeichen.
+Zeile mer.\nNeue Zeile.
+Wir sehen ven. Weber heute. Gut.
+ven. Kurz gesagt. Ja.
+Am Ende ven.
+Wortven. Nächste Zeile.
+Hier ven.  Zwei Leerzeichen.
+Zeile ven.\nNeue Zeile.
+Wir sehen sam. Weber heute. Gut.
+sam. Kurz gesagt. Ja.
+Am Ende sam.
+Wortsam. Nächste Zeile.
+Hier sam.  Zwei Leerzeichen.
+Zeile sam.\nNeue Zeile.
+Wir sehen append. Weber heute. Gut.
+append. Kurz gesagt. Ja.
+Am Ende append.
+Wortappend. Nächste Zeile.
+Hier append.  Zwei Leerzeichen.
+Zeile append.\nNeue Zeile.
+Wir sehen categ. Weber heute. Gut.
+categ. Kurz gesagt. Ja.
+Am Ende categ.
+Wortcateg. Nächste Zeile.
+Hier categ.  Zwei Leerzeichen.
+Zeile categ.\nNeue Zeile.
+Wir sehen janv. Weber heute. Gut.
+janv. Kurz gesagt. Ja.
+Am Ende janv.
+Wortjanv. Nächste Zeile.
+Hier janv.  Zwei Leerzeichen.
+Zeile janv.\nNeue Zeile.
+Wir sehen imm. Weber heute. Gut.
+imm. Kurz gesagt. Ja.
+Am Ende imm.
+Wortimm. Nächste Zeile.
+Hier imm.  Zwei Leerzeichen.
+Zeile imm.\nNeue Zeile.
+Wir sehen exempl. Weber heute. Gut.
+exempl. Kurz gesagt. Ja.
+Am Ende exempl.
+Wortexempl. Nächste Zeile.
+Hier exempl.  Zwei Leerzeichen.
+Zeile exempl.\nNeue Zeile.
+Wir sehen déc. Weber heute. Gut.
+déc. Kurz gesagt. Ja.
+Am Ende déc.
+Wortdéc. Nächste Zeile.
+Hier déc.  Zwei Leerzeichen.
+Zeile déc.\nNeue Zeile.
+Wir sehen ann. Weber heute. Gut.
+ann. Kurz gesagt. Ja.
+Am Ende ann.
+Wortann. Nächste Zeile.
+Hier ann.  Zwei Leerzeichen.
+Zeile ann.\nNeue Zeile.
+Wir sehen synth. Weber heute. Gut.
+synth. Kurz gesagt. Ja.
+Am Ende synth.
+Wortsynth. Nächste Zeile.
+Hier synth.  Zwei Leerzeichen.
+Zeile synth.\nNeue Zeile.
+Wir sehen dict. Weber heute. Gut.
+dict. Kurz gesagt. Ja.
+Am Ende dict.
+Wortdict. Nächste Zeile.
+Hier dict.  Zwei Leerzeichen.
+Zeile dict.\nNeue Zeile.
+Wir sehen av. J.-C. Weber heute. Gut.
+av. J.-C. Kurz gesagt. Ja.
+Am Ende av. J.-C.
+Wortav. J.-C. Nächste Zeile.
+Hier av. J.-C.  Zwei Leerzeichen.
+Zeile av. J.-C.\nNeue Zeile.
+Ein av.  J.-C. Dann weiter. Ende.
+Ein av. Dann.
+Wir sehen ap. J.-C. Weber heute. Gut.
+ap. J.-C. Kurz gesagt. Ja.
+Am Ende ap. J.-C.
+Wortap. J.-C. Nächste Zeile.
+Hier ap. J.-C.  Zwei Leerzeichen.
+Zeile ap. J.-C.\nNeue Zeile.
+Ein ap.  J.-C. Dann weiter. Ende.
+Ein ap. Dann.
+Wir sehen gouv. Weber heute. Gut.
+gouv. Kurz gesagt. Ja.
+Am Ende gouv.
+Wortgouv. Nächste Zeile.
+Hier gouv.  Zwei Leerzeichen.
+Zeile gouv.\nNeue Zeile.
+Wir sehen trav. publ. Weber heute. Gut.
+trav. publ. Kurz gesagt. Ja.
+Am Ende trav. publ.
+Worttrav. publ. Nächste Zeile.
+Hier trav. publ.  Zwei Leerzeichen.
+Zeile trav. publ.\nNeue Zeile.
+Ein trav.  publ. Dann weiter. Ende.
+Ein trav. Dann.
+Wir sehen N.B. Weber heute. Gut.
+N.B. Kurz gesagt. Ja.
+Am Ende N.B.
+WortN.B. Nächste Zeile.
+Hier N.B.  Zwei Leerzeichen.
+Zeile N.B.\nNeue Zeile.
+Ein N. B. Dann weiter. Ende.
+Wir sehen div. Weber heute. Gut.
+div. Kurz gesagt. Ja.
+Am Ende div.
+Wortdiv. Nächste Zeile.
+Hier div.  Zwei Leerzeichen.
+Zeile div.\nNeue Zeile.
+Wir sehen a.C. Weber heute. Gut.
+a.C. Kurz gesagt. Ja.
+Am Ende a.C.
+Worta.C. Nächste Zeile.
+Hier a.C.  Zwei Leerzeichen.
+Zeile a.C.\nNeue Zeile.
+Ein a. C. Dann weiter. Ende.
+Wir sehen d.p.R. Weber heute. Gut.
+d.p.R. Kurz gesagt. Ja.
+Am Ende d.p.R.
+Wortd.p.R. Nächste Zeile.
+Hier d.p.R.  Zwei Leerzeichen.
+Zeile d.p.R.\nNeue Zeile.
+Ein d. p.R. Dann weiter. Ende.
+Wir sehen c.c.p. Weber heute. Gut.
+c.c.p. Kurz gesagt. Ja.
+Am Ende c.c.p.
+Wortc.c.p. Nächste Zeile.
+Hier c.c.p.  Zwei Leerzeichen.
+Zeile c.c.p.\nNeue Zeile.
+Ein c. c.p. Dann weiter. Ende.
+Ein c. Dann.
+Wir sehen Cfr. Weber heute. Gut.
+Cfr. Kurz gesagt. Ja.
+Am Ende Cfr.
+WortCfr. Nächste Zeile.
+Hier Cfr.  Zwei Leerzeichen.
+Zeile Cfr.\nNeue Zeile.
+Wir sehen vol. Weber heute. Gut.
+vol. Kurz gesagt. Ja.
+Am Ende vol.
+Wortvol. Nächste Zeile.
+Hier vol.  Zwei Leerzeichen.
+Zeile vol.\nNeue Zeile.
+Wir sehen Geom. Weber heute. Gut.
+Geom. Kurz gesagt. Ja.
+Am Ende Geom.
+WortGeom. Nächste Zeile.
+Hier Geom.  Zwei Leerzeichen.
+Zeile Geom.\nNeue Zeile.
+Wir sehen O.d.G. Weber heute. Gut.
+O.d.G. Kurz gesagt. Ja.
+Am Ende O.d.G.
+WortO.d.G. Nächste Zeile.
+Hier O.d.G.  Zwei Leerzeichen.
+Zeile O.d.G.\nNeue Zeile.
+Ein O. d.G. Dann weiter. Ende.
+Wir sehen ver. Weber heute. Gut.
+ver. Kurz gesagt. Ja.
+Am Ende ver.
+Wortver. Nächste Zeile.
+Hier ver.  Zwei Leerzeichen.
+Zeile ver.\nNeue Zeile.
+Wir sehen N.d.A. Weber heute. Gut.
+N.d.A. Kurz gesagt. Ja.
+Am Ende N.d.A.
+WortN.d.A. Nächste Zeile.
+Hier N.d.A.  Zwei Leerzeichen.
+Zeile N.d.A.\nNeue Zeile.
+Ein N. d.A. Dann weiter. Ende.
+Wir sehen dott. Weber heute. Gut.
+dott. Kurz gesagt. Ja.
+Am Ende dott.
+Wortdott. Nächste Zeile.
+Hier dott.  Zwei Leerzeichen.
+Zeile dott.\nNeue Zeile.
+Wir sehen arch. Weber heute. Gut.
+arch. Kurz gesagt. Ja.
+Am Ende arch.
+Wortarch. Nächste Zeile.
+Hier arch.  Zwei Leerzeichen.
+Zeile arch.\nNeue Zeile.
+Wir sehen d.C. Weber heute. Gut.
+d.C. Kurz gesagt. Ja.
+Am Ende d.C.
+Wortd.C. Nächste Zeile.
+Hier d.C.  Zwei Leerzeichen.
+Zeile d.C.\nNeue Zeile.
+Ein d. C. Dann weiter. Ende.
+Wir sehen N.d.T. Weber heute. Gut.
+N.d.T. Kurz gesagt. Ja.
+Am Ende N.d.T.
+WortN.d.T. Nächste Zeile.
+Hier N.d.T.  Zwei Leerzeichen.
+Zeile N.d.T.\nNeue Zeile.
+Ein N. d.T. Dann weiter. Ende.
+Wir sehen rag. Weber heute. Gut.
+rag. Kurz gesagt. Ja.
+Am Ende rag.
+Wortrag. Nächste Zeile.
+Hier rag.  Zwei Leerzeichen.
+Zeile rag.\nNeue Zeile.
+Wir sehen Sig. Weber heute. Gut.
+Sig. Kurz gesagt. Ja.
+Am Ende Sig.
+WortSig. Nächste Zeile.
+Hier Sig.  Zwei Leerzeichen.
+Zeile Sig.\nNeue Zeile.
+Wir sehen pag. Weber heute. Gut.
+pag. Kurz gesagt. Ja.
+Am Ende pag.
+Wortpag. Nächste Zeile.
+Hier pag.  Zwei Leerzeichen.
+Zeile pag.\nNeue Zeile.
+Wir sehen dr. Weber heute. Gut.
+dr. Kurz gesagt. Ja.
+Am Ende dr.
+Wortdr. Nächste Zeile.
+Hier dr.  Zwei Leerzeichen.
+Zeile dr.\nNeue Zeile.
+Wir sehen tav. Weber heute. Gut.
+tav. Kurz gesagt. Ja.
+Am Ende tav.
+Worttav. Nächste Zeile.
+Hier tav.  Zwei Leerzeichen.
+Zeile tav.\nNeue Zeile.
+Wir sehen N.d.E. Weber heute. Gut.
+N.d.E. Kurz gesagt. Ja.
+Am Ende N.d.E.
+WortN.d.E. Nächste Zeile.
+Hier N.d.E.  Zwei Leerzeichen.
+Zeile N.d.E.\nNeue Zeile.
+Ein N. d.E. Dann weiter. Ende.
+Wir sehen mitt. Weber heute. Gut.
+mitt. Kurz gesagt. Ja.
+Am Ende mitt.
+Wortmitt. Nächste Zeile.
+Hier mitt.  Zwei Leerzeichen.
+Zeile mitt.\nNeue Zeile.
+Wir sehen int. Weber heute. Gut.
+int. Kurz gesagt. Ja.
+Am Ende int.
+Wortint. Nächste Zeile.
+Hier int.  Zwei Leerzeichen.
+Zeile int.\nNeue Zeile.
+Wir sehen on. Weber heute. Gut.
+on. Kurz gesagt. Ja.
+Am Ende on.
+Worton. Nächste Zeile.
+Hier on.  Zwei Leerzeichen.
+Zeile on.\nNeue Zeile.
+Wir sehen ag. Weber heute. Gut.
+ag. Kurz gesagt. Ja.
+Am Ende ag.
+Wortag. Nächste Zeile.
+Hier ag.  Zwei Leerzeichen.
+Zeile ag.\nNeue Zeile.
+Wir sehen p.i. Weber heute. Gut.
+p.i. Kurz gesagt. Ja.
+Am Ende p.i.
+Wortp.i. Nächste Zeile.
+Hier p.i.  Zwei Leerzeichen.
+Zeile p.i.\nNeue Zeile.
+Ein p. i. Dann weiter. Ende.
+Wir sehen tab. Weber heute. Gut.
+tab. Kurz gesagt. Ja.
+Am Ende tab.
+Worttab. Nächste Zeile.
+Hier tab.  Zwei Leerzeichen.
+Zeile tab.\nNeue Zeile.
+Wir sehen Liv. Weber heute. Gut.
+Liv. Kurz gesagt. Ja.
+Am Ende Liv.
+WortLiv. Nächste Zeile.
+Hier Liv.  Zwei Leerzeichen.
+Zeile Liv.\nNeue Zeile.
+Wir sehen sez. Weber heute. Gut.
+sez. Kurz gesagt. Ja.
+Am Ende sez.
+Wortsez. Nächste Zeile.
+Hier sez.  Zwei Leerzeichen.
+Zeile sez.\nNeue Zeile.
+Wir sehen avv. Weber heute. Gut.
+avv. Kurz gesagt. Ja.
+Am Ende avv.
+Wortavv. Nächste Zeile.
+Hier avv.  Zwei Leerzeichen.
+Zeile avv.\nNeue Zeile.
+Wir sehen all. Weber heute. Gut.
+all. Kurz gesagt. Ja.
+Am Ende all.
+Wortall. Nächste Zeile.
+Hier all.  Zwei Leerzeichen.
+Zeile all.\nNeue Zeile.
+Wir sehen p. Weber heute. Gut.
+p. Kurz gesagt. Ja.
+Am Ende p.
+Wortp. Nächste Zeile.
+Hier p.  Zwei Leerzeichen.
+Zeile p.\nNeue Zeile.
+Wir sehen psicol. Weber heute. Gut.
+psicol. Kurz gesagt. Ja.
+Am Ende psicol.
+Wortpsicol. Nächste Zeile.
+Hier psicol.  Zwei Leerzeichen.
+Zeile psicol.\nNeue Zeile.
+Wir sehen compl. Weber heute. Gut.
+compl. Kurz gesagt. Ja.
+Am Ende compl.
+Wortcompl. Nächste Zeile.
+Hier compl.  Zwei Leerzeichen.
+Zeile compl.\nNeue Zeile.
+Wir sehen rep. Weber heute. Gut.
+rep. Kurz gesagt. Ja.
+Am Ende rep.
+Wortrep. Nächste Zeile.
+Hier rep.  Zwei Leerzeichen.
+Zeile rep.\nNeue Zeile.
+Wir sehen fisiol. Weber heute. Gut.
+fisiol. Kurz gesagt. Ja.
+Am Ende fisiol.
+Wortfisiol. Nächste Zeile.
+Hier fisiol.  Zwei Leerzeichen.
+Zeile fisiol.\nNeue Zeile.
+Wir sehen dipl. Weber heute. Gut.
+dipl. Kurz gesagt. Ja.
+Am Ende dipl.
+Wortdipl. Nächste Zeile.
+Hier dipl.  Zwei Leerzeichen.
+Zeile dipl.\nNeue Zeile.
+Wir sehen astron. Weber heute. Gut.
+astron. Kurz gesagt. Ja.
+Am Ende astron.
+Wortastron. Nächste Zeile.
+Hier astron.  Zwei Leerzeichen.
+Zeile astron.\nNeue Zeile.
+Wir sehen port. Weber heute. Gut.
+port. Kurz gesagt. Ja.
+Am Ende port.
+Wortport. Nächste Zeile.
+Hier port.  Zwei Leerzeichen.
+Zeile port.\nNeue Zeile.
+Wir sehen eletrôn. Weber heute. Gut.
+eletrôn. Kurz gesagt. Ja.
+Am Ende eletrôn.
+Worteletrôn. Nächste Zeile.
+Hier eletrôn.  Zwei Leerzeichen.
+Zeile eletrôn.\nNeue Zeile.
+Wir sehen geom. Weber heute. Gut.
+geom. Kurz gesagt. Ja.
+Am Ende geom.
+Wortgeom. Nächste Zeile.
+Hier geom.  Zwei Leerzeichen.
+Zeile geom.\nNeue Zeile.
+Wir sehen mov. Weber heute. Gut.
+mov. Kurz gesagt. Ja.
+Am Ende mov.
+Wortmov. Nächste Zeile.
+Hier mov.  Zwei Leerzeichen.
+Zeile mov.\nNeue Zeile.
+Wir sehen arquit. Weber heute. Gut.
+arquit. Kurz gesagt. Ja.
+Am Ende arquit.
+Wortarquit. Nächste Zeile.
+Hier arquit.  Zwei Leerzeichen.
+Zeile arquit.\nNeue Zeile.
+Wir sehen dez. Weber heute. Gut.
+dez. Kurz gesagt. Ja.
+Am Ende dez.
+Wortdez. Nächste Zeile.
+Hier dez.  Zwei Leerzeichen.
+Zeile dez.\nNeue Zeile.
+Wir sehen apt. Weber heute. Gut.
+apt. Kurz gesagt. Ja.
+Am Ende apt.
+Wortapt. Nächste Zeile.
+Hier apt.  Zwei Leerzeichen.
+Zeile apt.\nNeue Zeile.
+Wir sehen ff. Weber heute. Gut.
+ff. Kurz gesagt. Ja.
+Am Ende ff.
+Wortff. Nächste Zeile.
+Hier ff.  Zwei Leerzeichen.
+Zeile ff.\nNeue Zeile.
+Wir sehen univ. Weber heute. Gut.
+univ. Kurz gesagt. Ja.
+Am Ende univ.
+Wortuniv. Nächste Zeile.
+Hier univ.  Zwei Leerzeichen.
+Zeile univ.\nNeue Zeile.
+Wir sehen res. Weber heute. Gut.
+res. Kurz gesagt. Ja.
+Am Ende res.
+Wortres. Nächste Zeile.
+Hier res.  Zwei Leerzeichen.
+Zeile res.\nNeue Zeile.
+Wir sehen transp. Weber heute. Gut.
+transp. Kurz gesagt. Ja.
+Am Ende transp.
+Worttransp. Nächste Zeile.
+Hier transp.  Zwei Leerzeichen.
+Zeile transp.\nNeue Zeile.
+Wir sehen D.C Weber heute. Gut.
+D.C Kurz gesagt. Ja.
+Am Ende D.C
+WortD.C Nächste Zeile.
+Hier D.C  Zwei Leerzeichen.
+Zeile D.C\nNeue Zeile.
+Ein D. C Dann weiter. Ende.
+Wir sehen l. Weber heute. Gut.
+l. Kurz gesagt. Ja.
+Am Ende l.
+Wortl. Nächste Zeile.
+Hier l.  Zwei Leerzeichen.
+Zeile l.\nNeue Zeile.
+Wir sehen des. Weber heute. Gut.
+des. Kurz gesagt. Ja.
+Am Ende des.
+Wortdes. Nächste Zeile.
+Hier des.  Zwei Leerzeichen.
+Zeile des.\nNeue Zeile.
+Wir sehen fev. Weber heute. Gut.
+fev. Kurz gesagt. Ja.
+Am Ende fev.
+Wortfev. Nächste Zeile.
+Hier fev.  Zwei Leerzeichen.
+Zeile fev.\nNeue Zeile.
+Wir sehen liter. Weber heute. Gut.
+liter. Kurz gesagt. Ja.
+Am Ende liter.
+Wortliter. Nächste Zeile.
+Hier liter.  Zwei Leerzeichen.
+Zeile liter.\nNeue Zeile.
+Wir sehen lat. Weber heute. Gut.
+lat. Kurz gesagt. Ja.
+Am Ende lat.
+Wortlat. Nächste Zeile.
+Hier lat.  Zwei Leerzeichen.
+Zeile lat.\nNeue Zeile.
+Wir sehen adm. Weber heute. Gut.
+adm. Kurz gesagt. Ja.
+Am Ende adm.
+Wortadm. Nächste Zeile.
+Hier adm.  Zwei Leerzeichen.
+Zeile adm.\nNeue Zeile.
+Wir sehen fot. Weber heute. Gut.
+fot. Kurz gesagt. Ja.
+Am Ende fot.
+Wortfot. Nächste Zeile.
+Hier fot.  Zwei Leerzeichen.
+Zeile fot.\nNeue Zeile.
+Wir sehen p.m. Weber heute. Gut.
+p.m. Kurz gesagt. Ja.
+Am Ende p.m.
+Wortp.m. Nächste Zeile.
+Hier p.m.  Zwei Leerzeichen.
+Zeile p.m.\nNeue Zeile.
+Ein p. m. Dann weiter. Ende.
+Wir sehen créd. Weber heute. Gut.
+créd. Kurz gesagt. Ja.
+Am Ende créd.
+Wortcréd. Nächste Zeile.
+Hier créd.  Zwei Leerzeichen.
+Zeile créd.\nNeue Zeile.
+Wir sehen jur. Weber heute. Gut.
+jur. Kurz gesagt. Ja.
+Am Ende jur.
+Wortjur. Nächste Zeile.
+Hier jur.  Zwei Leerzeichen.
+Zeile jur.\nNeue Zeile.
+Wir sehen com. Weber heute. Gut.
+com. Kurz gesagt. Ja.
+Am Ende com.
+Wortcom. Nächste Zeile.
+Hier com.  Zwei Leerzeichen.
+Zeile com.\nNeue Zeile.
+Wir sehen anat. Weber heute. Gut.
+anat. Kurz gesagt. Ja.
+Am Ende anat.
+Wortanat. Nächste Zeile.
+Hier anat.  Zwei Leerzeichen.
+Zeile anat.\nNeue Zeile.
+Wir sehen end. Weber heute. Gut.
+end. Kurz gesagt. Ja.
+Am Ende end.
+Wortend. Nächste Zeile.
+Hier end.  Zwei Leerzeichen.
+Zeile end.\nNeue Zeile.
+Wir sehen fís. Weber heute. Gut.
+fís. Kurz gesagt. Ja.
+Am Ende fís.
+Wortfís. Nächste Zeile.
+Hier fís.  Zwei Leerzeichen.
+Zeile fís.\nNeue Zeile.
+Wir sehen cont. Weber heute. Gut.
+cont. Kurz gesagt. Ja.
+Am Ende cont.
+Wortcont. Nächste Zeile.
+Hier cont.  Zwei Leerzeichen.
+Zeile cont.\nNeue Zeile.
+Wir sehen matem. Weber heute. Gut.
+matem. Kurz gesagt. Ja.
+Am Ende matem.
+Wortmatem. Nächste Zeile.
+Hier matem.  Zwei Leerzeichen.
+Zeile matem.\nNeue Zeile.
+Wir sehen gên. Weber heute. Gut.
+gên. Kurz gesagt. Ja.
+Am Ende gên.
+Wortgên. Nächste Zeile.
+Hier gên.  Zwei Leerzeichen.
+Zeile gên.\nNeue Zeile.
+Wir sehen neol. Weber heute. Gut.
+neol. Kurz gesagt. Ja.
+Am Ende neol.
+Wortneol. Nächste Zeile.
+Hier neol.  Zwei Leerzeichen.
+Zeile neol.\nNeue Zeile.
+Wir sehen pág. Weber heute. Gut.
+pág. Kurz gesagt. Ja.
+Am Ende pág.
+Wortpág. Nächste Zeile.
+Hier pág.  Zwei Leerzeichen.
+Zeile pág.\nNeue Zeile.
+Wir sehen índ. Weber heute. Gut.
+índ. Kurz gesagt. Ja.
+Am Ende índ.
+Wortínd. Nächste Zeile.
+Hier índ.  Zwei Leerzeichen.
+Zeile índ.\nNeue Zeile.
+Wir sehen esp. Weber heute. Gut.
+esp. Kurz gesagt. Ja.
+Am Ende esp.
+Wortesp. Nächste Zeile.
+Hier esp.  Zwei Leerzeichen.
+Zeile esp.\nNeue Zeile.
+Wir sehen ingl. Weber heute. Gut.
+ingl. Kurz gesagt. Ja.
+Am Ende ingl.
+Wortingl. Nächste Zeile.
+Hier ingl.  Zwei Leerzeichen.
+Zeile ingl.\nNeue Zeile.
+Wir sehen tecnol. Weber heute. Gut.
+tecnol. Kurz gesagt. Ja.
+Am Ende tecnol.
+Worttecnol. Nächste Zeile.
+Hier tecnol.  Zwei Leerzeichen.
+Zeile tecnol.\nNeue Zeile.
+Wir sehen símb. Weber heute. Gut.
+símb. Kurz gesagt. Ja.
+Am Ende símb.
+Wortsímb. Nächste Zeile.
+Hier símb.  Zwei Leerzeichen.
+Zeile símb.\nNeue Zeile.
+Wir sehen Pe. Weber heute. Gut.
+Pe. Kurz gesagt. Ja.
+Am Ende Pe.
+WortPe. Nächste Zeile.
+Hier Pe.  Zwei Leerzeichen.
+Zeile Pe.\nNeue Zeile.
+Wir sehen pal. Weber heute. Gut.
+pal. Kurz gesagt. Ja.
+Am Ende pal.
+Wortpal. Nächste Zeile.
+Hier pal.  Zwei Leerzeichen.
+Zeile pal.\nNeue Zeile.
+Wir sehen filos. Weber heute. Gut.
+filos. Kurz gesagt. Ja.
+Am Ende filos.
+Wortfilos. Nächste Zeile.
+Hier filos.  Zwei Leerzeichen.
+Zeile filos.\nNeue Zeile.
+Wir sehen V.T. Weber heute. Gut.
+V.T. Kurz gesagt. Ja.
+Am Ende V.T.
+WortV.T. Nächste Zeile.
+Hier V.T.  Zwei Leerzeichen.
+Zeile V.T.\nNeue Zeile.
+Ein V. T. Dann weiter. Ende.
+Ein V. Dann.
+Wir sehen fasc. Weber heute. Gut.
+fasc. Kurz gesagt. Ja.
+Am Ende fasc.
+Wortfasc. Nächste Zeile.
+Hier fasc.  Zwei Leerzeichen.
+Zeile fasc.\nNeue Zeile.
+Wir sehen mai. Weber heute. Gut.
+mai. Kurz gesagt. Ja.
+Am Ende mai.
+Wortmai. Nächste Zeile.
+Hier mai.  Zwei Leerzeichen.
+Zeile mai.\nNeue Zeile.
+Wir sehen profa. Weber heute. Gut.
+profa. Kurz gesagt. Ja.
+Am Ende profa.
+Wortprofa. Nächste Zeile.
+Hier profa.  Zwei Leerzeichen.
+Zeile profa.\nNeue Zeile.
+Wir sehen N.Sra. Weber heute. Gut.
+N.Sra. Kurz gesagt. Ja.
+Am Ende N.Sra.
+WortN.Sra. Nächste Zeile.
+Hier N.Sra.  Zwei Leerzeichen.
+Zeile N.Sra.\nNeue Zeile.
+Ein N. Sra. Dann weiter. Ende.
+Wir sehen r.s.v.p. Weber heute. Gut.
+r.s.v.p. Kurz gesagt. Ja.
+Am Ende r.s.v.p.
+Wortr.s.v.p. Nächste Zeile.
+Hier r.s.v.p.  Zwei Leerzeichen.
+Zeile r.s.v.p.\nNeue Zeile.
+Ein r. s.v.p. Dann weiter. Ende.
+Ein r. Dann.
+Wir sehen cel. Weber heute. Gut.
+cel. Kurz gesagt. Ja.
+Am Ende cel.
+Wortcel. Nächste Zeile.
+Hier cel.  Zwei Leerzeichen.
+Zeile cel.\nNeue Zeile.
+Wir sehen mat. Weber heute. Gut.
+mat. Kurz gesagt. Ja.
+Am Ende mat.
+Wortmat. Nächste Zeile.
+Hier mat.  Zwei Leerzeichen.
+Zeile mat.\nNeue Zeile.
+Wir sehen abrev. Weber heute. Gut.
+abrev. Kurz gesagt. Ja.
+Am Ende abrev.
+Wortabrev. Nächste Zeile.
+Hier abrev.  Zwei Leerzeichen.
+Zeile abrev.\nNeue Zeile.
+Wir sehen out. Weber heute. Gut.
+out. Kurz gesagt. Ja.
+Am Ende out.
+Wortout. Nächste Zeile.
+Hier out.  Zwei Leerzeichen.
+Zeile out.\nNeue Zeile.
+Wir sehen long. Weber heute. Gut.
+long. Kurz gesagt. Ja.
+Am Ende long.
+Wortlong. Nächste Zeile.
+Hier long.  Zwei Leerzeichen.
+Zeile long.\nNeue Zeile.
+Wir sehen arit. Weber heute. Gut.
+arit. Kurz gesagt. Ja.
+Am Ende arit.
+Wortarit. Nächste Zeile.
+Hier arit.  Zwei Leerzeichen.
+Zeile arit.\nNeue Zeile.
+Wir sehen aer. Weber heute. Gut.
+aer. Kurz gesagt. Ja.
+Am Ende aer.
+Wortaer. Nächste Zeile.
+Hier aer.  Zwei Leerzeichen.
+Zeile aer.\nNeue Zeile.
+Wir sehen lin. Weber heute. Gut.
+lin. Kurz gesagt. Ja.
+Am Ende lin.
+Wortlin. Nächste Zeile.
+Hier lin.  Zwei Leerzeichen.
+Zeile lin.\nNeue Zeile.
+Wir sehen méd. Weber heute. Gut.
+méd. Kurz gesagt. Ja.
+Am Ende méd.
+Wortméd. Nächste Zeile.
+Hier méd.  Zwei Leerzeichen.
+Zeile méd.\nNeue Zeile.
+Wir sehen odontol. Weber heute. Gut.
+odontol. Kurz gesagt. Ja.
+Am Ende odontol.
+Wortodontol. Nächste Zeile.
+Hier odontol.  Zwei Leerzeichen.
+Zeile odontol.\nNeue Zeile.
+Wir sehen org. Weber heute. Gut.
+org. Kurz gesagt. Ja.
+Am Ende org.
+Wortorg. Nächste Zeile.
+Hier org.  Zwei Leerzeichen.
+Zeile org.\nNeue Zeile.
+Wir sehen déb. Weber heute. Gut.
+déb. Kurz gesagt. Ja.
+Am Ende déb.
+Wortdéb. Nächste Zeile.
+Hier déb.  Zwei Leerzeichen.
+Zeile déb.\nNeue Zeile.
+Wir sehen álg. Weber heute. Gut.
+álg. Kurz gesagt. Ja.
+Am Ende álg.
+Wortálg. Nächste Zeile.
+Hier álg.  Zwei Leerzeichen.
+Zeile álg.\nNeue Zeile.
+Wir sehen sup. Weber heute. Gut.
+sup. Kurz gesagt. Ja.
+Am Ende sup.
+Wortsup. Nächste Zeile.
+Hier sup.  Zwei Leerzeichen.
+Zeile sup.\nNeue Zeile.
+Wir sehen fl. Weber heute. Gut.
+fl. Kurz gesagt. Ja.
+Am Ende fl.
+Wortfl. Nächste Zeile.
+Hier fl.  Zwei Leerzeichen.
+Zeile fl.\nNeue Zeile.
+Wir sehen odont. Weber heute. Gut.
+odont. Kurz gesagt. Ja.
+Am Ende odont.
+Wortodont. Nächste Zeile.
+Hier odont.  Zwei Leerzeichen.
+Zeile odont.\nNeue Zeile.
+Wir sehen caps. Weber heute. Gut.
+caps. Kurz gesagt. Ja.
+Am Ende caps.
+Wortcaps. Nächste Zeile.
+Hier caps.  Zwei Leerzeichen.
+Zeile caps.\nNeue Zeile.
+Wir sehen relat. Weber heute. Gut.
+relat. Kurz gesagt. Ja.
+Am Ende relat.
+Wortrelat. Nächste Zeile.
+Hier relat.  Zwei Leerzeichen.
+Zeile relat.\nNeue Zeile.
+Wir sehen organiz. Weber heute. Gut.
+organiz. Kurz gesagt. Ja.
+Am Ende organiz.
+Wortorganiz. Nächste Zeile.
+Hier organiz.  Zwei Leerzeichen.
+Zeile organiz.\nNeue Zeile.
+Wir sehen hist. Weber heute. Gut.
+hist. Kurz gesagt. Ja.
+Am Ende hist.
+Worthist. Nächste Zeile.
+Hier hist.  Zwei Leerzeichen.
+Zeile hist.\nNeue Zeile.
+Wir sehen fem. Weber heute. Gut.
+fem. Kurz gesagt. Ja.
+Am Ende fem.
+Wortfem. Nächste Zeile.
+Hier fem.  Zwei Leerzeichen.
+Zeile fem.\nNeue Zeile.
+Wir sehen ap. Weber heute. Gut.
+ap. Kurz gesagt. Ja.
+Am Ende ap.
+Wortap. Nächste Zeile.
+Hier ap.  Zwei Leerzeichen.
+Zeile ap.\nNeue Zeile.
+Wir sehen pol. Weber heute. Gut.
+pol. Kurz gesagt. Ja.
+Am Ende pol.
+Wortpol. Nächste Zeile.
+Hier pol.  Zwei Leerzeichen.
+Zeile pol.\nNeue Zeile.
+Wir sehen séc. Weber heute. Gut.
+séc. Kurz gesagt. Ja.
+Am Ende séc.
+Wortséc. Nächste Zeile.
+Hier séc.  Zwei Leerzeichen.
+Zeile séc.\nNeue Zeile.
+Wir sehen cx. Weber heute. Gut.
+cx. Kurz gesagt. Ja.
+Am Ende cx.
+Wortcx. Nächste Zeile.
+Hier cx.  Zwei Leerzeichen.
+Zeile cx.\nNeue Zeile.
+Wir sehen quím. Weber heute. Gut.
+quím. Kurz gesagt. Ja.
+Am Ende quím.
+Wortquím. Nächste Zeile.
+Hier quím.  Zwei Leerzeichen.
+Zeile quím.\nNeue Zeile.
+Wir sehen mús. Weber heute. Gut.
+mús. Kurz gesagt. Ja.
+Am Ende mús.
+Wortmús. Nächste Zeile.
+Hier mús.  Zwei Leerzeichen.
+Zeile mús.\nNeue Zeile.
+Wir sehen agric. Weber heute. Gut.
+agric. Kurz gesagt. Ja.
+Am Ende agric.
+Wortagric. Nächste Zeile.
+Hier agric.  Zwei Leerzeichen.
+Zeile agric.\nNeue Zeile.
+Wir sehen W.C. Weber heute. Gut.
+W.C. Kurz gesagt. Ja.
+Am Ende W.C.
+WortW.C. Nächste Zeile.
+Hier W.C.  Zwei Leerzeichen.
+Zeile W.C.\nNeue Zeile.
+Ein W. C. Dann weiter. Ende.
+Ein W. Dann.
+Wir sehen fr. Weber heute. Gut.
+fr. Kurz gesagt. Ja.
+Am Ende fr.
+Wortfr. Nächste Zeile.
+Hier fr.  Zwei Leerzeichen.
+Zeile fr.\nNeue Zeile.
+Wir sehen cat. Weber heute. Gut.
+cat. Kurz gesagt. Ja.
+Am Ende cat.
+Wortcat. Nächste Zeile.
+Hier cat.  Zwei Leerzeichen.
+Zeile cat.\nNeue Zeile.
+Wir sehen jan. Weber heute. Gut.
+jan. Kurz gesagt. Ja.
+Am Ende jan.
+Wortjan. Nächste Zeile.
+Hier jan.  Zwei Leerzeichen.
+Zeile jan.\nNeue Zeile.
+Wir sehen pron. Weber heute. Gut.
+pron. Kurz gesagt. Ja.
+Am Ende pron.
+Wortpron. Nächste Zeile.
+Hier pron.  Zwei Leerzeichen.
+Zeile pron.\nNeue Zeile.
+Wir sehen rel. Weber heute. Gut.
+rel. Kurz gesagt. Ja.
+Am Ende rel.
+Wortrel. Nächste Zeile.
+Hier rel.  Zwei Leerzeichen.
+Zeile rel.\nNeue Zeile.
+Wir sehen autom. Weber heute. Gut.
+autom. Kurz gesagt. Ja.
+Am Ende autom.
+Wortautom. Nächste Zeile.
+Hier autom.  Zwei Leerzeichen.
+Zeile autom.\nNeue Zeile.
+Wir sehen tel. Weber heute. Gut.
+tel. Kurz gesagt. Ja.
+Am Ende tel.
+Worttel. Nächste Zeile.
+Hier tel.  Zwei Leerzeichen.
+Zeile tel.\nNeue Zeile.
+Wir sehen p. ex. Weber heute. Gut.
+p. ex. Kurz gesagt. Ja.
+Am Ende p. ex.
+Wortp. ex. Nächste Zeile.
+Hier p. ex.  Zwei Leerzeichen.
+Zeile p. ex.\nNeue Zeile.
+Ein p.  ex. Dann weiter. Ende.
+Wir sehen bras. Weber heute. Gut.
+bras. Kurz gesagt. Ja.
+Am Ende bras.
+Wortbras. Nächste Zeile.
+Hier bras.  Zwei Leerzeichen.
+Zeile bras.\nNeue Zeile.
+Wir sehen Alm. Weber heute. Gut.
+Alm. Kurz gesagt. Ja.
+Am Ende Alm.
+WortAlm. Nächste Zeile.
+Hier Alm.  Zwei Leerzeichen.
+Zeile Alm.\nNeue Zeile.
+Wir sehen comp. Weber heute. Gut.
+comp. Kurz gesagt. Ja.
+Am Ende comp.
+Wortcomp. Nächste Zeile.
+Hier comp.  Zwei Leerzeichen.
+Zeile comp.\nNeue Zeile.
+Wir sehen pq. Weber heute. Gut.
+pq. Kurz gesagt. Ja.
+Am Ende pq.
+Wortpq. Nächste Zeile.
+Hier pq.  Zwei Leerzeichen.
+Zeile pq.\nNeue Zeile.
+Wir sehen arqueol. Weber heute. Gut.
+arqueol. Kurz gesagt. Ja.
+Am Ende arqueol.
+Wortarqueol. Nächste Zeile.
+Hier arqueol.  Zwei Leerzeichen.
+Zeile arqueol.\nNeue Zeile.
+Wir sehen náut. Weber heute. Gut.
+náut. Kurz gesagt. Ja.
+Am Ende náut.
+Wortnáut. Nächste Zeile.
+Hier náut.  Zwei Leerzeichen.
+Zeile náut.\nNeue Zeile.
+Wir sehen biogr. Weber heute. Gut.
+biogr. Kurz gesagt. Ja.
+Am Ende biogr.
+Wortbiogr. Nächste Zeile.
+Hier biogr.  Zwei Leerzeichen.
+Zeile biogr.\nNeue Zeile.
+Wir sehen f. Weber heute. Gut.
+f. Kurz gesagt. Ja.
+Am Ende f.
+Wortf. Nächste Zeile.
+Hier f.  Zwei Leerzeichen.
+Zeile f.\nNeue Zeile.
+Wir sehen círc. Weber heute. Gut.
+círc. Kurz gesagt. Ja.
+Am Ende círc.
+Wortcírc. Nächste Zeile.
+Hier círc.  Zwei Leerzeichen.
+Zeile círc.\nNeue Zeile.
+Wir sehen fac. Weber heute. Gut.
+fac. Kurz gesagt. Ja.
+Am Ende fac.
+Wortfac. Nächste Zeile.
+Hier fac.  Zwei Leerzeichen.
+Zeile fac.\nNeue Zeile.
+Wir sehen apart. Weber heute. Gut.
+apart. Kurz gesagt. Ja.
+Am Ende apart.
+Wortapart. Nächste Zeile.
+Hier apart.  Zwei Leerzeichen.
+Zeile apart.\nNeue Zeile.
+Wir sehen ex. Weber heute. Gut.
+ex. Kurz gesagt. Ja.
+Am Ende ex.
+Wortex. Nächste Zeile.
+Hier ex.  Zwei Leerzeichen.
+Zeile ex.\nNeue Zeile.
+Wir sehen set. Weber heute. Gut.
+set. Kurz gesagt. Ja.
+Am Ende set.
+Wortset. Nächste Zeile.
+Hier set.  Zwei Leerzeichen.
+Zeile set.\nNeue Zeile.
+Wir sehen tec. Weber heute. Gut.
+tec. Kurz gesagt. Ja.
+Am Ende tec.
+Worttec. Nächste Zeile.
+Hier tec.  Zwei Leerzeichen.
+Zeile tec.\nNeue Zeile.
+Wir sehen sociol. Weber heute. Gut.
+sociol. Kurz gesagt. Ja.
+Am Ende sociol.
+Wortsociol. Nächste Zeile.
+Hier sociol.  Zwei Leerzeichen.
+Zeile sociol.\nNeue Zeile.
+Wir sehen gram. Weber heute. Gut.
+gram. Kurz gesagt. Ja.
+Am Ende gram.
+Wortgram. Nächste Zeile.
+Hier gram.  Zwei Leerzeichen.
+Zeile gram.\nNeue Zeile.
+Wir sehen ind. Weber heute. Gut.
+ind. Kurz gesagt. Ja.
+Am Ende ind.
+Wortind. Nächste Zeile.
+Hier ind.  Zwei Leerzeichen.
+Zeile ind.\nNeue Zeile.
+Wir sehen eng. Weber heute. Gut.
+eng. Kurz gesagt. Ja.
+Am Ende eng.
+Worteng. Nächste Zeile.
+Hier eng.  Zwei Leerzeichen.
+Zeile eng.\nNeue Zeile.
+Wir sehen rod. Weber heute. Gut.
+rod. Kurz gesagt. Ja.
+Am Ende rod.
+Wortrod. Nächste Zeile.
+Hier rod.  Zwei Leerzeichen.
+Zeile rod.\nNeue Zeile.
+Wir sehen Dras. Weber heute. Gut.
+Dras. Kurz gesagt. Ja.
+Am Ende Dras.
+WortDras. Nächste Zeile.
+Hier Dras.  Zwei Leerzeichen.
+Zeile Dras.\nNeue Zeile.
+Wir sehen elem. Weber heute. Gut.
+elem. Kurz gesagt. Ja.
+Am Ende elem.
+Wortelem. Nächste Zeile.
+Hier elem.  Zwei Leerzeichen.
+Zeile elem.\nNeue Zeile.
+Wir sehen máq. Weber heute. Gut.
+máq. Kurz gesagt. Ja.
+Am Ende máq.
+Wortmáq. Nächste Zeile.
+Hier máq.  Zwei Leerzeichen.
+Zeile máq.\nNeue Zeile.
+Wir sehen cód. Weber heute. Gut.
+cód. Kurz gesagt. Ja.
+Am Ende cód.
+Wortcód. Nächste Zeile.
+Hier cód.  Zwei Leerzeichen.
+Zeile cód.\nNeue Zeile.
+Wir sehen eletr. Weber heute. Gut.
+eletr. Kurz gesagt. Ja.
+Am Ende eletr.
+Worteletr. Nächste Zeile.
+Hier eletr.  Zwei Leerzeichen.
+Zeile eletr.\nNeue Zeile.
+Wir sehen prod. Weber heute. Gut.
+prod. Kurz gesagt. Ja.
+Am Ende prod.
+Wortprod. Nächste Zeile.
+Hier prod.  Zwei Leerzeichen.
+Zeile prod.\nNeue Zeile.
+Wir sehen ref. Weber heute. Gut.
+ref. Kurz gesagt. Ja.
+Am Ende ref.
+Wortref. Nächste Zeile.
+Hier ref.  Zwei Leerzeichen.
+Zeile ref.\nNeue Zeile.
+Wir sehen fil. Weber heute. Gut.
+fil. Kurz gesagt. Ja.
+Am Ende fil.
+Wortfil. Nächste Zeile.
+Hier fil.  Zwei Leerzeichen.
+Zeile fil.\nNeue Zeile.
+Wir sehen A.M Weber heute. Gut.
+A.M Kurz gesagt. Ja.
+Am Ende A.M
+WortA.M Nächste Zeile.
+Hier A.M  Zwei Leerzeichen.
+Zeile A.M\nNeue Zeile.
+Ein A. M Dann weiter. Ende.
+Wir sehen obs. Weber heute. Gut.
+obs. Kurz gesagt. Ja.
+Am Ende obs.
+Wortobs. Nächste Zeile.
+Hier obs.  Zwei Leerzeichen.
+Zeile obs.\nNeue Zeile.
+Wir sehen N.T. Weber heute. Gut.
+N.T. Kurz gesagt. Ja.
+Am Ende N.T.
+WortN.T. Nächste Zeile.
+Hier N.T.  Zwei Leerzeichen.
+Zeile N.T.\nNeue Zeile.
+Ein N. T. Dann weiter. Ende.
+Wir sehen contab. Weber heute. Gut.
+contab. Kurz gesagt. Ja.
+Am Ende contab.
+Wortcontab. Nächste Zeile.
+Hier contab.  Zwei Leerzeichen.
+Zeile contab.\nNeue Zeile.
+Wir sehen lit. Weber heute. Gut.
+lit. Kurz gesagt. Ja.
+Am Ende lit.
+Wortlit. Nächste Zeile.
+Hier lit.  Zwei Leerzeichen.
+Zeile lit.\nNeue Zeile.
+Wir sehen educ. Weber heute. Gut.
+educ. Kurz gesagt. Ja.
+Am Ende educ.
+Worteduc. Nächste Zeile.
+Hier educ.  Zwei Leerzeichen.
+Zeile educ.\nNeue Zeile.
+Wir sehen rementente Weber heute. Gut.
+rementente Kurz gesagt. Ja.
+Am Ende rementente
+Wortrementente Nächste Zeile.
+Hier rementente  Zwei Leerzeichen.
+Zeile rementente\nNeue Zeile.
+Wir sehen desc. Weber heute. Gut.
+desc. Kurz gesagt. Ja.
+Am Ende desc.
+Wortdesc. Nächste Zeile.
+Hier desc.  Zwei Leerzeichen.
+Zeile desc.\nNeue Zeile.
+Wir sehen próx. Weber heute. Gut.
+próx. Kurz gesagt. Ja.
+Am Ende próx.
+Wortpróx. Nächste Zeile.
+Hier próx.  Zwei Leerzeichen.
+Zeile próx.\nNeue Zeile.
+Wir sehen руб. Weber heute. Gut.
+руб. Kurz gesagt. Ja.
+Am Ende руб.
+Wortруб. Nächste Zeile.
+Hier руб.  Zwei Leerzeichen.
+Zeile руб.\nNeue Zeile.
+Wir sehen янв. Weber heute. Gut.
+янв. Kurz gesagt. Ja.
+Am Ende янв.
+Wortянв. Nächste Zeile.
+Hier янв.  Zwei Leerzeichen.
+Zeile янв.\nNeue Zeile.
+Wir sehen до н. э. Weber heute. Gut.
+до н. э. Kurz gesagt. Ja.
+Am Ende до н. э.
+Wortдо н. э. Nächste Zeile.
+Hier до н. э.  Zwei Leerzeichen.
+Zeile до н. э.\nNeue Zeile.
+Ein до н.  э. Dann weiter. Ende.
+Ein до н. Dann.
+Wir sehen сент. Weber heute. Gut.
+сент. Kurz gesagt. Ja.
+Am Ende сент.
+Wortсент. Nächste Zeile.
+Hier сент.  Zwei Leerzeichen.
+Zeile сент.\nNeue Zeile.
+Wir sehen тел. Weber heute. Gut.
+тел. Kurz gesagt. Ja.
+Am Ende тел.
+Wortтел. Nächste Zeile.
+Hier тел.  Zwei Leerzeichen.
+Zeile тел.\nNeue Zeile.
+Wir sehen дек. Weber heute. Gut.
+дек. Kurz gesagt. Ja.
+Am Ende дек.
+Wortдек. Nächste Zeile.
+Hier дек.  Zwei Leerzeichen.
+Zeile дек.\nNeue Zeile.
+Wir sehen февр. Weber heute. Gut.
+февр. Kurz gesagt. Ja.
+Am Ende февр.
+Wortфевр. Nächste Zeile.
+Hier февр.  Zwei Leerzeichen.
+Zeile февр.\nNeue Zeile.
+Wir sehen нояб. Weber heute. Gut.
+нояб. Kurz gesagt. Ja.
+Am Ende нояб.
+Wortнояб. Nächste Zeile.
+Hier нояб.  Zwei Leerzeichen.
+Zeile нояб.\nNeue Zeile.
+Wir sehen апр. Weber heute. Gut.
+апр. Kurz gesagt. Ja.
+Am Ende апр.
+Wortапр. Nächste Zeile.
+Hier апр.  Zwei Leerzeichen.
+Zeile апр.\nNeue Zeile.
+Wir sehen н. э. Weber heute. Gut.
+н. э. Kurz gesagt. Ja.
+Am Ende н. э.
+Wortн. э. Nächste Zeile.
+Hier н. э.  Zwei Leerzeichen.
+Zeile н. э.\nNeue Zeile.
+Ein н.  э. Dann weiter. Ende.
+Ein н. Dann.
+Wir sehen окт. Weber heute. Gut.
+окт. Kurz gesagt. Ja.
+Am Ende окт.
+Wortокт. Nächste Zeile.
+Hier окт.  Zwei Leerzeichen.
+Zeile окт.\nNeue Zeile.
+Wir sehen тыс. Weber heute. Gut.
+тыс. Kurz gesagt. Ja.
+Am Ende тыс.
+Wortтыс. Nächste Zeile.
+Hier тыс.  Zwei Leerzeichen.
+Zeile тыс.\nNeue Zeile.
+Wir sehen авг. Weber heute. Gut.
+авг. Kurz gesagt. Ja.
+Am Ende авг.
+Wortавг. Nächste Zeile.
+Hier авг.  Zwei Leerzeichen.
+Zeile авг.\nNeue Zeile.
+Wir sehen проф. Weber heute. Gut.
+проф. Kurz gesagt. Ja.
+Am Ende проф.
+Wortпроф. Nächste Zeile.
+Hier проф.  Zwei Leerzeichen.
+Zeile проф.\nNeue Zeile.
+Wir sehen н.э. Weber heute. Gut.
+н.э. Kurz gesagt. Ja.
+Am Ende н.э.
+Wortн.э. Nächste Zeile.
+Hier н.э.  Zwei Leerzeichen.
+Zeile н.э.\nNeue Zeile.
+Ein н. э. Dann weiter. Ende.
+Wir sehen кв. Weber heute. Gut.
+кв. Kurz gesagt. Ja.
+Am Ende кв.
+Wortкв. Nächste Zeile.
+Hier кв.  Zwei Leerzeichen.
+Zeile кв.\nNeue Zeile.
+Wir sehen ул. Weber heute. Gut.
+ул. Kurz gesagt. Ja.
+Am Ende ул.
+Wortул. Nächste Zeile.
+Hier ул.  Zwei Leerzeichen.
+Zeile ул.\nNeue Zeile.
+Wir sehen отд. Weber heute. Gut.
+отд. Kurz gesagt. Ja.
+Am Ende отд.
+Wortотд. Nächste Zeile.
+Hier отд.  Zwei Leerzeichen.
+Zeile отд.\nNeue Zeile.

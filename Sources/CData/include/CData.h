@@ -70,6 +70,7 @@ extern const uint8_t icu4s_unicodeset_patterns_v1[];   // unicodeset/patterns
 extern const uint8_t icu4s_alphaindex_english_v1[];   // alphaindex/english
 extern const uint8_t icu4s_collation_implicithan_v1[];   // collation/implicithan
 extern const uint8_t icu4s_segmentation_dictionaries_v1[];   // segmentation/dictionaries
+extern const uint8_t icu4s_segmentation_sentence_abbreviations_v1[];   // segmentation/sentence/abbreviations
 extern const uint8_t icu4s_properties_Alpha_v1[];   // properties/Alpha
 extern const uint8_t icu4s_properties_AHex_v1[];   // properties/AHex
 extern const uint8_t icu4s_properties_Bidi_C_v1[];   // properties/Bidi_C
@@ -227,6 +228,13 @@ static inline icu4s_word_segmentation icu4s_word_segmentation_table(void) ICU4S_
 typedef struct ICU4S_NAME("SentenceSegmentation") icu4s_sentence_segmentation { /** The table of the kind segmentation/sentence. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_sentence_segmentation;
 /// The app's data for sentences.
 static inline icu4s_sentence_segmentation icu4s_sentence_segmentation_table(void) ICU4S_NAME("getter:SentenceSegmentation.table()") { icu4s_sentence_segmentation value = { icu4s_segmentation_sentence_v1, icu4s_locales_v1 }; return value; }
+
+// Sentences with no break after abbreviations (ICU4C's ss=standard): segmentation/sentence, segmentation/sentence/abbreviations.
+/// The app's data for sentences with no break after abbreviations (ICU4C's ss=standard) (the kinds segmentation/sentence, segmentation/sentence/abbreviations). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("SentenceAbbreviationSegmentation") icu4s_sentence_abbreviation_segmentation { /** The table of the kind segmentation/sentence. */ const uint8_t * _Nonnull table; /** The table of the kind segmentation/sentence/abbreviations. */ const uint8_t * _Nonnull abbreviations; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_sentence_abbreviation_segmentation;
+/// The app's data for sentences with no break after abbreviations (ICU4C's ss=standard).
+static inline icu4s_sentence_abbreviation_segmentation icu4s_sentence_abbreviation_segmentation_tables(void) ICU4S_NAME("getter:SentenceAbbreviationSegmentation.tables()") { icu4s_sentence_abbreviation_segmentation value = { icu4s_segmentation_sentence_v1, icu4s_segmentation_sentence_abbreviations_v1, icu4s_locales_v1 }; return value; }
 
 // Lines: where a text may wrap: segmentation/line, segmentation/dictionaries.
 /// The app's data for lines: where a text may wrap (the kinds segmentation/line, segmentation/dictionaries). The data tool writes the tables into the app; the functions of this

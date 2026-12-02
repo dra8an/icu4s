@@ -28,12 +28,17 @@ private func scalarsAndIndexes(_ text: String) -> ([UInt32], [String.Index]) {
 
 /// The boundaries of a text by some rules (its start and the end of each segment), without their statuses: one array
 /// less than `segment(_:_:)` and a map (S2).
-private func boundaryIndexes(_ text: String, _ rules: BreakRules) -> [String.Index] {
+/// `abbreviations`: sentences only (the product SentenceAbbreviations), the boundaries after an abbreviation left out.
+private func boundaryIndexes(_ text: String, _ rules: BreakRules, _ abbreviations: (check: AbbreviationCheck, lists: UnsafeRawPointer)? = nil) -> [String.Index] {
     let (values, indexes) = scalarsAndIndexes(text)
     if values.isEmpty { return [text.startIndex] }
     var result: [String.Index] = []
     result.reserveCapacity(values.count + 1)
-    rules.forEachBoundary(values) { offset, _ in result.append(indexes[offset]) }
+    rules.forEachBoundary(values) { offset, _ in
+        if let abbreviations, offset > 0, offset < values.count,
+           values.withUnsafeBufferPointer({ abbreviations.check($0.baseAddress!, $0.count, offset, abbreviations.lists) }) { return }
+        result.append(indexes[offset])
+    }
     return result
 }
 
@@ -99,14 +104,31 @@ public struct WordSegmenter: Sendable {
     package func ruleStatuses(_ text: String) -> [Int] { Segmentation.segment(text, rules).dropFirst().map(\.status) }
 }
 
+/// The check of the product SentenceAbbreviations (ICU4C's ss=standard): (the text's code points, their count, a
+/// boundary, the lists) -> true when no sentence ends there.
+package typealias AbbreviationCheck = @convention(c) (UnsafePointer<UInt32>, Int, Int, UnsafeRawPointer) -> Bool
+
 /// Finds the sentences of a text. ICU4X's SentenceSegmenter.
 public struct SentenceSegmenter: Sendable {
     let rules: BreakRules
+    /// The abbreviations after which no sentence ends (ICU4C's ss=standard; overnight T7): set only by the product
+    /// SentenceAbbreviations, which has the check and gives it the lists of the locale.
+    nonisolated(unsafe) var abbreviations: (check: AbbreviationCheck, lists: UnsafeRawPointer)?
+
+    init(rules: BreakRules) { self.rules = rules }
+
+    /// The same segmenter with the check and the lists of the product SentenceAbbreviations (nil: none).
+    package func with(abbreviations: (check: AbbreviationCheck, lists: UnsafeRawPointer)?) -> SentenceSegmenter {
+        var made = self
+        made.abbreviations = abbreviations
+        return made
+    }
 
     /// The boundaries: the start of the text, then the end of each sentence.
-    public func segment(_ text: String) -> [String.Index] { boundaryIndexes(text, rules) }
+    public func segment(_ text: String) -> [String.Index] { boundaryIndexes(text, rules, abbreviations) }
 
     /// The rule statuses of the sentences (ICU4C's UBRK_SENTENCE_TERM 0, UBRK_SENTENCE_SEP 100), for a check against ICU4C.
+    /// Without the abbreviations (the product SentenceAbbreviations has `ruleStatusesAfterAbbreviations(_:)`).
     package func ruleStatuses(_ text: String) -> [Int] { Segmentation.segment(text, rules).dropFirst().map(\.status) }
 }
 

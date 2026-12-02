@@ -89,6 +89,14 @@ print(try! converter.encode("Grüße"), try! converter.decode([0x47, 0x72, 0xFC]
     "words": (["Segmentation"], '''import Segmentation
 print(WordSegmenter(locale: "en").segment(CommandLine.arguments.last!).count)
 ''', []),
+    # Overnight T7: sentences, and sentences with no break after the abbreviations of en (ICU4C's ss=standard).
+    "sentences": (["Segmentation"], '''import Segmentation
+print(SentenceSegmenter(locale: .en).segment(CommandLine.arguments.last!).count)
+''', []),
+    "sentences-abbreviations": (["Segmentation", "SentenceAbbreviations"], '''import Segmentation
+import SentenceAbbreviations
+print(SentenceSegmenter(locale: .en, breaksAfterAbbreviations: false).segment(CommandLine.arguments.last!).count)
+''', []),
     # Overnight T6: Thai words with ICU4C's dictionary (the data tool ships it for the locale th, and the hook links
     # the product SegmentationDictionaries).
     "words-thai": (["Segmentation", "SegmentationDictionaries"], '''import Segmentation

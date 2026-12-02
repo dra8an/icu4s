@@ -9,6 +9,7 @@ import Foundation
 import Testing
 import Core
 import Segmentation
+import SentenceAbbreviations
 import TestSupport
 
 private let grapheme = full.graphemeSegmentation.segmenter()
@@ -34,7 +35,6 @@ private func utf16(_ text: String, _ indexes: [String.Index]) -> [Int] { indexes
             let f = line.split(separator: "\t", omittingEmptySubsequences: false)
             let kind = f[0], icuLocale = String(f[1])
             let options = icuLocale.split(separator: "@").dropFirst().first.map(String.init) ?? ""
-            if kind == "sent" && options.contains("ss=") { continue }
             let locale = String(icuLocale.split(separator: "@")[0]).replacingOccurrences(of: "_", with: "-")
             guard let value = text(f[2]) else { counts["surrogate", default: 0] += 1; continue }
             // Japanese phrases (lw=phrase) in Han or kana: ICU4C's MlBreakEngine (a model of its own), not ported.
@@ -56,8 +56,14 @@ private func utf16(_ text: String, _ indexes: [String.Index]) -> [Int] { indexes
                 let segmenter = full.lineStyleSegmentation.segmenter(strictness: strictness, phrases: options.contains("lw=phrase"), inLocaleIdentifier: locale)
                 got = Array(zip(utf16(value, segmenter.segment(value)), [0] + segmenter.ruleStatuses(value)))
             default:
-                let segmenter = full.sentenceSegmentation.segmenter(inLocaleIdentifier: locale)
-                got = Array(zip(utf16(value, segmenter.segment(value)), [0] + segmenter.ruleStatuses(value)))
+                // ss=standard: no break after the locale's abbreviations (overnight T7).
+                if options.contains("ss=standard") {
+                    let segmenter = full.sentenceAbbreviationSegmentation.segmenter(inLocaleIdentifier: locale, breaksAfterAbbreviations: false)
+                    got = Array(zip(utf16(value, segmenter.segment(value)), [0] + segmenter.ruleStatusesAfterAbbreviations(value)))
+                } else {
+                    let segmenter = full.sentenceSegmentation.segmenter(inLocaleIdentifier: locale)
+                    got = Array(zip(utf16(value, segmenter.segment(value)), [0] + segmenter.ruleStatuses(value)))
+                }
             }
             counts[String(kind), default: 0] += 1
             if got.map({ "\($0.0)/\($0.1)" }) != expected.map({ "\($0.0)/\($0.1)" }) && wrong.count < 20 {
@@ -65,10 +71,11 @@ private func utf16(_ text: String, _ indexes: [String.Index]) -> [Int] { indexes
             }
         }
         #expect(wrong.isEmpty, "\(wrong.count): \(wrong.prefix(8).joined(separator: "\n"))")
-        // Left out: 7 texts with a lone surrogate, 5 sentence texts with ss=standard, 33 line texts of Japanese phrases
+        // Left out: 7 texts with a lone surrogate, 33 line texts of Japanese phrases
         // (lw=phrase: ICU4C's MlBreakEngine). The texts with dictionaries run since overnight T6: Thai, Lao, Khmer, Burmese
-        // 28 word and 30 line (step 1), Han and kana 43 word and 26 line (step 2).
-        #expect(counts["char"] == 276 && counts["word"] == 133 && counts["sent"] == 36 && counts["line"] == 200 && counts["phrase"] == 33
+        // 28 word and 30 line (step 1), Han and kana 43 word and 26 line (step 2). The 5 sentence texts with ss=standard run
+        // since overnight T7.
+        #expect(counts["char"] == 276 && counts["word"] == 133 && counts["sent"] == 41 && counts["line"] == 200 && counts["phrase"] == 33
                 && counts["surrogate"] == 7, "\(counts)")
     }
 

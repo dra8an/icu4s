@@ -939,6 +939,13 @@ echo "== segmentation with dictionaries: $(wc -l < Verification/segment-dictiona
 printf "en\nth\nlo\nkm\nmy\nja\nzh\nzh-Hant\n" | $VERIFY segment Verification/segment-dictionary-texts.txt > $W/segment-dictionary-swift.txt
 printf "en\nth\nlo\nkm\nmy\nja\nzh\nzh-Hant\n" | icu $W/icu_segment Verification/segment-dictionary-texts.txt > $W/segment-dictionary-icu.txt
 python3 -I -B Verification/compare_lines.py $W/segment-dictionary-swift.txt $W/segment-dictionary-icu.txt --show 10
+# No sentence break after abbreviations (overnight T7): ss=standard in every locale with a list, some of their regions, ja (none).
+python3 -I -B Verification/sentence_abbreviation_texts.py $ICU_DATA/brkitr > Verification/sentence-abbreviation-texts.txt
+echo "== sentences after abbreviations (ss=standard): $(wc -l < Verification/sentence-abbreviation-texts.txt | tr -d ' ') texts (Verification/sentence_abbreviation_texts.py), 13 locales and en without it =="
+printf "de@ss=standard\nen@ss=standard\nes@ss=standard\nfr@ss=standard\nit@ss=standard\npt@ss=standard\nru@ss=standard\nen-GB@ss=standard\npt-PT@ss=standard\nde-AT@ss=standard\nfr-CA@ss=standard\nes-MX@ss=standard\nja@ss=standard\nen\n" > $W/abbreviation-locales.txt
+$VERIFY segment Verification/sentence-abbreviation-texts.txt < $W/abbreviation-locales.txt | grep "	sentence	" > $W/segment-abbreviation-swift.txt
+icu $W/icu_segment Verification/sentence-abbreviation-texts.txt < $W/abbreviation-locales.txt | grep "	sentence	" > $W/segment-abbreviation-icu.txt
+python3 -I -B Verification/compare_lines.py $W/segment-abbreviation-swift.txt $W/segment-abbreviation-icu.txt --show 10
 # ICU4C's monkey tests (rbbitst.cpp TestMonkey) on icu4s: random texts of the classes of the break properties, in en.
 python3 -I -B Verification/segment_monkey_texts.py $ICU_DATA/unidata/ppucd.txt 2000 > Verification/segment-monkey-texts.txt
 echo "== segmentation monkey: $(grep -cv '^#' Verification/segment-monkey-texts.txt | tr -d ' ') random texts (Verification/segment_monkey_texts.py), en =="

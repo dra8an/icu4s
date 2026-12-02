@@ -400,6 +400,7 @@ The user's direction (decision 101; the document `~/Projects/dra8an/Docs/Icu4Swi
 - [x] T5 (2026-12-01, overnight, decision 202). Likely subtags at run time, opt-in: key 1 of regions/preferences (12.9 KB) and the product LikelySubtags behind a hook; the identifiers outside the data and root with keywords have ICU4C's week.
 - [x] T6 step 1 (2026-12-01, overnight, decision 204). ICU4C's dictionaries of Thai, Lao, Burmese, Khmer (the product SegmentationDictionaries behind a hook; a dictionary ships with its language): their words and lines as ICU4C, transliteration 56 → 0.
 - [x] T6 step 2 (2026-12-01, overnight, decision 204). Chinese and Japanese words as ICU4C (cjdict and CjkBreakEngine with its NFKC step; the product SegmentationDictionariesCJ): 23,968 of 23,968 boundaries; Japanese phrases (MlBreakEngine) not ported.
+- [x] T7 (2026-12-01, overnight, decision 204 c). No sentence break after abbreviations (ICU4C's ss=standard): the product SentenceAbbreviations; 63,630 of 63,630 sentence lines as ICU4C in 14 locales.
 - [ ] D5. The audit of ICU4C's tests again: the tests of ICU4C's object APIs become "not applicable by design".
 
 ## Calendar arithmetic (plan of 2026-11-19, decision 102)

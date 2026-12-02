@@ -129,6 +129,9 @@ public final class LoadedData: @unchecked Sendable {
     public var lineStyleSegmentation: LineStyleSegmentation {
         LineStyleSegmentation(line: UnsafePointer(tables["segmentation/line"]!), styles: UnsafePointer(tables["segmentation/line/styles"]!), dictionaries: UnsafePointer(tables["segmentation/dictionaries"]!), locales: UnsafePointer(list))
     }
+    public var sentenceAbbreviationSegmentation: SentenceAbbreviationSegmentation {
+        SentenceAbbreviationSegmentation(table: UnsafePointer(tables["segmentation/sentence"]!), abbreviations: UnsafePointer(tables["segmentation/sentence/abbreviations"]!), locales: UnsafePointer(list))
+    }
     public var sentenceSegmentation: SentenceSegmentation { SentenceSegmentation(table: UnsafePointer(tables["segmentation/sentence"]!), locales: UnsafePointer(list)) }
     /// The table of a kind and the list of locales, for the kinds that have no C value here (the Unicode properties).
     public func table(_ kind: String) -> (table: UnsafePointer<UInt8>, locales: UnsafePointer<UInt8>) { (UnsafePointer(tables[kind]!), UnsafePointer(list)) }

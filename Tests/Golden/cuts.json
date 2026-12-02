@@ -2680,6 +2680,35 @@
   }
  },
  {
+  "crc": 4045772075,
+  "helpers": 133,
+  "list": 1436,
+  "locales": 140,
+  "requests": {
+   "segmentation/sentence/abbreviations": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "ids": null,
+    "likely": null,
+    "locales": [
+     "en-GB",
+     "de-AT",
+     "ja"
+    ],
+    "recent_zones": null,
+    "regions": null,
+    "root": null,
+    "types": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "segmentation/sentence/abbreviations": 2590
+  }
+ },
+ {
   "crc": 1213430083,
   "helpers": 0,
   "list": 10028,

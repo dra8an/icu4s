@@ -5,8 +5,10 @@ Grapheme clusters, words, sentences, lines (ICU4C's break rules).
 ## Overview
 
 Grapheme clusters, words, sentences and line breaks, as ICU4C's break iterators with its rules (UAX #29, #14):
-`GraphemeClusterSegmenter`, `WordSegmenter`, `SentenceSegmenter`, `LineSegmenter`. Thai, Lao, Khmer, Burmese,
-Chinese and Japanese are segmented by the rules alone, without dictionaries.
+`GraphemeClusterSegmenter`, `WordSegmenter`, `SentenceSegmenter`, `LineSegmenter`. Words and lines of Thai, Lao,
+Khmer and Burmese use ICU4C's dictionaries with the product SegmentationDictionaries, Chinese and Japanese with
+SegmentationDictionariesCJ; without them, by the rules alone. No sentence break after abbreviations ("Mr."): the
+product SentenceAbbreviations.
 
 ```swift
 import Segmentation
