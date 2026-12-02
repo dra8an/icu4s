@@ -140,6 +140,26 @@ var total = 0
 for _ in 0..<Int(CommandLine.arguments[3])! { for l in lines { total &+= collator.sortKey(l).count } }
 print(total)
 ''', []),
+    "nfc-loop": (["Normalization"], '''import Normalization
+let nfc = ComposingNormalizer.nfc(), nfd = DecomposingNormalizer.nfd()
+let lines = CommandLine.arguments[1].split(separator: "|").map { nfd.normalize(String($0)) }
+var total = 0
+for _ in 0..<Int(CommandLine.arguments[2])! { for l in lines { total &+= nfc.normalize(l).utf8.count } }
+print(total)
+''', []),
+    "bidi-loop": (["Bidi"], '''import Bidi
+let resolver = BidiResolver()
+let lines = CommandLine.arguments[1].split(separator: "|").map { "Item \\($0) (code 2025) end" }
+var total = 0
+for _ in 0..<Int(CommandLine.arguments[2])! { for l in lines { total &+= resolver.resolve(l, direction: .leftToRight).reordered(l.startIndex..<l.endIndex).utf8.count } }
+print(total)
+''', []),
+    "message-loop": (["MessageFormats"], '''import MessageFormats
+let message = try! MessageFormat("{count, plural, one {# file} other {# files}} in {folder}", locale: CommandLine.arguments[1])
+var total = 0
+for _ in 0..<Int(CommandLine.arguments[2])! { for count in 0..<1_000 { total &+= (try! message.format(named: ["count": .int(count), "folder": .string("Pictures")])).utf8.count } }
+print(total)
+''', []),
     "converter-loop": (["TableConverters", "StatefulConverters"], '''import TableConverters
 import StatefulConverters
 import Core
