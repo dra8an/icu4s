@@ -61,6 +61,18 @@ def main():
     if configuration["locales"]:
         written["locales"] = sorted(configuration["locales"])
     open(os.path.join(BASE, "icu-data.json"), "w").write(json.dumps(written, ensure_ascii=False) + "\n")
+    # The products that the data's hooks call (the likely regions, the dictionaries of words, the converters with states;
+    # overnight 2026-12-01): when one example imports one, the shared data target names its engine, so every example
+    # links it.
+    hooked = set()
+    for code, _, _ in examples.values():
+        for imported in re.findall(r"^import (\w+)$", code, re.M):
+            if imported in ("LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "StatefulConverters"):
+                hooked.add(imported)
+            if imported == "AllConverters":
+                hooked.add("StatefulConverters")
+            if imported == "SegmentationDictionariesCJ":
+                hooked.add("SegmentationDictionaries")
     for module, (code, _, _) in examples.items():
         name = "Ex" + module
         os.makedirs(os.path.join(BASE, "Sources", name), exist_ok=True)
@@ -70,6 +82,7 @@ def main():
         # examples share one data target: each one links the product then.
         if configuration["keys"].get("numbering-system") and "RuleNumbers" not in imports:
             imports.append("RuleNumbers")
+        imports += sorted(hooked - set(imports))
         deps = "".join('.product(name: "%s", package: "icu4s"), ' % i for i in imports)
         targets.append('        .executableTarget(name: "%s", dependencies: [%s"DocExamplesData"]),' % (name, deps))
     open(os.path.join(BASE, "Package.swift"), "w").write('''// swift-tools-version: 6.0

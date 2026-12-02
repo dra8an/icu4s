@@ -104,6 +104,17 @@ var total = 0
 for _ in 0..<Int(CommandLine.arguments[3])! { total &+= segmenter.segment(text).count }
 print(total)
 ''', []),
+    "idna-loop": (["IDNA"], '''import IDNA
+let idna = DomainNameConverter()
+let names = CommandLine.arguments[2].split(separator: " ").map { String($0) + ".example" }
+let ascii = names.map { idna.toASCII($0).text }
+var total = 0
+for _ in 0..<Int(CommandLine.arguments[3])! {
+    if CommandLine.arguments[1] == "a" { for n in names { total &+= idna.toASCII(n).text.utf8.count } }
+    else { for n in ascii { total &+= idna.toUnicode(n).text.utf8.count } }
+}
+print(total)
+''', []),
     "converter-loop": (["TableConverters", "StatefulConverters"], '''import TableConverters
 import StatefulConverters
 import Core

@@ -14,7 +14,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Temporary files: /tmp/overnight-2026-12-01/.
 - Task: the fallback list, item 4 (the speed work on rows over 1.5x ICU4C, under decision 190); the full checks again from 07:30.
 - Background job: none.
-- Last update: 02:31.
+- Last update: 02:35.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
@@ -165,6 +165,7 @@ Comparisons with ICU4C after each task: nothing worse anywhere; better counts in
 8. T6 follow-up: dictionaries only for apps that link the products (an app with th or ja locales did not link without them).
 9. T9: the Script reader in a module PropertyTables (also made property lookups 1.7–3× faster).
 10. T10: `Duration` keeps its name though Swift has a `Duration` too; its fields are Double.
+13. Hooks and several targets on one data target: a package whose targets share one data target but link different hook products does not link (found by the overview examples; the script links all hook products now).
 12. Fallback 3 (a fix, no choice): Hebrew numerals 298, 304, 344, 698, 744 reordered as CLDR and ICU4C (Hebrew years 5744, 5698 were wrong).
 11. T11: the API of the split (names in TableConverters, which re-exports Converters; umbrella AllConverters; stateful by name through a data hook) and its speed cost (ISO-2022-JP ▼ 1.1–1.2× slower, Big5 encode ▼ 1.25× slower).
 
@@ -210,4 +211,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 02:36 speed, Chinese and Japanese: the NFKC normalizer was made on every call (4 lookups of root): now made once per data, under a Mutex; and the quick check on the code points before any String. Words: ja 1229 → 965 ns (▲ 1.27× faster), zh 1105 → 862 (▲ 1.28×); +1.7 KB in a Japanese app (the Mutex), 0 in others; the comparison and the tests the same.
 - 02:28 speed, Thai, Lao, Burmese, Khmer: the 6 arrays of each run (ICU4C's 3 PossibleWords) in one buffer on the stack. Thai words 600 → 488 ns (▲ 1.23× faster; 812.7 → 488.2 tonight, ▲ 1.66×, now ▼ 1.35× slower than ICU4C), and the Thai app 1.8 KB smaller; the comparison and the tests the same.
 - 02:31 speed, Chinese and Japanese: the run read in place (a copy only when NFKC changes it) and the 5 arrays of the best segmentation in one buffer. Words: ja 965 → 716 ns (▲ 1.35× faster), zh 862 → 656 (▲ 1.31×); tonight ja 1416 → 716 and zh 1283 → 656 (▲ about 2×; now ▼ 1.19× and ▼ 1.42× slower than ICU4C); the Japanese app +172 bytes; the comparison and the tests the same.
+- 02:35 fallback item 5: all overview examples (`Scripts/check-doc-examples.py`) at once: 14 of 50 did not link, as the examples share one data target whose hooks name the engines that some examples link (likely regions, dictionaries, converters with states); the script now links those products into every example: 50 of 50. The limitation (several targets on one data target) is a row for the user in QUESTIONS.md.
 - 00:20 T11 done (2cf5e1a). Files moved into TableConverters (MBCS, names, selector, the table sets) and StatefulConverters (ISO-2022, HZ, ISCII, LMBCS, compound text, SCSU, BOCU-1, UTF-7, their sets and constants); Converter reaches a table through the protocol ConverterTablePaths; a stateful converter by name through `icu4s_stateful_converters_hook` (the data tool writes the opener when the app links the product); AllConverters re-exports all. Checked: `Scripts/verify-icu4c.sh converters` all counts as before (256 s); converter and data-tool tests; the 4 overview examples in apps (ISO-2022-JP by name through the hook); docs 3,004 of 3,004; check-example. Size (code): UTF-8 app 375 to 140 KB, windows-1252 app 375 to 248 KB, ISO-2022-JP +2.7 KB. Speed: first +10 to +80% on table and stateful rows: (1) MBCSTable's stored vars made package kept dynamic exclusivity checks (swift_beginAccess in samples): back to internal with package getters; (2) ISO-2022's constants (CS) cross-module: moved back; left: ISO-2022-JP 1.1 to 1.2 times slower, Big5 encode 1.25 times, others within noise (decided alone).
