@@ -395,6 +395,7 @@ The user's direction (decision 101; the document `~/Projects/dra8an/Docs/Icu4Swi
 - [x] D4b (2026-12-01, question 48, decision 197). The data build reads CLDR's production form (cldr-staging `release-49`, `Scripts/get-cldr-production.sh`), as ICU does: +38 KB in the full pack, 5 known differences gone (ar-LY/ar-SA night, es-PY/es-VE months, ckb-IR months, ur-IN relative texts, sr-Latn units), no comparison worse.
 - [x] T1 (2026-12-01, overnight). The change searches of a zone step by weeks under its final rules: generic zone names at current dates about 8% faster, +348 bytes in date apps (decision 190).
 - [x] T2 (2026-12-01, overnight, decision 193). NFC_QC=Maybe is bit 31 of the canonical normalization value (no list search): Hindi NFC −34%, Korean decomposed −23%, StringPrep −11–14%; every normalization app smaller, the data −52 bytes.
+- [x] T3 (2026-12-01, overnight, decision 194). `NumberOptionsFormatter` and `DatePatternFormatter` hold their state in one final class: intervals −19 to −25%, relative date styles −14 to −25%; units app −17.5 KB, message apps −15.1 KB.
 - [ ] D5. The audit of ICU4C's tests again: the tests of ICU4C's object APIs become "not applicable by design".
 
 ## Calendar arithmetic (plan of 2026-11-19, decision 102)

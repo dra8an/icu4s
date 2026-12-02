@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: T3, step 4: the comparison (both formatters refactored and measured: intervals −19 to −25%, relative styles −14 to −25%, units with a usage −9%; units app −17.5 KB, message apps −15.1 KB, interval −13.9 KB, relative −9.5 KB; no copy code; not committed yet).
-- Background job: `Scripts/verify-icu4c.sh numbers units dates zones messageformat`, expected about 45 min, until about 19:05 (log /tmp/overnight-2026-12-01/verify-t3.log).
-- Last update: 18:20.
+- Task: T4 (Core's three speed changes out of every app), step 1: the plural operands emitted into their callers (PluralCategory.swift changed, to build and measure).
+- Background job: none.
+- Last update: 18:58.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
@@ -41,7 +41,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T3. `NumberOptionsFormatter` and `DatePatternFormatter`: their state in one final class each
 
-- Status: running (since 18:04, expected end about 21:30)
+- Status: done (18:58): both formatters a struct of one reference to a final class of lets; intervals −19 to −25%, relative styles −14 to −25%, units with a usage −9%; units app −17.5 KB, message apps −15.1 KB, interval −13.9 KB, relative −9.5 KB of content
 - From: q47, d194
 - Estimate: about 3–4 h
 - Where it stopped: —
@@ -50,7 +50,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T4. Core's code that only some apps use, out of every app (decision 190's second part)
 
-- Status: to do
+- Status: running (since 18:58, expected end about 21:00)
 - From: d199
 - Estimate: about 1.5–2.5 h
 - Where it stopped: —
@@ -149,3 +149,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 17:53 T2 started.
 - 18:04 T2 done: NFC_QC=Maybe moved from a sorted list (searched for every code point from U+0300) into bit 31 of the canonical trie's value (the offset needs 12 bits: largest 3,523); the No ranges stay a list (looked up only for a code point that decomposes). Data: canonical 30,902 → 31,382 bytes, key 3 1,120 → 588: −52 bytes in all. Benchmark (best of 3, same hashes): Hindi NFC 120.5 → 79.3 ns (−34%; ▼ 1.05× ICU4C), NFKC −34% (▼ 1.30×), isNFC −36% (▼ 1.23×); Korean decomposed NFC/NFKC −23%; Vietnamese composed −16%, isNFC −21%; StringPrep ru −14%, ja −11%; IDNA −1 to −4%; English isNFC +0.7 ns (layout; that path does not reach the changed code). Size (content): nfc −323, nfc-check −543, idna −519, saslprep −624 bytes. The comparison of normalization, idna, stringprep, collation, translit as committed; the tests of those components and DataKit pass.
 - 18:04 T3 started.
+- 18:58 T3 done: `NumberOptionsFormatter` and `DatePatternFormatter` hold one reference to a final class of lets (`NumberOptionsState`, `DatePatternState`); the fields that the set-up changes (missing, unit patterns, the unit conversion, as-is, capitalization) are setters that make a new state, at set-up only; two fields that nothing set (the converted pattern and precision) are gone. Benchmark (101 rows, best of 3, same hashes): intervals −19 to −25%, relative date styles −14 to −25%, units with a usage −9%, the median +0.1%. Size (content): units app −17.5 KB (code), skeleton app −1.7 KB, message apps −15.1 KB, interval −13.9 KB, relative −9.5 KB; the small formatters unchanged; no copy code for the two types in the apps (nm). The comparison of numbers, units, dates, zones as committed; messageformat 156 lines more in each check: decision 209 reaching message arguments (not T3), all exactly the 4-digit rule — kept, a decided-alone row for the user. The number, unit, date, relative, message, interval tests pass.
+- 18:58 T4 started.

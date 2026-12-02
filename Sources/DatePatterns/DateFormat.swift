@@ -116,39 +116,46 @@ enum DatePattern {
 
 /// Formats points in time with one pattern, in one calendar and one locale.
 public struct DatePatternFormatter: Sendable {
+    // Overnight T3, decision 194: the state is one final class of lets (the rule on types in CLAUDE.md), so that a copy
+    // of the formatter is one reference. Setting `capitalization` makes a new state: a set-up, not one for each date.
+    @usableFromInline package var state: DatePatternState
+
     /// The pattern, in the syntax of CLDR, for example "EEEE, d. MMMM y".
-    public let pattern: String
+    public var pattern: String { state.pattern }
     /// The calendar, for example "gregorian".
-    public let calendar: String
+    public var calendar: String { state.calendar }
     /// The locale that the caller asked for, in canonical form.
-    package let requestedLocale: String
+    package var requestedLocale: String { state.requestedLocale }
     /// True when the patterns, the names and the numbers are the same as the full data gives for the locale.
-    package let isComplete: Bool
+    package var isComplete: Bool { state.isComplete }
     /// The numbering system of the numbers, for example "latn".
     public var numberingSystem: String { digits.system }
     /// The letters of the pattern that this version does not format yet. Their place in the result is empty.
-    public let unsupportedFields: [Character]
+    public var unsupportedFields: [Character] { state.unsupportedFields }
 
-    let items: [PatternItem]
-    let names: CalendarNames
-    let digits: Digits
+    var items: [PatternItem] { state.items }
+    var names: CalendarNames { state.names }
+    var digits: Digits { state.digits }
     /// The function of the calendar: the fields of a point in time.
-    let calendarFunction: icu4s_calendar_function
+    var calendarFunction: icu4s_calendar_function { state.calendarFunction }
     /// The numbering systems that CLDR gives for single fields of the pattern, for example the months of Hawaiian in roman numerals.
-    package let fieldDigits: [UInt8: Digits]
+    package var fieldDigits: [UInt8: Digits] { state.fieldDigits }
     /// At the start of a sentence: the first field's text starts with a capital (SimpleDateFormat::subFormat, field 0).
     /// How the text starts: the first field gets a capital at the start of a sentence, and in a list or menu or
     /// alone where the locale says so (`setContext` of ICU4C's SimpleDateFormat).
-    public var capitalization = DateCapitalization.none
+    public var capitalization: DateCapitalization {
+        get { state.capitalization }
+        set { state = state.with(capitalization: newValue) }
+    }
 
     /// True when the pattern shows minutes, and seconds. "Noon" is only for 12:00 as the pattern shows it.
-    let hasMinute: Bool
-    let hasSecond: Bool
+    var hasMinute: Bool { state.hasMinute }
+    var hasSecond: Bool { state.hasSecond }
     /// Which day period each hour is in, for the pattern letter B (see DataBuild/tables.py). nil: the locale has no rule.
-    let dayPeriodRule: [UInt8]?
+    var dayPeriodRule: [UInt8]? { state.dayPeriodRule }
 
     /// The week rule of the locale, for the pattern letters Y, w, W, e and c.
-    let weekRule: (firstWeekday: Int, minimalDays: Int)
+    var weekRule: (firstWeekday: Int, minimalDays: Int) { state.weekRule }
 
     static let supported = Set("GyYuUrMLldDFgwWEecQqabBhHKkmsSAzZOXxVv".utf8)
 
@@ -214,26 +221,15 @@ public struct DatePatternFormatter: Sendable {
         items.contains { if case .field(let letter, _) = $0 { return letter == UInt8(ascii: "h") || letter == UInt8(ascii: "K") } else { return false } }
     }
 
-    init(pattern: String, names: CalendarNames, digits: Digits, fieldDigits: [UInt8: Digits] = [:], calendarFunction: @escaping icu4s_calendar_function, isComplete: Bool) {
-        self.calendarFunction = calendarFunction
-        self.pattern = pattern
-        self.calendar = names.calendar
-        self.requestedLocale = names.requestedLocale
-        self.isComplete = isComplete
-        self.items = DatePattern.parse(pattern)
-        self.names = names
-        self.digits = digits
-        self.fieldDigits = fieldDigits
+    init(pattern: String, names: CalendarNames, digits: Digits, fieldDigits: [UInt8: Digits] = [:], calendarFunction: @escaping icu4s_calendar_function, isComplete: Bool,
+         capitalization: DateCapitalization = .none) {
+        let items = DatePattern.parse(pattern)
         var minute = false, second = false, flexible = false
         for case .field(let letter, _) in items {
             if letter == UInt8(ascii: "m") { minute = true }
             if letter == UInt8(ascii: "s") { second = true }
             if letter == UInt8(ascii: "B") { flexible = true }
         }
-        hasMinute = minute
-        hasSecond = second
-        weekRule = names.weekRule()
-        dayPeriodRule = flexible ? names.dayPeriodRule() : nil
         var missing: [Character] = []
         for case .field(let letter, let count) in items {
             if !DatePatternFormatter.supported.contains(letter) || !(fieldDigits[letter]?.isSupported ?? true) {
@@ -241,7 +237,10 @@ public struct DatePatternFormatter: Sendable {
                 if !missing.contains(character) { missing.append(character) }
             }
         }
-        unsupportedFields = missing
+        state = DatePatternState(pattern: pattern, calendar: names.calendar, requestedLocale: names.requestedLocale, isComplete: isComplete,
+                                 unsupportedFields: missing, items: items, names: names, digits: digits, calendarFunction: calendarFunction,
+                                 fieldDigits: fieldDigits, capitalization: capitalization, hasMinute: minute, hasSecond: second,
+                                 dayPeriodRule: flexible ? names.dayPeriodRule() : nil, weekRule: names.weekRule())
     }
 
     /// The numbering systems of a pattern, from the text that CLDR has for it: "hebr" is for every
@@ -365,10 +364,8 @@ public struct DatePatternFormatter: Sendable {
 
     /// The same formatter with another pattern; the numbering systems of fields stay (applyPattern of ICU4C).
     package func replacingPattern(_ pattern: String, adding more: [UInt8: Digits] = [:]) -> DatePatternFormatter {
-        var copy = DatePatternFormatter(pattern: pattern, names: names, digits: digits, fieldDigits: fieldDigits.merging(more) { old, _ in old },
-                                    calendarFunction: calendarFunction, isComplete: isComplete)
-        copy.capitalization = capitalization
-        return copy
+        DatePatternFormatter(pattern: pattern, names: names, digits: digits, fieldDigits: fieldDigits.merging(more) { old, _ in old },
+                             calendarFunction: calendarFunction, isComplete: isComplete, capitalization: capitalization)
     }
 
     /// applyPattern of ICU4C for the Japanese calendar of ja: the year is written "元" (gannen) exactly when the new
@@ -376,11 +373,9 @@ public struct DatePatternFormatter: Sendable {
     /// or language, where this is `replacingPattern`.
     package func applyingPattern(_ pattern: String, gannen: Digits?) -> DatePatternFormatter {
         guard let gannen else { return replacingPattern(pattern) }
-        var copy = DatePatternFormatter(pattern: pattern, names: names, digits: digits,
-                                    fieldDigits: DatePattern.hasHanYearCharacter(pattern) ? [UInt8(ascii: "y"): gannen] : [:],
-                                    calendarFunction: calendarFunction, isComplete: isComplete)
-        copy.capitalization = capitalization
-        return copy
+        return DatePatternFormatter(pattern: pattern, names: names, digits: digits,
+                             fieldDigits: DatePattern.hasHanYearCharacter(pattern) ? [UInt8(ascii: "y"): gannen] : [:],
+                             calendarFunction: calendarFunction, isComplete: isComplete, capitalization: capitalization)
     }
 
     /// A letter of a time zone field: z, Z, O, v, V, X, x (by a switch; S2, 2026-11-24: a set hashed the letter of every
@@ -848,5 +843,54 @@ extension DatePatternFormatter {
     public init?(pattern: String, calendarIdentifier: String, among calendars: [CalendarIdentifier], locale: String, numbering: String? = nil) {
         guard let made = DateFormat.tables.formatter(pattern: pattern, calendarIdentifier: calendarIdentifier, among: calendars, inLocaleIdentifier: locale, numbering: numbering) else { return nil }
         self = made
+    }
+}
+
+/// The state of a `DatePatternFormatter`, made once and then only read (overnight T3, decision 194).
+@usableFromInline
+package final class DatePatternState: @unchecked Sendable {
+    // @unchecked: `calendarFunction` is a C function pointer (no state); every other field is Sendable.
+    let pattern: String
+    let calendar: String
+    let requestedLocale: String
+    let isComplete: Bool
+    let unsupportedFields: [Character]
+    let items: [PatternItem]
+    let names: CalendarNames
+    let digits: Digits
+    let calendarFunction: icu4s_calendar_function
+    let fieldDigits: [UInt8: Digits]
+    let capitalization: DateCapitalization
+    let hasMinute: Bool
+    let hasSecond: Bool
+    let dayPeriodRule: [UInt8]?
+    let weekRule: (firstWeekday: Int, minimalDays: Int)
+
+    init(pattern: String, calendar: String, requestedLocale: String, isComplete: Bool, unsupportedFields: [Character], items: [PatternItem],
+         names: CalendarNames, digits: Digits, calendarFunction: @escaping icu4s_calendar_function, fieldDigits: [UInt8: Digits],
+         capitalization: DateCapitalization, hasMinute: Bool, hasSecond: Bool, dayPeriodRule: [UInt8]?, weekRule: (firstWeekday: Int, minimalDays: Int)) {
+        self.pattern = pattern
+        self.calendar = calendar
+        self.requestedLocale = requestedLocale
+        self.isComplete = isComplete
+        self.unsupportedFields = unsupportedFields
+        self.items = items
+        self.names = names
+        self.digits = digits
+        self.calendarFunction = calendarFunction
+        self.fieldDigits = fieldDigits
+        self.capitalization = capitalization
+        self.hasMinute = hasMinute
+        self.hasSecond = hasSecond
+        self.dayPeriodRule = dayPeriodRule
+        self.weekRule = weekRule
+    }
+
+    /// A copy with another capitalization.
+    func with(capitalization: DateCapitalization) -> DatePatternState {
+        DatePatternState(pattern: pattern, calendar: calendar, requestedLocale: requestedLocale, isComplete: isComplete,
+                         unsupportedFields: unsupportedFields, items: items, names: names, digits: digits, calendarFunction: calendarFunction,
+                         fieldDigits: fieldDigits, capitalization: capitalization, hasMinute: hasMinute, hasSecond: hasSecond,
+                         dayPeriodRule: dayPeriodRule, weekRule: weekRule)
     }
 }

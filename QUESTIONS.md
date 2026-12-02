@@ -563,6 +563,9 @@ Decided alone during the run (for the user's review; reviewed by group from 2026
 - H2: percent stays in Numbers; the currency information functions stay (decision 186).
 - H1: the locale identifiers, keywords and canonicalization stay in Core (H0 measured 2.2 KB of them never called; every module reads identifiers) — decision 185.
 
+Decided alone during the overnight run of 2026-12-01 (for the user's review):
+- Decision 209 reaches MessageFormat too (found 18:57 by T3's comparison; the comparison of messages had not been run for decision 209): a message's number argument (`{0,number}`) uses the style formatter, so in the 12 locale families with `minimumGroupingDigits` 2 it writes "1234,5" where ICU4C's MessageFormat (DecimalFormat) writes "1 234,5": 156 lines more in each check of `Scripts/verify-icu4c.sh messageformat`, all exactly the rule. Kept, as the user's decision says the styles follow the locale; a known difference. The other way: message arguments keep DecimalFormat's rule (one line in MessageFormats).
+
 Questions found during S2: moved to "Open", section S (questions 42–47, 2026-12-01).
 
 ## Morning summary: the night of 2026-11-23

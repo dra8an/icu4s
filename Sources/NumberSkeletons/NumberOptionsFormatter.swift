@@ -14,13 +14,18 @@ import NumberingSystems
 /// A number formatter with every setting of ICU4C's NumberFormatter (`NumberOptions`), from settings, a number skeleton
 /// ("percent .00") or a DecimalFormat pattern.
 public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
+    // Overnight T3, decision 194: the state is one final class of lets (the rule on types in CLAUDE.md), so that a copy
+    // of the formatter is one reference: a large struct was copied wherever it was read from a class outside its methods.
+    // The setters below make a new state; they are for the set-up of a formatter (the product Units), not for each number.
+    @usableFromInline package var state: NumberOptionsState
+
     /// The settings of the formatter.
-    public let options: NumberOptions
+    public var options: NumberOptions { state.options }
     /// The writer of the digits and the text around them.
-    package let writer: NumberWriter
+    package var writer: NumberWriter { state.writer }
     /// The writer's pattern has the long name of the currency ("¤¤¤"), which depends on the plural form of the number:
     /// looked for once (S2, 2026-11-24: on every call).
-    let patternHasCurrencyName: Bool
+    var patternHasCurrencyName: Bool { state.patternHasCurrencyName }
     /// The locale that the caller asked for, in canonical form.
     package var requestedLocale: String { writer.requestedLocale }
     /// True when the data has all that the full data has for the locale.
@@ -31,32 +36,41 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
     /// A formatter of a style (ICU4C's NumberFormat) whose numbering system is written by rules ("hant", "armn"):
     /// the rules, which write the whole number, as ICU4C's rule-based number format. A skeleton or a pattern has the
     /// digits of ASCII for such a system, as ICU4C's NumberFormatter and DecimalFormat.
-    let rules: (text: String, symbols: String)?
+    var rules: (text: String, symbols: String)? { state.rules }
     /// The same for a system that the library writes by hand (roman, hebr, ...): its digits, for whole numbers.
-    let byHand: Digits?
+    var byHand: Digits? { state.byHand }
     /// For compact notation: the patterns (the module CompactNumbers), and the plural rules that choose among them.
-    let compact: (any CompactFacts)?
-    package let pluralRules: CompiledPluralRules?
+    var compact: (any CompactFacts)? { state.compact }
+    package var pluralRules: CompiledPluralRules? { state.pluralRules }
     /// For an amount of money: the symbols, the names and the digits of the currency (the module Currencies).
-    let currency: (any CurrencyFacts)?
+    var currency: (any CurrencyFacts)? { state.currency }
     /// What the formatter cannot do, because its data does not have it: "compact notation" for a formatter
     /// that is not from `CompactNumberFormat`. Such a formatter writes the number in simple notation.
-    public package(set) var missing: [String]
+    public package(set) var missing: [String] {
+        get { state.missing }
+        set { state = state.with(missing: newValue) }
+    }
     /// For a unit of measure: the pattern for each plural form ("{0} meters"), from the product Units.
-    package var unitPatterns: [String?]?
+    package var unitPatterns: [String?]? {
+        get { state.unitPatterns }
+        set { state = state.with(unitPatterns: newValue) }
+    }
     /// For a unit that is converted before it is written (a mixed unit, the unit of a region for a usage), from the
     /// product Units: it takes the number, and gives the number to write, the pattern of the unit or units
     /// around it ("5 ft, {0} in"), and a precision when the unit has one of its own.
-    package var unitConversion: (@Sendable (Double, NumberOptionsFormatter) -> (value: Double, pattern: String?, precision: NumberPrecision?))?
-    /// The pattern around the number, and the precision, that a conversion gave for one number.
-    var convertedPattern: String?
-    package var convertedPrecision: NumberPrecision?
+    package var unitConversion: NumberOptionsState.Conversion? {
+        get { state.unitConversion }
+        set { state = state.with(unitConversion: newValue) }
+    }
     // Decision 109.
     /// For the formatters of a DecimalNumber: the number is written as it is, with the digits and the
     /// zeros that it shows, and no rounding.
-    package var writesAsIs = false
+    package var writesAsIs: Bool {
+        get { state.writesAsIs }
+        set { state = state.with(writesAsIs: newValue) }
+    }
     /// The plural ranges of the locale (3 digits for each pair of plural forms: start, end, result; DataBuild/kind_plurals.py).
-    package internal(set) var pluralRanges = ""
+    package var pluralRanges: String { state.pluralRanges }
 
     /// `compact`: makes the compact patterns for a numbering system, the long style or not, and for an amount of money
     /// or not (the module CompactNumbers). `currency`: makes the facts of a currency by its code (the module Currencies).
@@ -66,7 +80,6 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
         var options = given
         var currency: (any CurrencyFacts)?
         if case .currency(let code) = options.unit, let makeCurrency { currency = makeCurrency(code) }
-        self.currency = currency
         let place = LocaleStart(table: numbers.table, kind: "numbers", identifier: locale)
         let (system, found) = NumberWriter.system(numbers, locale: locale, requested: options.numberingSystem)
         // A pattern or a style of the locale: its properties become settings (NumberStyle.swift).
@@ -78,10 +91,9 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
                 currencyDigits: { cash in currency.map { $0.digits[cash ? 2 : 0] } ?? 2 }, hasCurrency: hasCurrency)
             resolver(&options, context)
         }
-        self.options = options
-        rules = options.patternStyle != nil ? found.rules : nil
+        let rules = options.patternStyle != nil ? found.rules : nil
         // `system` is the one that is written (latn for a system with no digits); `found.system` the one asked for.
-        byHand = options.patternStyle != nil && found.digits == nil && found.rules == nil && found.isSupported && found.system != "latn" ? found : nil
+        let byHand = options.patternStyle != nil && found.digits == nil && found.rules == nil && found.isSupported && found.system != "latn" ? found : nil
         // The pattern of the locale for the kind of number: a currency with its name has the pattern of a plain number
         // (but a pattern of the currency itself also then, as in ICU4C).
         var request = NumberWriterRequest()
@@ -101,12 +113,12 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
         request.isCompact = isCompact
         request.groupingAsDecimalFormat = options.groupingAsDecimalFormat
         request.patternGrouping = options.patternGrouping
-        writer = NumberWriter(numbers: numbers, locale: locale, request)
+        let writer = NumberWriter(numbers: numbers, locale: locale, request)
         let pattern = writer.pattern
-        patternHasCurrencyName = [pattern.positive.prefix, pattern.positive.suffix, pattern.negative?.prefix ?? "", pattern.negative?.suffix ?? ""]
+        let patternHasCurrencyName = [pattern.positive.prefix, pattern.positive.suffix, pattern.negative?.prefix ?? "", pattern.negative?.suffix ?? ""]
             .contains(where: { $0.contains("\u{A4}\u{A4}\u{A4}") })
         // Compact notation.
-        var compact: (any CompactFacts)?, pluralRules: CompiledPluralRules?
+        var compact: (any CompactFacts)?, pluralRules: CompiledPluralRules?, pluralRanges = ""
         if case .compact(let long) = options.notation, let makeCompact {
             // An amount of money has compact patterns of its own ("$0K"), but not with the name of the currency.
             compact = makeCompact(writer.numberingSystem, long, currency != nil && options.currencyWidth != .fullName)
@@ -114,14 +126,14 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
         if let plurals, compact != nil || currency != nil || options.isUnitOfMeasure || options.selectsPluralForms {
             (pluralRules, pluralRanges) = pluralRulesAndRanges(plurals, locale: locale)
         }
-        self.compact = compact
-        self.pluralRules = pluralRules
         var missing: [String] = []
         if isCompact && compact == nil { missing.append("compact notation") }
         // A unit of measure: the product Units gives the patterns, and takes this away.
         if options.isUnitOfMeasure { missing.append("units") }
         if case .currency = options.unit, currency == nil { missing.append("currencies") }
-        self.missing = missing
+        state = NumberOptionsState(options: options, writer: writer, patternHasCurrencyName: patternHasCurrencyName, rules: rules,
+                                   byHand: byHand, compact: compact, pluralRules: pluralRules, currency: currency, missing: missing,
+                                   unitPatterns: nil, unitConversion: nil, writesAsIs: false, pluralRanges: pluralRanges)
     }
 
     /// The text of a number. Empty where ICU4C gives an error: when it would have more than 999,999 digits before or
@@ -147,7 +159,7 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
 
     /// RoundingImpl::apply of ICU4C, with the precision of the settings, of a conversion, of compact notation or of the
     /// currency.
-    package func round(_ value: inout DecimalQuantity) { round(&value, convertedPrecision: convertedPrecision) }
+    package func round(_ value: inout DecimalQuantity) { round(&value, convertedPrecision: nil) }
 
     /// `round` with the precision of a conversion given (no copy of the formatter to set it: S2, 2026-11-28, the copies
     /// were 14% of a number with a usage).
@@ -249,7 +261,7 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
             return pieces(DecimalQuantity(converted.value), approximately: approximately, pattern: converted.pattern, precision: converted.precision,
                           unitPatterns: nil)
         }
-        return pieces(input, approximately: approximately, pattern: convertedPattern, precision: convertedPrecision, unitPatterns: unitPatterns)
+        return pieces(input, approximately: approximately, pattern: nil, precision: nil, unitPatterns: unitPatterns)
     }
 
     /// `pieces` with the pattern and precision of a conversion and the unit patterns given, not read from the formatter
@@ -369,5 +381,52 @@ extension NumberOptionsFormatter {
     @_alwaysEmitIntoClient
     public init(_ options: NumberOptions = NumberOptions(), locale: String) {
         self = NumberFormat.tables.formatter(options, inLocaleIdentifier: locale)
+    }
+}
+
+/// The state of a `NumberOptionsFormatter`, made once and then only read (overnight T3, decision 194).
+@usableFromInline
+package final class NumberOptionsState: Sendable {
+    /// A conversion of a unit before it is written (see `NumberOptionsFormatter.unitConversion`).
+    package typealias Conversion = @Sendable (Double, NumberOptionsFormatter) -> (value: Double, pattern: String?, precision: NumberPrecision?)
+
+    let options: NumberOptions
+    let writer: NumberWriter
+    let patternHasCurrencyName: Bool
+    let rules: (text: String, symbols: String)?
+    let byHand: Digits?
+    let compact: (any CompactFacts)?
+    let pluralRules: CompiledPluralRules?
+    let currency: (any CurrencyFacts)?
+    let missing: [String]
+    let unitPatterns: [String?]?
+    let unitConversion: Conversion?
+    let writesAsIs: Bool
+    let pluralRanges: String
+
+    init(options: NumberOptions, writer: NumberWriter, patternHasCurrencyName: Bool, rules: (text: String, symbols: String)?,
+         byHand: Digits?, compact: (any CompactFacts)?, pluralRules: CompiledPluralRules?, currency: (any CurrencyFacts)?,
+         missing: [String], unitPatterns: [String?]?, unitConversion: Conversion?, writesAsIs: Bool, pluralRanges: String) {
+        self.options = options
+        self.writer = writer
+        self.patternHasCurrencyName = patternHasCurrencyName
+        self.rules = rules
+        self.byHand = byHand
+        self.compact = compact
+        self.pluralRules = pluralRules
+        self.currency = currency
+        self.missing = missing
+        self.unitPatterns = unitPatterns
+        self.unitConversion = unitConversion
+        self.writesAsIs = writesAsIs
+        self.pluralRanges = pluralRanges
+    }
+
+    /// A copy with one of the fields that the set-up of a formatter changes (the product Units, a formatter as it is).
+    func with(missing: [String]? = nil, unitPatterns: [String?]?? = nil, unitConversion: Conversion?? = nil, writesAsIs: Bool? = nil) -> NumberOptionsState {
+        NumberOptionsState(options: options, writer: writer, patternHasCurrencyName: patternHasCurrencyName, rules: rules, byHand: byHand,
+                           compact: compact, pluralRules: pluralRules, currency: currency, missing: missing ?? self.missing,
+                           unitPatterns: unitPatterns ?? self.unitPatterns, unitConversion: unitConversion ?? self.unitConversion,
+                           writesAsIs: writesAsIs ?? self.writesAsIs, pluralRanges: pluralRanges)
     }
 }
