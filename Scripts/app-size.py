@@ -95,6 +95,12 @@ print(WordSegmenter(locale: "en").segment(CommandLine.arguments.last!).count)
 import SegmentationDictionaries
 print(WordSegmenter(locale: .th).segment(CommandLine.arguments.last!).count)
 ''', []),
+    # Overnight T6 step 2: Japanese words with ICU4C's cjdict (and the tables of NFKC, which its engine needs).
+    "words-japanese": (["Segmentation", "SegmentationDictionaries", "SegmentationDictionariesCJ"], '''import Segmentation
+import SegmentationDictionaries
+import SegmentationDictionariesCJ
+print(WordSegmenter(locale: .ja).segment(CommandLine.arguments.last!).count)
+''', []),
     "interval": (["DateIntervals", "DatePatterns"], '''import DateIntervals
 import DatePatterns
 let formatter = DateIntervalSkeletonFormatter(skeleton: "yMMMd", among: [.gregorian], locale: CommandLine.arguments.last!)!

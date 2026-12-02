@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: T6 step 2 (Chinese and Japanese: ICU4C's CjkBreakEngine and the UCharsTrie of cjdict), step 1: read the engine.
+- Task: T7 (no sentence break after abbreviations), step 1: the data (ICU4C's brkitr exceptions) and the filter of FilteredBreakIteratorBuilder.
 - Background job: none.
-- Last update: 21:15.
+- Last update: 21:49.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
@@ -68,7 +68,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T6. Dictionaries for the scripts without spaces, as ICU4C
 
-- Status: step 1 done (21:15): Thai, Lao, Burmese, Khmer as ICU4C (6,120 of 6,120 boundaries, transliteration 56 → 0); step 2 (Chinese and Japanese) running since 21:15
+- Status: done (21:49): Thai, Lao, Burmese, Khmer (step 1) and Chinese, Japanese (step 2) as ICU4C: 23,968 of 23,968 boundaries; Japanese phrases (lw=phrase, MlBreakEngine) not ported
 - From: q20, d204
 - Estimate: step 1 about 4–6 h, step 2 about 3–4 h
 - Where it stopped: —
@@ -77,7 +77,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T7. No sentence break after abbreviations
 
-- Status: to do
+- Status: running (since 21:49, expected end about 00:30)
 - From: q20, d204
 - Estimate: about 2–3 h
 - Where it stopped: —
@@ -144,6 +144,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T4 Core's code out of every app | done | the plural operands in a package-only module: apps without plurals −2,024 bytes, apps with plurals +182 to +198, plural selection 3–7% slower (1.5 ns); the UnicodeSet piece (52 bytes) stays | c76618e |
 | T5 likely subtags at run time | done | opt-in (12.9 KB data + the product LikelySubtags); identifiers outside the data and root with keywords have ICU4C's week (the `rg` check 9,288 → 9,072); +640 bytes of code in every date app | ab64d43 |
 | T6 step 1 dictionaries: Thai, Lao, Burmese, Khmer | done | words and lines as ICU4C (6,120 of 6,120 boundaries; rbbitst's 58 cases); transliteration 56 → 0; a dictionary ships with its language (Thai 126 KB); +2.1 KB of code in word, line and transliteration apps without one | dcc7ea1 |
+| T6 step 2 dictionaries: Chinese, Japanese | done | words and lines as ICU4C (23,968 of 23,968 boundaries in 8 locales; rbbitst +43 word, +26 line); a product of its own, SegmentationDictionariesCJ; Thai app +1,172 bytes, apps without a dictionary 0; Japanese phrases (lw=phrase) not ported | (this commit) |
 
 Comparisons with ICU4C after each task: nothing worse anywhere; better counts in dates (T5). One finding not from tonight's work: decision 209 (this afternoon) reaches message arguments too (156 lines per message check, all the 4-digit rule).
 
@@ -152,6 +153,7 @@ Comparisons with ICU4C after each task: nothing worse anywhere; better counts in
 2. T4: plural selection 1.5 ns slower for 2 KB less in apps without plurals: kept.
 3. T5: +640 bytes of code in every date app for the opt-in likely regions: kept (near decision 190's line).
 4. T6: +2.1 KB of code in every word, line and transliteration app for the hand-off to the dictionaries (the engine itself is behind a hook): kept.
+5. T6 step 2: Chinese and Japanese as a second product (SegmentationDictionariesCJ, it needs NFKC); +1,172 bytes in Thai/Lao/Burmese/Khmer apps; Japanese phrase breaking (MlBreakEngine) not ported.
 
 ## Run log
 
@@ -172,3 +174,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 20:35 T6 started.
 - 21:15 T6 step 1 done. `Scripts/get-icu-dictionaries.sh` copies ICU4C's compiled dictionaries and exports the engines' sets (`DataBuild/tools/dictionary_sets_export.cpp`); the kind segmentation/dictionaries (code 55, an entry of th, lo, my, km: the pack +988 KB); ICU4C's BytesTrie, BytesDictionaryMatcher, PossibleWord and the 4 engines (Lao, Burmese, Khmer are one algorithm; Thai adds its suffixes and counts its span in code points) in the product SegmentationDictionaries behind `icu4s_dictionary_breaks_hook`; handleNext counts dictionary characters (fDictionaryCharCount) and a segment with some is divided as populateDictionary does (statuses as DictionaryCache::following). Checked: a new comparison (`Verification/segment_dictionary_texts.py`: 306 texts from ICU4C's test files and CLDR, en th lo km my) 6,120 of 6,120 as ICU4C, now in `Scripts/verify-icu4c.sh segmentation`; rbbitst's dictionary cases on (word 62 → 90, line 144 → 174, all pass); transliteration 56 → 0 (the break transliterator has the Thai dictionary); the tests of segmentation, transliteration, case mapping and DataKit; reference cuts of the kind; check-example; docs (2,576 of 2,576) and the overview example. Size: the engine inline cost +15.3 KB in every word app; behind the hook +2.1 KB (a decided-alone row); a Thai word app +150 KB (126 KB dictionary).
 - 21:15 T6 step 2 started.
+- 21:49 T6 step 2 done. ICU4C's cjdict (UCharsTrie with costs, 2.0 MB, key 2 of ja, zh, zh-Hant, yue, yue-Hans) and CjkBreakEngine with its NFKC step, in the product SegmentationDictionariesCJ (own product: it needs Normalization, +41 KB in a Thai app as one product); the engine of SegmentationDictionaries finds the Chinese and Japanese runs and calls it through the app's data hook, which also passes the NFKC tables (the data tool ships normalization and normalization/compat with a ja, zh or yue locale). Checked: the dictionary comparison now 749 texts in 8 locales, 23,968 of 23,968 as ICU4C (was 1 text off until the NFKC step: ﾍﾞ in 芽キャﾍﾞツ); rbbitst word 90 → 133, line 174 → 200, all pass, 33 Japanese phrase cases set aside; transliteration 46,996 and 303,200 lines the same; tests; reference cuts; check-example; docs 2,577 of 2,577. Size: word app without dictionary 0, Thai app +1,172 bytes, Japanese word app 2,219,894 bytes content. Note: the verify script was edited while it ran (a syntax error after its translit section, harmless); never edit it during a run.
+- 21:49 T7 started.

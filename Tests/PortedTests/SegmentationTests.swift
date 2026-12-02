@@ -26,19 +26,6 @@ private func text(_ field: Substring) -> String? {
 
 private func utf16(_ text: String, _ indexes: [String.Index]) -> [Int] { indexes.map { text.utf16.distance(from: text.startIndex, to: $0) } }
 
-/// The scripts that ICU4C breaks into words with a dictionary that the library does not have yet: Han, Hiragana,
-/// Katakana (Thai, Lao, Khmer, Myanmar have theirs since overnight T6).
-private func hasDictionaryScript(_ text: String) -> Bool {
-    text.unicodeScalars.contains { scalar in
-        switch scalar.value {
-        case 0x3040...0x30FF, 0x31F0...0x31FF, 0x3400...0x4DBF, 0x4E00...0x9FFF, 0xF900...0xFAFF, 0xFF66...0xFF9F, 0x20000...0x3FFFF:
-            return true
-        default:
-            return false
-        }
-    }
-}
-
 @Suite struct BreakIteratorTests {
     /// TestExtended: the char, word and sent sections of rbbitst.txt.
     @Test func TestExtended() {
@@ -50,7 +37,10 @@ private func hasDictionaryScript(_ text: String) -> Bool {
             if kind == "sent" && options.contains("ss=") { continue }
             let locale = String(icuLocale.split(separator: "@")[0]).replacingOccurrences(of: "_", with: "-")
             guard let value = text(f[2]) else { counts["surrogate", default: 0] += 1; continue }
-            if (kind == "word" || kind == "line") && hasDictionaryScript(value) { continue }
+            // Japanese phrases (lw=phrase) in Han or kana: ICU4C's MlBreakEngine (a model of its own), not ported.
+            if options.contains("lw=phrase") && value.unicodeScalars.contains(where: { (0x3040...0x30FF).contains($0.value) || (0x4E00...0x9FFF).contains($0.value) }) {
+                counts["phrase", default: 0] += 1; continue
+            }
             let expected = f[3].split(separator: " ").map { part -> (Int, Int) in
                 let pair = part.split(separator: "/"); return (Int(pair[0])!, Int(pair[1])!)
             }
@@ -75,9 +65,11 @@ private func hasDictionaryScript(_ text: String) -> Bool {
             }
         }
         #expect(wrong.isEmpty, "\(wrong.count): \(wrong.prefix(8).joined(separator: "\n"))")
-        // Left out: 7 texts with a lone surrogate, 5 sentence texts with ss=standard, the word and line texts in Han and
-        // kana (no dictionary yet). The texts in Thai, Lao, Khmer, Burmese run since overnight T6: 28 word and 30 line.
-        #expect(counts["char"] == 276 && counts["word"] == 90 && counts["sent"] == 36 && counts["line"] == 174 && counts["surrogate"] == 7, "\(counts)")
+        // Left out: 7 texts with a lone surrogate, 5 sentence texts with ss=standard, 33 line texts of Japanese phrases
+        // (lw=phrase: ICU4C's MlBreakEngine). The texts with dictionaries run since overnight T6: Thai, Lao, Khmer, Burmese
+        // 28 word and 30 line (step 1), Han and kana 43 word and 26 line (step 2).
+        #expect(counts["char"] == 276 && counts["word"] == 133 && counts["sent"] == 36 && counts["line"] == 200 && counts["phrase"] == 33
+                && counts["surrogate"] == 7, "\(counts)")
     }
 
     /// TestUnicodeFiles: Unicode's test files, "÷ 0020 × 0308 ÷": a boundary at each "÷".

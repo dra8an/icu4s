@@ -43,5 +43,9 @@ int main() {
         UnicodeSet begin; begin.add(0x1780, 0x17B3);
         print("khmer", "word", word); print("khmer", "mark", mark); print("khmer", "end", end); print("khmer", "begin", begin);
     }
+    {   // CjkBreakEngine, Chinese and Japanese: the characters of the run; no marks, ends or begins.
+        UnicodeSet word(UnicodeString(u"[[:Han:][:Hiragana:][:Katakana:]\\u30fc\\uff70\\uff9e\\uff9f]"), status), none;
+        print("cj", "word", word); print("cj", "mark", none); print("cj", "end", none); print("cj", "begin", none);
+    }
     return U_FAILURE(status) ? 1 : 0;
 }

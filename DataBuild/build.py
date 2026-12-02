@@ -450,8 +450,18 @@ def header(args):
             "// returns the engine of the product SegmentationDictionaries when the data has a dictionary, else NULL.",
             "typedef int32_t (*icu4s_dictionary_breaks_function)(const uint8_t * _Nonnull table, const uint8_t * _Nonnull locales, "
             "const uint32_t * _Nonnull text, int32_t count, int32_t start, int32_t end, int32_t * _Nonnull breaks, int32_t capacity);",
-            "extern int32_t icu4s_dictionary_breaks(const uint8_t * _Nonnull table, const uint8_t * _Nonnull locales, const uint32_t * _Nonnull text, "
-            "int32_t count, int32_t start, int32_t end, int32_t * _Nonnull breaks, int32_t capacity);",
+            "// The engine of Chinese and Japanese (product SegmentationDictionariesCJ): the breaks inside a run; `canonical` and",
+            "// `compat` are the tables of NFKC (the kinds normalization and normalization/compat): ICU4C matches a run in NFKC.",
+            "typedef int32_t (*icu4s_cj_dictionary_breaks_function)(const void * _Nonnull trie, const uint8_t * _Nonnull locales, "
+            "const uint8_t * _Nullable canonical, const uint8_t * _Nullable compat, const uint32_t * _Nonnull text, int32_t count, "
+            "int32_t * _Nonnull breaks, int32_t capacity);",
+            "extern int32_t icu4s_cj_dictionary_breaks(const void * _Nonnull trie, const uint8_t * _Nonnull locales, "
+            "const uint8_t * _Nullable canonical, const uint8_t * _Nullable compat, const uint32_t * _Nonnull text, int32_t count, "
+            "int32_t * _Nonnull breaks, int32_t capacity);",
+            "// The engine; `cj` (with the tables of NFKC) when the data has the dictionary of Chinese and Japanese, else NULL.",
+            "extern int32_t icu4s_dictionary_breaks(const uint8_t * _Nonnull table, const uint8_t * _Nonnull locales, "
+            "icu4s_cj_dictionary_breaks_function _Nullable cj, const uint8_t * _Nullable canonical, "
+            "const uint8_t * _Nullable compat, const uint32_t * _Nonnull text, int32_t count, int32_t start, int32_t end, int32_t * _Nonnull breaks, int32_t capacity);",
             "extern icu4s_dictionary_breaks_function _Nullable icu4s_dictionary_breaks_hook(void);",
             "",
             "// The Unicode properties that the data of an app has (decision 144). The data of an app defines the hook: it lists",

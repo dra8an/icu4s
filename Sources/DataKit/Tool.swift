@@ -56,7 +56,10 @@ public struct Tool {
     static let runTimeTransliterator = "Transliterator.init(_: Swift.String, direction:"
     static let runTimePattern = "UnicodeSet.init(pattern:"
     // The modules of the library. A function of the library is "Module.Type.function(...)" in a demangled name.
-    static let libraryModules = ["Core", "NumberingSystems", "PluralDigits", "LikelySubtags", "SegmentationDictionaries", "RegionalPreferences", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeNames", "UnicodeSetsRegex", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
+    /// The languages with ICU4C's dictionary of Chinese and Japanese (cjdict): entries of the kind segmentation/dictionaries.
+    static let cjDictionaryLanguages = ["ja", "zh", "zh-Hant", "yue", "yue-Hans"]
+
+    static let libraryModules = ["Core", "NumberingSystems", "PluralDigits", "LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "RegionalPreferences", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeNames", "UnicodeSetsRegex", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
                                  "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters",
                                  "DateTimeFormats", "CompactNumbers", "Currencies", "NumberSkeletons"]
 
@@ -296,7 +299,8 @@ public struct Tool {
             // Not RuleNumbers: the app's data reaches it through its hook (decision 91), when the data has a numbering
             // system written by rules; that depends on the data that this update writes, not on the code.
             let unused = (products[target] ?? []).filter { product in
-                product != "RuleNumbers" && product != "LikelySubtags" && product != "SegmentationDictionaries" && listed.contains(product)
+                product != "RuleNumbers" && product != "LikelySubtags" && product != "SegmentationDictionaries" && product != "SegmentationDictionariesCJ"
+                    && listed.contains(product)
                     && !reached.contains(product)
                     && Tool.reexports(module: product, objects: byModule[product] ?? []).isDisjoint(with: named)
             }
@@ -662,6 +666,13 @@ public struct Tool {
             if all { notes.append("the app reads properties at run time (rules or patterns made at run time): it gets all of them but the character names") }
         }
 
+        // Words of Chinese and Japanese (overnight T6 step 2): ICU4C's engine matches a run in NFKC, so an app with their
+        // dictionary gets the tables of NFKC (the hook of the dictionaries hands them to the engine).
+        if result.kinds["segmentation/dictionaries"] != nil,
+           allLocales || appLocales.contains(where: { ["ja", "zh", "yue"].contains(String($0.split(separator: "-")[0])) }) {
+            for kind in ["normalization", "normalization/compat"] where result.kinds[kind] == nil { try result.add(source: "code", kind: kind) }
+        }
+
         // A unit goes to the kind of units.
         for kind in result.kinds.keys.sorted(by: byBytes) where Registry.unitKinds.contains(kind) {
             if !listedUnits.contains(Manifest.all) {   // with "*", the kind has no list of units: it gets all
@@ -968,10 +979,21 @@ public struct Tool {
         var dictionaryHook = Tool.note + "#include <stdint.h>\n"
             + "typedef int32_t (*icu4s_dictionary_breaks_function)(const uint8_t *table, const uint8_t *locales, const uint32_t *text, int32_t count, int32_t start, int32_t end, int32_t *breaks, int32_t capacity);\n"
         if let dictionaries = smaller.tables["segmentation/dictionaries"], !dictionaries.entries.isEmpty {
+            // Chinese and Japanese: the engine matches a run in NFKC (ICU4C), with the data's tables of NFKC.
+            let nfkc = Tool.cjDictionaryLanguages.contains { dictionaries.entries[$0] != nil }
+                && smaller.tables["normalization"] != nil && smaller.tables["normalization/compat"] != nil
+            let tables = nfkc ? "icu4s_cj_dictionary_breaks, \(Registry.kindSymbols["normalization"]!), \(Registry.kindSymbols["normalization/compat"]!)" : "0, 0, 0"
             dictionaryHook += "// The engine is in the product SegmentationDictionaries: the app's locales have a language with a dictionary.\n"
-                + "extern int32_t icu4s_dictionary_breaks(const uint8_t *table, const uint8_t *locales, const uint32_t *text, int32_t count, int32_t start, int32_t end, int32_t *breaks, int32_t capacity);\n"
-                + "icu4s_dictionary_breaks_function icu4s_dictionary_breaks_hook(void) { return icu4s_dictionary_breaks; }\n"
-            report.append("The dictionaries of word breaking: \(dictionaries.entries.keys.sorted(by: byBytes).joined(separator: " ")) (the app needs the product SegmentationDictionaries).")
+                + (nfkc ? "// Chinese and Japanese: the engine of the product SegmentationDictionariesCJ, with the data's tables of NFKC.\n"
+                    + "extern const uint8_t \(Registry.kindSymbols["normalization"]!)[], \(Registry.kindSymbols["normalization/compat"]!)[];\n"
+                    + "extern int32_t icu4s_cj_dictionary_breaks(const void *trie, const uint8_t *locales, const uint8_t *canonical, const uint8_t *compat, const uint32_t *text, int32_t count, int32_t *breaks, int32_t capacity);\n" : "")
+                + "typedef int32_t (*icu4s_cj_dictionary_breaks_function)(const void *trie, const uint8_t *locales, const uint8_t *canonical, const uint8_t *compat, const uint32_t *text, int32_t count, int32_t *breaks, int32_t capacity);\n"
+                + "extern int32_t icu4s_dictionary_breaks(const uint8_t *table, const uint8_t *locales, icu4s_cj_dictionary_breaks_function cj, const uint8_t *canonical, const uint8_t *compat, const uint32_t *text, int32_t count, int32_t start, int32_t end, int32_t *breaks, int32_t capacity);\n"
+                + "static int32_t breaks(const uint8_t *table, const uint8_t *locales, const uint32_t *text, int32_t count, int32_t start, int32_t end, int32_t *breaks, int32_t capacity) {\n"
+                + "    return icu4s_dictionary_breaks(table, locales, \(tables), text, count, start, end, breaks, capacity);\n}\n"
+                + "icu4s_dictionary_breaks_function icu4s_dictionary_breaks_hook(void) { return breaks; }\n"
+            report.append("The dictionaries of word breaking: \(dictionaries.entries.keys.sorted(by: byBytes).joined(separator: " ")) (the app needs the product SegmentationDictionaries"
+                + (nfkc ? ", and SegmentationDictionariesCJ for Chinese and Japanese)." : ")."))
         } else {
             dictionaryHook += "icu4s_dictionary_breaks_function icu4s_dictionary_breaks_hook(void) { return 0; }\n"
         }

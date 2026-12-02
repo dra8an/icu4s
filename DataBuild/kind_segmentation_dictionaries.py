@@ -12,6 +12,9 @@ alone, as before.
     key 1   the engine's sets, in this order: the word set (the characters the engine handles), the marks, the
             characters that can end a word, those that can begin one; each: u16 count, then count ranges (u32 first,
             u32 last).
+    key 2   Chinese and Japanese (CjkBreakEngine; overnight T6 step 2): the UCharsTrie of ICU4C's cjdict, with the cost of
+            each word as its value (its 16-bit units, little-endian). An entry of each language written in Han or kana
+            (ja, zh, zh-Hant, yue, yue-Hans); the pack stores equal values once. Its key 1 has the word set only.
 
 No section.
 """
@@ -22,6 +25,7 @@ import tables
 
 SCRIPTS = {"th": ("thaidict", "thai"), "lo": ("laodict", "lao"), "my": ("burmesedict", "burmese"), "km": ("khmerdict", "khmer")}
 SETS = ["word", "mark", "end", "begin"]
+CJ_LOCALES = ["ja", "zh", "zh-Hant", "yue", "yue-Hans"]
 
 
 class SegmentationDictionaries:
@@ -52,5 +56,17 @@ class SegmentationDictionaries:
                 packed += struct.pack("<H", len(ranges)) + b"".join(struct.pack("<2I", first, last) for first, last in ranges)
             table.entries[locale] = {0: dictionary, 1: packed}
             sizes.append("%s %d" % (locale, len(dictionary) + len(packed)))
+        data = open(os.path.join(self.folder, "cjdict.dict"), "rb").read()
+        data = data[struct.unpack_from("<H", data, 0)[0]:]
+        indexes = struct.unpack_from("<8i", data, 0)
+        assert indexes[4] == 9 and indexes[5] == 0, ("cjdict", "a UCharsTrie with values, no transform")
+        packed = b""
+        for name in SETS:
+            ranges = sets[("cj", name)]
+            packed += struct.pack("<H", len(ranges)) + b"".join(struct.pack("<2I", first, last) for first, last in ranges)
+        for locale in CJ_LOCALES:
+            if locale in locales.parents:
+                table.entries[locale] = {1: packed, 2: bytes(data[indexes[0]:indexes[3]])}
+        sizes.append("cj %d (%s)" % (indexes[3] - indexes[0], " ".join(l for l in CJ_LOCALES if l in locales.parents)))
         print("segmentation/dictionaries: " + ", ".join(sizes) + " bytes")
         return table

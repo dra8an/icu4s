@@ -19,7 +19,7 @@ public enum QuickCheckResult: Sendable, Hashable {
 /// Writes text in NFD or NFKD: every character decomposed, the combining marks in canonical order.
 /// ICU4X's DecomposingNormalizer.
 public struct DecomposingNormalizer: Sendable {
-    @usableFromInline let data: NormalizationData
+    @usableFromInline package let data: NormalizationData
     @usableFromInline let compat: CompatibilityData?
 
     package init(data: NormalizationData, compat: CompatibilityData?) {
@@ -113,7 +113,7 @@ public struct DecomposingNormalizer: Sendable {
 
 /// Writes text in NFC or NFKC: decomposed, then composed again where Unicode composes. ICU4X's ComposingNormalizer.
 public struct ComposingNormalizer: Sendable {
-    @usableFromInline let decomposing: DecomposingNormalizer
+    @usableFromInline package let decomposing: DecomposingNormalizer
     let compositions: Compositions
     @usableFromInline let quickChecks: NFCQuickCheck
     // Decision 171.

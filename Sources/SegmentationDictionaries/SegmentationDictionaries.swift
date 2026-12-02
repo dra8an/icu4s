@@ -5,11 +5,13 @@
 // code points). The data is the kind segmentation/dictionaries (DataBuild/kind_segmentation_dictionaries.py): one entry
 // for each language, which an app gets only when its locales have that language. A product of its own: the module
 // Segmentation reaches it through a hook that the app's data defines (as RuleNumbers, decision 91), so that an app links
-// this code only when its data has a dictionary.
+// this code only when its data has a dictionary. Chinese and Japanese (T6 step 2) are the product SegmentationDictionariesCJ,
+// which this engine calls through a function that the app's data hands it, only when the data has their dictionary.
 //
 // The structs here hold only pointers and numbers: a copy is a copy of their bytes (the rule on types in CLAUDE.md).
 // Text positions are offsets in code points; ICU4C counts UTF-16 units, the same for these scripts (all in the BMP).
 
+import CData
 import Core
 
 /// ICU4C's BytesTrie, read in place: the state of one match.
@@ -414,6 +416,9 @@ struct DictionaryEngine {
 /// The dictionaries of an app's data (up to 4: the languages that its locales have).
 struct BreakDictionaries {
     let thai, lao, burmese, khmer: DictionaryEngine?
+    /// The characters of Chinese and Japanese runs and their dictionary (cjdict's UCharsTrie), when the data has it.
+    let cjWords: DictionarySet?
+    let cjTrie: UnsafeRawPointer?
 
     init(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>) {
         let reader = TableReader(table: table, locales: locales, kind: 55, name: "segmentation/dictionaries")
@@ -423,6 +428,15 @@ struct BreakDictionaries {
             return DictionaryEngine(dictionary: reader.largeValue(dictionary), sets: reader.largeValue(sets), isThai: language == "th")
         }
         thai = engine("th"); lao = engine("lo"); burmese = engine("my"); khmer = engine("km")
+        // Chinese and Japanese: one dictionary, an entry of each language written in Han or kana that the data has.
+        var cjWords: DictionarySet?, cjTrie: UnsafeRawPointer?
+        for language in ["ja", "zh", "zh-Hant", "yue", "yue-Hans"] where cjWords == nil {
+            guard let locale = reader.locales.locale(language.utf8), let sets = reader.reference(locale: locale, key: 1),
+                  let trie = reader.reference(locale: locale, key: 2) else { continue }
+            cjWords = DictionarySet.read(reader.largeValue(sets).baseAddress!, 0).0
+            cjTrie = reader.largeValue(trie).baseAddress!
+        }
+        (self.cjWords, self.cjTrie) = (cjWords, cjTrie)
     }
 
     /// The engine whose characters include `c` (ICU4C's getLanguageBreakEngine for the dictionary scripts).
@@ -439,10 +453,13 @@ struct BreakDictionaries {
 /// The breaks inside a segment of a text (from `start` to `end`, in code points) that has dictionary characters, as ICU4C's
 /// DictionaryCache finds them with its engines (populateDictionary: each engine divides the run of its characters; the
 /// other characters stay as they are). Writes at most `capacity` breaks into `breaks` (inside the segment, in order) and
-/// returns their count. `table` and `locales`: the kind
-/// segmentation/dictionaries and the list of locales of the app's data.
+/// returns their count. `table` and `locales`: the kind segmentation/dictionaries and the list of locales of the app's
+/// data; `cj`: the engine of Chinese and Japanese (the product SegmentationDictionariesCJ) when the data has their
+/// dictionary, with `canonical` and `compat`, the data's tables of NFKC, for it (it gets the dictionary's trie).
 @_cdecl("icu4s_dictionary_breaks")
-@_spi(DataHooks) public func icu4sDictionaryBreaks(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, _ text: UnsafePointer<UInt32>,
+@_spi(DataHooks) public func icu4sDictionaryBreaks(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>,
+                                                   _ cj: icu4s_cj_dictionary_breaks_function?, _ canonical: UnsafePointer<UInt8>?,
+                                                   _ compat: UnsafePointer<UInt8>?, _ text: UnsafePointer<UInt32>,
                                                    _ count: Int32, _ start: Int32, _ end: Int32, _ breaks: UnsafeMutablePointer<Int32>,
                                                    _ capacity: Int32) -> Int32 {
     let dictionaries = BreakDictionaries(table, locales)
@@ -450,7 +467,19 @@ struct BreakDictionaries {
     var found: [Int] = []
     var current = Int(start)
     while current < Int(end) {
-        if let engine = dictionaries.engine(for: scalars[current]) {
+        if let cjWords = dictionaries.cjWords, let cjTrie = dictionaries.cjTrie, cjWords.contains(Int(scalars[current])), dictionaries.engine(for: scalars[current]) == nil {
+            // Chinese and Japanese (CjkBreakEngine, in the product SegmentationDictionariesCJ).
+            var runEnd = current
+            while runEnd < Int(end) && cjWords.contains(Int(scalars[runEnd])) { runEnd += 1 }
+            if let cj {
+                var inside = [Int32](repeating: 0, count: runEnd - current)
+                let written = inside.withUnsafeMutableBufferPointer {
+                    cj(cjTrie, locales, canonical, compat, text + current, Int32(runEnd - current), $0.baseAddress!, Int32($0.count))
+                }
+                for k in 0..<Int(written) { found.append(current + Int(inside[k])) }
+            }
+            current = runEnd
+        } else if let engine = dictionaries.engine(for: scalars[current]) {
             // The run of the engine's characters (DictionaryBreakEngine::findBreaks).
             var runEnd = current
             while runEnd < Int(end) && engine.words.contains(Int(scalars[runEnd])) { runEnd += 1 }
