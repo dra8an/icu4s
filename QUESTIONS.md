@@ -697,6 +697,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | T5 (q49, q30, d202) | **Likely subtags at run time.** CLDR's likely subtags (7,868 entries in CLDR 49) as a data kind of its own, read only by apps that take locale identifiers at run time (the data tool knows them), for: root with a keyword (`und-u-rg-zzzzzz`: ICU4C takes en-US's week; `und-u-hc-h11`: the hour formats of en-US), the week rule and hour cycle of a locale outside the data (`dv`, `und-Thaa`, `und-Hira`), and wherever else ICU4C calls `addLikelySubtags` at run time. Steps: the kind (DataBuild, a compact form; measure its bytes), the lookup (UTS #35's algorithm, as ICU4C's `LikelySubtags`), its callers, the data tool's rule for shipping it, the comparisons (`rg`, `hc`, identifiers outside the data) and `Scripts/check-example.sh`. Keep only if the bytes are reasonable for the apps that get it; else record the numbers and ask the user | about 3–5 h |
 | T6 (q20, d204) | **Dictionaries for the scripts without spaces, as ICU4C** (decision 126 left them out: today these runs are split by the rules alone; the cause of the 56 Thai transliteration differences). Step 1: ICU4C's `DictionaryBreakEngine` for Thai, Lao, Burmese and Khmer (`ThaiBreakEngine` and its kin, on the dictionaries' UCharsTrie/BytesTrie from ICU4C 80's .dict files), each dictionary a data kind of its own, shipped only for an app whose locales use the script (Thai 126 KB, Lao 163 KB, Burmese 254 KB, Khmer 446 KB as ICU4C compiles them; measure ours). Step 2: the `CjkBreakEngine` for Chinese and Japanese (2.0 MB; its own kind). Check: ICU4C's rbbitst cases left out so far (71 word texts in these scripts), `Scripts/verify-icu4c.sh segmentation translit` (the 56 Thai lines), the data tool's cut, the size of a Thai app and an English one (no change). Keep each script only if it matches ICU4C | step 1 about 4–6 h, step 2 about 3–4 h |
 | T7 (q20, d204) | **No sentence break after abbreviations** (ICU4C's `ss=standard`, `FilteredBreakIteratorBuilder` with CLDR's `segmentations/.../suppressions`): a small per-locale list as a key of `segmentation/sentence` or a kind of its own (measure), the filter on the sentence segmenter, the 5 rbbitst cases with `ss=standard` left out so far, and a comparison with ICU4C in every locale that has suppressions | about 2–3 h |
+| T8 (q21, d205) | **Title-casing a whole text** (ICU4C's `u_strToTitle` with no break iterator): a small module on CaseMapping and Segmentation with `titlecase(_:locale:)` (the locale's word segmenter, then `TitlecaseMapper.titlecase(_:boundaries:...)`), so that CaseMapping keeps no dependency on segmentation; a `///` comment and an overview example; the comparison with ICU4C's u_strToTitle (the 13 texts in every locale, `Scripts/verify-icu4c.sh casemap`); the size of a title-casing app | about 1 h |
 
 ## Answered
 
@@ -725,6 +726,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | 49 | The 7 identifiers of decision 93, and likely subtags at run time (all of the `rg`/`fw` differences) | the review of decision 197, 2026-12-01 | Keep CLDR for the 7 (ICU's generator drops `language_REGION → Latn` entries: an ICU bug, Jira draft ready); likely subtags at run time as overnight T5 (decision 202) |
 | 19 | Normalization: the quick check; not built: UTS #46 mappings, NFKC_Casefold, UTF-8 in place, appending | d125, §2 | The quick check done (decision 170), `QuickCheckResult` kept; the 4 others deferred (decision 203, 2026-12-01) |
 | 20 | Segmentation: boundaries as an array or an iterator; dictionaries for Thai, Lao, Khmer, Burmese, Chinese, Japanese; sentence exceptions after abbreviations | d126, §3 | Arrays kept; dictionaries as ICU4C's (overnight T6) and the abbreviations (T7) (decision 204, 2026-12-01) |
+| 21 | Case mapping: the locale at initialization or in each call; title casing of a text with word boundaries; not built: edits, case closure, simple mappings | d127, §4 | Locale per call kept; a title-casing module (overnight T8); the 3 others deferred (decision 205, 2026-12-01) |
 
 ## Deferred
 
@@ -740,6 +742,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | R2 | One trie for IDNA's label check (the UTS #46 mapping and NFC's quick check in one lookup, as ICU4C's "uts46" normalizer): the last lever for toUnicode, 2.3–2.4× ICU4C (ru, ar, ja) | the evening's S2, 2026-11-29 | 2026-12-01, "agreed on R2, not now" | About 2 hours; a change of the idna data, so more bytes in every IDNA app. IDNA is a small module and the gap is 2.3× of about 600 ns |
 | 46 | The converters' machines: a conversion holds its machine as `any FromUnicodeMachine`; generic conversions would end the boxing but add code per machine type. ISO-2022-JP encoding ▼ 3.48× slower than ICU4C (the only row over 3×), decoding ▼ 2.07×, Big5 encoding ▼ 1.73× | S2 2026-11-24 | 2026-12-01, "I would add this to deffered list" | ISO-2022-JP is a legacy encoding (mostly old Japanese mail); 244 ns an operation. Linked: question 26 (the converters API); measure the generic form for the stateful families only, against decision 190, if it comes back |
 | 19b | Normalization: the UTS #46 mapping as a normalizer, NFKC_Casefold, normalizing UTF-8 in place, appending (`normalizeSecondAndAppend`) | d125, §2 (q19) | 2026-12-01, "yes, go with your recommendation" | NFKC_Casefold is the one most likely to be wanted (identifiers, UTS #31/#39): new data, to be measured |
+| 21b | Case mapping: edits (ICU4C's `Edits`), case closure (`closeOver(USET_CASE_INSENSITIVE)`), simple mappings (`u_tolower(c)`) | d127, §4 (q21) | 2026-12-01, "yes, go with your recommendation" | case closure comes back with regular expressions, if they are ported |
 
 ## Open, in the order they will be shown
 
@@ -758,7 +761,6 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 
 | # | Question | From |
 |---|---|---|
-| 21 | Case mapping: the locale at initialization or in each call; title casing of a text with word boundaries in a convenience module; not built: edits, case closure, simple mappings | d127, §4 |
 | 22 | Line breaking: read `-u-lb-` and `-u-lw-` from the identifier (every line-breaking app would ship the styles); ICU4X's keep-all | d128, §5 |
 
 ### A3. Found in the overview of 2026-11-23 (not on any list before)
