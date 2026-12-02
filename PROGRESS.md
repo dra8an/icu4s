@@ -394,6 +394,7 @@ The user's direction (decision 101; the document `~/Projects/dra8an/Docs/Icu4Swi
 - [x] D4a (2026-12-01, question R1, decision 189). `DateFields` is package and the public `DatePatternFormatter.format(_ fields:)` is gone: no app could make the fields, and nothing called it. 21 public symbols fewer (2,570).
 - [x] D4b (2026-12-01, question 48, decision 197). The data build reads CLDR's production form (cldr-staging `release-49`, `Scripts/get-cldr-production.sh`), as ICU does: +38 KB in the full pack, 5 known differences gone (ar-LY/ar-SA night, es-PY/es-VE months, ckb-IR months, ur-IN relative texts, sr-Latn units), no comparison worse.
 - [x] T1 (2026-12-01, overnight). The change searches of a zone step by weeks under its final rules: generic zone names at current dates about 8% faster, +348 bytes in date apps (decision 190).
+- [x] T2 (2026-12-01, overnight, decision 193). NFC_QC=Maybe is bit 31 of the canonical normalization value (no list search): Hindi NFC −34%, Korean decomposed −23%, StringPrep −11–14%; every normalization app smaller, the data −52 bytes.
 - [ ] D5. The audit of ICU4C's tests again: the tests of ICU4C's object APIs become "not applicable by design".
 
 ## Calendar arithmetic (plan of 2026-11-19, decision 102)

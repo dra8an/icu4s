@@ -142,7 +142,7 @@ fileprivate struct SplitMix {
 @Suite struct CompositionSecondsTests {
     @Test func everySecondOfACompositeIsMaybe() {
         let nfc = full.canonicalNormalization.composingNormalizer()
-        let table = nfc.compositions, checks = nfc.quickChecks
+        let table = nfc.compositions, data = nfc.decomposing.data
         var seconds: [UInt32] = []
         for k in 0..<table.bmpCount {
             seconds.append(UInt32(UInt16(littleEndian: table.base.loadUnaligned(fromByteOffset: 8 + 6 * k + 2, as: UInt16.self))))
@@ -151,11 +151,11 @@ fileprivate struct SplitMix {
             seconds.append(UInt32(littleEndian: table.base.loadUnaligned(fromByteOffset: 8 + 6 * table.bmpCount + 12 * k + 4, as: UInt32.self)))
         }
         #expect(seconds.count > 900)
-        let wrong = seconds.filter { $0 < 0x300 || !checks.isMaybe($0) }
+        let wrong = seconds.filter { $0 < 0x300 || !data.isMaybe($0) }
         #expect(wrong.isEmpty, "\(wrong.map { String($0, radix: 16) })")
         // Hangul is composed by its own rule, not by the table: its vowels and trailing consonants must be Maybe too.
-        for c in UInt32(0x1161)...0x1175 { #expect(checks.isMaybe(c)) }
-        for c in UInt32(0x11A8)...0x11C2 { #expect(checks.isMaybe(c)) }
+        for c in UInt32(0x1161)...0x1175 { #expect(data.isMaybe(c)) }
+        for c in UInt32(0x11A8)...0x11C2 { #expect(data.isMaybe(c)) }
     }
 }
 

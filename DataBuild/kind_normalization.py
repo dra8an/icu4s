@@ -5,19 +5,19 @@ locale: only root has entries, as for the converters. The values have a length o
 
 normalization, key 0: the canonical data, a trie (below) whose value for a code point is: ccc (bits 0..7), the ccc of
     the first code point of its full canonical decomposition (8..15), the length of that decomposition in UTF-16 units
-    (16..18; 7: a Hangul syllable, decomposed by arithmetic), its offset in the buffer (19..31). 0: ccc 0, no
-    decomposition. As nfd.bin version 2 of the user's collation branch of swift-foundation (NormalizationData.swift),
+    (16..18; 7: a Hangul syllable, decomposed by arithmetic), its offset in the buffer (19..30), and NFC_QC=Maybe (bit
+    31; overnight T2, decision 193: the quick check and the composer read it with the lookup they make anyway, as
+    ICU4C's norm16 says it, where they searched a list). 0: ccc 0, no decomposition, not Maybe. As nfd.bin version 2 of the user's collation branch of swift-foundation (NormalizationData.swift),
     whose lookups the module keeps, in a smaller layout.
 normalization, key 2: the compositions: u32 count of the BMP ones, u32 count of the others, then (u16 first, u16 second,
     u16 composite) for each BMP one, then (u32, u32, u32) for each other one; each list sorted by first and second. They
     are the canonical decompositions of 2 code points that compose again ("=" in nfc.txt). Hangul composes by arithmetic.
-normalization, key 3: the property NFC_QC, for the quick check (decision 170): u32 count of the code points that are
-    Maybe, u32 count of the ranges that are No, the u32 code points (sorted), the ranges (u32 first, u32 last; sorted).
-    Maybe: a code point that composes with the one before it (the second of a composition, the Hangul vowels and
-    trailing consonants), and a composite whose decomposition starts with one (U+113C5). No: a code point with a canonical
-    decomposition that does not compose back to itself (singletons, decompositions that start with a mark, composition
-    exclusions; ">" in nfc.txt). NFKC_QC is the same but No also for a compatibility decomposition (key 0 of
-    normalization/compat).
+normalization, key 3: NFC_QC=No, for the quick check (decision 170): u32 count of the ranges, then the ranges (u32
+    first, u32 last; sorted). No: a code point with a canonical decomposition that does not compose back to itself
+    (singletons, decompositions that start with a mark, composition exclusions; ">" in nfc.txt); only a code point that
+    decomposes is looked up here. NFC_QC=Maybe is bit 31 of key 0: a code point that composes with the one before it (the
+    second of a composition, the Hangul vowels and trailing consonants), and a composite whose decomposition starts with
+    one (U+113C5). NFKC_QC is the same but No also for a compatibility decomposition (key 0 of normalization/compat).
 normalization/compat, key 0: the compatibility data, a trie whose value is the offset (bits 5..31) and the length in
     UTF-16 units (0..4) of the full compatibility decomposition (NFKD), for the code points where it differs from the
     canonical one.
@@ -108,8 +108,16 @@ def build(folder):
         else:
             decomposition = full_decomposition(cp, canonical)
             offset, length = add(decomposition, buffer, at)
-            assert 1 <= length <= 6 and offset < 1 << 13, (hex(cp), decomposition)
+            assert 1 <= length <= 6 and offset < 1 << 12, (hex(cp), decomposition)
             values[cp] = own | ccc.get(decomposition[0], 0) << 8 | length << 16 | offset << 19
+    # NFC_QC=Maybe (bit 31): composes with the one before (the second of a composition, the Hangul vowels and trailing
+    # consonants), and a composite whose decomposition starts with one.
+    pairs = sorted((canonical[cp][0], canonical[cp][1], cp) for cp in composing if len(canonical[cp]) == 2)
+    seconds = {pair[1] for pair in pairs} | set(range(0x1161, 0x1176)) | set(range(0x11A8, 0x11C3))
+    maybe = sorted(seconds | {cp for cp in composing if full_decomposition(cp, canonical)[0] in seconds})
+    assert all(cp >= 0x300 for cp in maybe)
+    for cp in maybe:
+        values[cp] = values.get(cp, 0) | 1 << 31
     canonical_bytes = pack_trie(values, buffer)
     # Compatibility: the full NFKD where it differs from the full NFD.
     compat_buffer, compat_at, compat_values = [], {}, {}
@@ -122,14 +130,11 @@ def build(folder):
             compat_values[cp] = offset << 5 | length
     compat_bytes = pack_trie(compat_values, compat_buffer)
     # Compositions.
-    pairs = sorted((canonical[cp][0], canonical[cp][1], cp) for cp in composing if len(canonical[cp]) == 2)
     bmp = [pair for pair in pairs if max(pair) <= 0xFFFF]
     other = [pair for pair in pairs if max(pair) > 0xFFFF]
     compositions = (struct.pack("<2I", len(bmp), len(other)) + b"".join(struct.pack("<3H", *pair) for pair in bmp)
                     + b"".join(struct.pack("<3I", *pair) for pair in other))
-    # NFC_QC: Maybe (composes with the one before; a composite that starts with one), No (does not compose back).
-    seconds = {pair[1] for pair in pairs} | set(range(0x1161, 0x1176)) | set(range(0x11A8, 0x11C3))
-    maybe = sorted(seconds | {cp for cp in composing if full_decomposition(cp, canonical)[0] in seconds})
+    # NFC_QC=No (does not compose back): ranges.
     no = sorted(cp for cp in canonical if cp not in composing and not HANGUL_FIRST <= cp <= HANGUL_LAST)
     ranges = []
     for cp in no:
@@ -137,8 +142,7 @@ def build(folder):
             ranges[-1][1] = cp
         else:
             ranges.append([cp, cp])
-    compositions_backward = (struct.pack("<2I", len(maybe), len(ranges)) + b"".join(struct.pack("<I", cp) for cp in maybe)
-                             + b"".join(struct.pack("<2I", *r) for r in ranges))
+    compositions_backward = struct.pack("<I", len(ranges)) + b"".join(struct.pack("<2I", *r) for r in ranges)
     return canonical_bytes, compat_bytes, compositions, (ccc, canonical, compat, pairs), values, compat_values, compositions_backward
 
 

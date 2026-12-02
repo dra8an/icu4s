@@ -102,7 +102,7 @@ public struct DecomposingNormalizer: Sendable {
             let c = scalar.value
             // Below U+00A0 nothing decomposes (and from U+00A0 on, a few have a compatibility decomposition).
             if c < 0xA0 { lastClass = 0; continue }
-            let (ccc, decomposes) = data.cccAndDecomposition(c)
+            let (ccc, decomposes, _) = data.cccAndDecomposition(c)
             if ccc != 0 && lastClass > ccc { return .no }
             if decomposes || (compat?.hasDecomposition(c) ?? false) { return .no }
             lastClass = ccc
@@ -189,7 +189,7 @@ public struct ComposingNormalizer: Sendable {
             }
             // A Hangul syllable stays in NFC and NFKC, and never composes with the one before it.
             if c >= 0xAC00 && c <= 0xD7A3 { lastClass = 0; lastTrail = 0; continue }
-            let (ccc, decomposes) = data.cccAndDecomposition(c)
+            let (ccc, decomposes, maybe) = data.cccAndDecomposition(c)
             if ccc != 0 && lastClass > ccc { return .no }
             // FCC (ICU4C's composeQuickCheck with onlyContiguous): out of order with the trail of the character before.
             if contiguous && ccc != 0 && lastTrail > ccc { return .no }
@@ -198,7 +198,7 @@ public struct ComposingNormalizer: Sendable {
             if decomposing.compat?.hasDecomposition(c) ?? false { return .no }
             // NFC_QC of the data: No (a decomposition that does not compose back), Maybe (may compose with the one before).
             if decomposes && quickChecks.isNo(c) { return .no }
-            if quickChecks.isMaybe(c) {
+            if maybe {
                 if stopAtMaybe { return .maybe }
                 result = .maybe
             }
@@ -228,14 +228,16 @@ public struct ComposingNormalizer: Sendable {
         var lastClass = -1
         for index in result.indices {
             let c = result[index]
-            // The conjoining jamo of Hangul have class 0 (no lookup).
-            let chClass = c >= 0x1100 && c <= 0x11FF ? 0 : Int(decomposing.data.ccc(c))
+            // The conjoining jamo of Hangul have class 0 (no lookup). One lookup gives the class and NFC_QC=Maybe (bit 31;
+            // overnight T2: Maybe was a search of a list).
+            let value = c < 0x300 || (c >= 0x1100 && c <= 0x11FF) ? 0 : decomposing.data.value(c)
+            let chClass = Int(UInt8(truncatingIfNeeded: value))
             // Only a character that may combine with the one before (NFC_QC=Maybe, all from U+0300; the same set for
             // NFKC) is ever the second of a composite: the others skip the search (S2, 2026-11-24; a test checks that
             // every second of the data's composites is Maybe).
             // The vowels and trailing consonants of Hangul (all Maybe) by their ranges, before the search of the Maybe list.
             if starter >= 0, lastClass < chClass || lastClass == 0, c >= 0x300,
-               (c >= 0x1161 && c <= 0x1175) || (c >= 0x11A8 && c <= 0x11C2) || quickChecks.isMaybe(c),
+               (c >= 0x1161 && c <= 0x1175) || (c >= 0x11A8 && c <= 0x11C2) || value >> 31 != 0,
                let composite = compositions.composite(result[starter], c) {
                 result[starter] = composite
                 continue

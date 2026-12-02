@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: T2 (NFC_QC=Maybe in the canonical trie): the data build changed (bit 31), the Swift side next.
+- Task: T3 (the two large formatters as final classes), step 1: read the fields and the places that change a copy.
 - Background job: none.
-- Last update: 17:53.
+- Last update: 18:04.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
@@ -32,7 +32,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T2. NFC_QC in the normalization trie's values
 
-- Status: running (since 17:53, expected end about 21:30)
+- Status: done (18:04): NFC_QC=Maybe is bit 31 of the canonical value; Hindi NFC −34%, Korean decomposed −23%, StringPrep −11–14%; every normalization app smaller (content −323 to −624 bytes, data −52)
 - From: q45, d193
 - Estimate: about 3–5 h
 - Where it stopped: —
@@ -41,7 +41,7 @@ worked on, the background job with its expected end, the last update. The retry 
 
 ### T3. `NumberOptionsFormatter` and `DatePatternFormatter`: their state in one final class each
 
-- Status: to do
+- Status: running (since 18:04, expected end about 21:30)
 - From: q47, d194
 - Estimate: about 3–4 h
 - Where it stopped: —
@@ -147,3 +147,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 17:45 T1 started.
 - 17:53 T1 done: the week steps under the final rules kept: generic names (v, vvvv) of all zones at 2024–2025 dates, 200 locales: best of 6, 2.55 → 2.34 s (about 8% faster, the same 511,200 texts); content +348 bytes in a date app (message-zone and interval cases; every date app has the zone code), about 23% per KB (decision 190). The zones comparison all as committed; the zone and date tests pass. The other early drop, the city of a zone, had been redone smaller on 11-28 (VVVV 1.2× faster, −812 bytes).
 - 17:53 T2 started.
+- 18:04 T2 done: NFC_QC=Maybe moved from a sorted list (searched for every code point from U+0300) into bit 31 of the canonical trie's value (the offset needs 12 bits: largest 3,523); the No ranges stay a list (looked up only for a code point that decomposes). Data: canonical 30,902 → 31,382 bytes, key 3 1,120 → 588: −52 bytes in all. Benchmark (best of 3, same hashes): Hindi NFC 120.5 → 79.3 ns (−34%; ▼ 1.05× ICU4C), NFKC −34% (▼ 1.30×), isNFC −36% (▼ 1.23×); Korean decomposed NFC/NFKC −23%; Vietnamese composed −16%, isNFC −21%; StringPrep ru −14%, ja −11%; IDNA −1 to −4%; English isNFC +0.7 ns (layout; that path does not reach the changed code). Size (content): nfc −323, nfc-check −543, idna −519, saslprep −624 bytes. The comparison of normalization, idna, stringprep, collation, translit as committed; the tests of those components and DataKit pass.
+- 18:04 T3 started.

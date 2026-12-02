@@ -10,7 +10,7 @@ import Core
 
 /// Canonical decomposition (full NFD) and the canonical combining class: the kind normalization, key 0. A value is ccc
 /// (bits 0..7), lead ccc (8..15), the length of the decomposition in UTF-16 units (16..18; 7: a Hangul syllable, by
-/// arithmetic), its offset in the buffer (19..31); 0: inert.
+/// arithmetic), its offset in the buffer (19..30), NFC_QC=Maybe (31; overnight T2, decision 193); 0: inert.
 @usableFromInline
 package struct NormalizationData: Sendable {
     package let trie: CompactTrie
@@ -23,7 +23,11 @@ package struct NormalizationData: Sendable {
 
     /// True if `c` is normalization-inert: ccc 0 and no decomposition.
     @inline(__always)
-    func isInert(_ c: UInt32) -> Bool { c < 0xC0 || value(c) == 0 }
+    func isInert(_ c: UInt32) -> Bool { c < 0xC0 || value(c) & 0x7FFF_FFFF == 0 }
+
+    /// NFC_QC=Maybe (bit 31 of the value): `c` may compose with the character before it. All are from U+0300 on.
+    @inline(__always)
+    package func isMaybe(_ c: UInt32) -> Bool { c >= 0x300 && value(c) >> 31 != 0 }
 
     /// The canonical combining class of a scalar.
     @inline(__always)
@@ -47,7 +51,7 @@ package struct NormalizationData: Sendable {
         if length == 0 { let own = c < 0x300 ? 0 : UInt8(truncatingIfNeeded: v); return (own, own) }
         if length == 7 { return (0, 0) }
         // The last code point of the decomposition (UTF-16 in the buffer: a trail surrogate ends a supplementary one).
-        let end = Int(v >> 19) + length - 1
+        let end = Int((v >> 19) & 0xFFF) + length - 1
         var last = trie.unit(end)
         if last & 0xFC00 == 0xDC00, length > 1 {
             last = 0x10000 + ((trie.unit(end - 1) - 0xD800) << 10) + (last - 0xDC00)
@@ -56,12 +60,12 @@ package struct NormalizationData: Sendable {
     }
 
     // Decision 170.
-    /// The ccc and whether `c` has a canonical decomposition, from one lookup: for the quick check, whose body is emitted
-    /// into the app that calls it.
+    /// The ccc, whether `c` has a canonical decomposition, and whether it is NFC_QC=Maybe, from one lookup: for the
+    /// quick check, whose body is emitted into the app that calls it.
     @usableFromInline
-    func cccAndDecomposition(_ c: UInt32) -> (ccc: UInt8, decomposes: Bool) {
+    func cccAndDecomposition(_ c: UInt32) -> (ccc: UInt8, decomposes: Bool, maybe: Bool) {
         let v = value(c)
-        return (c < 0x300 ? 0 : UInt8(truncatingIfNeeded: v), c >= 0xC0 && (v >> 16) & 7 != 0)
+        return (c < 0x300 ? 0 : UInt8(truncatingIfNeeded: v), c >= 0xC0 && (v >> 16) & 7 != 0, c >= 0x300 && v >> 31 != 0)
     }
 
     /// The ccc of the first scalar of `c`'s full decomposition (`c`'s own ccc if it has none): "lccc". Not 0: the NFD of
@@ -87,7 +91,7 @@ package struct NormalizationData: Sendable {
             if s % 28 != 0 { out.append(UInt32(0x11A7 + s % 28)) }
             return true
         }
-        trie.appendUnits(Int(v >> 19), length, to: &out)
+        trie.appendUnits(Int((v >> 19) & 0xFFF), length, to: &out)
         return true
     }
 
@@ -103,7 +107,7 @@ package struct NormalizationData: Sendable {
     func quickDecomp(_ c: UInt32) -> (base: UInt32, mark: UInt32)? {
         let v = value(c)
         guard (v >> 16) & 7 == 2 else { return nil }
-        let offset = Int(v >> 19)
+        let offset = Int((v >> 19) & 0xFFF)
         let base = trie.unit(offset), mark = trie.unit(offset + 1)
         guard base & 0xF800 != 0xD800, mark & 0xF800 != 0xD800, ccc(base) == 0, ccc(mark) != 0 else { return nil }
         return (base, mark)
@@ -194,41 +198,27 @@ package struct Compositions: @unchecked Sendable {
 }
 
 // Decision 170.
-/// The property NFC_QC (the kind normalization, key 3): the code points that are Maybe (a sorted list) and
-/// the ranges that are No (sorted); the others are Yes.
+/// The property NFC_QC=No (the kind normalization, key 3): the ranges that are No (sorted). Maybe is bit 31 of the
+/// canonical value (`NormalizationData.isMaybe`; overnight T2); the others are Yes.
 @usableFromInline
 package struct NFCQuickCheck: @unchecked Sendable {
     @usableFromInline let base: UnsafeRawPointer
-    @usableFromInline let maybeCount: Int
     @usableFromInline let noCount: Int
 
     init(_ bytes: UnsafeRawBufferPointer) {
         base = bytes.baseAddress!
-        maybeCount = Int(UInt32(littleEndian: base.loadUnaligned(as: UInt32.self)))
-        noCount = Int(UInt32(littleEndian: base.loadUnaligned(fromByteOffset: 4, as: UInt32.self)))
-        precondition(8 + 4 * maybeCount + 8 * noCount == bytes.count, "the normalization data has an unknown format")
+        noCount = Int(UInt32(littleEndian: base.loadUnaligned(as: UInt32.self)))
+        precondition(4 + 8 * noCount == bytes.count, "the normalization data has an unknown format")
     }
 
     // Emitted into the app that calls the quick check (decision 170).
     @_alwaysEmitIntoClient
     func read(_ at: Int) -> UInt32 { UInt32(littleEndian: base.loadUnaligned(fromByteOffset: at, as: UInt32.self)) }
 
-    /// NFC_QC=Maybe: the code point may compose with the one before it.
-    @_alwaysEmitIntoClient
-    func isMaybe(_ c: UInt32) -> Bool {
-        var low = 0, high = maybeCount - 1
-        while low <= high {
-            let middle = (low + high) / 2, value = read(8 + 4 * middle)
-            if value == c { return true }
-            if value < c { low = middle + 1 } else { high = middle - 1 }
-        }
-        return false
-    }
-
     /// NFC_QC=No: the code point never stays in NFC.
     @_alwaysEmitIntoClient
     func isNo(_ c: UInt32) -> Bool {
-        let start = 8 + 4 * maybeCount
+        let start = 4
         var low = 0, high = noCount - 1
         while low <= high {
             let middle = (low + high) / 2
