@@ -41,6 +41,7 @@ let package = Package(
         .library(name: "SegmentationDictionaries", targets: ["SegmentationDictionaries"]),
         .library(name: "SegmentationDictionariesCJ", targets: ["SegmentationDictionariesCJ"]),
         .library(name: "SentenceAbbreviations", targets: ["SentenceAbbreviations"]),
+        .library(name: "Titlecasing", targets: ["Titlecasing"]),
         .library(name: "Units", targets: ["Units"]),
         .library(name: "MeasureUnits", targets: ["MeasureUnits"]),
         .library(name: "RelativeDates", targets: ["RelativeDates"]),
@@ -129,6 +130,7 @@ let package = Package(
         .target(name: "SegmentationDictionaries", dependencies: ["Core", "CData"]),
         .target(name: "SegmentationDictionariesCJ", dependencies: ["Core", "CData", "Normalization"]),
         .target(name: "SentenceAbbreviations", dependencies: ["Core", "CData", "Segmentation"]),
+        .target(name: "Titlecasing", dependencies: ["Core", "CaseMapping", "Segmentation"]),
         // Ranges of numbers ("3–5 kg"): a product of its own (decision 74).
         .target(name: "NumberRanges", dependencies: ["Core", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberingSystems"]),
         // Numbers with a unit of measure. A product of its own, as number formatting is.

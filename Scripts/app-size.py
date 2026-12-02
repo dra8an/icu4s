@@ -89,6 +89,14 @@ print(try! converter.encode("Grüße"), try! converter.decode([0x47, 0x72, 0xFC]
     "words": (["Segmentation"], '''import Segmentation
 print(WordSegmenter(locale: "en").segment(CommandLine.arguments.last!).count)
 ''', []),
+    # Overnight T8: title case of a whole text by the words of the locale (u_strToTitle without a break iterator).
+    "titlecase-text": (["CaseMapping", "Segmentation", "Titlecasing"], '''import CaseMapping
+import Titlecasing
+print(TitlecaseMapper().titlecase(CommandLine.arguments.last!, locale: .nl))
+''', []),
+    "titlecase-segment": (["CaseMapping"], '''import CaseMapping
+print(TitlecaseMapper().titlecaseSegment(CommandLine.arguments.last!, locale: "nl"))
+''', []),
     # Overnight T7: sentences, and sentences with no break after the abbreviations of en (ICU4C's ss=standard).
     "sentences": (["Segmentation"], '''import Segmentation
 print(SentenceSegmenter(locale: .en).segment(CommandLine.arguments.last!).count)

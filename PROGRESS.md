@@ -401,6 +401,7 @@ The user's direction (decision 101; the document `~/Projects/dra8an/Docs/Icu4Swi
 - [x] T6 step 1 (2026-12-01, overnight, decision 204). ICU4C's dictionaries of Thai, Lao, Burmese, Khmer (the product SegmentationDictionaries behind a hook; a dictionary ships with its language): their words and lines as ICU4C, transliteration 56 → 0.
 - [x] T6 step 2 (2026-12-01, overnight, decision 204). Chinese and Japanese words as ICU4C (cjdict and CjkBreakEngine with its NFKC step; the product SegmentationDictionariesCJ): 23,968 of 23,968 boundaries; Japanese phrases (MlBreakEngine) not ported.
 - [x] T7 (2026-12-01, overnight, decision 204 c). No sentence break after abbreviations (ICU4C's ss=standard): the product SentenceAbbreviations; 63,630 of 63,630 sentence lines as ICU4C in 14 locales.
+- [x] T8 (2026-12-01, overnight, decision 205). Title case of a whole text by the words of a locale: the module Titlecasing (`TitlecaseMapper.titlecase(_:locale:)`), 0 bytes of code of its own.
 - [ ] D5. The audit of ICU4C's tests again: the tests of ICU4C's object APIs become "not applicable by design".
 
 ## Calendar arithmetic (plan of 2026-11-19, decision 102)

@@ -35,6 +35,7 @@ LikelySubtags	1	1 (100%)	1
 SegmentationDictionaries	1	1 (100%)	1
 SegmentationDictionariesCJ	1	1 (100%)	1
 SentenceAbbreviations	5	5 (100%)	2
+Titlecasing	5	5 (100%)	2
 Units	32	32 (100%)	4
 MeasureUnits	56	56 (100%)	3
 RelativeDates	89	89 (100%)	10
@@ -45,7 +46,7 @@ LocaleNames	14	14 (100%)	3
 Converters	130	130 (100%)	10
 Dates	350	350 (100%)	104
 DateTimeFormats	109	109 (100%)	31
-all	2587	2587 (100%)	514
+all	2592	2592 (100%)	516
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted
 # and 562 members that a standard protocol defines (==, hash(into:), ...) or initializers that Swift makes for the
 # C types of the data (init(table:locales:)), not counted: no comment is written for them
