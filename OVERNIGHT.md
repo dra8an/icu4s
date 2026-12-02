@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started Tue 2026-12-01 17:44 (the user: "/overnight until 9:00"); planned end Wed 09:00; final checks from 07:30.
 - caffeinate: task bu77iajcl (until Wed 11:00). Retry ping: cron job c7d3c187 (7,37 * * * *).
 - Temporary files: /tmp/overnight-2026-12-01/.
-- Task: T5 (likely subtags at run time), step 1: ICU4C's algorithm and its callers, the data's size.
-- Background job: none.
-- Last update: 19:16.
+- Task: T5, step 5: the dates comparison (the likely regions built: key 1 of regions/preferences, 12,917 bytes, only for apps that ask; the lookup in RegionalPreferences; both cuts; tests, DataKit, check-example pass; not committed yet).
+- Background job: `Scripts/verify-icu4c.sh dates`, expected about 28 min, until about 20:10 (log /tmp/overnight-2026-12-01/verify-t5.log).
+- Last update: 19:42.
 
 <!-- While a run is going: started, planned end, the caffeinate and retry-timer task ids, the task and step being
 worked on, the background job with its expected end, the last update. The retry ping reads this first. -->
