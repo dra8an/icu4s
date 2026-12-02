@@ -266,3 +266,5 @@ The likely scripts in the data have the languages of the Latin script only when 
 |---|---|
 | The calendar `generic` | ICU4C has no such calendar |
 | Stand-alone am/pm and the other day periods as names | ICU4C has no function that gives them. The pattern letters B and b are compared at every hour in every identifier (since 2026-11-25, `Scripts/verify-icu4c.sh dates`). |
+
+**The keywords `-u-lb-` and `-u-lw-` of a locale identifier are not read by line breaking** (decision 206): ICU4C's `BreakIterator::createLineInstance` takes the style from them (`ja-u-lb-strict`, `ko-u-lw-phrase`); `LineSegmenter(locale:)` gives the locale's default style, and a style is asked for with `LineSegmenter(strictness:phrases:locale:)`, as ICU4X does (its options take no keywords). Reading them would put the styles (75 KB, 183 KB more for ja and ko phrases) into every line-breaking app that takes identifiers at run time. With the style given as a parameter the breaks are ICU4C's.

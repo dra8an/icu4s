@@ -727,6 +727,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | 19 | Normalization: the quick check; not built: UTS #46 mappings, NFKC_Casefold, UTF-8 in place, appending | d125, §2 | The quick check done (decision 170), `QuickCheckResult` kept; the 4 others deferred (decision 203, 2026-12-01) |
 | 20 | Segmentation: boundaries as an array or an iterator; dictionaries for Thai, Lao, Khmer, Burmese, Chinese, Japanese; sentence exceptions after abbreviations | d126, §3 | Arrays kept; dictionaries as ICU4C's (overnight T6) and the abbreviations (T7) (decision 204, 2026-12-01) |
 | 21 | Case mapping: the locale at initialization or in each call; title casing of a text with word boundaries; not built: edits, case closure, simple mappings | d127, §4 | Locale per call kept; a title-casing module (overnight T8); the 3 others deferred (decision 205, 2026-12-01) |
+| 22 | Line breaking: read `-u-lb-` and `-u-lw-` from the identifier; ICU4X's keep-all | d128, §5 | The style stays a parameter, the keywords not read, as ICU4X; keep-all deferred (decision 206, 2026-12-01) |
 
 ## Deferred
 
@@ -743,6 +744,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | 46 | The converters' machines: a conversion holds its machine as `any FromUnicodeMachine`; generic conversions would end the boxing but add code per machine type. ISO-2022-JP encoding ▼ 3.48× slower than ICU4C (the only row over 3×), decoding ▼ 2.07×, Big5 encoding ▼ 1.73× | S2 2026-11-24 | 2026-12-01, "I would add this to deffered list" | ISO-2022-JP is a legacy encoding (mostly old Japanese mail); 244 ns an operation. Linked: question 26 (the converters API); measure the generic form for the stateful families only, against decision 190, if it comes back |
 | 19b | Normalization: the UTS #46 mapping as a normalizer, NFKC_Casefold, normalizing UTF-8 in place, appending (`normalizeSecondAndAppend`) | d125, §2 (q19) | 2026-12-01, "yes, go with your recommendation" | NFKC_Casefold is the one most likely to be wanted (identifiers, UTS #31/#39): new data, to be measured |
 | 21b | Case mapping: edits (ICU4C's `Edits`), case closure (`closeOver(USET_CASE_INSENSITIVE)`), simple mappings (`u_tolower(c)`) | d127, §4 (q21) | 2026-12-01, "yes, go with your recommendation" | case closure comes back with regular expressions, if they are ported |
+| 22b | Line breaking: ICU4X's CSS options that ICU4C lacks (`KeepAll`, `BreakAll`, `Anywhere`) | d128, §5 (q22) | 2026-12-01, "yes, go with your recommendation" | |
 
 ## Open, in the order they will be shown
 
@@ -756,12 +758,6 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 
 | # | Question | From |
 |---|---|---|
-
-### B. The first unattended run (decisions 124–129; design doc "New components 2026-11-20")
-
-| # | Question | From |
-|---|---|---|
-| 22 | Line breaking: read `-u-lb-` and `-u-lw-` from the identifier (every line-breaking app would ship the styles); ICU4X's keep-all | d128, §5 |
 
 ### A3. Found in the overview of 2026-11-23 (not on any list before)
 
