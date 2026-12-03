@@ -9,12 +9,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 ## Now
 
-- Run: started 2026-12-02 18:33, planned end 2026-12-03 09:00 (the full checks from 07:30 at the latest).
-- Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
-- Task: the fallback list (the final checks passed again at 06:12), from 06:12.
-- Background job: the full verify with MONKEY_SEED=20261223, started 07:52, ~50 min, until about 08:48 (time limit 58 min: it must end before 09:00).
-- Temporary files: /tmp/overnight-2026-12-02/.
-- Last update: 07:52.
+No run in progress. The last run: 2026-12-02 18:33 to 2026-12-03 09:00 (the morning summary below).
 
 ## Queue
 
@@ -254,7 +249,7 @@ After the queue (the fallback list):
 
 | Work | Status | Numbers | Commit |
 |---|---|---|---|
-| Random comparisons with new seeds | done | seeds 20261211–20261222 (12 full rounds, 49 min each): every difference in a known kind but one (next row); the spoof checker's bidi skeleton shows the known bidi kind "a mark after a paired bracket" too (added to known-differences.md) | 3 commits of notes |
+| Random comparisons with new seeds | done | seeds 20261211–20261223 (13 full rounds, 49 min each): every difference in a known kind but one (next row); the spoof checker's bidi skeleton shows the known bidi kind "a mark after a paired bracket" too (added to known-differences.md) | 3 commits of notes |
 | Bidi skeleton: one run as ICU4C decides it | fixed | seed 20261218 found an identifier whose bidi skeleton differed: icu4s wrote a line whose levels have one parity as one run, ICU4C decides it by its flags (an empty FSI is an LRI: mixed); now as ICU4C; spoof with that seed 80,000 of 80,000 | 6d2045c |
 | `MeasureUnit(identifier:)` in an app | fixed | the data tool did not see the call: the app got no units and every identifier was nil, with no note; now the default units of its regions and the note | fd33cb4 |
 | Speed: ISO-2022-JP encode (3.5× ICU4C), units.identifier (1.9×) | looked at | ISO-2022-JP: half the time in characterJP; deciding the kind once gave nothing (reverted); units.identifier: per-name hash lookups, a trie would need a new data format: both left | — |
@@ -399,3 +394,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 07:01 seed 20261222 started (the last round).
 - 07:51 seed 20261222 done (50 min), every difference in a known kind: collation 45 lines in 45 tailored locales, option numeric, "1mҙñch…" against "1０" (string 638 and the 7th after it): the sort keys are the same on both sides and agree with icu4s's order; ICU4C's ucol_strcoll after the equal prefix "1" says otherwise in tailored locales only ("Collation: numeric comparison after an equal prefix", Jira draft #30; checked with the two strings alone, da en root ar); names 78; range 2,016 and malformed 234; lists 42 (ICU4C #32, known); usage 139 (en-GB stones, the person-height overflow, row 86); bidi samples (auto paragraphs, angle brackets, a mark after a bracket); transliteration's known groups.
 - 07:52 seed 20261223 started (the last round, until about 08:48).
+- 08:41 seed 20261223 done (49 min), every difference in a known kind: collation lt 7 (ż U+0300, row 193); dates ku-TM, es-JP; names 18; range 672 and malformed 360; bidi samples (auto paragraphs, angle brackets: the synonym of Jira draft #33, a mark after a bracket); transliteration's known groups.
+- 08:41 the end of the run: the retry job 84ed05da cancelled, caffeinate stopped. The seeded rounds' files stay in /tmp/overnight-2026-12-02 for the review.
