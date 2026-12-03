@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started 2026-12-02 18:33, planned end 2026-12-03 09:00 (the full checks from 07:30 at the latest).
 - Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
 - Task: the fallback list (the queue and the final checks are done), from 21:38; the final checks again from 07:30 if code changes.
-- Background job: the full verify with MONKEY_SEED=20261215, started 00:18, ~50 min (time limit 70 min); no build until it ends.
+- Background job: the full verify with MONKEY_SEED=20261216, started 01:08, ~50 min (time limit 70 min); no build until it ends.
 - Temporary files: /tmp/overnight-2026-12-02/.
-- Last update: 00:18.
+- Last update: 01:08.
 
 ## Queue
 
@@ -368,3 +368,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 23:29 seed 20261214 started.
 - 00:18 seed 20261214 done (49 min), every difference in a known kind: collation lt 7 (Ġ U+0300, row 193); bidi samples (auto paragraphs, angle brackets); range 864 and malformed 375 (rows 85/87, the negative increment); usage 120 (en-GB stones); spoof 1 line, new to spoof but a known bidi kind: the bidi skeleton of an identifier with marks after a paired bracket ("a mark after a paired bracket that N0 resolved"), written into known-differences.md under that kind.
 - 00:18 seed 20261215 started.
+- 01:07 seed 20261215 done (49 min), every difference in a known kind: no collation or usage difference; range 960 and malformed 225 (rows 85/87, the negative increment); bidi samples (auto paragraphs, angle brackets, a mark after a bracket, an FSI ended by a paragraph separator); transliteration's known groups; the counts of decision 93's locales, ku-GE, the converters with states.
+- 01:08 seed 20261216 started.
