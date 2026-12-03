@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started 2026-12-02 18:33, planned end 2026-12-03 09:00 (the full checks from 07:30 at the latest).
 - Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
 - Task: the fallback list (the queue and the final checks are done), from 21:38; the final checks again from 07:30 if code changes.
-- Background job: the full verify with MONKEY_SEED=20261219, started 03:40, ~50 min (time limit 70 min); no build until it ends. Then 20261220, then the final checks again (code changed: the unit fix, the bidi run rule).
+- Background job: the full verify with MONKEY_SEED=20261220, started 04:30, ~50 min (time limit 70 min); no build until it ends. Then the final checks again (code changed: the unit fix, the bidi run rule).
 - Temporary files: /tmp/overnight-2026-12-02/.
-- Last update: 03:40.
+- Last update: 04:30.
 
 ## Queue
 
@@ -254,7 +254,7 @@ After the queue (the fallback list):
 
 | Work | Status | Numbers | Commit |
 |---|---|---|---|
-| Random comparisons with new seeds | done | seeds 20261211–20261218 (8 full rounds, 49 min each): every difference in a known kind but one (next row); the spoof checker's bidi skeleton shows the known bidi kind "a mark after a paired bracket" too (added to known-differences.md) | 3 commits of notes |
+| Random comparisons with new seeds | done | seeds 20261211–20261219 (9 full rounds, 49 min each): every difference in a known kind but one (next row); the spoof checker's bidi skeleton shows the known bidi kind "a mark after a paired bracket" too (added to known-differences.md) | 3 commits of notes |
 | Bidi skeleton: one run as ICU4C decides it | fixed | seed 20261218 found an identifier whose bidi skeleton differed: icu4s wrote a line whose levels have one parity as one run, ICU4C decides it by its flags (an empty FSI is an LRI: mixed); now as ICU4C; spoof with that seed 80,000 of 80,000 | 6d2045c |
 | `MeasureUnit(identifier:)` in an app | fixed | the data tool did not see the call: the app got no units and every identifier was nil, with no note; now the default units of its regions and the note | fd33cb4 |
 | Speed: ISO-2022-JP encode (3.5× ICU4C), units.identifier (1.9×) | looked at | ISO-2022-JP: half the time in characterJP; deciding the kind once gave nothing (reverted); units.identifier: per-name hash lookups, a trie would need a new data format: both left | — |
@@ -383,3 +383,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 03:35 seed 20261218 done (49 min): collation lt 14 (ż U+0303, ż U+0300: row 193), names 77, range 1,440, malformed 390, usage 186 (known kinds and patterns), bidi samples known, transliteration's known groups; and 1 spoof line that is NOT a known kind: the bidi skeleton of U+200F U+064B FSI U+05C2 U+05DD U+0300 U+0637 U+05E8 U+05E7 FSI (R). Bidi's levels and order agree with ICU4C; the reordering differs: icu4s wrote a line whose levels have one parity as one run (the rule of 2026-11-26), but ICU4C decides that by directionFromFlags, and the last FSI is empty (an LRI): mixed, several runs, so U+05C2 at the start of the isolate's run has no base before it and NFD puts it before U+0300.
 - 03:40 fixed: BidiText.isMixedDirection, ICU4C's flags after resolveExplicitLevels (FSI by P2/P3, explicit codes by their level's side, the paragraph's side, AN with possible neutrals); one run only when the levels have one parity and the text is not mixed. Spoof with seed 20261218 80,000 of 80,000; with the default seed, and bidi, as committed; spoof and bidi tests pass (30), a new test with ICU4C 80's skeleton.
 - 03:40 seed 20261219 started.
+- 04:30 seed 20261219 done (50 min), every difference in a known kind: collation lt 7 (ż U+0303, row 193); dates ku-TM, es-JP; names 60; range 480 and malformed 345; usage 120 (en-GB stones); bidi samples (auto paragraphs, angle brackets, FSI); transliteration's known groups; no spoof difference.
+- 04:30 seed 20261220 started.
