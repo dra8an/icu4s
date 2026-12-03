@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started 2026-12-02 18:33, planned end 2026-12-03 09:00 (the full checks from 07:30 at the latest).
 - Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
 - Task: the fallback list (the queue and the final checks are done), from 21:38; the final checks again from 07:30 if code changes.
-- Background job: the full verify with MONKEY_SEED=20261218, started 02:46, ~50 min (time limit 70 min); no build until it ends.
+- Background job: the full verify with MONKEY_SEED=20261219, started 03:40, ~50 min (time limit 70 min); no build until it ends. Then 20261220, then the final checks again (code changed: the unit fix, the bidi run rule).
 - Temporary files: /tmp/overnight-2026-12-02/.
-- Last update: 02:46.
+- Last update: 03:40.
 
 ## Queue
 
@@ -374,3 +374,6 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 01:57 seed 20261217 started.
 - 02:46 seed 20261217 done (49 min), every difference in a known kind: collation lt 7 (ż U+0301, row 193); names 23 (the known styles); range 96 and malformed 333 (rows 85/87, the negative increment); usage 252 (en-GB stones and the overflow of person-height in the US-system locales, the pattern of seed 20261211); bidi samples (auto paragraphs, angle brackets, FSI); transliteration's known groups.
 - 02:46 seed 20261218 started.
+- 03:35 seed 20261218 done (49 min): collation lt 14 (ż U+0303, ż U+0300: row 193), names 77, range 1,440, malformed 390, usage 186 (known kinds and patterns), bidi samples known, transliteration's known groups; and 1 spoof line that is NOT a known kind: the bidi skeleton of U+200F U+064B FSI U+05C2 U+05DD U+0300 U+0637 U+05E8 U+05E7 FSI (R). Bidi's levels and order agree with ICU4C; the reordering differs: icu4s wrote a line whose levels have one parity as one run (the rule of 2026-11-26), but ICU4C decides that by directionFromFlags, and the last FSI is empty (an LRI): mixed, several runs, so U+05C2 at the start of the isolate's run has no base before it and NFD puts it before U+0300.
+- 03:40 fixed: BidiText.isMixedDirection, ICU4C's flags after resolveExplicitLevels (FSI by P2/P3, explicit codes by their level's side, the paragraph's side, AN with possible neutrals); one run only when the levels have one parity and the text is not mixed. Spoof with seed 20261218 80,000 of 80,000; with the default seed, and bidi, as committed; spoof and bidi tests pass (30), a new test with ICU4C 80's skeleton.
+- 03:40 seed 20261219 started.

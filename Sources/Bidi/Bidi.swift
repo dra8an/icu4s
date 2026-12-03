@@ -249,7 +249,7 @@ public final class BidiText: Sendable {
             let parity = runs[0].level & 1
             var same = true
             for run in runs where run.level & 1 != parity { same = false }
-            if same { runs = [(line, parity)] }
+            if same && !isMixedDirection(line) { runs = [(line, parity)] }
         }
         // The UTF-8 of the line written into the String: a run at an even level is its bytes of the text, copied at once;
         // a reversed run character by character (S2, 2026-11-29: the code points were collected in an array, read from
@@ -291,6 +291,45 @@ public final class BidiText: Sendable {
             }
         }
         return text.utf8.withContiguousStorageIfAvailable { write($0) } ?? write(nil)
+    }
+
+    /// ICU4C's directionFromFlags after resolveExplicitLevels: UBIDI_MIXED, when the paragraphs of a line have characters
+    /// of both directions, counting an isolate initiator as the direction it opens (an FSI by P2 and P3: an empty one is
+    /// LRI) and an explicit code also as the side of its level, and the paragraph's side when there is one. ICU4C writes
+    /// a text that is not mixed as one run whatever its levels; the seed 20261218 of the spoof monkey (overnight
+    /// 2026-12-03) found a text whose levels all have one parity (1 and 3) that ICU4C calls mixed, as its last FSI is
+    /// empty (an LRI): ICU4C then keeps the runs apart, so a combining character at the start of a run does not take the
+    /// character before the run as its base. Overflowing levels (more than 125) are not counted.
+    func isMixedDirection(_ line: Range<Int>) -> Bool {
+        var ltr = false, rtl = false, arabicNumber = false, neutral = false
+        func side(_ level: UInt8) { if level & 1 == 0 { ltr = true } else { rtl = true } }
+        for paragraph in paragraphOffsets where paragraph.range.overlaps(line) {
+            var explicit = false
+            for i in paragraph.range {
+                switch classes[i] {
+                case .L, .EN: ltr = true
+                case .AN: ltr = true; arabicNumber = true
+                case .R, .AL: rtl = true
+                case .LRE, .LRO, .LRI: ltr = true; explicit = true; side(levels[i])
+                case .RLE, .RLO, .RLI: rtl = true; explicit = true; side(levels[i])
+                case .FSI:
+                    var end = paragraph.range.upperBound, depth = 0
+                    for k in (i + 1)..<paragraph.range.upperBound {
+                        if classes[k].isIsolateInitiator { depth += 1 } else if classes[k] == .PDI { if depth == 0 { end = k; break }; depth -= 1 }
+                    }
+                    if firstStrong(classes, i + 1, end, stopAtPDI: true) == .R { rtl = true } else { ltr = true }
+                    explicit = true
+                    side(levels[i])
+                case .PDF, .PDI: explicit = true; neutral = true; side(levels[i])
+                case .ON, .CS, .ES, .ET, .WS, .S, .B, .BN: neutral = true
+                default: break
+                }
+            }
+            // MASK_POSSIBLE_N counts the explicit codes and isolates too (MASK_WS: MASK_BN_EXPLICIT, MASK_ISO).
+            if explicit { side(paragraph.level); neutral = true }
+        }
+        let isLTR = !(rtl || (arabicNumber && neutral)), isRTL = !ltr
+        return !isLTR && !isRTL
     }
 
     /// The offsets of the Unicode scalars of a line in visual order.

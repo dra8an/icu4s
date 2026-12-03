@@ -60,13 +60,23 @@ private func same(_ a: String, _ b: String) -> Bool { a.unicodeScalars.elementsE
         #expect(checker.check("aα").checks.contains(.restrictionLevel))
     }
 
-    /// A line whose levels all have the same parity is one run, as ICU4C's ubidi makes it: a combining mark at the
+    /// A line whose levels all have the same parity (and that ICU4C does not call mixed) is one run, as ICU4C's ubidi
+    /// makes it: a combining mark at the
     /// start of a higher run keeps the base before it (an unclosed FSI that resolves right to left, then U+0308). Found
     /// by the spoof monkey with other seeds (2026-11-26). ICU4C 80's skeleton.
     @Test func bidiSkeletonOfAMarkAfterAnIsolate() {
         let id = "\u{5BA}\u{2068}\u{308}\u{2013}\u{62C}\u{634}\u{64B}"
         #expect(same(full.spoofBidiData.bidiSkeleton(id, direction: .rightToLeft, checker: checker),
                      "\u{633}\u{6DB}\u{301}\u{301}\u{62C}\u{2D}\u{307}\u{308}"))
+    }
+
+    /// Levels of one parity, but ICU4C's flags say mixed (its last FSI is empty: an LRI): several runs, so the mark at
+    /// the start of the isolate's run (U+05C2) has no base before it, and the skeleton's NFD puts it before U+0300.
+    /// Found by the spoof monkey with seed 20261218 (overnight 2026-12-03). ICU4C 80's bidi skeleton.
+    @Test func bidiSkeletonOfALineThatICU4CCallsMixed() {
+        let id = "\u{200F}\u{64B}\u{2068}\u{5C2}\u{5DD}\u{300}\u{637}\u{5E8}\u{5E7}\u{2068}"
+        #expect(same(full.spoofBidiData.bidiSkeleton(id, direction: .rightToLeft, checker: checker),
+                     "\u{5E7}\u{5E8}\u{637}\u{5DD}\u{307}\u{300}\u{301}\u{301}"))
     }
 
     /// testBidiSkeleton: the bidi skeletons of 2 identifiers in both directions (as ICU4C's CHECK_BIDI_SKELETON).
