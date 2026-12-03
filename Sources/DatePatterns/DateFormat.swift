@@ -5,7 +5,6 @@ import CData
 import Core
 import NumberingSystems
 import RegionalPreferences
-internal import Synchronization
 
 extension DateFormat: @unchecked @retroactive Sendable {}
 
@@ -866,19 +865,6 @@ package final class DatePatternState: @unchecked Sendable {
     let hasSecond: Bool
     let dayPeriodRule: [UInt8]?
     let weekRule: (firstWeekday: Int, minimalDays: Int)
-    /// The names of zones of the last table of zones that a format got, its locale resolved and its offset patterns
-    /// parsed (overnight speed work, 2026-12-02: made on every format before).
-    let zoneNamesCache = Mutex<ZoneNames?>(nil)
-
-    /// The names of zones of a table of zones, for this formatter's locale.
-    func zoneNames(for table: TableReader) -> ZoneNames {
-        zoneNamesCache.withLock { cached in
-            if let cached, cached.table.bytes.address == table.bytes.address { return cached }
-            let made = ZoneNames(table: table, locale: requestedLocale, digits: digits)
-            cached = made
-            return made
-        }
-    }
 
     init(pattern: String, calendar: String, requestedLocale: String, isComplete: Bool, unsupportedFields: [Character], items: [PatternItem],
          names: CalendarNames, digits: Digits, calendarFunction: @escaping icu4s_calendar_function, fieldDigits: [UInt8: Digits],

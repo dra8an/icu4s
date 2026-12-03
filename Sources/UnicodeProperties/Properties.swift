@@ -124,9 +124,9 @@ public struct CharacterAges: @unchecked Sendable {
 /// UCharCategory for the general category, UScriptCode for the script, and so on.
 public struct CodePointMap: @unchecked Sendable {
     // Decision 173.
-    /// The value in one of 2 forms (Core's CodePointValues): a trie, or a sorted list of ranges (the first code point of
-    /// each range in 21 bits, its value in 11), when that is at most half the trie's bytes (Block: 1,632 bytes for a
-    /// trie of 25,448).
+    /// The value in one of 2 forms (PropertyTables' CodePointValues): a trie, or a sorted list of ranges (the first code
+    /// point of each range in 21 bits, its value in 11), when that is at most half the trie's bytes (Block: 1,632 bytes
+    /// for a trie of 25,448).
     let values: CodePointValues
     /// ICU4C's UProperty number of the property.
     package let code: Int

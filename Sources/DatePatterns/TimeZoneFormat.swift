@@ -6,7 +6,7 @@ import Core
 import NumberingSystems
 
 /// The names of zones in one locale.
-final class ZoneNames: Sendable {
+struct ZoneNames: Sendable {
     let table: TableReader
     /// Where the lookups of the locale start.
     let start: Int?
@@ -14,9 +14,6 @@ final class ZoneNames: Sendable {
     let digits: Digits
     /// The locale, in canonical form.
     let locale: String
-    /// The locale's offset format ("GMT{0}"), its text for the offset 0, and the parts of its positive and negative offset
-    /// patterns ("+HH:mm"), read and parsed once (overnight speed work, 2026-12-02: on every format before).
-    private let gmtFormat: String, gmtZero: String?, positiveParts: [OffsetPart], negativeParts: [OffsetPart]
 
     /// `locale`: an identifier in canonical form (the formatter's own).
     init(table: TableReader, locale: String, digits: Digits) {
@@ -39,25 +36,6 @@ final class ZoneNames: Sendable {
         self.start = start
         self.strings = table.section != 0 ? StringList(bytes: table.bytes, at: table.section) : nil
         self.digits = digits
-        let at = start
-        func value(_ item: Int) -> String? {
-            guard let found = table.find(from: at, key: item) else { return nil }
-            let text = table.string(found.reference)
-            return text.isEmpty ? nil : text
-        }
-        gmtFormat = value(1) ?? "GMT{0}"
-        // The offset 0 has a format of its own only when the locale gives one. CLDR 49 has none, and ICU4C 80 then
-        // writes "GMT+0" and "GMT+00:00".
-        gmtZero = value(2)
-        // The halves of "+HH:mm;-HH:mm", for the two signs.
-        let both = value(0) ?? "+HH:mm;-HH:mm"
-        if let semicolon = both.utf8.firstIndex(of: UInt8(ascii: ";")) {
-            positiveParts = ZoneNames.parts(both[..<semicolon])
-            negativeParts = ZoneNames.parts(both[both.utf8.index(after: semicolon)...])
-        } else {
-            positiveParts = ZoneNames.parts(Substring(both))
-            negativeParts = positiveParts
-        }
     }
 
     /// The region in the identifier of the locale: "GB" of "en-GB". nil when it has none. Only the generic names need
@@ -318,11 +296,19 @@ final class ZoneNames: Sendable {
     func localizedGMT(_ offset: Int, short: Bool) -> String {
         // ICU4C writes no offset of 24 hours or more (a fixed offset can be one); the field is empty.
         guard abs(offset) < 86_400 else { return "" }
-        let gmt = gmtFormat
-        if offset == 0, let zero = gmtZero { return zero }
+        let gmt = text(0, 1) ?? "GMT{0}"
+        // The offset 0 has a format of its own only when the locale gives one. CLDR 49 has none, and
+        // ICU4C 80 then writes "GMT+0" and "GMT+00:00".
+        if offset == 0, let zero = text(0, 2) { return zero }
+        // The half of "+HH:mm;-HH:mm" for the sign, without splitting it into an array (S2, 2026-11-25).
+        let both = text(0, 0) ?? "+HH:mm;-HH:mm"
+        var pattern = Substring(both)
+        if let semicolon = both.utf8.firstIndex(of: UInt8(ascii: ";")) {
+            pattern = offset < 0 ? both[both.utf8.index(after: semicolon)...] : both[..<semicolon]
+        }
         let value = abs(offset)
         let hours = value / 3600, minutes = value / 60 % 60, seconds = value % 60
-        var parts = offset < 0 ? negativeParts : positiveParts
+        var parts = ZoneNames.parts(pattern)
         let minutesAt = parts.firstIndex { if case .minutes = $0 { return true } else { return false } }
         let hoursAt = parts.lastIndex { if case .hours = $0 { return true } else { return false } }
         if seconds != 0, let minutesAt {
@@ -398,7 +384,7 @@ extension DatePatternFormatter {
     /// V the identifier, the city, or the place of the zone ("Los Angeles Time").
     /// A form with no name in the data is the offset with the words of the locale.
     func zoneText(_ letter: UInt8, _ count: Int, _ context: ZoneContext) -> String {
-        let names = context.zone.map { state.zoneNames(for: $0.names) }
+        let names = context.zone.map { ZoneNames(table: $0.names, locale: requestedLocale, digits: digits) }
         func gmt(short: Bool) -> String {
             if let names { return names.localizedGMT(context.offset, short: short) }
             // No zone, so no table of names: the format of root. No offset of 24 hours or more, as in ICU4C.

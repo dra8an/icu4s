@@ -112,6 +112,23 @@ No run in progress. The last run: 2026-12-01 17:44 to 2026-12-02 09:00 (the morn
 
 **The converters in 3 products** (H0's proposal, `Verification/benchmarks/separable-code.md`): `Converters` (the type, conversion, callbacks, the Unicode forms, Latin-1, ASCII), `TableConverters` (MBCS, names and aliases, `ConverterInfo`, the selector, the sets), `StatefulConverters` (ISO-2022, HZ, ISCII, LMBCS, compound text, SCSU, BOCU-1, UTF-7, IMAP), and an umbrella product for opening by a name from outside; package API between them, no code copied; the data tool's product notes and `Scripts/check-example.sh`; `///` comments and the overview pages (`Scripts/build-docs.sh`, `Scripts/check-doc-examples.py`); the whole converter comparison unchanged (`Scripts/verify-icu4c.sh converters`); clean release sizes of a UTF-8 app, a windows-1252 app and an ISO-2022-JP app, before and after
 
+### T12. Zone names made once per formatter, at no cost to date apps without zones
+
+- Status: waiting (for the next run)
+- From: the review of 2026-12-02, item 14 (the user: "go with C")
+- Estimate: about 1–2 h
+- Where it stopped: —
+
+**The speed of zone names without the 3.6 KB in every date app.** Commit 8a5a056 made the names of zones (the locale
+resolved, the GMT format and its offset patterns parsed) once per formatter, in a `Mutex<ZoneNames?>` of
+`DatePatternState`: short names ▲ 1.37–1.46× faster, locations ▲ 1.14–1.18×, but +3.6 KB of code in every date app,
+also those that never show a zone (against decision 190's second part); reverted 2026-12-02. Look for a form whose
+code only apps that format zones carry (for example a cache reached only from the zone code, so that the linker drops
+it with that code); measure with `Scripts/app-size.py zone-loop interval` and an app without zones, and the `date.zone.*`
+rows of the benchmark. The user (2026-12-02): be careful about size, an aggressive eviction policy, keep it small; a
+cache for the whole library was asked about and judged not worth it (every API with zone names formats through
+DatePatterns' formatter). Kept only if it passes decision 190 in full; else it stays reverted.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
@@ -154,7 +171,7 @@ Comparisons with ICU4C after each task: nothing worse anywhere; better counts in
 | CLDR's grapheme cluster tests | done | 221 of 221 texts of 6 Indic scripts | fee8833 |
 | ICU4X's code point trie and UCharsTrie test data | done | 34 of 34 tries; 91 of 91 UCharsTrie entries; found and fixed: a 32-bit trie value is signed (cjdict's costs) | a0dd67e, 35fd184 |
 | Speed of the dictionaries | done | Thai words 812.7 → 484.5 ns (▲ 1.68× faster; now ▼ 1.35× slower than ICU4C), Japanese 1416 → 733.8 (▲ 1.93×; ▼ 1.22×), Chinese 1283 → 645.3 (▲ 1.99×; ▼ 1.42×); Thai app −1.8 KB, Japanese app +1.9 KB | 0faacee, 3533133, 0d60907, ac8531e |
-| Speed of zone names | done | short names ▲ 1.37–1.46× faster (en 530.9 → 387.6 ns, now ▼ 1.28× slower than ICU4C), locations ▲ 1.14–1.18×; +3.6 KB in every date app | 8a5a056 |
+| Speed of zone names | reverted (the review, 2026-12-02: against decision 190's second part; T12 for a next run) | short names ▲ 1.37–1.46× faster (en 530.9 → 387.6 ns, now ▼ 1.28× slower than ICU4C), locations ▲ 1.14–1.18×; +3.6 KB in every date app | 8a5a056 |
 | The whole benchmark again | done | 271 rows, all with ICU4C's outputs; 38 over 1.5× ICU4C's time (40 before), 134 at most its time | c23852f |
 | Speed tried and reverted | — | NFC decomposition into one buffer (5–17% slower); message keywords by bytes (1–3%, noise); IDNA, case mapping, bidi reorder, sort keys looked at: no single waste | 36c67d9 |
 | Overview examples | done | 50 of 50 build and print what they say (14 did not link: the hook products of a shared data target) | 3136182 |
@@ -162,20 +179,20 @@ Comparisons with ICU4C after each task: nothing worse anywhere; better counts in
 | Final checks (07:22–08:15) | done | the full `swift test`: 984 + 211 + 29 tests pass; the full `Scripts/verify-icu4c.sh` (default seed): every file exactly as committed | 79fb7b0 |
 
 **For the user to decide** (rows in `QUESTIONS.md`, "Decided alone during the overnight run of 2026-12-01"):
-1. Decision 209 in MessageFormat's number arguments ("1234,5" where ICU4C's MessageFormat writes "1 234,5"): kept.
-2. T4: plural selection 1.5 ns slower for 2 KB less in apps without plurals: kept.
-3. T5: +640 bytes of code in every date app for the opt-in likely regions: kept (near decision 190's line).
-4. T6: +2.1 KB of code in every word, line and transliteration app for the hand-off to the dictionaries (the engine itself is behind a hook): kept.
-5. T6 step 2: Chinese and Japanese as a second product (SegmentationDictionariesCJ, it needs NFKC); +1,172 bytes in Thai/Lao/Burmese/Khmer apps; Japanese phrase breaking (MlBreakEngine) not ported.
-6. T7: the API `SentenceSegmenter(locale:breaksAfterAbbreviations:)` in a product SentenceAbbreviations; the lists from ICU4C's brkitr files; +950 bytes in every segmentation app.
-7. T9: the person-name API (10 optional string fields, ICU4J's enums); 2 modifiers apply in the pattern's order.
-8. T6 follow-up: dictionaries only for apps that link the products (an app with th or ja locales did not link without them).
-9. T9: the Script reader in a module PropertyTables (also made property lookups 1.7–3× faster).
-10. T10: `Duration` keeps its name though Swift has a `Duration` too; its fields are Double.
-11. T11: the API of the split (names in TableConverters, which re-exports Converters; umbrella AllConverters; stateful by name through a data hook) and its speed cost (ISO-2022-JP ▼ 1.1–1.2× slower, Big5 encode ▼ 1.25× slower).
-12. Fallback 3 (a fix, no choice): Hebrew numerals 298, 304, 344, 698, 744 reordered as CLDR and ICU4C (Hebrew years 5744, 5698 were wrong).
-13. Hooks and several targets on one data target: a package whose targets share one data target but link different hook products does not link (found by the overview examples; the script links all hook products now).
-14. Zone names cached per formatter (short names ▲ 1.37×, +3.6 KB in every date app, also those whose patterns have no zone).
+1. Decision 209 in MessageFormat's number arguments ("1234,5" where ICU4C's MessageFormat writes "1 234,5"): kept. **The user, 2026-12-02: keep.**
+2. T4: plural selection 1.5 ns slower for 2 KB less in apps without plurals: kept. **The user, 2026-12-02: keep.**
+3. T5: +640 bytes of code in every date app for the opt-in likely regions: kept (near decision 190's line). **The user, 2026-12-02: keep.**
+4. T6: +2.1 KB of code in every word, line and transliteration app for the hand-off to the dictionaries (the engine itself is behind a hook): kept. **The user, 2026-12-02: keep.**
+5. T6 step 2: Chinese and Japanese as a second product (SegmentationDictionariesCJ, it needs NFKC); +1,172 bytes in Thai/Lao/Burmese/Khmer apps; Japanese phrase breaking (MlBreakEngine) not ported. **The user, 2026-12-02: keep.**
+6. T7: the API `SentenceSegmenter(locale:breaksAfterAbbreviations:)` in a product SentenceAbbreviations; the lists from ICU4C's brkitr files; +950 bytes in every segmentation app. **The user, 2026-12-02: keep.**
+7. T9: the person-name API (10 optional string fields, ICU4J's enums); 2 modifiers apply in the pattern's order. **The user, 2026-12-02: keep.**
+8. T6 follow-up: dictionaries only for apps that link the products (an app with th or ja locales did not link without them). **The user, 2026-12-02: keep.**
+9. T9: the Script reader in a module PropertyTables (also made property lookups 1.7–3× faster). **The user, 2026-12-02: set aside, to review after this list ("a good direction ... more space to improve": StringPrep and the other users of UnicodeProperties).**
+10. T10: `Duration` keeps its name though Swift has a `Duration` too; its fields are Double. **The user, 2026-12-02: keep the name `Duration` and the Double fields (a renaming against clashes, if ever, separately at the end).**
+11. T11: the API of the split (names in TableConverters, which re-exports Converters; umbrella AllConverters; stateful by name through a data hook) and its speed cost (ISO-2022-JP ▼ 1.1–1.2× slower, Big5 encode ▼ 1.25× slower). **The user, 2026-12-02: set aside, to review after this list (the code of Converters that a tables-only app carries; the re-exports).**
+12. Fallback 3 (a fix, no choice): Hebrew numerals 298, 304, 344, 698, 744 reordered as CLDR and ICU4C (Hebrew years 5744, 5698 were wrong). **The user, 2026-12-02: keep.**
+13. Hooks and several targets on one data target: a package whose targets share one data target but link different hook products does not link (found by the overview examples; the script links all hook products now). **The user, 2026-12-02: B: a rule, and a plain message from the data tool (to do).**
+14. Zone names cached per formatter (short names ▲ 1.37×, +3.6 KB in every date app, also those whose patterns have no zone). **The user, 2026-12-02: C: reverted; T12 for a next run.**
 15. The alphaindex monkey writes its random names as FCD (as the collation monkey; 4 of 400 committed names change; still 831,216 of 831,216).
 
 ## Run log

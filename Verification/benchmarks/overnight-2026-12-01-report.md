@@ -108,6 +108,10 @@ names of zones (the locale resolved, the GMT format, the parsed offset patterns)
 Size of the zone-name change (content of a release app, bytes): interval 476,033 → 479,666 (+3,633); message with a
 zone 577,673 → 581,435 (+3,762); zone loop 318,920 → 322,563 (+3,643); words 86,628 → 86,636 (+8, a getter in Core).
 
+Reverted in the review (2026-12-02, the user's choice C): the zone-name change (8a5a056), for its +3.6 KB in date apps
+without zones (decision 190's second part); the zone loop and interval apps are 318,920 and 476,033 bytes again. T12 in
+`OVERNIGHT.md` looks for a form without that cost. The `date.zone.*` rows above are back at their "Before" times.
+
 Tried and reverted: the decomposition of NFC written into the array's own buffer (the normalization rows 5–17% slower,
 +1.7 KB); MessageFormat's plural keywords compared by ASCII bytes (1–3% faster, inside the noise of about 5%).
 
