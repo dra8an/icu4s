@@ -346,7 +346,7 @@ let identifiers = ["meter", "kilometer-per-hour", "square-meter", "meter-per-squ
 var total = 0
 for _ in 0..<Int(CommandLine.arguments.last!)! { for identifier in identifiers { total &+= MeasureUnit(identifier: identifier)?.identifier.utf8.count ?? 0 } }
 print(total)
-''', []),
+''', {"locales": ["de"], "keys": {"unit": ["*"]}}),
     "unit-identifier": (["MeasureUnits"], '''import MeasureUnits
 print(MeasureUnit(identifier: CommandLine.arguments.last!)?.identifier ?? "-")
 ''', []),
