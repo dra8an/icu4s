@@ -46,6 +46,7 @@ import LocaleNames
 import AllConverters
 import TestSupport
 import NumberingSystems
+import UnicodePropertySource
 
 let arguments = Array(CommandLine.arguments.dropFirst())
 let data = LoadedData.full

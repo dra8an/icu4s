@@ -4,6 +4,9 @@
 
 import Core
 import UnicodeProperties
+import UnicodePropertyNames
+import UnicodePropertySource
+import CharacterNameRegistry
 import UnicodeSets
 import Normalization
 import CaseMapping

@@ -13,6 +13,8 @@ import CaseMapping
 @testable import Numbers
 import DataKit
 import TestSupport
+import UnicodePropertySource
+import UnicodePropertyNames
 
 private func kind(_ name: String) -> (code: Int, property: Int, table: UnsafePointer<UInt8>, locales: UnsafePointer<UInt8>) {
     let row = Registry.propertyKinds.first { $0.kind == name }!

@@ -1,9 +1,19 @@
 // The values of an enumerated property in the data (the kinds properties/*, decision 173), read in place: a CompactTrie,
 // or a sorted list of ranges when that is at most half the trie's bytes (DataBuild/kind_properties.py). A module of its
-// own (overnight T9), so that a module that needs one property (PersonNames: the Script) reads it without the module
-// UnicodeProperties, whose CodePointMap wraps this; not in Core, which every app links.
+// own (overnight T9), so that a module that needs one property (PersonNames: the Script; StringPrep: the Bidi_Class)
+// reads it without the module UnicodeProperties, whose CodePointMap wraps this; not in Core, which every app links.
 
 import Core
+
+/// The bytes of the root value (locale "und", key 0) of a property kind: where every reader of the property data
+/// starts (the property tables, the names of properties, the character names).
+package func propertyRootValue(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, kind: Int, name: String) -> UnsafeRawBufferPointer {
+    let reader = TableReader(table: table, locales: locales, kind: kind, name: name)
+    guard let root = reader.locales.locale("und".utf8), let reference = reader.reference(locale: root, key: 0) else {
+        preconditionFailure("the data has no \(name)")
+    }
+    return reader.largeValue(reference)
+}
 
 /// The values of an enumerated property, with ICU4C's numbers. Not inlinable: a call into Core, where the trie's lookup
 /// is inlined, is 2 to 3 times as fast as the inlined code of CodePointMap was (property.gc.trie 22.4 -> 7.3 ns), and smaller.
@@ -17,11 +27,7 @@ package struct CodePointValues: @unchecked Sendable {
 
     /// The value of root, key 0, of a property's table.
     package init(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, kind: Int, name: String) {
-        let reader = TableReader(table: table, locales: locales, kind: kind, name: name)
-        guard let root = reader.locales.locale("und".utf8), let reference = reader.reference(locale: root, key: 0) else {
-            preconditionFailure("the data has no \(name)")
-        }
-        let bytes = reader.largeValue(reference)
+        let bytes = propertyRootValue(table, locales, kind: kind, name: name)
         let base = bytes.baseAddress!
         if UInt32(littleEndian: base.loadUnaligned(as: UInt32.self)) == 0xFFFF_FFFF {
             // The list of ranges: u32 FFFFFFFF, u32 count, then u32 (first << 11 | value) each.

@@ -8,6 +8,7 @@ import UnicodeProperties
 import UnicodeSets
 import DataKit
 import TestSupport
+import UnicodePropertySource
 
 private let source = PropertySource(Registry.propertyKinds.map { row in
     let (table, locales) = full.table(row.kind)

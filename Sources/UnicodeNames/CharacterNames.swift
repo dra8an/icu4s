@@ -10,7 +10,8 @@
 // The struct holds only a pointer and numbers: a copy is a copy of its bytes (the rule on types in CLAUDE.md).
 
 import Core
-import UnicodeProperties
+import PropertyTables
+import CharacterNameRegistry
 internal import Synchronization
 
 /// The names of the characters (ICU4C's u_charName, u_charFromName). An app that makes one ships the names (338 KB).
@@ -24,7 +25,7 @@ public struct CharacterNames: @unchecked Sendable {
 
     @usableFromInline
     package init(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, kind: Int, name: String) {
-        self.init(propertyValue(table, locales, kind: kind, name: name))
+        self.init(propertyRootValue(table, locales, kind: kind, name: name))
     }
 
     /// The data of the kind properties/na.

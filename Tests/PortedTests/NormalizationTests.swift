@@ -10,6 +10,7 @@ import UnicodeSets
 import UnicodeProperties
 import DataKit
 import TestSupport
+import UnicodePropertySource
 
 private let nfc = full.canonicalNormalization.composingNormalizer()
 private let nfd = full.canonicalNormalization.decomposingNormalizer()

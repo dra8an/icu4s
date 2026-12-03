@@ -6,6 +6,7 @@ import Core
 import UnicodeProperties
 import UnicodeSets
 import UnicodeNames
+import UnicodePropertySource
 
 extension DataSet {
     /// unicodeset/patterns: the set of each pattern, as a pattern without properties ("<pattern>\t<set>"), keyed by the

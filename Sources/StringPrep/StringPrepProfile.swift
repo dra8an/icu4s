@@ -6,7 +6,7 @@
 
 import Core
 import Normalization
-import UnicodeProperties
+import PropertyTables
 
 /// The bytes of the root value of a kind.
 func rootBytes(_ table: UnsafePointer<UInt8>, _ locales: UnsafePointer<UInt8>, kind: Int, name: String) -> UnsafeRawBufferPointer {
@@ -94,7 +94,7 @@ public struct StringPrepProfile: @unchecked Sendable {
     let flags: UInt32
     let trie: CompactTrie
     let unicode32: Unicode32Ranges
-    let bidi: CodePointMap
+    let bidi: CodePointValues
     let nfkc: ComposingNormalizer
 
     init(profile: UnsafePointer<UInt8>, unicode32: UnsafePointer<UInt8>, bidi: UnsafePointer<UInt8>, canonical: UnsafePointer<UInt8>,
@@ -103,7 +103,7 @@ public struct StringPrepProfile: @unchecked Sendable {
         flags = UInt32(littleEndian: bytes.loadUnaligned(as: UInt32.self))
         trie = CompactTrie(UnsafeRawBufferPointer(rebasing: bytes[4...]))
         self.unicode32 = Unicode32Ranges(unicode32, locales)
-        self.bidi = CodePointMap(bidi, locales, kind: 176, name: "properties/bc", property: 0x1000)
+        self.bidi = CodePointValues(bidi, locales, kind: 176, name: "properties/bc")
         nfkc = CompatibilityNormalization(canonical: canonical, compat: compat, locales: locales).composingNormalizer()
     }
 

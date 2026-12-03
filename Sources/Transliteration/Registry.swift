@@ -6,6 +6,9 @@
 import Core
 import UnicodeSets
 import UnicodeProperties
+import UnicodePropertyNames
+import UnicodePropertySource
+import CharacterNameRegistry
 import Normalization
 import CaseMapping
 import Segmentation

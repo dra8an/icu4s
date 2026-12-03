@@ -8,6 +8,7 @@ import Transliteration
 import UnicodeProperties
 import TestSupport
 import DataKit
+import UnicodePropertySource
 
 @Suite struct TransliterationErrorPlaceTests {
     func place(_ rules: String) -> Int? {

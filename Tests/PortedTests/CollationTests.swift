@@ -16,6 +16,7 @@ import UnicodeProperties
 import DataKit
 import TestSupport
 import Foundation
+import UnicodePropertySource
 
 private let root = full.collationTables.collator(inLocaleIdentifier: "und")
 

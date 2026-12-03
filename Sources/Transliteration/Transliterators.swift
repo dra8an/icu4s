@@ -7,6 +7,9 @@
 import Core
 import UnicodeSets
 import UnicodeProperties
+import UnicodePropertyNames
+import UnicodePropertySource
+import CharacterNameRegistry
 internal import Synchronization
 
 /// What a transliterator does (ICU4C's subclasses of Transliterator): changes the text between pos.start and pos.limit.

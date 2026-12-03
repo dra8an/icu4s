@@ -52,7 +52,8 @@ let string = "abc \\u{05D0}\\u{05D1} (1)"
 let text = BidiResolver().resolve(string, direction: .auto)
 print(text.reordered(string.startIndex..<string.endIndex))
 ''', []),
-    "property-names": (["UnicodeProperties"], '''import UnicodeProperties
+    "property-names": (["UnicodeProperties", "UnicodePropertyNames"], '''import UnicodeProperties
+import UnicodePropertyNames
 print(NumericValues().value(0xBD) ?? 0, PropertyNames().property(named: "gc") == .generalCategory, ScriptExtensions().scripts(0x64B)?.count ?? 0)
 ''', []),
     "idna": (["IDNA"], '''import IDNA

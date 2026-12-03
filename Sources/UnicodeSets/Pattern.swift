@@ -21,6 +21,9 @@ package protocol UnicodeSetSymbols {
 internal import Synchronization
 import Core
 import UnicodeProperties
+import UnicodePropertyNames
+import UnicodePropertySource
+import CharacterNameRegistry
 
 // Decision 152.
 /// A pattern that cannot be read: what is wrong, and where in the pattern.

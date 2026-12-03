@@ -7,6 +7,7 @@ import Testing
 @testable import DataKit
 import UnicodeSets
 import UnicodeProperties
+import UnicodePropertySource
 
 @Suite struct PropertyCutTests {
     let translit = full.tables["transliteration"]!

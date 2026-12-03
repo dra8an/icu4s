@@ -18,6 +18,8 @@ let package = Package(
         .library(name: "CollationSearch", targets: ["CollationSearch"]),
         .library(name: "Bidi", targets: ["Bidi"]),
         .library(name: "UnicodeProperties", targets: ["UnicodeProperties"]),
+        .library(name: "UnicodePropertyNames", targets: ["UnicodePropertyNames"]),
+        .library(name: "UnicodePropertySource", targets: ["UnicodePropertySource"]),
         .library(name: "UnicodeSets", targets: ["UnicodeSets"]),
         .library(name: "UnicodeNames", targets: ["UnicodeNames"]),
         .library(name: "UnicodeSetsRegex", targets: ["UnicodeSetsRegex"]),
@@ -93,10 +95,16 @@ let package = Package(
         .target(name: "Bidi", dependencies: ["Core", "CData"]),
         // The Unicode properties (decision 132): a data kind for each property.
         .target(name: "UnicodeProperties", dependencies: ["Core", "CData", "PropertyTables"]),
+        // The names of properties and values, and the properties by their codes at run time (for patterns and rules): modules
+        // of their own, so that an app that only reads properties carries neither (the review of 2026-12-02, item 9).
+        .target(name: "UnicodePropertyNames", dependencies: ["Core", "CData", "PropertyTables"]),
+        .target(name: "UnicodePropertySource", dependencies: ["Core", "CData", "UnicodeProperties", "UnicodePropertyNames"]),
+        // The registration of the character names (UnicodeNames sets them, UnicodeSets and Transliteration read them).
+        .target(name: "CharacterNameRegistry", dependencies: []),
         // UnicodeSet and its patterns (decision 133).
-        .target(name: "UnicodeSets", dependencies: ["Core", "UnicodeProperties"]),
+        .target(name: "UnicodeSets", dependencies: ["Core", "UnicodeProperties", "UnicodePropertyNames", "UnicodePropertySource", "CharacterNameRegistry"]),
         // The character names (decision 177): a module of its own, so that only an app that reads names carries their code.
-        .target(name: "UnicodeNames", dependencies: ["Core", "CData", "UnicodeProperties"]),
+        .target(name: "UnicodeNames", dependencies: ["Core", "CData", "PropertyTables", "CharacterNameRegistry"]),
         // A UnicodeSet as a component of Swift's Regex (decision 178).
         .target(name: "UnicodeSetsRegex", dependencies: ["Core", "UnicodeSets"]),
         // IDNA, UTS #46 (decision 134).
@@ -114,9 +122,9 @@ let package = Package(
         // Message formatting (decision 139).
         .target(name: "MessageFormats", dependencies: ["Core", "CData", "Numbers", "NumberSkeletons", "Plurals", "DatePatterns", "Currencies", "CompactNumbers"]),
         // StringPrep, RFC 3454 (decision 141).
-        .target(name: "StringPrep", dependencies: ["Core", "CData", "Normalization", "UnicodeProperties"]),
+        .target(name: "StringPrep", dependencies: ["Core", "CData", "Normalization", "PropertyTables"]),
         // Transliteration (decision 142).
-        .target(name: "Transliteration", dependencies: ["Core", "CData", "UnicodeProperties", "UnicodeSets", "Normalization", "CaseMapping", "Segmentation"]),
+        .target(name: "Transliteration", dependencies: ["Core", "CData", "UnicodeProperties", "UnicodePropertyNames", "UnicodePropertySource", "CharacterNameRegistry", "UnicodeSets", "Normalization", "CaseMapping", "Segmentation"]),
         // The search with a collator (decision 129): apart, so that an app that only compares does not get it.
         .target(name: "CollationSearch", dependencies: ["Core", "Collation"]),
         // The functions of the other calendars. An app adds this product when it names one of them.
@@ -164,7 +172,7 @@ let package = Package(
         .target(name: "Dates", dependencies: ["CalendarCore", "CalendarSimple", "CalendarComplex"]),
         .target(name: "DateTimeFormats", dependencies: ["Core", "DatePatterns", "CalendarCore"]),
         // The data set format, the cut and the manifest: what the tool and the tests share.
-        .target(name: "DataKit", dependencies: ["Core", "UnicodeProperties", "UnicodeSets", "UnicodeNames"]),
+        .target(name: "DataKit", dependencies: ["Core", "UnicodeProperties", "UnicodeSets", "UnicodeNames", "UnicodePropertyNames", "UnicodePropertySource"]),
         // The tool of an app developer: update, check, emit.
         .executableTarget(name: "icu4s-data", dependencies: ["DataKit"]),
         .plugin(
@@ -176,11 +184,11 @@ let package = Package(
             dependencies: ["icu4s-data"]
         ),
         // For tests and for the comparison with ICU4C: the library on a data set that is loaded at run time.
-        .target(name: "TestSupport", dependencies: ["AllConverters", "Core", "UnicodeNames", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Calendars", "Dates", "DateTimeFormats", "DateIntervals", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "SentenceAbbreviations", "Units", "RelativeDates", "RelativeDateStyles", "DisplayNames", "LocaleNames", "Converters", "DataKit"]),
+        .target(name: "TestSupport", dependencies: ["AllConverters", "Core", "UnicodeNames", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Calendars", "Dates", "DateTimeFormats", "DateIntervals", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "SentenceAbbreviations", "Units", "RelativeDates", "RelativeDateStyles", "DisplayNames", "LocaleNames", "Converters", "DataKit", "UnicodePropertyNames", "UnicodePropertySource"]),
         // Prints what the library gives, in the form of the ICU4C programs of Verification/oracle.
-        .executableTarget(name: "icu4s-verify", dependencies: ["AllConverters", "Core", "SentenceAbbreviations", "Durations", "UnicodeSetsRegex", "UnicodeNames", "CollationSearch", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "TestSupport", "Plurals", "NumberingSystems"]),
-        .testTarget(name: "DataKitTests", dependencies: ["DataKit"]),
-        .testTarget(name: "LibraryTests", dependencies: ["SegmentationDictionariesCJ", "AllConverters", "Core", "NumberingSystems", "PluralDigits", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport", "Plurals"]),
-        .testTarget(name: "PortedTests", dependencies: ["AllConverters", "NumberingSystems", "SentenceAbbreviations", "PersonNames", "Durations", "Core", "UnicodeSetsRegex", "UnicodeNames", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "CollationSearch", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport"]),
+        .executableTarget(name: "icu4s-verify", dependencies: ["AllConverters", "Core", "SentenceAbbreviations", "Durations", "UnicodeSetsRegex", "UnicodeNames", "CollationSearch", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "TestSupport", "Plurals", "NumberingSystems", "UnicodePropertyNames", "UnicodePropertySource"]),
+        .testTarget(name: "DataKitTests", dependencies: ["DataKit", "UnicodePropertyNames", "UnicodePropertySource"]),
+        .testTarget(name: "LibraryTests", dependencies: ["SegmentationDictionariesCJ", "AllConverters", "Core", "NumberingSystems", "PluralDigits", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport", "Plurals", "UnicodePropertyNames", "UnicodePropertySource"]),
+        .testTarget(name: "PortedTests", dependencies: ["AllConverters", "NumberingSystems", "SentenceAbbreviations", "PersonNames", "Durations", "Core", "UnicodeSetsRegex", "UnicodeNames", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "CollationSearch", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport", "UnicodePropertyNames", "UnicodePropertySource"]),
     ]
 )

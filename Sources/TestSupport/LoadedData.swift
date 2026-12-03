@@ -22,6 +22,7 @@ import UnicodeProperties
 import UnicodeNames
 import DatePatterns
 import DataKit
+import UnicodePropertySource
 
 public final class LoadedData: @unchecked Sendable {
     public let data: DataSet
