@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started 2026-12-02 18:33, planned end 2026-12-03 09:00 (the full checks from 07:30 at the latest).
 - Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
 - Task: T16 (the code review of 76f384c..HEAD, then its findings), since 19:29, expected end 22:29.
-- Background job: none.
+- Background job: /code-review high 76f384c..HEAD (a forked skill, @code-review), started 19:29; expected 30–60 min, until about 20:30.
 - Temporary files: /tmp/overnight-2026-12-02/.
 - Last update: 19:29.
 
