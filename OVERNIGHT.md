@@ -129,6 +129,44 @@ rows of the benchmark. The user (2026-12-02): be careful about size, an aggressi
 cache for the whole library was asked about and judged not worth it (every API with zone names formats through
 DatePatterns' formatter). Kept only if it passes decision 190 in full; else it stays reverted.
 
+### T13. Literal patterns without the run-time property code (sets and transliteration)
+
+- Status: waiting (for the next run)
+- From: decision 212's follow-up 1 (the user, 2026-12-02: "can you add this to overnight")
+- Estimate: about 2–3 h
+- Where it stopped: —
+
+**Apps of UnicodeSets and Transliteration without UnicodePropertyNames and UnicodePropertySource when they do not need
+them.** After decision 212 every set and transliteration app still links the names of properties (19.4 KB) and the
+properties by their codes at run time (17.7 KB), also when all its patterns and rules are literals that the data tool
+resolved at build time (the pattern-literal app ships no property data, yet carries both). Separate the parser's
+run-time property path (the lookups of `[:name=value:]`, `\p{...}`, through `PropertySource.shipped` and
+`PropertyNames`) so that only an app that makes patterns or rules at run time (or calls `UnicodeSet(pattern:properties:)`)
+links it: for example a hook of the data, as the dictionaries (written only when the data tool finds a run-time pattern
+or rule), or the run-time path in a product of its own. No code copied (one parser); the public API stays as it is
+where it can. Measure with `Scripts/app-size.py --map pattern-literal pattern-runtime regex-set translit-greek
+translit-typed translit-any` before and after (content and the bytes of each module); checks: the tests of sets and
+transliteration, `Scripts/verify-icu4c.sh unicodeset translit` all as committed, `Scripts/check-doc-examples.py`
+for the modules touched, `Scripts/build-docs.sh`, the benchmark rows `unicodeset.*` and `translit.*` (decision 190:
+nothing added to apps without the feature).
+
+### T14. The names of properties in a compact binary format
+
+- Status: waiting (for the next run)
+- From: decision 212's follow-up 2 (the user, 2026-12-02: "can you add this to overnight")
+- Estimate: about 2 h
+- Where it stopped: —
+
+**`PropertyNames` smaller and quicker to start.** Its 19.4 KB of code (`Verification/benchmarks/properties-split-report.md`)
+is mostly the code that parses the text of the kind properties/names ("P\t...", "V\t...", split by tabs and "|") into 4
+dictionaries, with integer parsing and the standard library's dictionary code specialized for them. Write the names
+in the data as sorted binary tables (`DataBuild/kind_properties.py`: the loose forms of the names sorted, with the
+property and value numbers; the names of each property and value by number) and look them up in place with a binary
+search, as the other readers do: no dictionaries, no parsing at start. The data's size before and after (the full
+pack and an app with `PropertyNames()`), the code (`Scripts/app-size.py --map property-names pattern-runtime`); checks:
+`PropertiesTests` and the property name cases of the ported tests, `Scripts/verify-icu4c.sh properties unicodeset`
+all as committed, the overview example of UnicodePropertyNames.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
