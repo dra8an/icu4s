@@ -200,6 +200,10 @@ need canonical reordering across characters ("\uFF71\u0304\u0338": U+0338, class
 another sort key in ICU4C than its NFD; icu4s works on NFD and gives both the NFD's key, as ICU4C does with
 normalization on. 29 of 1,500 random strings were such texts; the comparison writes its random strings as FCD
 (`Verification/collation_monkey_strings.py`), and then all 720,000 lines are the same.
+The alphabetic index (found 2026-12-02 by the alphaindex monkey with a new seed): its collator has normalization off
+too, so a name that is not FCD ("Ḡ़", U+1E20 U+093C) can land under another label in ICU4C than its NFD; icu4s works on
+NFD. `Verification/alphaindex_monkey_names.py` writes such names as NFD, as the collation monkey does (4 of 400 committed
+names changed); then all 831,216 lines are the same.
 
 ## Collation search (decision 169)
 

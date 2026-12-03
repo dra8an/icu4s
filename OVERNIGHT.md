@@ -193,7 +193,7 @@ Comparisons with ICU4C after each task: nothing worse anywhere; better counts in
 12. Fallback 3 (a fix, no choice): Hebrew numerals 298, 304, 344, 698, 744 reordered as CLDR and ICU4C (Hebrew years 5744, 5698 were wrong). **The user, 2026-12-02: keep.**
 13. Hooks and several targets on one data target: a package whose targets share one data target but link different hook products does not link (found by the overview examples; the script links all hook products now). **The user, 2026-12-02: B: a rule, and a plain message from the data tool (to do).**
 14. Zone names cached per formatter (short names ▲ 1.37×, +3.6 KB in every date app, also those whose patterns have no zone). **The user, 2026-12-02: C: reverted; T12 for a next run.**
-15. The alphaindex monkey writes its random names as FCD (as the collation monkey; 4 of 400 committed names change; still 831,216 of 831,216).
+15. The alphaindex monkey writes its random names as FCD (as the collation monkey; 4 of 400 committed names change; still 831,216 of 831,216). **The user, 2026-12-02: keep (known-differences.md now names the alphabetic index too).**
 
 ## Run log
 
