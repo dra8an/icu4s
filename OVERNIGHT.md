@@ -244,10 +244,10 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
-| T12 zone names, no cost to apps without zones | parked: needs the user | every date app carries 34.7 KB of zone code (12% of a date app), so no cache inside DatePatterns can be free; option A: zone names as a product behind a data hook (−20 to −30 KB in date apps without zone names, the cache free) | (this commit) |
-| T13 literal patterns without the run-time property code | done | pattern-literal 166,961 → 102,064 (−64,897), regex-set −64,889; pattern-runtime +3,050, translit-greek +2,938; speed within noise; unicodeset, translit, properties, spoof, idna, alphaindex all as committed; an app with run-time property patterns lists UnicodePropertySource (decided alone) | (this commit) |
-| T14 the names of properties in a binary format | done | UnicodePropertyNames' code 19,351 → 9,124 bytes, data +3,725: property-names app −6,556, pattern-runtime −6,472, translit-greek −10,106; speed within noise; properties, unicodeset, translit all as committed | (this commit) |
-| T15 only the converters an app names | done | windows-1252 app 5,441,649 → 265,133 bytes (data 5,194,028 → 17,638), ISO-2022-JP 5,571,697 → 483,421; a run-time name with `{"keys": {"converter": [...]}}`: 256,773 (data 9,118); every TableConverters app −132 bytes; converters and charsetdetection all as committed | d96a126, (this commit) |
+| T12 zone names, no cost to apps without zones | parked: needs the user | every date app carries 34.7 KB of zone code (12% of a date app), so no cache inside DatePatterns can be free; option A: zone names as a product behind a data hook (−20 to −30 KB in date apps without zone names, the cache free) | da06fc3 |
+| T13 literal patterns without the run-time property code | done | pattern-literal 166,961 → 102,064 (−64,897), regex-set −64,889; pattern-runtime +3,050, translit-greek +2,938; speed within noise; unicodeset, translit, properties, spoof, idna, alphaindex all as committed; an app with run-time property patterns lists UnicodePropertySource (decided alone) | f1d48e4 |
+| T14 the names of properties in a binary format | done | UnicodePropertyNames' code 19,351 → 9,124 bytes, data +3,725: property-names app −6,556, pattern-runtime −6,472, translit-greek −10,106; speed within noise; properties, unicodeset, translit all as committed | 19d319b |
+| T15 only the converters an app names | done | windows-1252 app 5,441,649 → 265,133 bytes (data 5,194,028 → 17,638), ISO-2022-JP 5,571,697 → 483,421; a run-time name with `{"keys": {"converter": [...]}}`: 256,773 (data 9,118); every TableConverters app −132 bytes; converters and charsetdetection all as committed | d96a126, 0b4eedc |
 | T16 code review since 76f384c, then its findings | done | 7 findings, 3 important, all real and fixed: (1) a converter name built from a literal was read as that literal (the app would get no table); (2) UTF-7, SCSU, BOCU-1, ISCII by name with the names only got nil (since T11); (3) "He is a Ph.D" with ss=standard broke after "Ph." where ICU4C does not (checked against ICU4C 80); (4, 5) two configuration traps; (6) a new formatter state per call for relative date styles and DecimalNumbers (now numbers ▲ 2–7% faster, relative days ▲ 10–12%, +152 to +238 bytes); (7) a misplaced comment. Tests and the comparisons they touch as committed | 9d92395 |
 
 After the queue (the fallback list):
@@ -271,6 +271,10 @@ also passed.)
 - T15: the configuration key is `"converter"` (TableConverters' page had already promised it under that name).
 - T16: all 7 findings acted on; for 6 (a new formatter state per call) the setting is a parameter now, and a formatter
   with a conversion of units keeps its copy.
+- Fallback: an app that reads units with `MeasureUnit(identifier:)` gets the default units of its regions and the data
+  tool's note, as an app with a formatter of `unitIdentifier:` (it got none, and every identifier was nil).
+- Fallback: the bidi skeleton writes a line as one run only when ICU4C's flags say so (not only by its levels): ICU4C's
+  rule, ported (BidiText.isMixedDirection).
 
 **For the user to decide:**
 1. T12: the names of zones in a product of their own behind a data hook (A: date apps without zone names −20 to −30 KB,
