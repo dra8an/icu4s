@@ -167,6 +167,34 @@ pack and an app with `PropertyNames()`), the code (`Scripts/app-size.py --map pr
 `PropertiesTests` and the property name cases of the ported tests, `Scripts/verify-icu4c.sh properties unicodeset`
 all as committed, the overview example of UnicodePropertyNames.
 
+### T15. Only the converters an app names: finish it, then the names cut too
+
+- Status: waiting (for the next run); step 1 started on the branch `converter-data` (commit e7d7ada)
+- From: the review of 2026-12-02, item 11 (the user: "this is unacceptable", then "add that for tonights work")
+- Estimate: about 1.5–2 h
+- Where it stopped: the branch `converter-data`, one commit "Work in progress: only the converters an app names ship"
+
+**An app that opens one code page got all 5 MB of converter tables.** `DataSet.cutConverters` existed, but nothing set
+the kind's key `encoding`. On the branch `converter-data` (not merged): the data tool reads
+`{"keys": {"encoding": ["windows-1252", ...]}}` from `icu-data.json` (a name the data does not have stops the tool;
+"*": all) and, without it, ships only the converters that the app's `Converter(named: "...")` calls name with string
+literals when the app opens converters in no other way (`.init(named:`, `Converter(ccsid:`, `ConverterSelector`,
+`available(`: all, with a note); one scanner, `Tool.literalArguments`, now serves the literal patterns too. Measured
+(`Verification/benchmarks/app-size-converters-literal.txt`): windows-1252 app data 5,194,028 → 73,176 bytes, content
+5.44 MB → 321 KB; ISO-2022-JP 5.57 MB → 539 KB; a name made at run time: all, as before.
+
+1. **Finish the branch:** run `swift test --filter DataKitTests` (the new test `theScanOfTheConvertersThatTheAppNames`
+   is written, not run), the whole `swift test`; a paragraph on the key `encoding` and on literal names in the
+   overview page of TableConverters (and AllConverters), `Scripts/check-doc-examples.py TableConverters AllConverters
+   Converters StatefulConverters`; `Scripts/check-example.sh` if it covers converters; a decision in `DECISIONS.md`
+   (the next number) and the row in `QUESTIONS.md`; merge into main (fast-forward) and delete the branch.
+2. **The names cut too:** of the 73 KB left, about 64 KB is the alias table (converters/names) of every converter.
+   Cut it to the aliases of the converters that ship and of the algorithmic ones ("UTF-8", "utf-16le", ...: opening by
+   name reaches them, `ConverterNames.swift` near `Converter.algorithmic(named:)`), so that every name that opens a
+   shipped converter still opens it and every other name gives nil as before. Check: the converter tests, the
+   converter comparison (`Scripts/verify-icu4c.sh converters`, all as committed: the oracle's app has all tables),
+   `Scripts/app-size.py converter-utf8 converter-1252 converter converter-iso2022jp converter-loop` before and after.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
