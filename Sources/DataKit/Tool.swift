@@ -631,7 +631,13 @@ public struct Tool {
         // app makes at run time can name any property, and so can a transliterator that the data has no list for.
         // A pattern that the app writes as a literal gets its set from the data tool (the kind unicodeset/patterns), and
         // needs no property; one that the app makes at run time can name any property.
-        if used.contains(where: { $0.contains(Tool.shippedProperties) }) {
+        // The products: from `swift package describe`, or (the plugin) the modules of the object files of the build.
+        let builtModules = self.objects.map { Set(Tool.objectFiles(under: $0).compactMap(Tool.moduleOfObject)) } ?? []
+        func links(_ product: String) -> Bool { products.values.contains { $0.contains(product) } || builtModules.contains(product) }
+        // The sets of property queries of patterns made at run time (overnight T13): only through the product
+        // UnicodePropertySource (Transliteration links it), whose evaluator the hook of the data names.
+        let evaluatesProperties = links("UnicodePropertySource") || links("Transliteration")
+        if used.contains(where: { $0.contains(Tool.shippedProperties) || $0.contains(Tool.runTimePattern) }) {
             var kinds: Set<String> = []
             var all = used.contains { $0.contains(Tool.runTimeRules) }
             var known = all
@@ -642,8 +648,11 @@ public struct Tool {
                     var keys = result.kinds[Registry.patternKind]!.keys ?? [:]
                     keys["pattern"] = Set(patterns).sorted(by: byBytes)
                     result.kinds[Registry.patternKind]!.keys = keys
-                } else {
+                } else if evaluatesProperties {
                     all = true
+                } else {
+                    notes.append("the app makes UnicodeSet patterns at run time: their property queries (\"[:Lu:]\") need the product "
+                        + "UnicodePropertySource; without it such a query is an error, and the data has no properties")
                 }
             }
             if result.kinds["transliteration"] != nil, let table = fullPack.tables["transliteration"] {
@@ -665,12 +674,15 @@ public struct Tool {
             }
             if all { notes.append("the app reads properties at run time (rules or patterns made at run time): it gets all of them but the character names") }
         }
+        if result.kinds[Registry.patternKind] != nil {
+            var keys = result.kinds[Registry.patternKind]!.keys ?? [:]
+            keys["evaluator"] = [evaluatesProperties ? "on" : "off"]
+            result.kinds[Registry.patternKind]!.keys = keys
+        }
 
         // The dictionaries of words (overnight T6): only for an app that links their products, whose engines the hook of
         // the data then names; another app breaks those scripts by the rules alone, and links no engine it does not have.
         // The products: from `swift package describe`, or (the plugin) the modules of the object files of the build.
-        let builtModules = self.objects.map { Set(Tool.objectFiles(under: $0).compactMap(Tool.moduleOfObject)) } ?? []
-        func links(_ product: String) -> Bool { products.values.contains { $0.contains(product) } || builtModules.contains(product) }
         let cjLanguages: Set<String> = ["ja", "zh", "yue"]
         let linksDictionaries = links("SegmentationDictionaries"), linksCJ = linksDictionaries && links("SegmentationDictionariesCJ")
         if result.kinds["segmentation/dictionaries"] != nil {
@@ -1035,6 +1047,18 @@ public struct Tool {
             statefulHook += "icu4s_stateful_converter_function icu4s_stateful_converters_hook(void) { return 0; }\n"
         }
         try Tool.write(statefulHook, target + "/stateful_converters.c")
+        // The hook of the sets of property queries (overnight T13): the evaluator of the product UnicodePropertySource
+        // when the app links it (the manifest says so), else NULL; UnicodeSet(pattern:) asks it for a pattern made at run
+        // time.
+        var evaluatorHook = Tool.note
+        if manifest.kinds[Registry.patternKind]?.keys?["evaluator"] == ["on"] {
+            evaluatorHook += "// The evaluator is in the product UnicodePropertySource, which the app links.\n"
+                + "extern const void *icu4s_unicodeset_properties(void);\n"
+                + "const void *icu4s_unicodeset_properties_hook(void) { return icu4s_unicodeset_properties(); }\n"
+        } else {
+            evaluatorHook += "const void *icu4s_unicodeset_properties_hook(void) { return 0; }\n"
+        }
+        try Tool.write(evaluatorHook, target + "/unicodeset_properties.c")
         // The hook of the properties (decision 144): the property tables of the data, for PropertySource.shipped.
         try Tool.write(Tool.propertyHook(smaller.tables.keys.filter { Registry.propertyKindSet.contains($0) }), target + "/property_source.c")
         report.append("\(Tool.padded("in total", 14)) \(Tool.right(Tool.grouped(total), 9)) bytes")

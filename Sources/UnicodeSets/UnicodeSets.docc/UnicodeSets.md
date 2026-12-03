@@ -16,5 +16,7 @@ print(greekCapitals.count, greekCapitals.contains("Ω"), greekCapitals.contains(
 
 ### Data
 
-For a pattern written in the code, the data tool ships the set itself; a pattern made at run time ships the
-properties.
+For a pattern written in the code, the data tool ships the set itself, and the app carries no code of properties.
+A pattern made at run time with property queries ("[:Lu:]", "\p{Script=Greek}") needs the product
+UnicodePropertySource in the app's target: the data tool then ships the properties and the query code; without it,
+such a query is an error that says so (the data tool notes it too).

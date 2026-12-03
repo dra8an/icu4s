@@ -100,6 +100,22 @@ private func set(_ pattern: String) -> UnicodeSet { try! UnicodeSet(pattern: pat
         catch { Issue.record("\(error)") }
     }
 
+    // Overnight T13: without the evaluator of UnicodePropertySource (an app that does not link it), a property query is an
+    // error that says what to do, at the query; a pattern without one still works.
+    @Test func aPropertyQueryWithoutTheEvaluator() throws {
+        let pattern = "[a[:Lu:]]"
+        do {
+            _ = try UnicodeSet(pattern: pattern, evaluator: nil)
+            Issue.record("no error")
+        } catch let error as UnicodeSetPatternError {
+            #expect(error.message.contains("UnicodePropertySource"), "\(error.message)")
+            #expect(error.index == pattern.index(pattern.startIndex, offsetBy: 2), "\(error.message)")   // the query's "["
+        }
+        #expect(try UnicodeSet(pattern: "[a-c{xy}]", evaluator: nil) == UnicodeSet(pattern: "[a-c{xy}]", properties: source))
+        // With the evaluator, the same as the public initializer with a property source.
+        #expect(try UnicodeSet(pattern: pattern, evaluator: source) == UnicodeSet(pattern: pattern, properties: source))
+    }
+
     @Test func TestStrings() {
         var s = set("[a{bc}{ab}]")
         #expect(s.multiCodePointStrings == ["ab", "bc"] && s.contains("ab") && !s.contains("abc") && s.contains("a"))

@@ -8,5 +8,8 @@ public func icu4sRuleNumbersHook() -> icu4s_rule_numbers_function? { nil }
 
 nonisolated(unsafe) private let noLocales = UnsafeMutablePointer<UInt8>.allocate(capacity: 1)
 
+@_cdecl("icu4s_unicodeset_properties_hook")
+public func icu4sUnicodeSetPropertiesHook() -> UnsafeRawPointer? { nil }
+
 @_cdecl("icu4s_property_source_hook")
 public func icu4sPropertySourceHook() -> icu4s_property_list { icu4s_property_list(count: 0, tables: nil, locales: noLocales) }

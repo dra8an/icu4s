@@ -18,11 +18,8 @@ package protocol UnicodeSetSymbols {
     func lookup(_ name: String) -> [Unicode.Scalar]?
 }
 
-internal import Synchronization
 import Core
-import UnicodeProperties
-import UnicodePropertyNames
-import UnicodePropertySource
+import CData
 import CharacterNameRegistry
 
 // Decision 152.
@@ -34,6 +31,22 @@ public struct UnicodeSetPatternError: Error, Sendable, Hashable {
     public let index: String.Index
 }
 
+// The review of 2026-12-02 (overnight T13): the sets of property queries ("[:Lu:]", "\p{Script=Greek}") are made by
+// the module UnicodePropertySource, through this protocol and a hook of the app's data, so that an app whose patterns
+// are all literals (the data tool resolves them) or that has none carries neither the names of properties nor their
+// code; an app with patterns made at run time lists the product UnicodePropertySource.
+/// The sets of property queries: ICU4C's applyPropertyAlias for a name and a value (nil: "[:Lu:]", "\p{Alpha}").
+@usableFromInline
+package protocol UnicodeSetPropertyEvaluator: AnyObject, Sendable {
+    func set(property name: String, value: String?) throws(PropertyQueryError) -> UnicodeSet
+}
+
+/// Why a property query has no set ("an unknown property: Foo").
+package struct PropertyQueryError: Error {
+    package let message: String
+    package init(_ message: String) { self.message = message }
+}
+
 /// The parser's error: where, as an offset in the Unicode scalars of the text that it reads. The public initializers
 /// turn it into `UnicodeSetPatternError`; the rules of transliteration, which read sets inside their own text, take the
 /// offset.
@@ -42,31 +55,27 @@ package struct PatternFailure: Error {
     package let offset: Int
 }
 
-/// The inversion list of an enumerated property's value, made once (see `PatternParser.values`). Found by the address
-/// of the property's data: the library's data stays where it is for the life of the program (the app's data symbols, and
-/// TestSupport's LoadedData, which never frees its copies), as every value of the library that points into it assumes,
-/// so an address is never another data's (the code review of 2026-11-29 asked).
-final class KeptList: Sendable {
-    let data: Int, property: Int, value: Int
-    let list: [UInt32]
-    init(data: Int, property: Int, value: Int, list: [UInt32]) { (self.data, self.property, self.value, self.list) = (data, property, value, list) }
-    static let all = Mutex<[KeptList]>([])
-}
-
 extension UnicodeSet {
     // Decision 144.
     /// The set of a pattern, with the properties that the data tool gives the app: for a pattern written as
     /// a literal, none (the tool ships the set itself); for a pattern made at run time, all of them.
     @_alwaysEmitIntoClient
     public init(pattern: String) throws {
-        try self.init(pattern: pattern, resolved: UnicodeSetPatterns.table, properties: PropertySource.shipped)
+        try self.init(pattern: pattern, resolved: UnicodeSetPatterns.table, properties: UnicodeSet.shippedProperties)
+    }
+
+    /// The sets of property queries for the patterns made at run time: the module UnicodePropertySource's, when the
+    /// app links it (the data's hook names it; the data tool gives it the properties), else nil.
+    @usableFromInline
+    package static var shippedProperties: (any UnicodeSetPropertyEvaluator)? {
+        icu4s_unicodeset_properties_hook().map { Unmanaged<AnyObject>.fromOpaque($0).takeUnretainedValue() as? any UnicodeSetPropertyEvaluator } ?? nil
     }
 
     // Decisions 144 and 152 (not public).
     /// The set of a pattern: from the sets that the data tool resolved for the app's literal patterns when the data has
     /// it, else read with the properties of a source. Only for `init(pattern:)`, which is emitted into the app.
     @usableFromInline
-    package init(pattern: String, resolved: UnicodeSetPatterns, properties: PropertySource) throws {
+    package init(pattern: String, resolved: UnicodeSetPatterns, properties: (any UnicodeSetPropertyEvaluator)?) throws {
         let reader = TableReader(table: resolved.table, locales: resolved.locales, kind: 52, name: "unicodeset/patterns")
         if let root = reader.locales.locale("und".utf8), let reference = reader.reference(locale: root, key: TableReader.nameKey(pattern)) {
             let value = String(decoding: reader.largeValue(reference), as: UTF8.self)
@@ -74,16 +83,16 @@ extension UnicodeSet {
             // The pattern itself, by its bytes: patterns that differ only by normalization are other sets (code review,
             // 2026-11-29: String's == is canonical equivalence).
             if fields.count == 2, fields[0].utf8.elementsEqual(pattern.utf8),
-               let set = try? UnicodeSet(pattern: String(fields[1]), properties: PropertySource([])) {
+               let set = try? UnicodeSet(pattern: String(fields[1]), evaluator: nil) {
                 self = set
                 return
             }
         }
-        try self.init(pattern: pattern, properties: properties)
+        try self.init(pattern: pattern, evaluator: properties)
     }
 
-    /// The set of a pattern, with the properties of a source.
-    public init(pattern: String, properties: PropertySource) throws {
+    /// The set of a pattern, with the sets of its property queries from an evaluator (nil: a query is an error).
+    package init(pattern: String, evaluator properties: (any UnicodeSetPropertyEvaluator)?) throws {
         var parser = PatternParser(Array(pattern.unicodeScalars), properties)
         do {
             self = try parser.parseSet()
@@ -100,7 +109,7 @@ extension UnicodeSet {
     /// UnicodeSet(pattern, ParsePosition, USET_IGNORE_SPACE, symbols)); `at` is moved past the set. A resolver gives
     /// the set of a property expression ("[:Greek:]", "\p{Lu}", by its text) when it has it ready, so that the
     /// properties are not read (transliteration's rules).
-    package init(pattern text: [Unicode.Scalar], at: inout Int, properties: PropertySource, symbols: (any UnicodeSetSymbols)?,
+    package init(pattern text: [Unicode.Scalar], at: inout Int, properties: (any UnicodeSetPropertyEvaluator)?, symbols: (any UnicodeSetSymbols)?,
                  resolver: ((String) -> UnicodeSet?)? = nil) throws {
         var parser = PatternParser(text, properties)
         parser.at = at
@@ -129,7 +138,7 @@ extension UnicodeSet {
 /// without spaces, the escapes of u_unescapeAt in 12 UTF-16 units. Not built: named elements (\N{...}, question 4).
 struct PatternParser {
     let text: [Unicode.Scalar]
-    let properties: PropertySource
+    let properties: (any UnicodeSetPropertyEvaluator)?
     /// The position: after the last token that the parser took.
     var at = 0
     var symbols: (any UnicodeSetSymbols)? = nil
@@ -147,7 +156,7 @@ struct PatternParser {
     /// ICU4C's MAX_DEPTH.
     static let maximumDepth = 100
 
-    init(_ text: [Unicode.Scalar], _ properties: PropertySource) { (self.text, self.properties) = (text, properties) }
+    init(_ text: [Unicode.Scalar], _ properties: (any UnicodeSetPropertyEvaluator)?) { (self.text, self.properties) = (text, properties) }
 
     func error(_ message: String) -> PatternFailure { PatternFailure(message: message, offset: at) }
     func error(_ message: String, at offset: Int) -> PatternFailure { PatternFailure(message: message, offset: offset) }
@@ -619,10 +628,13 @@ struct PatternParser {
                 if let resolver, let resolved = resolver(String(String.UnicodeScalarView(text[i..<j]))) {
                     set = resolved
                 } else {
+                    guard let properties else {
+                        return failed("no properties for patterns made at run time: the app lists the product UnicodePropertySource", j)
+                    }
                     do {
-                        set = try propertySet(name, value)
+                        set = try properties.set(property: name, value: value)
                     } catch {
-                        return self.failed((error as? PatternFailure) ?? self.error("\(error)", at: i), start: i, end: j)
+                        return self.failed(self.error(error.message), start: i, end: j)
                     }
                     if exteriorlyNegated != interiorlyNegated {
                         set.complement()
@@ -747,173 +759,5 @@ struct PatternParser {
         guard first < last else { throw error("a range from a code point to a lower or the same one", at: lookahead().start) }
         advance()
         return UnicodeSet(first...last)
-    }
-
-    /// A number as ICU4C reads one in a property query (uprv_strtod): white space before it, none after it.
-    static func number(_ text: String) -> Double? {
-        Double(String(text.drop { $0 == " " || ("\t"..."\r").contains($0) }))
-    }
-
-    /// ICU4C's applyPropertyAlias and applyIntPropertyValue.
-    func propertySet(_ name: String, _ value: String?) throws -> UnicodeSet {
-        guard let names = properties.names else { throw error("no names of properties in the data") }
-        let generalCategoryMask = Int(Property.generalCategoryMask.rawValue), script = Int(Property.script.rawValue)
-        let scriptExtensions = Int(Property.scriptExtensions.rawValue), numericValue = Int(Property.numericValue.rawValue)
-        let generalCategory = Int(Property.generalCategory.rawValue), age = Int(Property.age.rawValue)
-        // The names data works with properties as Property; this parser with their numbers (ranges of UProperty).
-        func valueNumber(_ name: String, of property: Int) -> Int? { names.value(named: name, of: Property(rawValue: Int32(property))!) }
-        var property: Int
-        var wanted: Int
-        if let value {
-            guard let p = names.property(named: name).map({ Int($0.rawValue) }) else { throw error("an unknown property: \(name)") }
-            property = p == generalCategory ? generalCategoryMask : p
-            switch property {
-            case 0..<0x1000:
-                // A binary property: yes or no (the names of PropertyNames).
-                guard let v = valueNumber(value, of: property) else { throw error("a value of a binary property: \(value)") }
-                wanted = v
-            case 0x1000..<0x2000, generalCategoryMask:
-                if let v = valueNumber(value, of: property) {
-                    wanted = v
-                } else if [0x1002, 0x1010, 0x1011].contains(property), let v = PatternParser.number(value), v >= 0, v <= 255, v == v.rounded() {
-                    wanted = Int(v)   // a combining class as a number
-                } else {
-                    throw error("an unknown value \(value) of \(name)")
-                }
-            case 0x4005:
-                // Name (decision 177): the character of a name or a name alias (ICU4C's getCharacterByName).
-                guard let names = installedCharacterNames else { throw error("no character names: CharacterNames().install() (module UnicodeNames)") }
-                guard let c = names.codePoint(value) else { throw error("an unknown character name: \(value)") }
-                return UnicodeSet(c...c)
-            case numericValue:
-                guard let number = PatternParser.number(value) else { throw error("a numeric value: \(value)") }
-                guard let numbers = properties.numericValues else { throw error("no numeric values in the data") }
-                var set = UnicodeSet()
-                var start: UInt32? = nil
-                for c in UInt32(0)...0x110000 {
-                    let inside = c <= 0x10FFFF && numbers.value(c) == number
-                    if inside, start == nil { start = c }
-                    if !inside, let s = start { set.insert(s...(c - 1)); start = nil }
-                }
-                return set
-            case scriptExtensions:
-                guard let v = valueNumber(value, of: script) else { throw error("an unknown script: \(value)") }
-                wanted = v
-            case age:
-                // Age: the code points assigned in that version or before (ICU4C's versionFilter). The version is read as
-                // ICU4C's u_versionFromString: numbers separated by ".", up to the first that is not one ("x" is 0.0).
-                guard let ages = properties.ages else { throw error("no ages in the data") }
-                var numbers: [Int] = []
-                for part in value.split(separator: ".", omittingEmptySubsequences: false) {
-                    let digits = part.prefix { $0.isASCII && $0.isNumber }
-                    numbers.append(Int(digits) ?? 0)
-                    if digits.count != part.count || numbers.count == 4 { break }
-                }
-                while numbers.count < 4 { numbers.append(0) }
-                let version = numbers[0] << 24 | numbers[1] << 16 | numbers[2] << 8 | numbers[3]
-                var set = UnicodeSet()
-                var start: UInt32? = nil
-                for c in UInt32(0)...0x110000 {
-                    var inside = false
-                    if c <= 0x10FFFF, let age = ages.age(c) { inside = (age.major << 24 | age.minor << 16) <= version }
-                    if inside, start == nil { start = c }
-                    if !inside, let s = start { set.insert(s...(c - 1)); start = nil }
-                }
-                return set
-            default:
-                throw error("the property \(name) is not built")
-            }
-        } else {
-            // A value of the general category mask, of the script, a binary property, or Any, ASCII, Assigned.
-            if let v = valueNumber(name, of: generalCategoryMask) {
-                (property, wanted) = (generalCategoryMask, v)
-            } else if let v = valueNumber(name, of: script) {
-                (property, wanted) = (script, v)
-            } else if let p = names.property(named: name).map({ Int($0.rawValue) }), p < 0x1000 {
-                (property, wanted) = (p, 1)
-            } else {
-                switch PropertyNames.loose(name) {
-                case "any": return UnicodeSet(0...0x10FFFF)
-                case "ascii": return UnicodeSet(0...0x7F)
-                case "assigned":
-                    var set = try propertySet("gc", "Cn")
-                    set.complement()
-                    return set
-                default: throw error("an unknown property: \(name)")
-                }
-            }
-        }
-        return try values(property, wanted)
-    }
-
-    /// The code points whose value of a property is the wanted one.
-    func values(_ property: Int, _ wanted: Int) throws -> UnicodeSet {
-        let generalCategoryMask = 0x2000, scriptExtensions = 0x7000
-        if property < 0x1000 {
-            guard let set = properties.set(property) else { throw error("no data for the property \(property)") }
-            var result = UnicodeSet(list: set.ranges.flatMap { [$0.lowerBound, $0.upperBound + 1] })
-            for string in set.strings { result.insert(string) }
-            if wanted == 0 {
-                result.complement()
-                result.removeAllStrings()
-            }
-            return result
-        }
-        // The list of an enumerated property's value is made once for each data (S2, 2026-11-28: it was made from the
-        // property's trie for every pattern, 10× ICU4C, which keeps the set of each property and value after its first
-        // use: CharacterProperties). Found by the address of the property's data, the property and the value.
-        let data = properties.tableAddress(property == generalCategoryMask ? 0x1005 : property == scriptExtensions ? 0x100A : property)
-        if let data, let list = KeptList.all.withLock({ $0.first { $0.data == data && $0.property == property && $0.value == wanted }?.list }) {
-            return UnicodeSet(list: list)
-        }
-        guard let list = listOfValue(property, wanted) else {
-            throw error(property == generalCategoryMask ? "no data for the general category"
-                        : property == scriptExtensions ? "no data for the script extensions" : "no data for the property \(property)")
-        }
-        // A bound, for patterns made at run time with many values (a few dozen in the patterns of an app).
-        if let data { KeptList.all.withLock { if $0.count < 512 { $0.append(KeptList(data: data, property: property, value: wanted, list: list)) } } }
-        return UnicodeSet(list: list)
-    }
-
-    /// The inversion list of the code points whose value of an enumerated property is the wanted one (nil: no data).
-    func listOfValue(_ property: Int, _ wanted: Int) -> [UInt32]? {
-        let generalCategoryMask = 0x2000, scriptExtensions = 0x7000
-        let map: CodePointMap
-        let test: (Int) -> Bool
-        if property == generalCategoryMask {
-            guard let m = properties.map(0x1005) else { return nil }
-            map = m
-            test = { wanted & (1 << $0) != 0 }
-        } else if property == scriptExtensions {
-            guard let m = properties.map(0x100A), let extensions = properties.scriptExtensions else { return nil }
-            var list: [UInt32] = []
-            var inside = false
-            for c in UInt32(0)...0x110000 {
-                var now = false
-                if c <= 0x10FFFF {
-                    if let scripts = extensions.scriptCodes(c) { now = scripts.contains(wanted) } else { now = m.value(c) == wanted }
-                }
-                if now != inside {
-                    list.append(c)
-                    inside = now
-                }
-            }
-            return list
-        } else {
-            guard let m = properties.map(property) else { return nil }
-            map = m
-            test = { $0 == wanted }
-        }
-        // By runs of one value (S2, 2026-11-24: a lookup of every code point, 15 ms for a set).
-        var list: [UInt32] = []
-        var inside = false
-        map.forEachRun { first, _, value in
-            if test(value) != inside {
-                list.append(first)
-                inside.toggle()
-            }
-        }
-        if inside { list.append(0x110000) }
-        return list
     }
 }

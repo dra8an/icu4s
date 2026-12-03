@@ -11,10 +11,10 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 - Run: started 2026-12-02 18:33, planned end 2026-12-03 09:00 (the full checks from 07:30 at the latest).
 - Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
-- Task: T13 (literal patterns without the run-time property code), since 18:46, expected end 21:46.
+- Task: T14 (the names of properties in a compact binary format), since 18:52, expected end 20:52.
 - Background job: none.
 - Temporary files: /tmp/overnight-2026-12-02/.
-- Last update: 18:46.
+- Last update: 18:52.
 
 ## Queue
 
@@ -119,7 +119,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 ### T12. Zone names made once per formatter, at no cost to date apps without zones
 
-- Status: parked (18:45): a decision for the user (`Verification/benchmarks/overnight-2026-12-02-report.md`, T12)
+- Status: parked (18:37): a decision for the user (`Verification/benchmarks/overnight-2026-12-02-report.md`, T12)
 - From: the review of 2026-12-02, item 14 (the user: "go with C")
 - Estimate: about 1–2 h
 - Where it stopped: measured; no form inside DatePatterns can be free for apps without zones (its public `format(secondsSince1970:in:)` keeps all zone code, 34.7 KB, in every date app). The way: the zone names in a product of their own behind a data hook (option A of the report), an API change for the user to decide.
@@ -136,7 +136,7 @@ DatePatterns' formatter). Kept only if it passes decision 190 in full; else it s
 
 ### T13. Literal patterns without the run-time property code (sets and transliteration)
 
-- Status: running (since 18:46, expected end 21:46)
+- Status: done (18:52): pattern-literal and regex-set −64.9 KB; run-time pattern and transliteration apps +3 KB
 - From: decision 212's follow-up 1 (the user, 2026-12-02: "can you add this to overnight")
 - Estimate: about 2–3 h
 - Where it stopped: —
@@ -157,7 +157,7 @@ nothing added to apps without the feature).
 
 ### T14. The names of properties in a compact binary format
 
-- Status: waiting (for the next run)
+- Status: running (since 18:52, expected end 20:52)
 - From: decision 212's follow-up 2 (the user, 2026-12-02: "can you add this to overnight")
 - Estimate: about 2 h
 - Where it stopped: —
@@ -245,8 +245,8 @@ In order; each item is small, committed on its own, and can stop at any point.
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
 | T12 zone names, no cost to apps without zones | parked: needs the user | every date app carries 34.7 KB of zone code (12% of a date app), so no cache inside DatePatterns can be free; option A: zone names as a product behind a data hook (−20 to −30 KB in date apps without zone names, the cache free) | (this commit) |
-| T13 literal patterns without the run-time property code | running | | |
-| T14 the names of properties in a binary format | to do | | |
+| T13 literal patterns without the run-time property code | done | pattern-literal 166,961 → 102,064 (−64,897), regex-set −64,889; pattern-runtime +3,050, translit-greek +2,938; speed within noise; unicodeset, translit, properties, spoof, idna, alphaindex all as committed; an app with run-time property patterns lists UnicodePropertySource (decided alone) | (this commit) |
+| T14 the names of properties in a binary format | running | | |
 | T15 only the converters an app names | to do | | |
 | T16 code review since 76f384c, then its findings | to do | | |
 
@@ -311,5 +311,11 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 
 - 18:33 Run started (until 09:00). Pre-flight: git clean, main 56 commits ahead of origin/main and not behind; disk 1.6 TB free; the oracle build, work/cldr, work/cldr-production and icu4s-verify present. Queue: T12–T16 (T16 the code review, last, at the user's word).
 - 18:35 T12 started.
-- 18:45 T12 parked: measured (new size cases date-plain, date-zone): DatePatterns' code is 167,924 bytes with or without zones, 34,705 of it the zones' (public format(secondsSince1970:in:) keeps it); a cache inside DatePatterns cannot be free for apps without zones. The way out, the zone names as a product behind a data hook, is an API change: for the user (decided alone: not done tonight).
-- 18:46 T13 started.
+- 18:37 T12 parked: measured (new size cases date-plain, date-zone): DatePatterns' code is 167,924 bytes with or without zones, 34,705 of it the zones' (public format(secondsSince1970:in:) keeps it); a cache inside DatePatterns cannot be free for apps without zones. The way out, the zone names as a product behind a data hook, is an API change: for the user (decided alone: not done tonight).
+- 18:37 T13 started.
+- 18:41 T13: the property evaluation moved from UnicodeSets' parser into UnicodePropertySource behind a protocol and a data hook (icu4s_unicodeset_properties_hook); builds; 282 + 3 + 29 tests of the touched modules pass.
+- 18:44 T13 sizes: pattern-literal −64,897, regex-set −64,889; pattern-runtime +3,050, translit-greek +2,938 (the indirection). Speed of unicodeset.* and translit.* rows within noise (0.98–1.05).
+- 18:49 T13 verify unicodeset translit properties spoof idna alphaindex: all as committed (4 min).
+- 18:51 T13 docs: the 52 overview examples failed first in the shared example package (item 13's limitation: the hook named UnicodePropertySource); check-doc-examples.py now links it into every example, as the other hook products; 52 of 52; docs 3,009 of 3,009.
+- 18:52 T13 done.
+- 18:52 T14 started.

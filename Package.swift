@@ -98,11 +98,11 @@ let package = Package(
         // The names of properties and values, and the properties by their codes at run time (for patterns and rules): modules
         // of their own, so that an app that only reads properties carries neither (the review of 2026-12-02, item 9).
         .target(name: "UnicodePropertyNames", dependencies: ["Core", "CData", "PropertyTables"]),
-        .target(name: "UnicodePropertySource", dependencies: ["Core", "CData", "UnicodeProperties", "UnicodePropertyNames"]),
+        .target(name: "UnicodePropertySource", dependencies: ["Core", "CData", "UnicodeProperties", "UnicodePropertyNames", "UnicodeSets", "CharacterNameRegistry"]),
         // The registration of the character names (UnicodeNames sets them, UnicodeSets and Transliteration read them).
         .target(name: "CharacterNameRegistry", dependencies: []),
         // UnicodeSet and its patterns (decision 133).
-        .target(name: "UnicodeSets", dependencies: ["Core", "UnicodeProperties", "UnicodePropertyNames", "UnicodePropertySource", "CharacterNameRegistry"]),
+        .target(name: "UnicodeSets", dependencies: ["Core", "CData", "CharacterNameRegistry"]),
         // The character names (decision 177): a module of its own, so that only an app that reads names carries their code.
         .target(name: "UnicodeNames", dependencies: ["Core", "CData", "PropertyTables", "CharacterNameRegistry"]),
         // A UnicodeSet as a component of Swift's Regex (decision 178).

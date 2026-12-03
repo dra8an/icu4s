@@ -1374,6 +1374,12 @@ typedef int32_t (*icu4s_stateful_converter_function)(const char * _Nonnull name,
 extern int32_t icu4s_stateful_converter(const char * _Nonnull name, const uint8_t * _Nullable table, const uint8_t * _Nullable locales, void * _Nonnull out);
 extern icu4s_stateful_converter_function _Nullable icu4s_stateful_converters_hook(void);
 
+// The sets of the property queries of UnicodeSet's patterns made at run time (overnight T13, 2026-12-02): the
+// product UnicodePropertySource's evaluator, an object of Swift (Unmanaged, unretained). The data of an app defines the
+// hook: it returns `icu4s_unicodeset_properties()` when the app links the product, else NULL.
+extern const void * _Nonnull icu4s_unicodeset_properties(void);
+extern const void * _Nullable icu4s_unicodeset_properties_hook(void);
+
 // The Unicode properties that the data of an app has (decision 144). The data of an app defines the hook: it lists
 // the property tables of the data by their kind codes, so that PropertySource.shipped (the properties of patterns
 // and transliteration) links only those. The data tool chooses them.

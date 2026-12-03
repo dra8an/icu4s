@@ -40,7 +40,8 @@ CASES = {
     "pattern-literal": (["UnicodeSets"], '''import UnicodeSets
 print(try! UnicodeSet(pattern: "[[:L:]&[:Greek:]]").count)
 ''', []),
-    "pattern-runtime": (["UnicodeSets"], '''import UnicodeSets
+    # Overnight T13: a pattern made at run time needs the product UnicodePropertySource for its property queries.
+    "pattern-runtime": (["UnicodeSets", "UnicodePropertySource"], '''import UnicodeSets
 let pattern = CommandLine.arguments.count > 3 ? CommandLine.arguments[3] : "[:Lu:]"
 print(try! UnicodeSet(pattern: pattern).count)
 ''', []),

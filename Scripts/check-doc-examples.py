@@ -62,12 +62,12 @@ def main():
         written["locales"] = sorted(configuration["locales"])
     open(os.path.join(BASE, "icu-data.json"), "w").write(json.dumps(written, ensure_ascii=False) + "\n")
     # The products that the data's hooks call (the likely regions, the dictionaries of words, the converters with states;
-    # overnight 2026-12-01): when one example imports one, the shared data target names its engine, so every example
+    # overnight 2026-12-01; the sets of property queries, overnight T13): when one example imports one, the shared data target names its engine, so every example
     # links it.
     hooked = set()
     for code, _, _ in examples.values():
         for imported in re.findall(r"^import (\w+)$", code, re.M):
-            if imported in ("LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "StatefulConverters"):
+            if imported in ("LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "StatefulConverters", "UnicodePropertySource"):
                 hooked.add(imported)
             if imported == "AllConverters":
                 hooked.add("StatefulConverters")

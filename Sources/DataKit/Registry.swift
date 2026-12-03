@@ -354,7 +354,7 @@ public enum Registry {
         "stringprep/rfc4518ci": (false, []),
         "stringprep/unicode32": (false, []),
         "transliteration": (false, ["id"]),
-        "unicodeset/patterns": (false, ["pattern"]),
+        "unicodeset/patterns": (false, ["pattern", "evaluator"]),
         "zones/names": (true, ["zone"]),
         "zones/rules": (false, ["zone", "zone-recent"]),
         // The key type of collation: the collation types of the app; one other than "standard" brings the kind

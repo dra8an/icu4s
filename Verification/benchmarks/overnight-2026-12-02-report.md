@@ -34,3 +34,31 @@ to apps without zones needs the zone names out of DatePatterns:
   it); the short names ▲ about 1.4× faster in apps with the product. Cost: an app that shows zone names lists one more
   product (a visible change); about 3–5 h of work.
 - **B.** Leave it: no cache (8a5a056 reverted stays reverted).
+
+## T13: literal patterns without the run-time property code (done)
+
+The property queries of UnicodeSet's parser ("[:Lu:]", "\p{Script=Greek}", ICU4C's applyPropertyAlias: about 160
+lines and the kept lists of values) moved from UnicodeSets into UnicodePropertySource; the parser reaches them through
+a package protocol, `UnicodeSetPropertyEvaluator`, which `PropertySource` conforms to. `UnicodeSet(pattern:)` takes the
+evaluator from a new hook of the app's data (`icu4s_unicodeset_properties_hook`), which the data tool writes only for
+an app that links UnicodePropertySource or Transliteration (the manifest key `evaluator` of unicodeset/patterns).
+UnicodeSets depends on neither property module now; UnicodePropertySource depends on UnicodeSets.
+
+| App | Before (decision 212) | After | Change |
+|---|---:|---:|---:|
+| pattern-literal | 166,961 | 102,064 | −64,897 |
+| regex-set | 172,178 | 107,289 | −64,889 |
+| pattern-runtime (now lists UnicodePropertySource) | 663,241 | 666,291 | +3,050 |
+| translit-greek | 602,946 | 605,884 | +2,938 |
+
+Code by module in pattern-literal: UnicodeSets 66,155 → 52,281, and no UnicodeProperties (10,353),
+UnicodePropertyNames (19,358), UnicodePropertySource (17,654) or PropertyTables (1,468) any more. In a run-time app
+UnicodePropertySource is 34,487 (17,654 + the evaluation code), UnicodeSets 52,281.
+
+Speed (`Tests/Benchmark/run.sh unicodeset translit`, against the two runs of the afternoon): unicodeset.* 1.01–1.03,
+translit.* 0.98–1.05 of before: within noise.
+
+Checks: the tests of the touched modules (282 + 3 + 29) and a new one (`aPropertyQueryWithoutTheEvaluator`); `Scripts/
+verify-icu4c.sh unicodeset translit properties spoof idna alphaindex` all as committed; the 52 overview examples
+(`check-doc-examples.py` links UnicodePropertySource into every example, as the other hook products: item 13's
+limitation of a shared data target); docs 3,009 of 3,009.
