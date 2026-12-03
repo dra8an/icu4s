@@ -358,3 +358,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 20:48 the full swift test: 986 + 211 + 31 tests pass.
 - 21:37 the full verify-icu4c.sh (default seed, 49 min): exit 0, every file exactly as committed.
 - 21:38 the fallback list (until 07:30; the final checks again then if code changes).
+- 21:41 fallback 4, ISO-2022-JP encode (3.5× ICU4C): half the samples in characterJP; deciding the kind once per call (ISO2022Kind's == is a call into TableConverters) gave nothing (0.99): reverted; left.
+- 21:50 found while measuring units.identifier: an app that calls MeasureUnit(identifier:) got no units (the data tool did not see the call, emitted into the app as icu4s_unit_format.unit(identifier:)), so every identifier was nil, with no note: now a run-time unit as the formatters' unitIdentifier: (the default units of the regions and the note); the unit-identifier app parses kilometer-per-hour (data 6,743 → 12,462 bytes).

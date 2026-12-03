@@ -338,6 +338,15 @@ print(Collator(locale: "zh").compare("北京", "上海"))
     "collation-zh-implicithan": (["Collation"], '''import Collation
 print(Collator(locale: "zh").compare("北京", "上海"))
 ''', {"locales": ["zh"], "keys": {"collation-root": ["implicithan"]}}),
+    # Fallback speed work (2026-12-02): the identifiers of the benchmark row units.identifier, in a loop, for samples.
+    "unit-identifier-loop": (["MeasureUnits"], '''import MeasureUnits
+let identifiers = ["meter", "kilometer-per-hour", "square-meter", "meter-per-square-second", "meter-kilogram-per-square-second", "cubic-centimeter",
+                   "liter-per-100-kilometer", "milligram-ofglucose-per-deciliter", "pound-force-foot", "kilowatt-hour-per-100-kilometer", "per-second",
+                   "megabyte", "square-kilometer-per-hour", "joule-per-kelvin", "mile-per-gallon-imperial", "nanosecond"]
+var total = 0
+for _ in 0..<Int(CommandLine.arguments.last!)! { for identifier in identifiers { total &+= MeasureUnit(identifier: identifier)?.identifier.utf8.count ?? 0 } }
+print(total)
+''', []),
     "unit-identifier": (["MeasureUnits"], '''import MeasureUnits
 print(MeasureUnit(identifier: CommandLine.arguments.last!)?.identifier ?? "-")
 ''', []),

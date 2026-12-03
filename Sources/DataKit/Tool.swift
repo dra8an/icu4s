@@ -47,6 +47,10 @@ public struct Tool {
     static let runTimeZone = "zone(identifier:"
     static let runTimeCurrency = "currencyCode:"
     static let runTimeUnit = "unitIdentifier:"
+    /// A unit read from its identifier at run time (`MeasureUnit(identifier:)`, emitted into the app: the call of the
+    /// data's `unit(identifier:)`): it needs units too (fallback work, 2026-12-02: such an app got none, and every
+    /// identifier was nil, with no note).
+    static let runTimeUnitParse = "icu4s_unit_format.unit(identifier:"
     // The property source of patterns and transliteration (decision 144): the data tool chooses its properties.
     static let shippedProperties = "PropertySource.shipped"
     // Decision 177.
@@ -400,7 +404,7 @@ public struct Tool {
         let runTimeCalendar = used.contains { $0.contains(Tool.runTimeCalendar) }
         let runTimeZone = used.contains { $0.contains(Tool.runTimeZone) }
         let runTimeCurrency = used.contains { $0.contains(Tool.runTimeCurrency) }
-        let runTimeUnit = used.contains { $0.contains(Tool.runTimeUnit) }
+        let runTimeUnit = used.contains { $0.contains(Tool.runTimeUnit) || $0.contains(Tool.runTimeUnitParse) }
 
         // Source 2: the localizations of the app.
         if let walker = FileManager.default.enumerator(atPath: package + "/Sources") {
