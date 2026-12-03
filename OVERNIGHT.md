@@ -250,8 +250,14 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T15 only the converters an app names | done | windows-1252 app 5,441,649 → 265,133 bytes (data 5,194,028 → 17,638), ISO-2022-JP 5,571,697 → 483,421; a run-time name with `{"keys": {"converter": [...]}}`: 256,773 (data 9,118); every TableConverters app −132 bytes; converters and charsetdetection all as committed | d96a126, (this commit) |
 | T16 code review since 76f384c, then its findings | done | 7 findings, 3 important, all real and fixed: (1) a converter name built from a literal was read as that literal (the app would get no table); (2) UTF-7, SCSU, BOCU-1, ISCII by name with the names only got nil (since T11); (3) "He is a Ph.D" with ss=standard broke after "Ph." where ICU4C does not (checked against ICU4C 80); (4, 5) two configuration traps; (6) a new formatter state per call for relative date styles and DecimalNumbers (now numbers ▲ 2–7% faster, relative days ▲ 10–12%, +152 to +238 bytes); (7) a misplaced comment. Tests and the comparisons they touch as committed | 9d92395 |
 
-Also during the run: a random comparison with a new seed (20261211, all components): every difference in a known kind
-(the run log, 20:45).
+After the queue (the fallback list):
+
+| Work | Status | Numbers | Commit |
+|---|---|---|---|
+| Random comparisons with new seeds | done | seeds 20261211–20261218 (8 full rounds, 49 min each): every difference in a known kind but one (next row); the spoof checker's bidi skeleton shows the known bidi kind \"a mark after a paired bracket\" too (added to known-differences.md) | 3 commits of notes |
+| Bidi skeleton: one run as ICU4C decides it | fixed | seed 20261218 found an identifier whose bidi skeleton differed: icu4s wrote a line whose levels have one parity as one run, ICU4C decides it by its flags (an empty FSI is an LRI: mixed); now as ICU4C; spoof with that seed 80,000 of 80,000 | 6d2045c |
+| `MeasureUnit(identifier:)` in an app | fixed | the data tool did not see the call: the app got no units and every identifier was nil, with no note; now the default units of its regions and the note | fd33cb4 |
+| Speed: ISO-2022-JP encode (3.5× ICU4C), units.identifier (1.9×) | looked at | ISO-2022-JP: half the time in characterJP; deciding the kind once gave nothing (reverted); units.identifier: per-name hash lookups, a trie would need a new data format: both left | — |
 
 The final checks (20:48–21:37): the full `swift test`, 986 + 211 + 31 tests pass; the full `Scripts/verify-icu4c.sh`
 (default seed): every file exactly as committed.
