@@ -1,6 +1,8 @@
 // The data set in format 3: one list of locales, shared by a table for each kind.
 // The layout is described in DataBuild/tables.py. This file writes the same bytes.
 
+import TableConverters
+
 public struct FormatError: Error, CustomStringConvertible {
     public let description: String
     public init(_ description: String) { self.description = description }
@@ -773,6 +775,17 @@ public struct DataSet: Sendable {
             if let currencies = request.currencies, Registry.currencyKinds.contains(kind) { table = table.cutCurrencies(currencies) }
             if let converters = request.converters, Registry.converterKinds.contains(kind) {
                 table = table.cutConverters(converters, aliases: tables["converters/names"]?.entries["und"]?[0])
+            }
+            // The names of the converters that ship, and of those that need no table (UTF-8, ISO-2022, ...: a name reaches
+            // them whatever the app ships), when the app ships only some converters (overnight T15, decision 213); not
+            // the names of ICU4C's converters whose tables the data does not have (no app can open them).
+            if kind == "converters/names", let converters = requests["converters"]?.converters, let full = tables["converters"],
+               let aliases = table.entries["und"]?[0] {
+                let shipped = Set(full.cutConverters(converters, aliases: aliases).entries.values.flatMap(\.keys))
+                table.entries["und"]![0] = Registry.cutAliasTable(aliases) { name in
+                    shipped.contains(Registry.converterNumber(String(name.split(separator: ",", maxSplits: 1)[0])))
+                        || converterForByteOrder(name) != nil || Converter.algorithmic(named: name) != nil || StatefulConverterNames.isStateful(name)
+                }
             }
             if let units = request.units, Registry.unitKinds.contains(kind) { table = table.cutUnits(units, conversion: requests["units/conversion"] != nil) }
             if let asked = request.locales, Registry.currencyKinds.contains(kind) {

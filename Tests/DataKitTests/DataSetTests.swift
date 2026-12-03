@@ -261,6 +261,44 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
         #expect(Set(table.entries["und"]!.keys) == Set(expected.map(Registry.converterNumber)))
     }
 
+    /// The alias table of an app that ships some converters (overnight T15, decision 213): every name of a converter that
+    /// stays opens the same converter as in the whole table, every name of another converter opens none, and the table is
+    /// much smaller; through the cut of a data set, the converters with no table (UTF-8, ISO-2022, ...) stay.
+    @Test func aliasTableCut() {
+        let aliases = full.tables["converters/names"]!.entries["und"]![0]!
+        // Every alias of the whole table (its section 2: offsets into the strings).
+        func u32(_ at: Int) -> Int { Int(aliases[at]) | Int(aliases[at + 1]) << 8 | Int(aliases[at + 2]) << 16 | Int(aliases[at + 3]) << 24 }
+        func unit(_ index: Int) -> Int { Int(aliases[2 * index]) | Int(aliases[2 * index + 1]) << 8 }
+        let sizes = (1...9).map { u32(4 * $0) }
+        var starts: [Int] = [], at = 20
+        for size in sizes { starts.append(at); at += size }
+        let names = (0..<sizes[2]).map { i in
+            String(decoding: aliases[(2 * (starts[7] + unit(starts[2] + i)))...].prefix { $0 != 0 }, as: UTF8.self)
+        }
+        #expect(names.count > 1000)
+        let kept: Set<String> = ["ibm-5348_P100-1997", "UTF-8", "ISO-8859-1"]
+        let cut = Registry.cutAliasTable(aliases) { kept.contains($0) }
+        #expect(cut.count < aliases.count / 10, "\(cut.count) of \(aliases.count)")
+        var same = 0
+        for name in names {
+            let whole = Registry.converterName(in: aliases, name)
+            let expected = whole.flatMap { kept.contains($0) ? $0 : nil }
+            #expect(Registry.converterName(in: cut, name) == expected, "\(name)")
+            if expected != nil { same += 1 }
+        }
+        #expect(same > 20)
+        #expect(Registry.converterName(in: cut, "cp1252") == "ibm-5348_P100-1997" && Registry.converterName(in: cut, "Shift_JIS") == nil)
+        // Through the data cut: windows-1252's names, the converters without a table, not Shift_JIS.
+        let data = full.cut(["converters": CutRequest(locales: ["und"], converters: ["windows-1252"]),
+                             "converters/names": CutRequest(locales: ["und"])]).data
+        let shipped = data.tables["converters/names"]!.entries["und"]![0]!
+        #expect(shipped.count < 12_000, "\(shipped.count)")
+        for (name, canonical) in [("windows-1252", "ibm-5348_P100-1997"), ("utf8", "UTF-8"), ("ISO-2022-JP", "ISO_2022,locale=ja,version=0"),
+                                  ("SCSU", "SCSU"), ("latin1", "ISO-8859-1"), ("Shift_JIS", nil), ("ibm-1047", nil)] as [(String, String?)] {
+            #expect(Registry.converterName(in: shipped, name) == canonical, "\(name)")
+        }
+    }
+
     @Test func theDigitsOfACut() {
         func systems(_ data: DataSet) -> Set<String> {
             // The systems whose digits are in the data (the set 1 of a system, in root).

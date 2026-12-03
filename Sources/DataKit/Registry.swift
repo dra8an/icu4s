@@ -94,19 +94,7 @@ public enum Registry {
             at += u32(4 * section)
         }
         guard name.utf8.count < 60 else { return nil }
-        // ucnv_io_stripASCIIForCompare.
-        let bytes = Array(name.utf8)
-        var key: [UInt8] = [], afterDigit = false
-        for (i, c) in bytes.enumerated() {
-            switch c {
-            case 0x41...0x5A, 0x61...0x7A: key.append(c | 0x20); afterDigit = false
-            case 0x30:
-                if !afterDigit && i + 1 < bytes.count && (0x30...0x39).contains(bytes[i + 1]) { continue }
-                key.append(c)
-            case 0x31...0x39: key.append(c); afterDigit = true
-            default: afterDigit = false
-            }
-        }
+        let key = ConverterNameStrip.strip(Array(name.utf8))
         var start = 0, limit = u32(12), last = -1
         while true {
             let mid = (start + limit) / 2

@@ -293,9 +293,7 @@ extension Converter {
                 canonical = parsed
             }
         }
-        // The names of ICU4C for the byte order of the platform (little-endian on all platforms of Apple).
-        canonical = ["UTF16_PlatformEndian": "UTF-16LE", "UTF16_OppositeEndian": "UTF-16BE", "UTF32_PlatformEndian": "UTF-32LE",
-                     "UTF32_OppositeEndian": "UTF-32BE"][canonical] ?? canonical
+        canonical = converterForByteOrder(canonical) ?? canonical
         // The options that a converter knows; the others it does not see. A version that it does not have is an error.
         var full = canonical
         if let highest = ["UTF-16": 2, "UTF-16BE": 1, "UTF-16LE": 1, "UTF-7": 1][canonical] {

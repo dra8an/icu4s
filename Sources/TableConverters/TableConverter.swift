@@ -126,6 +126,18 @@ extension ConverterTables {
     func statefulConverter(named name: String) -> Converter? { Converter.stateful(named: name, tables: self) }
 }
 
+/// The names of ICU4C for the byte order of the platform (little-endian on all platforms of Apple): the converter that
+/// each opens. The data tool keeps them when it cuts the alias table (overnight T15).
+package func converterForByteOrder(_ name: String) -> String? {
+    switch name {
+    case "UTF16_PlatformEndian": "UTF-16LE"
+    case "UTF16_OppositeEndian": "UTF-16BE"
+    case "UTF32_PlatformEndian": "UTF-32LE"
+    case "UTF32_OppositeEndian": "UTF-32BE"
+    default: nil
+    }
+}
+
 /// The names of the converters with states, which the product StatefulConverters has (overnight T11).
 package enum StatefulConverterNames {
     /// The algorithmic converters with states: UTF-7, IMAP, BOCU-1, SCSU.

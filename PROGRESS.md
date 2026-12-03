@@ -408,6 +408,7 @@ The user's direction (decision 101; the document `~/Projects/dra8an/Docs/Icu4Swi
 - [x] Review item 9 (2026-12-02, decision 212). UnicodeProperties split along API usage: UnicodePropertyNames, UnicodePropertySource, CharacterNameRegistry; a script-only app -40.4 KB, saslprep -50.5 KB, UnicodeNames -49.2 KB; sets and transliteration unchanged.
 - [x] T13 (2026-12-02, overnight). The property queries of UnicodeSet patterns behind a data hook (UnicodePropertySource): literal-pattern apps −64.9 KB.
 - [x] T14 (2026-12-02, overnight). The names of properties as binary tables read in place: UnicodePropertyNames' code −10.2 KB, data +3.7 KB.
+- [x] T15 (2026-12-02, overnight, decision 213). Only the converters an app names ship, with their names: a windows-1252 app 5.44 MB → 265 KB.
 - [ ] D5. The audit of ICU4C's tests again: the tests of ICU4C's object APIs become "not applicable by design".
 
 ## Calendar arithmetic (plan of 2026-11-19, decision 102)

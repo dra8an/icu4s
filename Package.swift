@@ -172,7 +172,7 @@ let package = Package(
         .target(name: "Dates", dependencies: ["CalendarCore", "CalendarSimple", "CalendarComplex"]),
         .target(name: "DateTimeFormats", dependencies: ["Core", "DatePatterns", "CalendarCore"]),
         // The data set format, the cut and the manifest: what the tool and the tests share.
-        .target(name: "DataKit", dependencies: ["Core", "UnicodeProperties", "UnicodeSets", "UnicodeNames", "UnicodePropertyNames", "UnicodePropertySource"]),
+        .target(name: "DataKit", dependencies: ["Core", "UnicodeProperties", "UnicodeSets", "UnicodeNames", "UnicodePropertyNames", "UnicodePropertySource", "TableConverters"]),
         // The tool of an app developer: update, check, emit.
         .executableTarget(name: "icu4s-data", dependencies: ["DataKit"]),
         .plugin(

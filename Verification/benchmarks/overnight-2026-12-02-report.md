@@ -81,3 +81,27 @@ binary searches; the loose comparison (UAX44-LM3) is made byte by byte, so the p
 The full pack: 30,421,268 → 30,424,993 bytes (only the names). Speed (`Tests/Benchmark/run.sh unicodeset translit`,
 the better of 2 runs against T13's): unicodeset.parse 1.02, unicodeset.contains 1.01–1.04, translit 0.96–1.06: within
 noise; the first use no longer parses 46 KB of text into dictionaries (not measured on its own).
+
+## T15: only the converters an app names (done)
+
+Step 1 (decision 213): the data tool ships only the converters that `icu-data.json` lists (`{"keys": {"converter":
+[...]}}`) or, without the list, that the app's `Converter(named: "...")` calls name with string literals; a name made
+at run time (or `Converter(ccsid:)`, `ConverterSelector`, the list of the available ones) ships every table, with a
+note. Step 2: the alias table (converters/names, 63,970 bytes) cut to the names of the converters that ship and of
+those that need no table (the algorithmic ones, those with states, ICU4C's 4 byte-order names); the 120 converters of
+ICU4C's list whose tables ICU4C does not ship (ibm-1004, macos-21, ...) go too, as no app can open them.
+
+| App (content; data) | Before T15 | Step 1 | Step 2 |
+|---|---:|---:|---:|
+| converter-1252 (windows-1252 by name, with the names) | 5,441,649; 5,194,028 | 320,801; 73,176 | 265,133; 17,638 |
+| converter-iso2022jp | 5,571,697; 5,194,028 | 538,657; 160,976 | 483,421; 105,878 |
+| converter-listed (a run-time name, windows-1252 listed) | — | 256,905; 9,118 | 256,773; 9,118 |
+| converter (a run-time name, no list: every table) | 5,377,753; 5,129,970 | 5,377,753 | 5,377,621 |
+| converter-utf8 (no table) | 145,570; 5,986 | 145,570 | 145,570 |
+
+The byte-order names moved into one package function (`converterForByteOrder`, a switch; it was a dictionary
+literal in ConverterNames), which the data tool uses too: −132 bytes of code in every TableConverters app.
+
+A test (`aliasTableCut`): every one of the 1,549 aliases of the whole table opens, in a table cut to windows-1252,
+UTF-8 and ISO-8859-1, the same converter as in the whole table when that converter stays, and none otherwise; through
+the data cut, windows-1252's names, UTF-8, ISO-2022-JP, SCSU and latin1 open and Shift_JIS and ibm-1047 do not.

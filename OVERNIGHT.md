@@ -11,10 +11,10 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 - Run: started 2026-12-02 18:33, planned end 2026-12-03 09:00 (the full checks from 07:30 at the latest).
 - Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
-- Task: T15 (only the converters an app names: finish the branch converter-data, then the names cut), since 19:05, expected end 21:05.
+- Task: T16 (the code review of 76f384c..HEAD, then its findings), since 19:29, expected end 22:29.
 - Background job: none.
 - Temporary files: /tmp/overnight-2026-12-02/.
-- Last update: 19:05.
+- Last update: 19:29.
 
 ## Queue
 
@@ -174,7 +174,7 @@ all as committed, the overview example of UnicodePropertyNames.
 
 ### T15. Only the converters an app names: finish it, then the names cut too
 
-- Status: running (since 19:05, expected end 21:05); step 1 started on the branch `converter-data` (commit e7d7ada)
+- Status: done (19:29): a windows-1252 app 5.44 MB → 265 KB (data 5,194,028 → 17,638 bytes)
 - From: the review of 2026-12-02, item 11 (the user: "this is unacceptable", then "add that for tonights work")
 - Estimate: about 1.5–2 h
 - Where it stopped: the branch `converter-data`, one commit "Work in progress: only the converters an app names ship"
@@ -202,7 +202,7 @@ literals when the app opens converters in no other way (`.init(named:`, `Convert
 
 ### T16. The code review of everything since 2026-11-29, then acting on its findings
 
-- Status: waiting (for the next run; the last task of the queue, after T12–T15)
+- Status: running (since 19:29, expected end 22:29)
 - From: the user, 2026-12-02: "add it as the last item for tonight. then act on code review findings after that"
 - Estimate: about 2–3 h (the review 30–60 min, the fixes the rest)
 - Where it stopped: —
@@ -247,8 +247,8 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T12 zone names, no cost to apps without zones | parked: needs the user | every date app carries 34.7 KB of zone code (12% of a date app), so no cache inside DatePatterns can be free; option A: zone names as a product behind a data hook (−20 to −30 KB in date apps without zone names, the cache free) | (this commit) |
 | T13 literal patterns without the run-time property code | done | pattern-literal 166,961 → 102,064 (−64,897), regex-set −64,889; pattern-runtime +3,050, translit-greek +2,938; speed within noise; unicodeset, translit, properties, spoof, idna, alphaindex all as committed; an app with run-time property patterns lists UnicodePropertySource (decided alone) | (this commit) |
 | T14 the names of properties in a binary format | done | UnicodePropertyNames' code 19,351 → 9,124 bytes, data +3,725: property-names app −6,556, pattern-runtime −6,472, translit-greek −10,106; speed within noise; properties, unicodeset, translit all as committed | (this commit) |
-| T15 only the converters an app names | running | | |
-| T16 code review since 76f384c, then its findings | to do | | |
+| T15 only the converters an app names | done | windows-1252 app 5,441,649 → 265,133 bytes (data 5,194,028 → 17,638), ISO-2022-JP 5,571,697 → 483,421; a run-time name with `{"keys": {"converter": [...]}}`: 256,773 (data 9,118); every TableConverters app −132 bytes; converters and charsetdetection all as committed | d96a126, (this commit) |
+| T16 code review since 76f384c, then its findings | running | | |
 
 **For the user to decide:**
 1. T12: the names of zones in a product of their own behind a data hook (A: date apps without zone names −20 to −30 KB, and the cache at no cost; an app that shows zone names lists one more product), or leave it (B). The report's T12 section.
@@ -324,3 +324,7 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 19:05 T14 done: sizes and speed in the report; properties, unicodeset, translit all as committed; doc examples.
 - 19:05 T15 started.
 - 19:10 T15 step 1: the branch's commit on main (cherry-pick, no conflict); the configuration key named "converter" as TableConverters' page had already promised (the branch had "encoding"); DataKitTests 30 pass (the new scan test too); a new size case converter-listed (a run-time name, windows-1252 listed): data 9,118 bytes, runs; converter doc examples 5 of 5. Decision 213.
+- 19:21 T15 step 2: the alias table cut (DataKit/AliasTableCut.swift, Registry.cutAliasTable) to the converters that ship and those that need no table (algorithmic, with states, the 4 byte-order names: one function converterForByteOrder in TableConverters, a switch, −132 bytes in every TableConverters app); not the 120 converters of ICU4C's list whose tables the data does not have. A test: every alias of the whole table opens the same converter in the cut one, or none. windows-1252 app data 73,176 → 17,638, content 320,801 → 265,133; ISO-2022-JP 538,657 → 483,421. Converter and data tool tests pass (60 + 12 + 31).
+- 19:28 T15 verify converters (256 s) and charsetdetection: all as committed; the converter doc examples 5 of 5.
+- 19:29 T15 done.
+- 19:29 T16 started (the code review of 76f384c..HEAD).
