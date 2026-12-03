@@ -195,6 +195,31 @@ literals when the app opens converters in no other way (`.init(named:`, `Convert
    converter comparison (`Scripts/verify-icu4c.sh converters`, all as committed: the oracle's app has all tables),
    `Scripts/app-size.py converter-utf8 converter-1252 converter converter-iso2022jp converter-loop` before and after.
 
+### T16. The code review of everything since 2026-11-29, then acting on its findings
+
+- Status: waiting (for the next run; the last task of the queue, after T12–T15)
+- From: the user, 2026-12-02: "add it as the last item for tonight. then act on code review findings after that"
+- Estimate: about 2–3 h (the review 30–60 min, the fixes the rest)
+- Where it stopped: —
+
+**The review.** Nothing since the code review of 2026-11-29 (it ended at 76f384c, "Full swift test and verify after
+the code review") was reviewed: the run review of 12-01 (decisions 189–211), the night's T1–T11 (person names, the
+dictionary engines, the converters in 3 products, sentence abbreviations, durations, likely subtags, NFC_QC, the two
+formatters as final classes), the review of 12-02 (decision 212, the zone-name revert), and tonight's T12–T15. Run
+`/code-review high 76f384c..HEAD` (the level of 11-29; hand-written code: generated files, goldens and test data
+left out), at the end of the queue so that tonight's work is in it. Write its findings, as it reports them, into
+`Verification/code-review-2026-12-02.md` (each: file and line, what, severity) before acting on any.
+
+**Acting on the findings, one at a time, each its own commit:** a real bug or a broken project rule (CLAUDE.md: no
+Foundation in the library, no per-type copy code, no code duplication, decision 190, `///` comments of public API) is
+fixed with a test where one can show it, and the checks of the code it touches (its tests, the components of
+`Scripts/verify-icu4c.sh` it reaches, the sizes with `Scripts/app-size.py` when code moves); a fix that fails a check
+is reverted, not committed broken. A finding that is a choice of API, naming or a trade of size against speed is not
+acted on: it goes to the morning summary and `QUESTIONS.md` ("Decided alone" only when a fix was made; else "Open")
+for the user. No renaming suggestions (the user's rule). A finding that turns out not to be real: in the file, with
+why. At the end: the full `swift test` and the full `Scripts/verify-icu4c.sh` (the run's final checks), all as committed
+or each new difference explained.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
