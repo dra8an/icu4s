@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started 2026-12-02 18:33, planned end 2026-12-03 09:00 (the full checks from 07:30 at the latest).
 - Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
 - Task: the fallback list (the queue and the final checks are done), from 21:38; the final checks again from 07:30 if code changes.
-- Background job: the full verify with MONKEY_SEED=20261212, started 21:57, ~50 min, until about 22:47 (time limit 70 min); no build until it ends.
+- Background job: the full verify with MONKEY_SEED=20261212, started 21:50, ~50 min, until about 22:40 (time limit 70 min); no build until it ends.
 - Temporary files: /tmp/overnight-2026-12-02/.
-- Last update: 21:57.
+- Last update: 21:50.
 
 ## Queue
 
@@ -359,6 +359,6 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 21:37 the full verify-icu4c.sh (default seed, 49 min): exit 0, every file exactly as committed.
 - 21:38 the fallback list (until 07:30; the final checks again then if code changes).
 - 21:41 fallback 4, ISO-2022-JP encode (3.5× ICU4C): half the samples in characterJP; deciding the kind once per call (ISO2022Kind's == is a call into TableConverters) gave nothing (0.99): reverted; left.
-- 21:50 found while measuring units.identifier: an app that calls MeasureUnit(identifier:) got no units (the data tool did not see the call, emitted into the app as icu4s_unit_format.unit(identifier:)), so every identifier was nil, with no note: now a run-time unit as the formatters' unitIdentifier: (the default units of the regions and the note); the unit-identifier app parses kilometer-per-hour (data 6,743 → 12,462 bytes).
-- 21:56 units.identifier (1.89×): already reworked in S2 (4.6× → 1.9×); the samples: the hash lookups of each candidate name (lowerBound, fnv1a) and the Strings made; a trie needs a new data format: left.
-- 21:57 fallback 2: seeded verify rounds, seed 20261212 first (~50 min, until about 22:47).
+- 21:47 found while measuring units.identifier: an app that calls MeasureUnit(identifier:) got no units (the data tool did not see the call, emitted into the app as icu4s_unit_format.unit(identifier:)), so every identifier was nil, with no note: now a run-time unit as the formatters' unitIdentifier: (the default units of the regions and the note); the unit-identifier app parses kilometer-per-hour (data 6,743 → 12,462 bytes).
+- 21:49 units.identifier (1.89×): already reworked in S2 (4.6× → 1.9×); the samples: the hash lookups of each candidate name (lowerBound, fnv1a) and the Strings made; a trie needs a new data format: left.
+- 21:49 fallback 2: seeded verify rounds, seed 20261212 first (~50 min, until about 22:40).
