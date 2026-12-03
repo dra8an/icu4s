@@ -11,10 +11,10 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 - Run: started 2026-12-02 18:33, planned end 2026-12-03 09:00 (the full checks from 07:30 at the latest).
 - Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
-- Task: the final checks again, from 05:19: the full swift test, then the full verify-icu4c.sh (~50 min).
-- Background job: none yet.
+- Task: the fallback list (the final checks passed again at 06:12), from 06:12.
+- Background job: the full verify with MONKEY_SEED=20261221, started 06:12, ~50 min (time limit 70 min).
 - Temporary files: /tmp/overnight-2026-12-02/.
-- Last update: 05:19.
+- Last update: 06:12.
 
 ## Queue
 
@@ -259,8 +259,9 @@ After the queue (the fallback list):
 | `MeasureUnit(identifier:)` in an app | fixed | the data tool did not see the call: the app got no units and every identifier was nil, with no note; now the default units of its regions and the note | fd33cb4 |
 | Speed: ISO-2022-JP encode (3.5× ICU4C), units.identifier (1.9×) | looked at | ISO-2022-JP: half the time in characterJP; deciding the kind once gave nothing (reverted); units.identifier: per-name hash lookups, a trie would need a new data format: both left | — |
 
-The final checks (20:48–21:37): the full `swift test`, 986 + 211 + 31 tests pass; the full `Scripts/verify-icu4c.sh`
-(default seed): every file exactly as committed.
+The final checks, again after the fallback's two fixes (05:19–06:12): the full `swift test`, 987 + 211 + 31 tests pass;
+the full `Scripts/verify-icu4c.sh` (default seed): every file exactly as committed. (The first, after the queue, 20:48–21:37,
+also passed.)
 
 **Decided alone** (rows in `QUESTIONS.md`, "Decided alone during the overnight run of 2026-12-02"):
 - T12 parked, not done: no zone-name cache inside DatePatterns can be free for apps without zones (see 1 below).
@@ -387,3 +388,6 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 04:30 seed 20261220 started.
 - 05:19 seed 20261220 done (49 min), every difference in a known kind: names 20; range 1,152 and malformed 270; usage 30 (en-GB stones); bidi samples (auto paragraphs, angle brackets, a mark after a bracket, FSI); transliteration's known groups; no collation or spoof difference.
 - 05:19 the final checks again (the unit fix and the bidi run rule changed code): the full swift test, then the full verify.
+- 05:22 the full swift test: 987 + 211 + 31 tests pass.
+- 06:12 the full verify-icu4c.sh (default seed, 50 min): exit 0, every file exactly as committed.
+- 06:12 seed 20261221 started (fallback 2; after 07:30 a finding is written down, not fixed).
