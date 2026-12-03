@@ -58,6 +58,11 @@ import UnicodePropertySource
         #expect(Tool.stringLiteral(#"pattern)"#) == nil)              // a variable
         #expect(Tool.stringLiteral("\"\"\"\n[a]\n\"\"\")") == nil)    // multi-line
         #expect(Tool.stringLiteral(##"#"[\#(name)]"#)"##) == nil)     // an escape in a raw string
+        // As the whole argument only (the code review of 2026-12-02): not a literal that the code continues.
+        #expect(Tool.stringLiteral(#""windows-" + code)"#, wholeArgument: true) == nil)
+        #expect(Tool.stringLiteral(#""windows-1252" , names: n)"#, wholeArgument: true) == "windows-1252")
+        #expect(Tool.stringLiteral("\"[:Lu:]\"\n  )", wholeArgument: true) == "[:Lu:]")
+        #expect(Tool.stringLiteral(##"#"[a]"# + b)"##, wholeArgument: true) == nil)
     }
 
     @Test func theScanOfTheAppsSources() throws {
@@ -102,7 +107,7 @@ import UnicodePropertySource
         // Each way of opening a converter that the tool cannot read: all the tables.
         for other in ["let c = Converter(named: CommandLine.arguments[1])", "let c = Converter(ccsid: 1252, names: ConverterNames.table)",
                       "let c = ConverterSelector()", "let c = Converter.available(names: ConverterNames.table, tables: nil)",
-                      "let c: Converter? = .init(named: \"Shift_JIS\")"] {
+                      "let c: Converter? = .init(named: \"Shift_JIS\")", "let c = Converter(named: \"windows-\" + code)"] {
             try (other + "\n").write(toFile: folder + "/Sources/App/more.swift", atomically: true, encoding: .utf8)
             scan = try Tool.converterNameLiterals(in: [folder + "/Sources/App"], dataTarget: "AppData")
             #expect(!scan.allLiteral, "\(other)")

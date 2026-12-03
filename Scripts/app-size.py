@@ -184,6 +184,12 @@ var total = 0
 for _ in 0..<Int(CommandLine.arguments.last!)! { for l in lines { total &+= (try? converter.encode(l))?.count ?? 0 } }
 print(total)
 ''', []),
+    # The code review of 2026-12-02: a converter with states by name with the names only (no tables): UTF-7.
+    "converter-utf7-names": (["AllConverters"], '''import AllConverters
+import Core
+let converter = Converter(named: CommandLine.arguments.last!, names: ConverterNames.table)
+print(converter.map { (try? $0.encode("a+b")) ?? [] } ?? [0])
+''', []),
     # Overnight T15: a name made at run time, with the converters listed in icu-data.json: only that table ships.
     "converter-listed": (["TableConverters"], '''import TableConverters
 let converter = Converter(named: CommandLine.arguments.last!)!
@@ -254,6 +260,14 @@ print(LocaleNamesFormatter(options, locale: CommandLine.arguments.last!).localeD
 ''', []),
     "gender": (["Genders"], '''import Genders
 print(ListGender(locale: "fr").gender(of: [.female, .male]))
+''', []),
+    # The code review of 2026-12-02: a relative date style (its capitalization per call).
+    "relative-style": (["RelativeDateStyles", "DatePatterns"], '''import Core
+import DatePatterns
+import RelativeDateStyles
+let formatter = RelativeDateStyleFormatter(date: .long, time: .short, among: [.gregorian], locale: "en")!
+let now = 1_763_904_800.0
+print(formatter.format(secondsSince1970: now - 86_400 * (Double(CommandLine.arguments.last!) ?? 1), in: TimeZoneRules(.europe_berlin), now: now))
 ''', []),
     "message": (["MessageFormats"], '''import MessageFormats
 print(try! MessageFormat("{n, plural, one {# file} other {# files}}", locale: "en").format(named: ["n": .int(3)]))

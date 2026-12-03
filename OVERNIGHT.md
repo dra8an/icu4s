@@ -13,6 +13,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
 - Task: T16 (the code review of 76f384c..HEAD, then its findings), since 19:29, expected end 22:29.
 - Background job: /code-review high 76f384c..HEAD (a forked skill, @code-review), started 19:29; expected 30–60 min, until about 20:30.
+- Second job: the full verify with MONKEY_SEED=20261211 (fallback 2, while the review runs), started 19:29, ~50 min, until about 20:20 (time limit 70 min); no build until it ends.
 - Temporary files: /tmp/overnight-2026-12-02/.
 - Last update: 19:29.
 
@@ -328,3 +329,7 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 19:28 T15 verify converters (256 s) and charsetdetection: all as committed; the converter doc examples 5 of 5.
 - 19:29 T15 done.
 - 19:29 T16 started (the code review of 76f384c..HEAD).
+- 19:29 T16: /code-review high 76f384c..HEAD running (forked); meanwhile a seeded verify round, seed 20261211.
+- 19:37 T16: the review's 7 findings (3 important, 4 nits) written into Verification/code-review-2026-12-02.md before any fix.
+- 20:18 the seeded verify (seed 20261211, 50 min): done; its files saved in /tmp/overnight-2026-12-02/seed-20261211, the committed ones restored; to classify.
+- 20:38 T16 fixes 1–7 built and checked (see the review file): tests pass; numbers, units, segmentation, messageformat as committed; finding 3 confirmed with ICU4C 80 by a small program.

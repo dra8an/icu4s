@@ -145,7 +145,7 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
     /// A number in decimal notation, with every digit of it: "1234567890.0123456789". nil when the text is not a number,
     /// when the number would have more than 999,999 digits before or after the decimal separator ("1e220000000"), or
     /// when the rounding mode `unnecessary` would round it: where ICU4C gives an error.
-    public func format(decimal text: String) -> String? { DecimalQuantity(decimal: text).flatMap(formatChecked) }
+    public func format(decimal text: String) -> String? { DecimalQuantity(decimal: text).flatMap { formatChecked($0) } }
 
     /// The scale of the settings (a percentage's ×100, a skeleton's `scale/` and `%x100`), as the formatter applies it
     /// before rounding (also for the plural selection of a message, which ICU4C makes on the number as it is formatted).
@@ -163,8 +163,10 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
 
     /// `round` with the precision of a conversion given (no copy of the formatter to set it: S2, 2026-11-28, the copies
     /// were 14% of a number with a usage).
-    func round(_ value: inout DecimalQuantity, convertedPrecision: NumberPrecision?) {
-        if writesAsIs { return }
+    /// `asIs`: in place of the formatter's `writesAsIs`, for one number (no copy of the formatter: the code review of
+    /// 2026-12-02, a copy makes a new state since overnight T3).
+    func round(_ value: inout DecimalQuantity, convertedPrecision: NumberPrecision?, asIs: Bool? = nil) {
+        if asIs ?? writesAsIs { return }
         var precision = convertedPrecision ?? options.precision ?? .fraction(min: 0, max: 6)
         if options.precision == nil && convertedPrecision == nil {
             if compact != nil {
@@ -214,23 +216,25 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
         // A notation that moves the digits (scientific, compact) has its own digits: the zeros that the number shows
         // before and after its digits do not count.
         let quantity = asIs ? number.quantity : number.quantity.unpadded
-        // The copy of this large struct only when the setting differs (S2, 2026-11-24: it was made on every call).
         if writesAsIs == asIs { return formatted(quantity, approximately: approximately) }
+        // The setting for this number as a parameter (the code review of 2026-12-02: a copy with it set makes a new state
+        // since overnight T3); a conversion of units still gets a copy, as it reads the setting through the formatter.
+        if unitConversion == nil { return formatted(quantity, approximately: approximately, asIs: asIs) }
         var copy = self
         copy.writesAsIs = asIs
         return copy.formatted(quantity, approximately: approximately)
     }
 
-    private func formatted(_ quantity: DecimalQuantity, approximately: Bool) -> String {
+    private func formatted(_ quantity: DecimalQuantity, approximately: Bool, asIs: Bool? = nil) -> String {
         if approximately {
-            let made = pieces(quantity, approximately: true)
+            let made = pieces(quantity, approximately: true, asIs: asIs)
             return made.tooManyDigits ? "" : assemble(made)
         }
-        return format(quantity)
+        return formatChecked(quantity, asIs: asIs) ?? ""
     }
 
     /// The text, or nil for a number with too many digits (see `NumberPieces.maxDigits`).
-    func formatChecked(_ input: DecimalQuantity) -> String? {
+    func formatChecked(_ input: DecimalQuantity, asIs: Bool? = nil) -> String? {
         if let rules, let text = Digits.byRules(input.doubleValue, rules: rules.text, symbols: rules.symbols) { return text }
         if let byHand, let whole = Int(exactly: input.doubleValue), whole >= 0 { return byHand.text(whole) }
         if let unitConversion {
@@ -240,7 +244,7 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
             let converted = unitConversion(input.doubleValue, self)
             return formatChecked(DecimalQuantity(converted.value), pattern: converted.pattern, precision: converted.precision, unitPatterns: nil)
         }
-        let made = pieces(input, approximately: false)
+        let made = pieces(input, approximately: false, asIs: asIs)
         return made.tooManyDigits ? nil : assemble(made)
     }
 
@@ -256,19 +260,24 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
     /// exponent (the inner modifier), the prefix and the suffix of the pattern (the middle one), the pattern of a unit or
     /// a currency name (the outer one). `approximately`: with the approximately sign ("~5").
     package func pieces(_ input: DecimalQuantity, approximately: Bool = false) -> NumberPieces {
+        pieces(input, approximately: approximately, asIs: nil)
+    }
+
+    /// `pieces` with the setting `writesAsIs` for this number (nil: the formatter's).
+    func pieces(_ input: DecimalQuantity, approximately: Bool, asIs: Bool?) -> NumberPieces {
         if let unitConversion {
             let converted = unitConversion(input.doubleValue, self)
             return pieces(DecimalQuantity(converted.value), approximately: approximately, pattern: converted.pattern, precision: converted.precision,
                           unitPatterns: nil)
         }
-        return pieces(input, approximately: approximately, pattern: nil, precision: nil, unitPatterns: unitPatterns)
+        return pieces(input, approximately: approximately, pattern: nil, precision: nil, unitPatterns: unitPatterns, asIs: asIs)
     }
 
     /// `pieces` with the pattern and precision of a conversion and the unit patterns given, not read from the formatter
     /// (so that a converted number needs no copy of the formatter).
     private func pieces(_ input: DecimalQuantity, approximately: Bool, pattern convertedPattern: String?, precision convertedPrecision: NumberPrecision?,
-                        unitPatterns: [String?]?) -> NumberPieces {
-        func round(_ value: inout DecimalQuantity) { self.round(&value, convertedPrecision: convertedPrecision) }
+                        unitPatterns: [String?]?, asIs: Bool? = nil) -> NumberPieces {
+        func round(_ value: inout DecimalQuantity) { self.round(&value, convertedPrecision: convertedPrecision, asIs: asIs) }
         var value = input
         scale(&value)
         var exponentText = ""

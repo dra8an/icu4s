@@ -21,11 +21,11 @@ public func icu4sLikelySubtagsHook() -> icu4s_likely_region_function? { nil }
 
 nonisolated(unsafe) private let noLocales = UnsafeMutablePointer<UInt8>.allocate(capacity: 1)
 
-/// The hook of the shipped properties, for the tool: none, with an empty list of locales.
-// The sets of property queries of patterns made at run time (overnight T13): the tool resolves patterns with a
-// PropertySource of its own (DataKit's Patterns.swift), never through this.
+/// The hook of the sets of property queries of patterns made at run time (overnight T13), for the tool: none (the tool
+/// resolves patterns with a PropertySource of its own, DataKit's Patterns.swift).
 @_cdecl("icu4s_unicodeset_properties_hook")
 public func icu4sUnicodeSetPropertiesHook() -> UnsafeRawPointer? { nil }
 
+/// The hook of the shipped properties, for the tool: none, with an empty list of locales.
 @_cdecl("icu4s_property_source_hook")
 public func icu4sPropertySourceHook() -> icu4s_property_list { icu4s_property_list(count: 0, tables: nil, locales: noLocales) }

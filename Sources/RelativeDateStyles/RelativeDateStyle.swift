@@ -125,14 +125,17 @@ public struct RelativeDateStyleFormatter: Sendable {
             }
             context = .none
         }
-        guard datePattern != nil, var dateFormatter else {
-            var formatter = timeFormatter!
-            formatter.capitalization = context
-            return formatter.format(secondsSince1970: seconds, in: zone)
+        // The capitalization for this call as a parameter (the code review of 2026-12-02: setting it on a copy of the
+        // formatter makes a new state since overnight T3).
+        guard datePattern != nil, let dateFormatter else {
+            let formatter = timeFormatter!
+            let (fields, zoneContext) = formatter.fields(secondsSince1970: seconds, in: zone)
+            return formatter.format(fields, zoneContext, capitalization: context)
         }
-        dateFormatter.capitalization = context
         // A date style alone (with a time style, `joined` has the formatters).
-        return relativeDay.isEmpty ? dateFormatter.format(secondsSince1970: seconds, in: zone) : relativeDay
+        guard relativeDay.isEmpty else { return relativeDay }
+        let (fields, zoneContext) = dateFormatter.fields(secondsSince1970: seconds, in: zone)
+        return dateFormatter.format(fields, zoneContext, capitalization: context)
     }
 }
 

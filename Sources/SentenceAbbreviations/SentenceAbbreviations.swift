@@ -108,7 +108,8 @@ private func matches(_ text: UnsafePointer<UInt32>, _ at: Int, _ length: Int, _ 
 /// points) comes after an abbreviation of the lists. Backwards from the boundary (after one space before it, if there is
 /// one), the longest string of the backwards list that the text ends with: "M", an exception; "P" (the "Ph." of
 /// "Ph.D."), the forwards list decides from its start, as ICU4C's UCharsTrie walk does: one code point at a time, the
-/// text goes on while some string goes on, and it is an exception when the text read so far is a string of the list.
+/// text goes on while some string goes on, and it is an exception unless the last code point read matched nothing (a
+/// string of the list ended there, or the text ended inside one).
 func sentenceAbbreviationException(_ text: UnsafePointer<UInt32>, _ count: Int, _ offset: Int, _ lists: UnsafeRawPointer) -> Bool {
     // The value of the data: a 16-bit length, the backwards list, U+0000, the forwards list.
     let total = Int(UInt16(littleEndian: lists.loadUnaligned(as: UInt16.self)))
@@ -128,8 +129,11 @@ func sentenceAbbreviationException(_ text: UnsafePointer<UInt32>, _ count: Int, 
     if best < 0 { return false }
     if bestFlag == UInt8(ascii: "M") { return true }
     guard bestFlag == UInt8(ascii: "P"), forwardCount > 0 else { return false }
+    // ICU4C's walk starts at USTRINGTRIE_INTERMEDIATE_VALUE and ends with USTRINGTRIE_MATCHES of its last result: any
+    // result but no match. So a text that ends inside a longer string of the list ("... a Ph.D" for "Ph.D.") is an
+    // exception too (the code review of 2026-12-02; ICU4C 80: "He is a Ph.D" has no break after "Ph.").
     let from = end - best
-    var read = 0, hasValue = true
+    var read = 0, matched = true
     while from + read < count {
         read += 1
         var value = false, next = false
@@ -138,8 +142,8 @@ func sentenceAbbreviationException(_ text: UnsafePointer<UInt32>, _ count: Int, 
             guard length >= read, matches(text, from, read, forward, start, stop) else { return }
             if length == read { value = true } else { next = true }
         }
-        hasValue = value
+        matched = value || next
         if !next { break }
     }
-    return hasValue
+    return matched
 }

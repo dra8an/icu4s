@@ -448,7 +448,8 @@ public struct Tool {
         }
         if let listed = listedEncodings, let aliases = fullPack.tables["converters/names"]?.entries["und"]?[0] {
             for name in listed where name != Manifest.all {
-                let base = String(name.split(separator: ",", maxSplits: 1)[0])
+                // An empty name, or one that starts with ",", is no converter (the code review of 2026-12-02: it trapped).
+                let base = String(name.split(separator: ",", maxSplits: 1, omittingEmptySubsequences: false)[0])
                 if Registry.converterName(in: aliases, base) == nil
                     && !(base.hasPrefix("x-") && Registry.converterName(in: aliases, String(base.dropFirst(2))) != nil) {
                     throw Stop("\(Tool.configurationFile): not a converter of the data (for example \"windows-1252\", \"Shift_JIS\"): \(name)")
@@ -720,7 +721,8 @@ public struct Tool {
             // ({"keys": {"converter": ["windows-1252", ...]}}, "*": all; the manifest keeps them as its key "encoding"), else those that the app's code names with string
             // literals when it opens converters in no other way, else all (with a note).
             if let listed = listedEncodings {
-                if listed != [Manifest.all] { kindKeys["encoding"] = listed }
+                // "*" among the names: all of them (the code review of 2026-12-02: it was taken as one more name).
+                if !listed.contains(Manifest.all) { kindKeys["encoding"] = listed }
             } else {
                 let (names, allLiteral) = try Tool.converterNameLiterals(in: sourceFolders, dataTarget: dataTarget)
                 if allLiteral {
@@ -731,6 +733,13 @@ public struct Tool {
                 }
             }
             result.kinds["converters"]!.keys = kindKeys
+        }
+        // The names alone also open the converters with states that need no table (UTF-7, SCSU, BOCU-1, ISCII, HZ: the
+        // code review of 2026-12-02): the hook's key on the names when the data has no table of converters.
+        if result.kinds["converters"] == nil, result.kinds["converters/names"] != nil {
+            var kindKeys = result.kinds["converters/names"]!.keys ?? [:]
+            kindKeys["stateful"] = [links("StatefulConverters") || links("AllConverters") ? "on" : "off"]
+            result.kinds["converters/names"]!.keys = kindKeys
         }
         // Words of Chinese and Japanese (overnight T6 step 2): ICU4C's engine matches a run in NFKC, so an app with their
         // dictionary gets the tables of NFKC (the hook of the dictionaries hands them to the engine).
@@ -861,14 +870,16 @@ public struct Tool {
                 // The match's range is in UTF-16 units: converted, not counted as Characters (the code review of 2026-11-29:
                 // an emoji or a CRLF before the call moved the start past the quote).
                 guard let matched = Range(match.range, in: text) else { allLiteral = false; continue }
-                if let literal = Tool.stringLiteral(text[matched.upperBound...]) { patterns.append(literal) } else { allLiteral = false }
+                if let literal = Tool.stringLiteral(text[matched.upperBound...], wholeArgument: true) { patterns.append(literal) } else { allLiteral = false }
             }
         }
         return (patterns, allLiteral && !patterns.isEmpty)
     }
 
     /// The value of a Swift string literal at the start of a text ("...", or #"..."# without escapes); nil otherwise.
-    static func stringLiteral(_ text: Substring) -> String? {
+    /// With `wholeArgument`, only when the literal is the whole argument: after it, white space and then "," or ")"
+    /// (the code review of 2026-12-02: `Converter(named: "windows-" + code)` was read as "windows-").
+    static func stringLiteral(_ text: Substring, wholeArgument: Bool = false) -> String? {
         var scalars = Array(text.unicodeScalars.prefix(4096))
         var hashes = 0
         while hashes < scalars.count && scalars[hashes] == "#" { hashes += 1 }
@@ -876,14 +887,20 @@ public struct Tool {
         scalars.removeFirst(hashes + 1)
         if scalars.starts(with: ["\"", "\""]) { return nil }   // """: multi-line
         var out = String.UnicodeScalarView()
+        // The literal, when what follows its end (an index of `scalars`) allows it.
+        func ended(at end: Int) -> String? {
+            guard wholeArgument else { return String(out) }
+            let next = scalars[end...].first { $0 != " " && $0 != "\t" && $0 != "\n" && $0 != "\r" }
+            return next == "," || next == ")" ? String(out) : nil
+        }
         var i = 0
         while i < scalars.count {
             let c = scalars[i]
             if c == "\n" { return nil }
             if c == "\"" {
-                if hashes == 0 { return String(out) }
+                if hashes == 0 { return ended(at: i + 1) }
                 let end = i + 1 + hashes
-                if end <= scalars.count && scalars[(i + 1)..<end].allSatisfy({ $0 == "#" }) { return String(out) }
+                if end <= scalars.count && scalars[(i + 1)..<end].allSatisfy({ $0 == "#" }) { return ended(at: end) }
             }
             if c == "\\" && hashes > 0 {
                 // In a raw string a backslash is itself, unless the hashes follow it: an escape, which this tool does not read.
@@ -1088,7 +1105,7 @@ public struct Tool {
         // app links it (the manifest says so), else NULL; the product TableConverters asks it for ISO-2022, UTF-7, ...
         var statefulHook = Tool.note + "#include <stdint.h>\n"
             + "typedef int32_t (*icu4s_stateful_converter_function)(const char *name, const uint8_t *table, const uint8_t *locales, void *out);\n"
-        if manifest.kinds["converters"]?.keys?["stateful"] == ["on"] {
+        if manifest.kinds["converters"]?.keys?["stateful"] == ["on"] || manifest.kinds["converters/names"]?.keys?["stateful"] == ["on"] {
             statefulHook += "// The opener is in the product StatefulConverters, which the app links.\n"
                 + "extern int32_t icu4s_stateful_converter(const char *name, const uint8_t *table, const uint8_t *locales, void *out);\n"
                 + "icu4s_stateful_converter_function icu4s_stateful_converters_hook(void) { return icu4s_stateful_converter; }\n"

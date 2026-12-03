@@ -96,6 +96,17 @@ private func utf16(_ text: String, _ indexes: [String.Index]) -> [Int] { indexes
                 && counts["surrogate"] == 7, "\(counts)")
     }
 
+    /// ss=standard where the text ends inside a longer abbreviation (the code review of 2026-12-02): ICU4C 80's boundaries
+    /// (BreakIterator::createSentenceInstance of "en@ss=standard"). Its forward walk counts a text that ends inside
+    /// "Ph.D." as the abbreviation.
+    @Test func abbreviationAtTheEndOfTheText() {
+        let segmenter = full.sentenceAbbreviationSegmentation.segmenter(inLocaleIdentifier: "en", breaksAfterAbbreviations: false)
+        for (text, expected) in [("He is a Ph.D", [0, 12]), ("He is a Ph.D. Then", [0, 14, 18]), ("He is a Ph.", [0, 11]),
+                                 ("He is a Ph.Dx", [0, 13]), ("I saw Mr. Smith", [0, 15])] {
+            #expect(utf16(text, segmenter.segment(text)) == expected, "\(text)")
+        }
+    }
+
     /// TestUnicodeFiles: Unicode's test files, "÷ 0020 × 0308 ÷": a boundary at each "÷".
     @Test(arguments: ["GraphemeBreakTest.txt", "WordBreakTest.txt", "SentenceBreakTest.txt", "LineBreakTest.txt"])
     func TestUnicodeFiles(_ file: String) {

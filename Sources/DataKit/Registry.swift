@@ -352,6 +352,6 @@ public enum Registry {
         "break/rules": (true, []),
         "break/dictionaries": (false, ["script"]),
         "converters": (false, ["encoding", "stateful"]),
-        "converters/names": (false, []),
+        "converters/names": (false, ["stateful"]),
     ].merging(propertyManifestKinds) { own, _ in own }
 }
