@@ -1,0 +1,12 @@
+# Scripts/app-size.py at 2db92d6+
+# case	stripped	over reference	content	content over reference	data bytes	property kinds (bytes)
+reference	96112	+0	45921	+0	5986	0 kinds, 0 bytes
+property	137280	+41168	81402	+35481	28946	2 kinds, 22960 bytes
+script-only	121136	+25024	66506	+20585	13010	1 kinds, 7024 bytes
+property-names	207392	+111280	141700	+95779	69056	3 kinds, 63070 bytes
+pattern-literal	232304	+136192	166961	+121040	6294	0 kinds, 0 bytes
+pattern-runtime	729648	+633536	663241	+617320	500782	107 kinds, 494728 bytes
+saslprep	237728	+141616	182086	+136165	90386	1 kinds, 5184 bytes
+names	481104	+384992	417860	+371939	344550	1 kinds, 338564 bytes
+translit-greek	661568	+565456	602946	+557025	180700	0 kinds, 0 bytes
+regex-set	253200	+157088	172178	+126257	6299	0 kinds, 0 bytes

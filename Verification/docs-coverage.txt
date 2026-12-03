@@ -11,7 +11,9 @@ CaseMapping	18	18 (100%)	4
 Collation	54	54 (100%)	3
 CollationSearch	7	7 (100%)	2
 Bidi	24	24 (100%)	7
-UnicodeProperties	140	140 (100%)	11
+UnicodeProperties	131	131 (100%)	9
+UnicodePropertyNames	7	7 (100%)	2
+UnicodePropertySource	4	4 (100%)	2
 UnicodeSets	37	37 (100%)	3
 UnicodeNames	8	8 (100%)	2
 UnicodeSetsRegex	5	5 (100%)	2
@@ -51,7 +53,7 @@ StatefulConverters	106	106 (100%)	8
 AllConverters	130	130 (100%)	10
 Dates	350	350 (100%)	104
 DateTimeFormats	109	109 (100%)	31
-all	3004	3004 (100%)	550
+all	3006	3006 (100%)	552
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted
 # and 598 members that a standard protocol defines (==, hash(into:), ...) or initializers that Swift makes for the
 # C types of the data (init(table:locales:)), not counted: no comment is written for them

@@ -405,6 +405,7 @@ The user's direction (decision 101; the document `~/Projects/dra8an/Docs/Icu4Swi
 - [x] T9 (2026-12-01, overnight, decision 207). Person names: the module PersonNames (ICU4J's PersonNameFormatter), the kind names/person; CLDR 49's test files 37,295 of 37,296.
 - [x] T10 (2026-12-01, overnight, decision 208). Durations: the module Durations (`DurationFormatter`, 4 styles) on Units' measures; ICU4C's MeasureFormat in all locales as before (the 8 known locales aside).
 - [x] T11 (2026-12-02, overnight, decision 211). The converters in 3 products and an umbrella: a UTF-8 app -235 KB of code; the converter comparison unchanged.
+- [x] Review item 9 (2026-12-02, decision 212). UnicodeProperties split along API usage: UnicodePropertyNames, UnicodePropertySource, CharacterNameRegistry; a script-only app -40.4 KB, saslprep -50.5 KB, UnicodeNames -49.2 KB; sets and transliteration unchanged.
 - [ ] D5. The audit of ICU4C's tests again: the tests of ICU4C's object APIs become "not applicable by design".
 
 ## Calendar arithmetic (plan of 2026-11-19, decision 102)

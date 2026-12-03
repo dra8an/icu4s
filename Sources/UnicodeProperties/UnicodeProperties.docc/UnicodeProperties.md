@@ -1,6 +1,6 @@
 # ``UnicodeProperties``
 
-The Unicode properties, a data kind for each (ICU4C's values and names).
+The Unicode properties, a data kind for each (ICU4C's values).
 
 ## Overview
 
@@ -17,3 +17,5 @@ print(BinaryProperty.alphabetic.contains("7"))   // false
 ### Data
 
 Each property is a data kind of its own (properties/...): an app gets only the properties that its code uses.
+The names of properties and values are in the module UnicodePropertyNames, the properties by their names at run
+time (for patterns and rules) in UnicodePropertySource: an app that only reads properties carries neither.
