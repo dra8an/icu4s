@@ -443,7 +443,7 @@ public struct Tool {
         // The converters with a table (the review of 2026-12-02): any name that ICU4C takes ("windows-1252", "Shift_JIS").
         var listedEncodings: [String]? = nil
         if let text = try? String(contentsOfFile: configurationPath, encoding: .utf8), case .object(let configuration) = try JSON.parse(text),
-           case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["encoding"] {
+           case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["converter"] {
             listedEncodings = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
         }
         if let listed = listedEncodings, let aliases = fullPack.tables["converters/names"]?.entries["und"]?[0] {
@@ -717,7 +717,7 @@ public struct Tool {
             var kindKeys = result.kinds["converters"]!.keys ?? [:]
             kindKeys["stateful"] = [links("StatefulConverters") || links("AllConverters") ? "on" : "off"]
             // The converters with a table that ship (the review of 2026-12-02): those that the configuration lists
-            // ({"keys": {"encoding": ["windows-1252", ...]}}, "*": all), else those that the app's code names with string
+            // ({"keys": {"converter": ["windows-1252", ...]}}, "*": all; the manifest keeps them as its key "encoding"), else those that the app's code names with string
             // literals when it opens converters in no other way, else all (with a note).
             if let listed = listedEncodings {
                 if listed != [Manifest.all] { kindKeys["encoding"] = listed }
@@ -727,7 +727,7 @@ public struct Tool {
                     kindKeys["encoding"] = Set(names).sorted(by: byBytes)
                 } else {
                     notes.append("the app opens converters by names made at run time: it gets all the tables of converters (about 5 MB); "
-                        + "list those it needs in \(Tool.configurationFile), for example {\"keys\": {\"encoding\": [\"windows-1252\", \"Shift_JIS\"]}}")
+                        + "list those it needs in \(Tool.configurationFile), for example {\"keys\": {\"converter\": [\"windows-1252\", \"Shift_JIS\"]}}")
                 }
             }
             result.kinds["converters"]!.keys = kindKeys

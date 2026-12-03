@@ -23,6 +23,9 @@ print(try converter.encode("€5"))   // [128, 53]
 
 ### Data
 
-The tables of the converters (converters) and their names (converters/names). A converter that the code names by
-a literal name ships its table; a name known only at run time ships every table (about 5 MB), unless `icu-data.json`
-lists them: `{"keys": {"converter": ["windows-1252", "Shift_JIS"]}}`.
+The tables of the converters (converters) and their names (converters/names). When every `Converter(named:)` of
+the app's code has a string literal ("windows-1252"), only those converters ship (a converter with states brings the
+tables it reads); a name known only at run time, `Converter(ccsid:)`, `ConverterSelector` or the list of the
+available converters ships every table (about 5 MB), unless `icu-data.json` lists them:
+`{"keys": {"converter": ["windows-1252", "Shift_JIS"]}}` (`"*"`: all). A name that the data does not have stops the
+data tool.

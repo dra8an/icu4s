@@ -323,3 +323,4 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 18:57 T14: the reader read the rows of properties without the 4 counts before them (TestPropertyNames, TestAny failed); fixed; 283 + 3 + 29 tests pass.
 - 19:05 T14 done: sizes and speed in the report; properties, unicodeset, translit all as committed; doc examples.
 - 19:05 T15 started.
+- 19:10 T15 step 1: the branch's commit on main (cherry-pick, no conflict); the configuration key named "converter" as TableConverters' page had already promised (the branch had "encoding"); DataKitTests 30 pass (the new scan test too); a new size case converter-listed (a run-time name, windows-1252 listed): data 9,118 bytes, runs; converter doc examples 5 of 5. Decision 213.

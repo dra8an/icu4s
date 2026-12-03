@@ -184,6 +184,11 @@ var total = 0
 for _ in 0..<Int(CommandLine.arguments.last!)! { for l in lines { total &+= (try? converter.encode(l))?.count ?? 0 } }
 print(total)
 ''', []),
+    # Overnight T15: a name made at run time, with the converters listed in icu-data.json: only that table ships.
+    "converter-listed": (["TableConverters"], '''import TableConverters
+let converter = Converter(named: CommandLine.arguments.last!)!
+print(try! converter.encode("Grüße"), try! converter.decode([0x47, 0x72, 0xFC]))
+''', {"locales": ["de"], "keys": {"converter": ["windows-1252"]}}),
     "converter": (["TableConverters"], '''import TableConverters
 let converter = Converter(named: CommandLine.arguments.last!)!
 print(try! converter.encode("Grüße"), try! converter.decode([0x47, 0x72, 0xFC]))
