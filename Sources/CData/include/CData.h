@@ -1375,8 +1375,8 @@ extern int32_t icu4s_stateful_converter(const char * _Nonnull name, const uint8_
 extern icu4s_stateful_converter_function _Nullable icu4s_stateful_converters_hook(void);
 
 // The sets of the property queries of UnicodeSet's patterns made at run time (overnight T13, 2026-12-02): the
-// product UnicodePropertySource's evaluator, an object of Swift (Unmanaged, unretained). The data of an app defines the
-// hook: it returns `icu4s_unicodeset_properties()` when the app links the product, else NULL.
+// product UnicodePropertySource's evaluator, an object of Swift (Unmanaged, unretained). The data of an app defines
+// the hook: it returns `icu4s_unicodeset_properties()` when the app links the product, else NULL.
 extern const void * _Nonnull icu4s_unicodeset_properties(void);
 extern const void * _Nullable icu4s_unicodeset_properties_hook(void);
 

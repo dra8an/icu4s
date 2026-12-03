@@ -27,7 +27,8 @@ Values:
           (u32 first, u32 last, u32 the category: ICU4C's charCatNames); u32 count of algorithmic ranges and for each
           (u32 first, u32 last, u8 type 0: the prefix and the code point in hexadecimal, 1: a Hangul syllable, u8 count of
           hexadecimal digits, u8 length of the prefix, the prefix), padded to 4.
-  names   lines of UTF-8 text: "P\\t<UProperty>\\t<names>" and "V\\t<UProperty>\\t<value>\\t<names>"; names are ICU4C's
+  names   sorted binary tables of the names (names_table below, overnight T14), made from lines of UTF-8 text
+          "P\\t<UProperty>\\t<names>" and "V\\t<UProperty>\\t<value>\\t<names>" (read_export keeps them); names are ICU4C's
           aliases, short name first, separated by "|".
 """
 import os
@@ -281,8 +282,85 @@ def value_bytes(type_, payload, kind=None):
                 values[cp] = lists[scripts] << 8 | len(scripts)
         return best_trie(values, buffer)
     if type_ == "names":
-        return payload.encode("utf-8")
+        return names_table(payload)
     raise ValueError(type_)
+
+
+def loose(name):
+    """UAX44-LM3, as PropertyNames.loose: without spaces, "_" and "-", ASCII capitals in lower case."""
+    return "".join(c for c in name if c not in " _-").translate({c: c + 32 for c in range(0x41, 0x5B)})
+
+
+def names_table(text):
+    """The value of properties/names (the review of 2026-12-02, overnight T14): binary tables, read in place by
+    PropertyNames with binary searches (it parsed these lines into 4 dictionaries, 19 KB of code). Little-endian; the
+    names are "short|long|alias..." in a pool of UTF-8 at the end (offsets u16 into it):
+      u32 count of properties, u32 count of values, u32 count of property names, u32 count of value names
+      properties (sorted by UProperty), 16 bytes: i32 UProperty, u16 offset, u8 length, u8 0, u16 first value,
+          u16 count of values, u16 first value name, u16 count of value names
+      values (by property, then value), 8 bytes: i32 value, u16 offset, u8 length, u8 0
+      property names (sorted by their loose form, UAX44-LM3), 4 bytes: u16 offset, u8 length of the alias, u8 property
+      value names (by property, then their loose form), 6 bytes: u16 offset, u8 length of the alias, u8 0, u16 value
+    The aliases are inside the pool's names. A loose form that two lines give keeps the later line's meaning, as the
+    dictionaries did."""
+    properties, values, property_by_name, value_by_name = {}, {}, {}, {}
+    for line in text.split("\n"):
+        fields = line.split("\t")
+        if fields[0] == "P" and len(fields) >= 3:
+            number = int(fields[1])
+            properties[number] = fields[2]
+            for alias in fields[2].split("|"):
+                if alias:
+                    property_by_name[loose(alias)] = (number, alias)
+        elif fields[0] == "V" and len(fields) >= 4:
+            number, value = int(fields[1]), int(fields[2])
+            values[(number, value)] = fields[3]
+            properties.setdefault(number, "")
+            for alias in fields[3].split("|"):
+                if alias:
+                    value_by_name[(number, loose(alias))] = (value, alias)
+    pool, at = bytearray(), {}
+
+    def put(names):
+        data = names.encode("utf-8")
+        if data not in at:
+            at[data] = len(pool)
+            pool.extend(data)
+        assert len(data) < 256 and at[data] + len(data) <= 0xFFFF
+        return at[data], len(data)
+
+    numbers = sorted(properties)
+    row_of_property = {number: i for i, number in enumerate(numbers)}
+    value_keys = sorted(values)
+    row_of_value = {key: i for i, key in enumerate(value_keys)}
+    name_keys = sorted(value_by_name, key=lambda k: (k[0], k[1].encode("utf-8")))
+    out = struct.pack("<4I", len(numbers), len(value_keys), len(property_by_name), len(name_keys))
+    for number in numbers:
+        rows = [i for i, key in enumerate(value_keys) if key[0] == number]
+        names_ = [i for i, key in enumerate(name_keys) if key[0] == number]
+        out += struct.pack("<iHBBHHHH", number, *put(properties[number]), 0, rows[0] if rows else 0, len(rows),
+                           names_[0] if names_ else 0, len(names_))
+    for key in value_keys:
+        out += struct.pack("<iHBB", key[1], *put(values[key]), 0)
+    for name in sorted(property_by_name, key=lambda n: n.encode("utf-8")):
+        number, alias = property_by_name[name]
+        out += struct.pack("<HBB", *alias_in(properties[number], alias, put), row_of_property[number])
+    for key in name_keys:
+        value, alias = value_by_name[key]
+        assert row_of_value[(key[0], value)] <= 0xFFFF
+        out += struct.pack("<HBBH", *alias_in(values[(key[0], value)], alias, put), 0, row_of_value[(key[0], value)])
+    return out + bytes(pool)
+
+
+def alias_in(names, alias, put):
+    """The offset and length of an alias in the pool, inside its names ("short|long|...")."""
+    offset, _ = put(names)
+    parts, at = names.encode("utf-8").split(b"|"), 0
+    for part in parts:
+        if part == alias.encode("utf-8"):
+            return offset + at, len(part)
+        at += len(part) + 1
+    raise ValueError(alias)
 
 
 class Property:

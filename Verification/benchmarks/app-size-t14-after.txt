@@ -1,0 +1,6 @@
+# Scripts/app-size.py at f1d48e4+
+# case	stripped	over reference	content	content over reference	data bytes	property kinds (bytes)
+reference	96112	+0	45921	+0	5986	0 kinds, 0 bytes
+property-names	206880	+110768	135144	+89223	72781	3 kinds, 66795 bytes
+pattern-runtime	730848	+634736	659819	+613898	504507	107 kinds, 498453 bytes
+translit-greek	662512	+566400	595778	+549857	180700	0 kinds, 0 bytes

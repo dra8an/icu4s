@@ -11,10 +11,10 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 - Run: started 2026-12-02 18:33, planned end 2026-12-03 09:00 (the full checks from 07:30 at the latest).
 - Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
-- Task: T14 (the names of properties in a compact binary format), since 18:52, expected end 20:52.
+- Task: T15 (only the converters an app names: finish the branch converter-data, then the names cut), since 19:05, expected end 21:05.
 - Background job: none.
 - Temporary files: /tmp/overnight-2026-12-02/.
-- Last update: 18:52.
+- Last update: 19:05.
 
 ## Queue
 
@@ -157,7 +157,7 @@ nothing added to apps without the feature).
 
 ### T14. The names of properties in a compact binary format
 
-- Status: running (since 18:52, expected end 20:52)
+- Status: done (19:05): UnicodePropertyNames' code 19,351 → 9,124 bytes, its data +3,725; apps −6.5 to −10.1 KB
 - From: decision 212's follow-up 2 (the user, 2026-12-02: "can you add this to overnight")
 - Estimate: about 2 h
 - Where it stopped: —
@@ -174,7 +174,7 @@ all as committed, the overview example of UnicodePropertyNames.
 
 ### T15. Only the converters an app names: finish it, then the names cut too
 
-- Status: waiting (for the next run); step 1 started on the branch `converter-data` (commit e7d7ada)
+- Status: running (since 19:05, expected end 21:05); step 1 started on the branch `converter-data` (commit e7d7ada)
 - From: the review of 2026-12-02, item 11 (the user: "this is unacceptable", then "add that for tonights work")
 - Estimate: about 1.5–2 h
 - Where it stopped: the branch `converter-data`, one commit "Work in progress: only the converters an app names ship"
@@ -246,8 +246,8 @@ In order; each item is small, committed on its own, and can stop at any point.
 |---|---|---|---|
 | T12 zone names, no cost to apps without zones | parked: needs the user | every date app carries 34.7 KB of zone code (12% of a date app), so no cache inside DatePatterns can be free; option A: zone names as a product behind a data hook (−20 to −30 KB in date apps without zone names, the cache free) | (this commit) |
 | T13 literal patterns without the run-time property code | done | pattern-literal 166,961 → 102,064 (−64,897), regex-set −64,889; pattern-runtime +3,050, translit-greek +2,938; speed within noise; unicodeset, translit, properties, spoof, idna, alphaindex all as committed; an app with run-time property patterns lists UnicodePropertySource (decided alone) | (this commit) |
-| T14 the names of properties in a binary format | running | | |
-| T15 only the converters an app names | to do | | |
+| T14 the names of properties in a binary format | done | UnicodePropertyNames' code 19,351 → 9,124 bytes, data +3,725: property-names app −6,556, pattern-runtime −6,472, translit-greek −10,106; speed within noise; properties, unicodeset, translit all as committed | (this commit) |
+| T15 only the converters an app names | running | | |
 | T16 code review since 76f384c, then its findings | to do | | |
 
 **For the user to decide:**
@@ -319,3 +319,7 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 18:51 T13 docs: the 52 overview examples failed first in the shared example package (item 13's limitation: the hook named UnicodePropertySource); check-doc-examples.py now links it into every example, as the other hook products; 52 of 52; docs 3,009 of 3,009.
 - 18:52 T13 done.
 - 18:52 T14 started.
+- 18:55 T14: the pack rebuilt with the binary names (2 min; +3,725 bytes, only the names); the hook of T13 added to the header's generator (build.py: CData.h is generated, the hand edit had been dropped).
+- 18:57 T14: the reader read the rows of properties without the 4 counts before them (TestPropertyNames, TestAny failed); fixed; 283 + 3 + 29 tests pass.
+- 19:05 T14 done: sizes and speed in the report; properties, unicodeset, translit all as committed; doc examples.
+- 19:05 T15 started.

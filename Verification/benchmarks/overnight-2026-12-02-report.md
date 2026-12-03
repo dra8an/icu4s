@@ -62,3 +62,22 @@ Checks: the tests of the touched modules (282 + 3 + 29) and a new one (`aPropert
 verify-icu4c.sh unicodeset translit properties spoof idna alphaindex` all as committed; the 52 overview examples
 (`check-doc-examples.py` links UnicodePropertySource into every example, as the other hook products: item 13's
 limitation of a shared data target); docs 3,009 of 3,009.
+
+## T14: the names of properties in a binary format (done)
+
+properties/names was lines of text ("P\t<UProperty>\t<names>", "V\t<UProperty>\t<value>\t<names>") that PropertyNames
+parsed into 4 dictionaries at its first use. Now binary tables, searched in place (`DataBuild/kind_properties.py`,
+`names_table`): 120 properties and 1,765 values with their names in a pool, and 217 + 1,792 loose names sorted for
+binary searches; the loose comparison (UAX44-LM3) is made byte by byte, so the pool keeps each alias once.
+
+| | Before | After | Change |
+|---|---:|---:|---:|
+| properties/names (data) | 46,560 | 50,285 | +3,725 |
+| UnicodePropertyNames (code in an app) | 19,351 | 9,124 | −10,227 |
+| property-names app (content) | 141,700 | 135,144 | −6,556 |
+| pattern-runtime app | 666,291 | 659,819 | −6,472 |
+| translit-greek app (its data has no names table) | 605,884 | 595,778 | −10,106 |
+
+The full pack: 30,421,268 → 30,424,993 bytes (only the names). Speed (`Tests/Benchmark/run.sh unicodeset translit`,
+the better of 2 runs against T13's): unicodeset.parse 1.02, unicodeset.contains 1.01–1.04, translit 0.96–1.06: within
+noise; the first use no longer parses 46 KB of text into dictionaries (not measured on its own).
