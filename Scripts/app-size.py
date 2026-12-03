@@ -125,6 +125,16 @@ for _ in 0..<Int(CommandLine.arguments[3])! {
 }
 print(total)
 ''', []),
+    # Overnight T12 (2026-12-02): a date app that shows no zone (its pattern has none; no TimeZoneRules), and one that
+    # shows the short name of a zone: what the zone code costs an app without zones.
+    "date-plain": (["DatePatterns"], '''import DatePatterns
+let formatter = DatePatternFormatter(pattern: "d. MMMM y, HH:mm", calendar: .gregorian, locale: "de")
+print(formatter.format(secondsSince1970: Double(CommandLine.arguments.last!) ?? 1_700_000_000, offsetFromUTC: 3600))
+''', []),
+    "date-zone": (["DatePatterns"], '''import DatePatterns
+let formatter = DatePatternFormatter(pattern: "d. MMMM y, HH:mm z", calendar: .gregorian, locale: "de")
+print(formatter.format(secondsSince1970: Double(CommandLine.arguments.last!) ?? 1_700_000_000, in: TimeZoneRules(identifier: "Europe/Berlin")!))
+''', []),
     "zone-loop": (["DatePatterns"], '''import DatePatterns
 let zones = ["Europe/Berlin", "America/New_York", "America/Los_Angeles", "Asia/Kolkata", "Australia/Sydney", "America/Sao_Paulo",
              "Africa/Cairo", "America/Indiana/Knox"].map { TimeZoneRules(identifier: $0)! }

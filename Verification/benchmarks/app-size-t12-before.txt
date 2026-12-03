@@ -1,0 +1,6 @@
+# Scripts/app-size.py at 775c0d4+
+# case	stripped	over reference	content	content over reference	data bytes	property kinds (bytes)
+reference	96112	+0	45921	+0	5986	0 kinds, 0 bytes
+date-plain	351472	+255360	286750	+240829	17138	0 kinds, 0 bytes
+date-zone	384544	+288432	314914	+268993	45076	0 kinds, 0 bytes
+zone-loop	385008	+288896	318920	+272999	45076	0 kinds, 0 bytes

@@ -11,10 +11,10 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 - Run: started 2026-12-02 18:33, planned end 2026-12-03 09:00 (the full checks from 07:30 at the latest).
 - Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
-- Task: T12 (zone names at no cost to date apps without zones), since 18:35, expected end 20:35.
+- Task: T13 (literal patterns without the run-time property code), since 18:46, expected end 21:46.
 - Background job: none.
 - Temporary files: /tmp/overnight-2026-12-02/.
-- Last update: 18:35.
+- Last update: 18:46.
 
 ## Queue
 
@@ -119,10 +119,10 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 ### T12. Zone names made once per formatter, at no cost to date apps without zones
 
-- Status: running (since 18:35, expected end 20:35)
+- Status: parked (18:45): a decision for the user (`Verification/benchmarks/overnight-2026-12-02-report.md`, T12)
 - From: the review of 2026-12-02, item 14 (the user: "go with C")
 - Estimate: about 1–2 h
-- Where it stopped: —
+- Where it stopped: measured; no form inside DatePatterns can be free for apps without zones (its public `format(secondsSince1970:in:)` keeps all zone code, 34.7 KB, in every date app). The way: the zone names in a product of their own behind a data hook (option A of the report), an API change for the user to decide.
 
 **The speed of zone names without the 3.6 KB in every date app.** Commit 8a5a056 made the names of zones (the locale
 resolved, the GMT format and its offset patterns parsed) once per formatter, in a `Mutex<ZoneNames?>` of
@@ -136,7 +136,7 @@ DatePatterns' formatter). Kept only if it passes decision 190 in full; else it s
 
 ### T13. Literal patterns without the run-time property code (sets and transliteration)
 
-- Status: waiting (for the next run)
+- Status: running (since 18:46, expected end 21:46)
 - From: decision 212's follow-up 1 (the user, 2026-12-02: "can you add this to overnight")
 - Estimate: about 2–3 h
 - Where it stopped: —
@@ -244,13 +244,14 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
-| T12 zone names, no cost to apps without zones | running | | |
-| T13 literal patterns without the run-time property code | to do | | |
+| T12 zone names, no cost to apps without zones | parked: needs the user | every date app carries 34.7 KB of zone code (12% of a date app), so no cache inside DatePatterns can be free; option A: zone names as a product behind a data hook (−20 to −30 KB in date apps without zone names, the cache free) | (this commit) |
+| T13 literal patterns without the run-time property code | running | | |
 | T14 the names of properties in a binary format | to do | | |
 | T15 only the converters an app names | to do | | |
 | T16 code review since 76f384c, then its findings | to do | | |
 
-**For the user to decide:** (none yet)
+**For the user to decide:**
+1. T12: the names of zones in a product of their own behind a data hook (A: date apps without zone names −20 to −30 KB, and the cache at no cost; an app that shows zone names lists one more product), or leave it (B). The report's T12 section.
 
 ### The run of 2026-12-01 17:44 to 2026-12-02 09:00 (reviewed with the user on 2026-12-02)
 
@@ -310,3 +311,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 
 - 18:33 Run started (until 09:00). Pre-flight: git clean, main 56 commits ahead of origin/main and not behind; disk 1.6 TB free; the oracle build, work/cldr, work/cldr-production and icu4s-verify present. Queue: T12–T16 (T16 the code review, last, at the user's word).
 - 18:35 T12 started.
+- 18:45 T12 parked: measured (new size cases date-plain, date-zone): DatePatterns' code is 167,924 bytes with or without zones, 34,705 of it the zones' (public format(secondsSince1970:in:) keeps it); a cache inside DatePatterns cannot be free for apps without zones. The way out, the zone names as a product behind a data hook, is an API change: for the user (decided alone: not done tonight).
+- 18:46 T13 started.
