@@ -11,11 +11,10 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 - Run: started 2026-12-02 18:33, planned end 2026-12-03 09:00 (the full checks from 07:30 at the latest).
 - Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
-- Task: T16 (the code review of 76f384c..HEAD, then its findings), since 19:29, expected end 22:29.
-- Background job: /code-review high 76f384c..HEAD (a forked skill, @code-review), started 19:29; expected 30–60 min, until about 20:30.
-- Second job: the full verify with MONKEY_SEED=20261211 (fallback 2, while the review runs), started 19:29, ~50 min, until about 20:20 (time limit 70 min); no build until it ends.
+- Task: the final checks (the queue is done): the full swift test, then the full verify-icu4c.sh, from 20:46, expected end about 21:45.
+- Background job: none.
 - Temporary files: /tmp/overnight-2026-12-02/.
-- Last update: 19:29.
+- Last update: 20:46.
 
 ## Queue
 
@@ -203,7 +202,7 @@ literals when the app opens converters in no other way (`.init(named:`, `Convert
 
 ### T16. The code review of everything since 2026-11-29, then acting on its findings
 
-- Status: running (since 19:29, expected end 22:29)
+- Status: done (20:46): 7 findings (3 important), all fixed and checked (Verification/code-review-2026-12-02.md)
 - From: the user, 2026-12-02: "add it as the last item for tonight. then act on code review findings after that"
 - Estimate: about 2–3 h (the review 30–60 min, the fixes the rest)
 - Where it stopped: —
@@ -249,7 +248,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T13 literal patterns without the run-time property code | done | pattern-literal 166,961 → 102,064 (−64,897), regex-set −64,889; pattern-runtime +3,050, translit-greek +2,938; speed within noise; unicodeset, translit, properties, spoof, idna, alphaindex all as committed; an app with run-time property patterns lists UnicodePropertySource (decided alone) | (this commit) |
 | T14 the names of properties in a binary format | done | UnicodePropertyNames' code 19,351 → 9,124 bytes, data +3,725: property-names app −6,556, pattern-runtime −6,472, translit-greek −10,106; speed within noise; properties, unicodeset, translit all as committed | (this commit) |
 | T15 only the converters an app names | done | windows-1252 app 5,441,649 → 265,133 bytes (data 5,194,028 → 17,638), ISO-2022-JP 5,571,697 → 483,421; a run-time name with `{"keys": {"converter": [...]}}`: 256,773 (data 9,118); every TableConverters app −132 bytes; converters and charsetdetection all as committed | d96a126, (this commit) |
-| T16 code review since 76f384c, then its findings | running | | |
+| T16 code review since 76f384c, then its findings | done | 7 findings, 3 important, all real and fixed: (1) a converter name built from a literal was read as that literal (the app would get no table); (2) UTF-7, SCSU, BOCU-1, ISCII by name with the names only got nil (since T11); (3) "He is a Ph.D" with ss=standard broke after "Ph." where ICU4C does not (checked against ICU4C 80); (4, 5) two configuration traps; (6) a new formatter state per call for relative date styles and DecimalNumbers (now numbers ▲ 2–7% faster, relative days ▲ 10–12%, +152 to +238 bytes); (7) a misplaced comment. Tests and the comparisons they touch as committed | 9d92395 |
 
 **For the user to decide:**
 1. T12: the names of zones in a product of their own behind a data hook (A: date apps without zone names −20 to −30 KB, and the cache at no cost; an app that shows zone names lists one more product), or leave it (B). The report's T12 section.
@@ -333,3 +332,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 19:37 T16: the review's 7 findings (3 important, 4 nits) written into Verification/code-review-2026-12-02.md before any fix.
 - 20:18 the seeded verify (seed 20261211, 50 min): done; its files saved in /tmp/overnight-2026-12-02/seed-20261211, the committed ones restored; to classify.
 - 20:38 T16 fixes 1–7 built and checked (see the review file): tests pass; numbers, units, segmentation, messageformat as committed; finding 3 confirmed with ICU4C 80 by a small program.
+- 20:45 seed 20261211 classified (fallback 2): every difference in a known kind. bidi: the samples are auto texts with several paragraphs (some with angle brackets); numbers' range monkey 2,400 lines: skeletons with scale/-1 or scale/0.5 and a rounding (row 85) and rounding-mode-unnecessary (row 87), every collapse and fallback of 25 (skeleton, pair); usage monkey 273: the 64-bit overflow of mixed units (light-year as person-height, "-2 ft"; earth-mass in stones) and row 86 (cup-jp floor 0.001); the others are counts of the known kinds (decision 93's 7 locales, ku-GE, the converters with states, the transliteration rule monkeys' known groups). The numbers component was run again with the seed to read the lines (5 min); the committed files restored.
+- 20:46 T16 done. The queue is done (T12 parked for the user; T13–T16 done). The final checks start: the full swift test, then the full verify (~50 min).
