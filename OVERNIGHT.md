@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started 2026-12-02 18:33, planned end 2026-12-03 09:00 (the full checks from 07:30 at the latest).
 - Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
 - Task: the final checks (the queue is done): the full swift test, then the full verify-icu4c.sh, from 20:46, expected end about 21:45.
-- Background job: none.
+- Background job: the full verify-icu4c.sh (default seed), started 20:48, ~50 min, until about 21:40 (time limit 70 min). The full swift test passed (20:48: 986 + 211 + 31).
 - Temporary files: /tmp/overnight-2026-12-02/.
 - Last update: 20:46.
 
@@ -250,8 +250,26 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T15 only the converters an app names | done | windows-1252 app 5,441,649 → 265,133 bytes (data 5,194,028 → 17,638), ISO-2022-JP 5,571,697 → 483,421; a run-time name with `{"keys": {"converter": [...]}}`: 256,773 (data 9,118); every TableConverters app −132 bytes; converters and charsetdetection all as committed | d96a126, (this commit) |
 | T16 code review since 76f384c, then its findings | done | 7 findings, 3 important, all real and fixed: (1) a converter name built from a literal was read as that literal (the app would get no table); (2) UTF-7, SCSU, BOCU-1, ISCII by name with the names only got nil (since T11); (3) "He is a Ph.D" with ss=standard broke after "Ph." where ICU4C does not (checked against ICU4C 80); (4, 5) two configuration traps; (6) a new formatter state per call for relative date styles and DecimalNumbers (now numbers ▲ 2–7% faster, relative days ▲ 10–12%, +152 to +238 bytes); (7) a misplaced comment. Tests and the comparisons they touch as committed | 9d92395 |
 
+Also during the run: a random comparison with a new seed (20261211, all components): every difference in a known kind
+(the run log, 20:45).
+
+**Decided alone** (rows in `QUESTIONS.md`, "Decided alone during the overnight run of 2026-12-02"):
+- T12 parked, not done: no zone-name cache inside DatePatterns can be free for apps without zones (see 1 below).
+- T13: an app that makes UnicodeSet patterns with property queries at run time now lists the product
+  UnicodePropertySource (as an app with dictionaries lists SegmentationDictionaries); without it such a query is an error
+  that names the product, and the data tool notes it. Run-time pattern and transliteration apps +3 KB.
+- T15: the configuration key is `"converter"` (TableConverters' page had already promised it under that name).
+- T16: all 7 findings acted on; for 6 (a new formatter state per call) the setting is a parameter now, and a formatter
+  with a conversion of units keeps its copy.
+
 **For the user to decide:**
-1. T12: the names of zones in a product of their own behind a data hook (A: date apps without zone names −20 to −30 KB, and the cache at no cost; an app that shows zone names lists one more product), or leave it (B). The report's T12 section.
+1. T12: the names of zones in a product of their own behind a data hook (A: date apps without zone names −20 to −30 KB,
+   and the zone-name cache at no cost to them; an app that shows zone names lists one more product), or leave it (B).
+   Every date app carries 34.7 KB of zone code today. The report's T12 section.
+2. T13: the visible change above (run-time property patterns need the product UnicodePropertySource): keep it, or keep
+   the property code in every set app (64.9 KB in an app with literal patterns only).
+3. Item 11 of the review (set aside on 12-02): the converter split as it is, and its re-exports (unchanged tonight;
+   T15 dealt with the data, not the split).
 
 ### The run of 2026-12-01 17:44 to 2026-12-02 09:00 (reviewed with the user on 2026-12-02)
 
