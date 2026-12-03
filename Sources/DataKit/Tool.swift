@@ -440,6 +440,21 @@ public struct Tool {
         for name in listedRegions where name != Manifest.all && Registry.regionNumber(name) == nil {
             throw Stop("\(Tool.configurationFile): not a region (2 capital letters or 3 digits): \(name)")
         }
+        // The converters with a table (the review of 2026-12-02): any name that ICU4C takes ("windows-1252", "Shift_JIS").
+        var listedEncodings: [String]? = nil
+        if let text = try? String(contentsOfFile: configurationPath, encoding: .utf8), case .object(let configuration) = try JSON.parse(text),
+           case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["encoding"] {
+            listedEncodings = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
+        }
+        if let listed = listedEncodings, let aliases = fullPack.tables["converters/names"]?.entries["und"]?[0] {
+            for name in listed where name != Manifest.all {
+                let base = String(name.split(separator: ",", maxSplits: 1)[0])
+                if Registry.converterName(in: aliases, base) == nil
+                    && !(base.hasPrefix("x-") && Registry.converterName(in: aliases, String(base.dropFirst(2))) != nil) {
+                    throw Stop("\(Tool.configurationFile): not a converter of the data (for example \"windows-1252\", \"Shift_JIS\"): \(name)")
+                }
+            }
+        }
         var listedUnits: [String] = []
         if let text = try? String(contentsOfFile: configurationPath, encoding: .utf8), case .object(let configuration) = try JSON.parse(text),
            case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["unit"] {
@@ -701,6 +716,20 @@ public struct Tool {
         if result.kinds["converters"] != nil {
             var kindKeys = result.kinds["converters"]!.keys ?? [:]
             kindKeys["stateful"] = [links("StatefulConverters") || links("AllConverters") ? "on" : "off"]
+            // The converters with a table that ship (the review of 2026-12-02): those that the configuration lists
+            // ({"keys": {"encoding": ["windows-1252", ...]}}, "*": all), else those that the app's code names with string
+            // literals when it opens converters in no other way, else all (with a note).
+            if let listed = listedEncodings {
+                if listed != [Manifest.all] { kindKeys["encoding"] = listed }
+            } else {
+                let (names, allLiteral) = try Tool.converterNameLiterals(in: sourceFolders, dataTarget: dataTarget)
+                if allLiteral {
+                    kindKeys["encoding"] = Set(names).sorted(by: byBytes)
+                } else {
+                    notes.append("the app opens converters by names made at run time: it gets all the tables of converters (about 5 MB); "
+                        + "list those it needs in \(Tool.configurationFile), for example {\"keys\": {\"encoding\": [\"windows-1252\", \"Shift_JIS\"]}}")
+                }
+            }
             result.kinds["converters"]!.keys = kindKeys
         }
         // Words of Chinese and Japanese (overnight T6 step 2): ICU4C's engine matches a run in NFKC, so an app with their
@@ -796,18 +825,38 @@ public struct Tool {
     /// `folders`: the folders of the app's targets' sources (a target can have a `path:` of its own, outside Sources:
     /// the code review of 2026-11-29); the folder of the data target is left out.
     static func patternLiterals(in folders: [String], dataTarget: String) throws -> (patterns: [String], allLiteral: Bool) {
+        let found = try literalArguments(in: folders, dataTarget: dataTarget, call: #"\bUnicodeSet\s*\(\s*pattern\s*:\s*"#,
+                                         notLiteral: [#"\.init\s*\(\s*pattern\s*:"#])
+        return (found.literals, found.allLiteral)
+    }
+
+    /// The converters that the app's calls `Converter(named: "...")` name with string literals (the review of
+    /// 2026-12-02: an app that opens windows-1252 got all 5 MB of tables), and whether every way the app has of opening a
+    /// converter with a table is such a call: `.init(named:`, `Converter(ccsid:`, `ConverterSelector(`, the list of the
+    /// available converters and a converter of the tables made by the app's own code are not.
+    static func converterNameLiterals(in folders: [String], dataTarget: String) throws -> (names: [String], allLiteral: Bool) {
+        let found = try literalArguments(in: folders, dataTarget: dataTarget, call: #"\bConverter\s*\(\s*named\s*:\s*"#,
+                                         notLiteral: [#"\.init\s*\(\s*named\s*:"#, #"\bConverter\s*\(\s*ccsid\s*:"#, #"\bConverterSelector\b"#,
+                                                      #"\bavailable\s*\("#, #"\.converter\s*\(\s*named\s*:"#])
+        return (found.literals, found.allLiteral)
+    }
+
+    /// The string literals that start the argument of each match of `call` in the app's Swift files, and whether every
+    /// such call has one and no match of `notLiteral` is there (a use that the tool cannot read).
+    static func literalArguments(in folders: [String], dataTarget: String, call pattern: String, notLiteral: [String]) throws
+        -> (literals: [String], allLiteral: Bool) {
         var patterns: [String] = []
         var allLiteral = true
         let files = folders.filter { ($0 as NSString).lastPathComponent != dataTarget }.flatMap { folder in
             (FileManager.default.enumerator(atPath: folder)?.compactMap { $0 as? String } ?? [])
                 .filter { $0.hasSuffix(".swift") && !$0.hasPrefix(dataTarget + "/") }.map { folder + "/" + $0 }
         }
-        let call = try NSRegularExpression(pattern: #"\bUnicodeSet\s*\(\s*pattern\s*:\s*"#)
-        let initCall = try NSRegularExpression(pattern: #"\.init\s*\(\s*pattern\s*:"#)
+        let call = try NSRegularExpression(pattern: pattern)
+        let others = try notLiteral.map { try NSRegularExpression(pattern: $0) }
         for file in files.sorted() {
             guard let text = try? String(contentsOfFile: file, encoding: .utf8) else { continue }
             let range = NSRange(text.startIndex..., in: text)
-            if initCall.firstMatch(in: text, range: range) != nil { allLiteral = false }
+            if others.contains(where: { $0.firstMatch(in: text, range: range) != nil }) { allLiteral = false }
             for match in call.matches(in: text, range: range) {
                 // The match's range is in UTF-16 units: converted, not counted as Characters (the code review of 2026-11-29:
                 // an emoji or a CRLF before the call moved the start past the quote).

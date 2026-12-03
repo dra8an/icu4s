@@ -90,6 +90,29 @@ import UnicodePropertySource
         #expect(!scan.allLiteral)
     }
 
+    // The review of 2026-12-02: an app that opened windows-1252 got all the tables of converters (5 MB).
+    @Test func theScanOfTheConvertersThatTheAppNames() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("icu4s-converter-scan-\(UUID().uuidString)").path
+        defer { try? FileManager.default.removeItem(atPath: folder) }
+        try FileManager.default.createDirectory(atPath: folder + "/Sources/App", withIntermediateDirectories: true)
+        try #"let a = Converter(named: "windows-1252")!\nlet b = Converter( named: "ISO-2022-JP", names: ConverterNames.table, tables: ConverterTables.table)\n"#
+            .replacingOccurrences(of: "\\n", with: "\n").write(toFile: folder + "/Sources/App/main.swift", atomically: true, encoding: .utf8)
+        var scan = try Tool.converterNameLiterals(in: [folder + "/Sources/App"], dataTarget: "AppData")
+        #expect(scan.names == ["windows-1252", "ISO-2022-JP"] && scan.allLiteral)
+        // Each way of opening a converter that the tool cannot read: all the tables.
+        for other in ["let c = Converter(named: CommandLine.arguments[1])", "let c = Converter(ccsid: 1252, names: ConverterNames.table)",
+                      "let c = ConverterSelector()", "let c = Converter.available(names: ConverterNames.table, tables: nil)",
+                      "let c: Converter? = .init(named: \"Shift_JIS\")"] {
+            try (other + "\n").write(toFile: folder + "/Sources/App/more.swift", atomically: true, encoding: .utf8)
+            scan = try Tool.converterNameLiterals(in: [folder + "/Sources/App"], dataTarget: "AppData")
+            #expect(!scan.allLiteral, "\(other)")
+        }
+        // No call at all (the app opens converters some other way): not "all literal".
+        try FileManager.default.removeItem(atPath: folder + "/Sources/App/more.swift")
+        try "let x = 1\n".write(toFile: folder + "/Sources/App/main.swift", atomically: true, encoding: .utf8)
+        #expect(try !Tool.converterNameLiterals(in: [folder + "/Sources/App"], dataTarget: "AppData").allLiteral)
+    }
+
     @Test func theHookListsTheShippedProperties() {
         let none = Tool.propertyHook([])
         #expect(none.contains("icu4s_property_list list = { 0, 0, icu4s_locales_v1 }") && !none.contains("icu4s_properties_"))
