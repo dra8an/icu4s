@@ -11,10 +11,10 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 - Run: started 2026-12-02 18:33, planned end 2026-12-03 09:00 (the full checks from 07:30 at the latest).
 - Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
-- Task: the final checks (the queue is done): the full swift test, then the full verify-icu4c.sh, from 20:46, expected end about 21:45.
-- Background job: the full verify-icu4c.sh (default seed), started 20:48, ~50 min, until about 21:40 (time limit 70 min). The full swift test passed (20:48: 986 + 211 + 31).
+- Task: the fallback list (the queue and the final checks are done), from 21:38; the final checks again from 07:30 if code changes.
+- Background job: none.
 - Temporary files: /tmp/overnight-2026-12-02/.
-- Last update: 20:46.
+- Last update: 21:38.
 
 ## Queue
 
@@ -253,6 +253,9 @@ In order; each item is small, committed on its own, and can stop at any point.
 Also during the run: a random comparison with a new seed (20261211, all components): every difference in a known kind
 (the run log, 20:45).
 
+The final checks (20:48–21:37): the full `swift test`, 986 + 211 + 31 tests pass; the full `Scripts/verify-icu4c.sh`
+(default seed): every file exactly as committed.
+
 **Decided alone** (rows in `QUESTIONS.md`, "Decided alone during the overnight run of 2026-12-02"):
 - T12 parked, not done: no zone-name cache inside DatePatterns can be free for apps without zones (see 1 below).
 - T13: an app that makes UnicodeSet patterns with property queries at run time now lists the product
@@ -352,3 +355,6 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 20:38 T16 fixes 1–7 built and checked (see the review file): tests pass; numbers, units, segmentation, messageformat as committed; finding 3 confirmed with ICU4C 80 by a small program.
 - 20:45 seed 20261211 classified (fallback 2): every difference in a known kind. bidi: the samples are auto texts with several paragraphs (some with angle brackets); numbers' range monkey 2,400 lines: skeletons with scale/-1 or scale/0.5 and a rounding (row 85) and rounding-mode-unnecessary (row 87), every collapse and fallback of 25 (skeleton, pair); usage monkey 273: the 64-bit overflow of mixed units (light-year as person-height, "-2 ft"; earth-mass in stones) and row 86 (cup-jp floor 0.001); the others are counts of the known kinds (decision 93's 7 locales, ku-GE, the converters with states, the transliteration rule monkeys' known groups). The numbers component was run again with the seed to read the lines (5 min); the committed files restored.
 - 20:46 T16 done. The queue is done (T12 parked for the user; T13–T16 done). The final checks start: the full swift test, then the full verify (~50 min).
+- 20:48 the full swift test: 986 + 211 + 31 tests pass.
+- 21:37 the full verify-icu4c.sh (default seed, 49 min): exit 0, every file exactly as committed.
+- 21:38 the fallback list (until 07:30; the final checks again then if code changes).
