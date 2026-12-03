@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started 2026-12-02 18:33, planned end 2026-12-03 09:00 (the full checks from 07:30 at the latest).
 - Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
 - Task: the fallback list (the queue and the final checks are done), from 21:38; the final checks again from 07:30 if code changes.
-- Background job: the full verify with MONKEY_SEED=20261213, started 22:43, ~50 min, until about 23:33 (time limit 70 min); no build until it ends.
+- Background job: the full verify with MONKEY_SEED=20261213, started 22:39, ~50 min, until about 23:29 (time limit 70 min); no build until it ends.
 - Temporary files: /tmp/overnight-2026-12-02/.
-- Last update: 22:43.
+- Last update: 22:39.
 
 ## Queue
 
@@ -363,4 +363,4 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 21:49 units.identifier (1.89×): already reworked in S2 (4.6× → 1.9×); the samples: the hash lookups of each candidate name (lowerBound, fnv1a) and the Strings made; a trie needs a new data format: left.
 - 21:49 fallback 2: seeded verify rounds, seed 20261212 first (~50 min, until about 22:40).
 - 22:38 seed 20261212 done (49 min), every difference in a known kind: collation lt 7 lines, U+1E67 U+0301 (ṧ + acute: the dot above's secondary weight, row 193's Lithuanian case); bidi samples: auto texts with several paragraphs, an angle bracket with a mark after it, an FSI ended by a paragraph separator; the range monkey 864 (rows 85/87's spread: every collapse and fallback), malformed skeletons 384 (the negative increment), usage 105 (the same locales as seed 20261211's, overflow and row 86), transliteration rule monkeys' known groups, the counts of decision 93's locales, ku-GE, the converters with states. Files in /tmp/overnight-2026-12-02/seed-20261212; the committed ones restored.
-- 22:43 seed 20261213 started.
+- 22:39 seed 20261213 started.
