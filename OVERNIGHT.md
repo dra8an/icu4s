@@ -12,9 +12,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 - Run: started 2026-12-02 18:33, planned end 2026-12-03 09:00 (the full checks from 07:30 at the latest).
 - Keep-awake: caffeinate, task b000dx18i (until 11:00). Retry job: cron 84ed05da (7,37 * * * *).
 - Task: the fallback list (the queue and the final checks are done), from 21:38; the final checks again from 07:30 if code changes.
-- Background job: the full verify with MONKEY_SEED=20261216, started 01:08, ~50 min (time limit 70 min); no build until it ends.
+- Background job: the full verify with MONKEY_SEED=20261217, started 01:57, ~50 min (time limit 70 min); no build until it ends.
 - Temporary files: /tmp/overnight-2026-12-02/.
-- Last update: 01:08.
+- Last update: 01:57.
 
 ## Queue
 
@@ -370,3 +370,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 00:18 seed 20261215 started.
 - 01:07 seed 20261215 done (49 min), every difference in a known kind: no collation or usage difference; range 960 and malformed 225 (rows 85/87, the negative increment); bidi samples (auto paragraphs, angle brackets, a mark after a bracket, an FSI ended by a paragraph separator); transliteration's known groups; the counts of decision 93's locales, ku-GE, the converters with states.
 - 01:08 seed 20261216 started.
+- 01:57 seed 20261216 done (49 min), every difference in a known kind: dates ku-TM and es-JP (as committed, other counts), names 32 (the known styles), range 672 and malformed 279 (rows 85/87, the negative increment), usage 30 (en-GB stones), bidi samples (auto paragraphs, angle brackets), transliteration's known groups; no collation difference.
+- 01:57 seed 20261217 started.
