@@ -304,7 +304,7 @@ also passed.)
    Every date app carries 34.7 KB of zone code today. The report's T12 section. **The user, 2026-12-04: A, for a next
    night (T17).**
 2. T13: the visible change above (run-time property patterns need the product UnicodePropertySource): keep it, or keep
-   the property code in every set app (64.9 KB in an app with literal patterns only).
+   the property code in every set app (64.9 KB in an app with literal patterns only). **The user, 2026-12-04: keep.**
 3. Item 11 of the review (set aside on 12-02): the converter split as it is, and its re-exports (unchanged tonight;
    T15 dealt with the data, not the split).
 
