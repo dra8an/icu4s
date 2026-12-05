@@ -220,6 +220,33 @@ for the user. No renaming suggestions (the user's rule). A finding that turns ou
 why. At the end: the full `swift test` and the full `Scripts/verify-icu4c.sh` (the run's final checks), all as committed
 or each new difference explained.
 
+### T17. The names of zones in a product of their own, behind a data hook (T12, option A)
+
+- Status: to do
+- From: the review of 2026-12-04, item 1 (the user: "A, add it to overnight"); T12's measurement
+- Estimate: about 3–5 h
+- Where it stopped: —
+
+**The names of zones out of DatePatterns.** Every date app carries 34.7 KB of zone code today, also one whose patterns
+show no zone (DatePatterns' public `format(secondsSince1970:in:)` reaches it; decision 175). Move the names of zones
+(ZoneNames, the name forms of `zoneText`: z, zzzz, v, vvvv, V, VV, VVV, VVVV; the localized GMT format) into a product
+of their own, reached through a hook of the app's data as the dictionaries (T6): the data tool writes the hook only for
+an app that links the product. Without it a zone field is the offset in root's words ("GMT+01:00"), as
+`format(secondsSince1970:offsetFromUTC:)` writes it, and the data tool notes it when the app's patterns have a zone
+field (as for the dictionaries: a note, not an error). TimeZoneRules (the offsets) stays where the public API needs it.
+Then the cache of zone names (8a5a056's form, reverted 2026-12-02: once per formatter, one slot, no growth) goes into
+the new product only; the user (2026-12-02): careful about size, an aggressive eviction policy, keep it small.
+Also fix the per-type copy code found by T12 (`assignWithCopy` for ZoneNames, 396 bytes, and ZoneContext, 340: the
+project's rule), whichever module they end in.
+
+Measure: `Scripts/app-size.py date-plain date-zone zone-loop interval` and the other date cases (expected: date apps
+without zone names −20 to −30 KB; apps with zone names: the product's cost, for the user), the `date.zone.*` rows of
+the benchmark (short names ▲ about 1.4× faster expected with the cache). Checks: the date tests, `Scripts/verify-icu4c.sh`
+dates, intervals, relative, messageformat (every count as committed), the overview examples (`Scripts/check-doc-examples.py`:
+an example with zone names lists the product). The product's overview page and its `///` comments. Keep the cache only
+if it passes decision 190 in the apps with the product. No renaming suggestions; the product's name is a working name
+for the user.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
@@ -274,7 +301,8 @@ also passed.)
 **For the user to decide:**
 1. T12: the names of zones in a product of their own behind a data hook (A: date apps without zone names −20 to −30 KB,
    and the zone-name cache at no cost to them; an app that shows zone names lists one more product), or leave it (B).
-   Every date app carries 34.7 KB of zone code today. The report's T12 section.
+   Every date app carries 34.7 KB of zone code today. The report's T12 section. **The user, 2026-12-04: A, for a next
+   night (T17).**
 2. T13: the visible change above (run-time property patterns need the product UnicodePropertySource): keep it, or keep
    the property code in every set app (64.9 KB in an app with literal patterns only).
 3. Item 11 of the review (set aside on 12-02): the converter split as it is, and its re-exports (unchanged tonight;
