@@ -247,6 +247,37 @@ an example with zone names lists the product). The product's overview page and i
 if it passes decision 190 in the apps with the product. No renaming suggestions; the product's name is a working name
 for the user.
 
+### T18. The forms of Unicode out of the Converters core, opened by name through a data hook (item 11, option C)
+
+- Status: to do
+- From: the review of 2026-12-04, item 3 (item 11 of 12-02; the user: "C, add it to overnight")
+- Estimate: about 3–5 h
+- Where it stopped: —
+
+**What a tables-only app carries.** Measured 2026-12-04 (`Scripts/app-size.py --label item11 --map converter-utf8
+converter-1252`; `Verification/benchmarks/app-size-item11*.txt`): Converters is 95,918 bytes in a windows-1252 app, of
+which 26,474 are the converters of Converters' own (UTF-8/16/32, CESU-8, Latin-1, ASCII, their constants and
+`ConverterInfo.fixed`), 16,949 the type, the loop, callbacks and substitution, 5,402 a converter's sets and
+ConverterInfo, 3,388 per-type copy code (`assignWithCopy`/`initializeWithCopy`/`assignWithTake` for Converter,
+FromUnicodeConversion, ToUnicodeConversion, the UTF converters, ConverterInfo, ...), 43,705 the standard library's code
+specialized for them, metadata and strings.
+
+**The split.** Move the forms of Unicode (UTF-8/16/32 and their byte orders, CESU-8, Latin-1, ASCII; `Converter.utf8`
+and the other constants of them) out of the Converters core into a product of their own, which an app that uses them
+lists (as `Converter.utf7` needs StatefulConverters). `Converter(named:)` opens one of them through a hook of the app's
+data, as the converters with states (T11): the data tool writes the opener only for an app that links the product; the
+alias table cut (T15) keeps their names only then. A UTF-8-only app lists the new product and pays nothing (measure:
+`converter-utf8` not larger); `AllConverters` re-exports it too. The re-exports stay as they are (the user's choice:
+C with A's imports). No code copied (the core's loop is shared). Also fix the per-type copy code above, whichever module
+it ends in (the project's rule: read-only state as final classes with lets, per-call values as plain-number structs).
+
+Measure: `Scripts/app-size.py converter-utf8 converter-1252 converter-iso2022jp converter-listed converter-utf7-names
+converter-loop` (expected: windows-1252 and ISO-2022-JP apps −26 to −40 KB; keep only if the saving holds and the UTF-8
+app is not larger); the converter rows of the benchmark (no row slower beyond noise; decision 190). Checks: the converter
+and data tool tests, `Scripts/verify-icu4c.sh converters charsetdetection` (every count as committed), the overview
+examples. The product's overview page and its `///` comments; DECISIONS.md (a follow-up of 211/213). No renaming
+suggestions; the product's name is a working name for the user.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
@@ -306,7 +337,8 @@ also passed.)
 2. T13: the visible change above (run-time property patterns need the product UnicodePropertySource): keep it, or keep
    the property code in every set app (64.9 KB in an app with literal patterns only). **The user, 2026-12-04: keep.**
 3. Item 11 of the review (set aside on 12-02): the converter split as it is, and its re-exports (unchanged tonight;
-   T15 dealt with the data, not the split).
+   T15 dealt with the data, not the split). **The user, 2026-12-04: C, for a next night (T18): the forms of
+   Unicode out of the Converters core; the re-exports kept.**
 
 ### The run of 2026-12-01 17:44 to 2026-12-02 09:00 (reviewed with the user on 2026-12-02)
 

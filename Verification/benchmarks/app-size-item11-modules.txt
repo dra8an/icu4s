@@ -1,0 +1,19 @@
+# The bytes of each module in the app (the sizes of its symbols in the linker's map, by object file)
+# reference
+Core	37249
+BenchICUData	5986
+other	2112
+Bench	544
+# converter-utf8
+Converters	95962
+Core	37249
+BenchICUData	5986
+other	4676
+Bench	1350
+# converter-1252
+TableConverters	105987
+Converters	95918
+Core	37249
+BenchICUData	17646
+other	6084
+Bench	1571
