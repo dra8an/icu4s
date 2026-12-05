@@ -157,7 +157,8 @@ public struct Tool {
 
     /// Compiles the package. A failure of the link is not an error here: the objects are what we read.
     /// The objects of the app's targets, all objects of the build, and the products each target lists.
-    func compileApp(_ scanPath: String) throws -> (app: [String], all: [String], products: [String: [String]], folders: [String]) {
+    func compileApp(_ scanPath: String) throws -> (app: [String], all: [String], products: [String: [String]], folders: [String],
+                                                   dataUsers: [String: Set<String>]) {
         let result = try Tool.run(["swift", "build", "--build-path", scanPath], directory: package)
         let output = Tool.plain(result.output)
         if result.code != 0 {
@@ -189,7 +190,7 @@ public struct Tool {
         if !described.targets.subtracting(compiled).isEmpty { all = Tool.objectFiles(under: scanPath) }
         let objects = appObjects(all, targets: described.targets)
         if objects.isEmpty { throw Stop("the build made no object files of the app's targets") }
-        return (objects, all, described.products, described.folders)
+        return (objects, all, described.products, described.folders, described.dataUsers)
     }
 
     /// The lines of a build's output that are errors of the compiler, not of the link.
@@ -220,16 +221,26 @@ public struct Tool {
     /// The names of the targets of the app's package that are the app's code (executables and libraries: not tests,
     /// plugins, binaries or system libraries, which a plain `swift build` does not compile into the app; the code
     /// review of 2026-11-29), the products of other packages that each target lists, and the folders of their sources
-    /// (`swift package describe`).
-    func describe() throws -> (targets: Set<String>, products: [String: [String]], folders: [String]) {
+    /// (`swift package describe`). And each executable that links the data target (through its target dependencies),
+    /// with the products that it reaches (its own and those of the targets it depends on): the review of 2026-12-02,
+    /// item 13, for `sharedDataTargetProblems`.
+    func describe() throws -> (targets: Set<String>, products: [String: [String]], folders: [String], dataUsers: [String: Set<String>]) {
         let result = try Tool.run(["swift", "package", "describe", "--type", "json"], directory: package)
         guard result.code == 0, let start = result.output.firstIndex(of: "{") else { throw Stop("swift package describe failed:\n" + result.output.suffix(500)) }
         guard case .object(let root) = try JSON.parse(String(result.output[start...])), case .array(let targets)? = root["targets"] else {
             throw Stop("swift package describe: no targets")
         }
         var names: Set<String> = [], products: [String: [String]] = [:], folders: [String] = []
+        var listedProducts: [String: [String]] = [:], dependencies: [String: [String]] = [:], executables: [String] = []
+        func strings(_ value: JSON?) -> [String] {
+            if case .array(let items)? = value { return items.compactMap { if case .string(let text) = $0 { return text }; return nil } }
+            return []
+        }
         for target in targets {
             guard case .object(let fields) = target, case .string(let name)? = fields["name"] else { continue }
+            listedProducts[name] = strings(fields["product_dependencies"])
+            dependencies[name] = strings(fields["target_dependencies"])
+            if case .string("executable")? = fields["type"] { executables.append(name) }
             if case .string(let type)? = fields["type"], type != "executable" && type != "library" { continue }
             names.insert(name)
             if case .string(let path)? = fields["path"] { folders.append(path.hasPrefix("/") ? path : package + "/" + path) }
@@ -237,7 +248,37 @@ public struct Tool {
                 products[name] = listed.compactMap { if case .string(let product) = $0 { return product }; return nil }
             }
         }
-        return (names, products, folders.sorted())
+        var dataUsers: [String: Set<String>] = [:]
+        for executable in executables {
+            var seen: Set<String> = [], todo = [executable], reached: Set<String> = []
+            while let target = todo.popLast() {
+                guard seen.insert(target).inserted else { continue }
+                reached.formUnion(listedProducts[target] ?? [])
+                todo += dependencies[target] ?? []
+            }
+            if seen.contains(dataTarget) { dataUsers[executable] = reached }
+        }
+        return (names, products, folders.sorted(), dataUsers)
+    }
+
+    /// The engines that the hooks of the data name, each with the products that give it (any one of them): a package
+    /// whose executables share one data target, but only some of which link such a product, does not link the others
+    /// (the linker's "Undefined symbols"). The review of 2026-12-02, item 13 (B): the rule is that targets that share one
+    /// data target link the same products of engines, and this says so in plain words. One line for each executable
+    /// that lacks an engine; none when all have what the data names.
+    public static func sharedDataTargetProblems(dataTarget: String, engines: [(engine: String, products: [String])],
+                                               dataUsers: [String: Set<String>]) -> [String] {
+        var lines: [String] = []
+        for (engine, givers) in engines {
+            let have = dataUsers.keys.filter { !dataUsers[$0]!.isDisjoint(with: givers) }.sorted(by: byBytes)
+            for executable in dataUsers.keys.sorted(by: byBytes) where dataUsers[executable]!.isDisjoint(with: givers) {
+                let who = have.isEmpty ? "a target of the package lists it" : have.joined(separator: ", ") + (have.count == 1 ? " links it" : " link it")
+                let what = givers.count == 1 ? "the product " + givers[0] : "any of the products " + givers.joined(separator: ", ")
+                lines.append("\(executable) uses the data target \(dataTarget), whose data names the engine of \(engine) (\(who)), "
+                    + "but \(executable) does not link \(what): add \(givers[0]) to its dependencies, or give it a data target of its own")
+            }
+        }
+        return lines
     }
 
     /// The module of a library's object file: the last folder `<Module>-t.build` (or `-p.build`, `.build`) in its path.
@@ -326,7 +367,7 @@ public struct Tool {
 
         // Source 1: the code.
         let objects: [String]
-        var libraryObjects: [String] = [], products: [String: [String]] = [:]
+        var libraryObjects: [String] = [], products: [String: [String]] = [:], dataUsers: [String: Set<String>] = [:]
         // The folders of the app's sources, for the literal patterns.
         let sourceFolders: [String]
         if let folder = self.objects {
@@ -340,6 +381,7 @@ public struct Tool {
             objects = built.app
             libraryObjects = built.all.filter { !built.app.contains($0) }
             products = built.products
+            dataUsers = built.dataUsers
             sourceFolders = built.folders
         }
         // Not the objects of the data target itself: its hook of the properties names the property tables of the last
@@ -744,6 +786,34 @@ public struct Tool {
             var kindKeys = result.kinds["converters/names"]!.keys ?? [:]
             kindKeys["stateful"] = [links("StatefulConverters") || links("AllConverters") ? "on" : "off"]
             result.kinds["converters/names"]!.keys = kindKeys
+        }
+        // Targets that share one data target link the same products of engines (the review of 2026-12-02, item 13, B):
+        // the hooks below name an engine when any target of the package links its product, so an executable on the same
+        // data target that does not link it would fail at the link with an undefined symbol. Said here in plain words.
+        // (The plugin reads no package description: no check there.)
+        if !dataUsers.isEmpty {
+            let dictionaryLanguages = cjLanguages.union(["th", "lo", "my", "km"])
+            func hasLanguage(_ languages: Set<String>) -> Bool {
+                allLocales || appLocales.contains { languages.contains(String($0.split(separator: "-")[0])) }
+            }
+            var engines: [(engine: String, products: [String])] = []
+            if result.kinds[Registry.patternKind]?.keys?["evaluator"] == ["on"] {
+                engines.append(("UnicodePropertySource", ["UnicodePropertySource", "Transliteration"]))
+            }
+            if (result.kinds["converters"] ?? result.kinds["converters/names"])?.keys?["stateful"] == ["on"] {
+                engines.append(("StatefulConverters", ["StatefulConverters", "AllConverters"]))
+            }
+            if result.kinds["segmentation/dictionaries"] != nil, linksDictionaries, hasLanguage(dictionaryLanguages) {
+                engines.append(("SegmentationDictionaries", ["SegmentationDictionaries"]))
+                if linksCJ, hasLanguage(cjLanguages) { engines.append(("SegmentationDictionariesCJ", ["SegmentationDictionariesCJ"])) }
+            }
+            if likely, result.kinds.keys.contains(where: { Registry.regionKinds.contains($0) }) { engines.append(("LikelySubtags", ["LikelySubtags"])) }
+            if !listedSystems.isEmpty, links("RuleNumbers") { engines.append(("RuleNumbers", ["RuleNumbers"])) }
+            let problems = Tool.sharedDataTargetProblems(dataTarget: dataTarget, engines: engines, dataUsers: dataUsers)
+            if !problems.isEmpty {
+                throw Stop("targets that share one data target link the same products of engines (the data names an engine "
+                    + "for all of them, and a target without its product does not link):\n" + problems.joined(separator: "\n"))
+            }
         }
         // Words of Chinese and Japanese (overnight T6 step 2): ICU4C's engine matches a run in NFKC, so an app with their
         // dictionary gets the tables of NFKC (the hook of the dictionaries hands them to the engine).

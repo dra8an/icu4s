@@ -1,5 +1,6 @@
 // The manifest, format 1. The same checks as manifest/test_manifest.py.
 
+import Foundation
 import Testing
 @testable import DataKit
 
@@ -209,6 +210,40 @@ struct Random {
         // A calendar that the data does not have, and a kind with no table.
         let missing = try Manifest(text: #"{"manifest": 1, "kinds": {"numbers/spellout": {"sources": ["code"]}}}"#)
         #expect(throws: Stop.self) { try Tool.cut(full, missing) }
+    }
+
+    /// The review of 2026-12-02, item 13 (B): executables that share one data target but link different products of
+    /// engines get the data tool's words, not the linker's undefined symbol. A package of 2 executables on one data
+    /// target, only one of which lists StatefulConverters (through a library target of its own: the products reached).
+    @Test func executablesThatShareADataTarget() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().path
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("icu4s-shared-data-\(UInt32.random(in: 0 ... .max))").path
+        defer { try? FileManager.default.removeItem(atPath: folder) }
+        for target in ["AppData", "Reader", "Writer", "Codecs"] {
+            try FileManager.default.createDirectory(atPath: folder + "/Sources/" + target, withIntermediateDirectories: true)
+            try "".write(toFile: folder + "/Sources/\(target)/\(target == "Reader" || target == "Writer" ? "main" : target).swift", atomically: true, encoding: .utf8)
+        }
+        try """
+            // swift-tools-version:6.0
+            import PackageDescription
+            let package = Package(name: "Shared", dependencies: [.package(path: "\(root)")], targets: [
+                .target(name: "AppData"),
+                .target(name: "Codecs", dependencies: [.product(name: "StatefulConverters", package: "icu4s")]),
+                .executableTarget(name: "Reader", dependencies: ["AppData", "Codecs"]),
+                .executableTarget(name: "Writer", dependencies: ["AppData", .product(name: "TableConverters", package: "icu4s")]),
+            ])
+            """.write(toFile: folder + "/Package.swift", atomically: true, encoding: .utf8)
+        let tool = Tool(command: "check", package: folder, dataTarget: "AppData", pack: "")
+        let users = try tool.describe().dataUsers
+        #expect(users == ["Reader": ["StatefulConverters"], "Writer": ["TableConverters"]])
+        let problems = Tool.sharedDataTargetProblems(dataTarget: "AppData", engines: [("StatefulConverters", ["StatefulConverters", "AllConverters"])], dataUsers: users)
+        #expect(problems == ["Writer uses the data target AppData, whose data names the engine of StatefulConverters (Reader links it), "
+            + "but Writer does not link any of the products StatefulConverters, AllConverters: add StatefulConverters to its dependencies, "
+            + "or give it a data target of its own"])
+        // The same products on both (AllConverters gives the engine too), or no engine named: nothing to say.
+        #expect(Tool.sharedDataTargetProblems(dataTarget: "AppData", engines: [("StatefulConverters", ["StatefulConverters", "AllConverters"])],
+                                              dataUsers: ["Reader": ["StatefulConverters"], "Writer": ["AllConverters"]]).isEmpty)
+        #expect(Tool.sharedDataTargetProblems(dataTarget: "AppData", engines: [], dataUsers: users).isEmpty)
     }
 
     @Test func smallParts() {
