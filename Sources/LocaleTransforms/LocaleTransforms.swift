@@ -226,14 +226,14 @@ struct LikelyTable {
 /// The aliases (key 1; the layout is in DataBuild/kind_locales.py), read in place.
 struct AliasTable {
     let bytes: UnsafeRawBufferPointer
-    /// Where each of the 5 lists starts: languages, scripts, regions, variants, subdivisions.
+    /// Where each of the 6 lists starts: languages, scripts, regions, variants, subdivisions, values of -t- fields.
     let lists: [Int]
 
     init(_ data: LocaleTransformData) {
         let bytes = rootValue(data, key: 1)
         func u16(_ at: Int) -> Int { Int(bytes[at]) | Int(bytes[at + 1]) << 8 }
         var at = 0, starts: [Int] = []
-        for _ in 0..<5 {
+        for _ in 0..<6 {
             starts.append(at)
             let count = u16(at)
             at += 2 + 2 * count
@@ -273,6 +273,37 @@ struct AliasTable {
     /// then a script, a region and the variants, again until nothing changes; then the extensions. True when a part
     /// changed.
     func canonicalize(_ parts: LocaleSyntax, likely: LikelyTable) -> Bool {
+        var changed = canonicalizeLanguageIdentifier(parts, likely: likely)
+        // The language of the -t- extension, the same way (ICU4C: "hy-latn-SU" gives "hy-latn-am"), in small letters.
+        if let language = parts.transformLanguage, let inner = try? LocaleSyntax(Array(language.utf8)),
+           canonicalizeLanguageIdentifier(inner, likely: likely) {
+            parts.transformLanguage = inner.languageIdentifier.lowercased()
+            changed = true
+        }
+        // The deprecated values of -t- fields (CLDR's bcp47/transform*.xml: "m0-names" gives "m0-prprname").
+        for (index, entry) in parts.transformFields.enumerated() {
+            if let value = replacement(5, entry) {
+                parts.transformFields[index] = LocaleSyntax.key(of: entry) + "-" + value
+                changed = true
+            }
+        }
+        if changed { LocaleSyntax.sort(&parts.transformFields) }
+        // The keywords rg and sd: a subdivision's alias (a region gives its "zzzz" form).
+        for (index, entry) in parts.keywords.enumerated() {
+            let key = LocaleSyntax.key(of: entry)
+            guard key == "rg" || key == "sd", entry.utf8.count > 3 else { continue }
+            guard let replacement = replacement(4, String(entry.dropFirst(3))) else { continue }
+            let first = AliasTable.words(replacement)[0].lowercased()
+            let value = first.utf8.count == 2 || first.utf8.allSatisfy({ $0 >= 48 && $0 <= 57 }) ? first + "zzzz" : first
+            parts.keywords[index] = key + "-" + value
+            changed = true
+        }
+        return changed
+    }
+
+    /// The language identifier's part of the canonicalization: the language rules, then a script, a region and the
+    /// variants, again until nothing changes. True when a part changed.
+    func canonicalizeLanguageIdentifier(_ parts: LocaleSyntax, likely: LikelyTable) -> Bool {
         var changed = false
         while true {
             if applyLanguageRule(parts) { changed = true; continue }
@@ -304,22 +335,6 @@ struct AliasTable {
                 continue
             }
             break
-        }
-        // The language of the -t- extension: its language rules.
-        if let language = parts.transformLanguage, let inner = try? LocaleSyntax(Array(language.utf8)) {
-            var modified = false
-            while applyLanguageRule(inner) { modified = true }
-            if modified { parts.transformLanguage = inner.languageIdentifier.lowercased(); changed = true }
-        }
-        // The keywords rg and sd: a subdivision's alias (a region gives its "zzzz" form).
-        for (index, entry) in parts.keywords.enumerated() {
-            let key = LocaleSyntax.key(of: entry)
-            guard key == "rg" || key == "sd", entry.utf8.count > 3 else { continue }
-            guard let replacement = replacement(4, String(entry.dropFirst(3))) else { continue }
-            let first = AliasTable.words(replacement)[0].lowercased()
-            let value = first.utf8.count == 2 || first.utf8.allSatisfy({ $0 >= 48 && $0 <= 57 }) ? first + "zzzz" : first
-            parts.keywords[index] = key + "-" + value
-            changed = true
         }
         return changed
     }

@@ -18,11 +18,12 @@ Key 0, the likely subtags (supplemental/likelySubtags.xml, all of CLDR's 7,868 r
         script and region -> language          (1 + 1, 3)
     In CLDR's rules a language's result has the same language, so a rule of a language stores only its script and region.
 
-Key 1, the aliases (supplemental/supplementalMetadata.xml): 5 lists (languages, scripts, regions, variants,
-subdivisions), each a u16 count, a u16 offset of each rule into the list's text, and the text: each rule "type
+Key 1, the aliases (supplemental/supplementalMetadata.xml, and bcp47/transform*.xml for the fields of the -t-
+extension): 6 lists (languages, scripts, regions, variants, subdivisions, the values of -t- fields), each a u16 count, a u16 offset of each rule into the list's text, and the text: each rule "type
 replacement\\n" in BCP 47 form, sorted by type. A language rule's type is a language identifier ("sgn-BR",
 "und-aaland", "en-GB-oed"); rules whose type is not one in BCP 47 ("i-ami", "sgn-BE-FR") cannot match an identifier of
-BCP 47 and are left out, and so are the region rules of 3 letters ("AFG"). A region rule may have several replacements ("CS" is "RS ME").
+BCP 47 and are left out, and so are the region rules of 3 letters ("AFG"). A rule of a -t- field's value is
+"key-alias value" ("m0-names prprname"). A region rule may have several replacements ("CS" is "RS ME").
 """
 import os
 import re
@@ -122,7 +123,21 @@ def likely_table(path):
     return bytes(out), len(rules)
 
 
-def alias_table(path):
+def field_aliases(bcp47_folder):
+    """The deprecated values of the fields of the -t- extension (bcp47/transform*.xml: a type's alias attribute)."""
+    rules = {}
+    for name in sorted(os.listdir(bcp47_folder)):
+        if not name.startswith("transform"):
+            continue
+        text = re.sub(r"<!--.*?-->", "", open(os.path.join(bcp47_folder, name), encoding="utf-8").read(), flags=re.S)
+        for key, body in re.findall(r'<key [^>]*\bname="(\w+)"[^>]*>(.*?)</key>', text, re.S):
+            for value, aliases in re.findall(r'<type name="([^"]+)"[^>]*\balias="([^"]+)"', body):
+                for alias in aliases.split():
+                    rules.setdefault("%s-%s" % (key.lower(), alias.lower()), value.lower())
+    return rules
+
+
+def alias_table(path, bcp47_folder):
     # Without XML comments: CLDR keeps some rules commented out ("Special case <languageAlias type="sr" replacement="sh"
     # ...>"), which would loop with "sh" -> "sr-Latn".
     text = re.sub(r"<!--.*?-->", "", open(path, encoding="utf-8").read(), flags=re.S)
@@ -141,8 +156,9 @@ def alias_table(path):
         elif name == "variantAlias":
             kind, replacement = kind.lower(), replacement.lower()
         sections[name].setdefault(kind, replacement)    # the first rule of a type, as CLDR lists it
+    sections["fieldAlias"] = field_aliases(bcp47_folder)
     out = bytearray()
-    for name in ["languageAlias", "scriptAlias", "territoryAlias", "variantAlias", "subdivisionAlias"]:
+    for name in ["languageAlias", "scriptAlias", "territoryAlias", "variantAlias", "subdivisionAlias", "fieldAlias"]:
         rules = sorted(sections[name].items())
         body, offsets = bytearray(), []
         for kind, replacement in rules:
@@ -164,7 +180,8 @@ class Locales:
 
     def finish(self, locales):
         likely, count = likely_table(os.path.join(self.supplemental, "likelySubtags.xml"))
-        aliases, counts = alias_table(os.path.join(self.supplemental, "supplementalMetadata.xml"))
+        aliases, counts = alias_table(os.path.join(self.supplemental, "supplementalMetadata.xml"),
+                                      os.path.join(os.path.dirname(self.supplemental), "bcp47"))
         table = tables.Table(self.kind)
         table.entries = {"und": {0: likely, 1: aliases}}
         print("locales/transforms: %d likely subtags in %d bytes, aliases %s in %d bytes" % (count, len(likely), counts, len(aliases)))

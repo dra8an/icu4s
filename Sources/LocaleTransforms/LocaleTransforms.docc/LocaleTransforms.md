@@ -24,4 +24,4 @@ print(try Locale("sh").canonicalized())                    // sr-Latn
 ### Data
 
 The kind locales/transforms, in an app that calls one of these: CLDR's 7,868 likely subtags (22,660 bytes) and its
-aliases of languages, scripts, regions, variants and subdivisions (9,856 bytes).
+aliases of languages, scripts, regions, variants, subdivisions and the values of -t- fields (10,131 bytes).
