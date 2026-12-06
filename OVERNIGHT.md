@@ -220,6 +220,27 @@ for the user. No renaming suggestions (the user's rule). A finding that turns ou
 why. At the end: the full `swift test` and the full `Scripts/verify-icu4c.sh` (the run's final checks), all as committed
 or each new difference explained.
 
+### T19. The full comparison with ICU4C after question 25 (run it first, before T17 and T18)
+
+- Status: to do
+- From: the user, 2026-12-06: "add the full verify to tonight's overnight queue"
+- Estimate: about 1 h (the last full runs: dates about 29 min, numbers about 5 min, units about 2 min, all about 50 min; the release build of icu4s-verify first, after Core changed)
+- Where it stopped: —
+
+**Why.** Question 25 (decisions 214–217, commits 2f79ee6..8518ad2) changed Core (`LocaleKeywords` and `canonicalLocale` read BCP 47
+only) and so every component's reading of locales. The full `swift test` passed (1,032 + 214 + 33), and the comparisons
+that the change touches were run by hand (dates' keyword nu: 720 differences as committed; units' usage: 265 as
+committed; segmentation: as committed). This run is the check of every component.
+
+**How.** First, so that the run is a baseline for T17 and T18: `Scripts/verify-icu4c.sh` with no component (all), in the
+background with a limit of 2 h, watched (its log's section lines). Expected: every result file as committed, except two
+counts that change by design: the keyword identifiers of dates (5,006 -> 5,005 identifiers, 140,168 -> 140,140 lines:
+`de@numbers=arab` is now `de-u-nu-arab`, which the list already had) and the unit usage of numbers (5,993 -> 5,988
+identifiers: its 5 identifiers in ICU's form are now BCP 47 ones the list already had); their differences stay 720 and
+265. Any other change: explain it (a known kind) or fix it before T17. Commit the result files with the counts in the run
+log; the golden files that the run rewrites (Tests/Golden/format-keywords-icu4c.txt: one line's identifier) with their
+pinned tests (`keywordsAgainstICU4C`: 448 cases).
+
 ### T17. The names of zones in a product of their own, behind a data hook (T12, option A)
 
 - Status: to do
