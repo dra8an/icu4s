@@ -563,6 +563,9 @@ Decided alone during the run (for the user's review; reviewed by group from 2026
 - H2: percent stays in Numbers; the currency information functions stay (decision 186).
 - H1: the locale identifiers, keywords and canonicalization stay in Core (H0 measured 2.2 KB of them never called; every module reads identifiers) — decision 185.
 
+Decided alone during the work on question 25, 2026-12-06 (for the user's review):
+- Decision 217: likely subtags and canonical forms in a product of their own, `LocaleTransforms` (not in LikelySubtags as decision 215 said, so that a date app with T5's likely regions carries none of it); `Locale`'s keywords as a sorted list of pairs and `keyword(_:)`, not a dictionary (23.5 KB less code).
+
 Decided alone during the overnight run of 2026-12-02 (for the user's review):
 - T12 parked, not done: every date app carries 34.7 KB of zone code (DatePatterns' public `format(secondsSince1970:in:)` keeps it), so no zone-name cache inside DatePatterns can be free for apps without zones; the way (the zone names as a product behind a data hook, option A of `Verification/benchmarks/overnight-2026-12-02-report.md`) changes what an app that shows zone names lists: for the user. **The user, 2026-12-04: A ("A, add it to overnight"): T17 in OVERNIGHT.md, with the fix of the copy code of ZoneNames and ZoneContext.**
 - T13: an app that makes UnicodeSet patterns with property queries at run time now lists the product UnicodePropertySource (as an app with dictionaries lists SegmentationDictionaries); without it such a query is an error that names the product, and the data tool notes it. In return an app with literal patterns only, or none, carries no property code (pattern-literal and regex-set −64.9 KB). Apps with run-time patterns or transliteration +2.9 to +3.1 KB (the protocol and the hook). Kept. **The user, 2026-12-04: keep ("A, keep it").**

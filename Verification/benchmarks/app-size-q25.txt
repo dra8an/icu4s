@@ -1,0 +1,5 @@
+# Scripts/app-size.py at 2f79ee6+
+# case	stripped	over reference	content	content over reference	data bytes	property kinds (bytes)
+reference	96112	+0	45921	+0	5986	0 kinds, 0 bytes
+locale-parse	134896	+38784	79494	+33573	5986	0 kinds, 0 bytes
+locale-transforms	185744	+89632	134702	+88781	38598	0 kinds, 0 bytes

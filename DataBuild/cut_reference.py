@@ -121,6 +121,7 @@ CUTS = [
     {"segmentation/dictionaries": request(["zh-Hant-TW", "th"])},
     {"segmentation/sentence/abbreviations": request(["en-GB", "de-AT", "ja"])},
     {"names/person": request(["en-AU", "ja", "zh-Hant-TW"])},
+    {"locales/transforms": request(["de"])},
     {"units": request(["de", "fi"], units=["year", "month", "week", "day", "hour", "minute", "second", "millisecond", "microsecond", "nanosecond"])},
     {"regions/preferences": request(None, regions=["GB"], likely=True)},
     dict(formatting(["de"], ["gregorian"]), **{"regions/preferences": request(None, regions=["DE", "001", "XX"], likely=False)}),

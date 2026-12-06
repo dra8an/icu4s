@@ -72,6 +72,7 @@ extern const uint8_t icu4s_collation_implicithan_v1[];   // collation/implicitha
 extern const uint8_t icu4s_segmentation_dictionaries_v1[];   // segmentation/dictionaries
 extern const uint8_t icu4s_segmentation_sentence_abbreviations_v1[];   // segmentation/sentence/abbreviations
 extern const uint8_t icu4s_names_person_v1[];   // names/person
+extern const uint8_t icu4s_locales_transforms_v1[];   // locales/transforms
 extern const uint8_t icu4s_properties_Alpha_v1[];   // properties/Alpha
 extern const uint8_t icu4s_properties_AHex_v1[];   // properties/AHex
 extern const uint8_t icu4s_properties_Bidi_C_v1[];   // properties/Bidi_C
@@ -306,6 +307,13 @@ static inline icu4s_charset_detection_data icu4s_charset_detection_data_table(vo
 typedef struct ICU4S_NAME("GenderData") icu4s_gender_data { /** The table of the kind gender. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_gender_data;
 /// The app's data for the gender of a list of persons.
 static inline icu4s_gender_data icu4s_gender_data_table(void) ICU4S_NAME("getter:GenderData.table()") { icu4s_gender_data value = { icu4s_gender_v1, icu4s_locales_v1 }; return value; }
+
+// The likely subtags and aliases of locales (maximize, minimize, canonicalize): locales/transforms.
+/// The app's data for the likely subtags and aliases of locales (maximize, minimize, canonicalize) (the kind locales/transforms). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("LocaleTransformData") icu4s_locale_transform_data { /** The table of the kind locales/transforms. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_locale_transform_data;
+/// The app's data for the likely subtags and aliases of locales (maximize, minimize, canonicalize).
+static inline icu4s_locale_transform_data icu4s_locale_transform_data_table(void) ICU4S_NAME("getter:LocaleTransformData.table()") { icu4s_locale_transform_data value = { icu4s_locales_transforms_v1, icu4s_locales_v1 }; return value; }
 
 // The sets of the literal patterns of an app (decision 144): unicodeset/patterns.
 /// The app's data for the sets of the literal patterns of an app (the kind unicodeset/patterns). The data tool writes the tables into the app; the functions of this

@@ -20,7 +20,7 @@ import Locales
 
 let locale = try Locale("SR-latn-rs-u-ca-gregory")
 print(locale.language, locale.script ?? "", locale.region ?? "")   // sr Latn RS
-print(locale.keywords["ca"] ?? "")                                 // gregory
+print(locale.keyword("ca") ?? "")                                 // gregory
 print(locale.identifier)                                           // sr-Latn-RS-u-ca-gregory
 
 let built = try Locale(language: "es", region: "419", keywords: ["nu": "latn"])

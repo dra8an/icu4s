@@ -50,6 +50,7 @@ from kind_spoof import Spoof  # noqa: E402
 from kind_alphaindex import AlphaIndex, AlphaIndexEnglish  # noqa: E402
 from kind_charsetdetection import CharsetDetection  # noqa: E402
 from kind_gender import Gender  # noqa: E402
+from kind_locales import Locales  # noqa: E402
 import kind_stringprep  # noqa: E402
 from kind_transliteration import Transliteration  # noqa: E402
 from kind_transliteration import UnicodeSetPatterns  # noqa: E402
@@ -103,6 +104,7 @@ SYMBOLS = {
     "segmentation/dictionaries": "icu4s_segmentation_dictionaries_v1",
     "segmentation/sentence/abbreviations": "icu4s_segmentation_sentence_abbreviations_v1",
     "names/person": "icu4s_names_person_v1",
+    "locales/transforms": "icu4s_locales_transforms_v1",
     "collation": "icu4s_collation_v1",
     "collation/types": "icu4s_collation_types_v1",
     "bidi": "icu4s_bidi_v1",
@@ -159,6 +161,8 @@ VALUES = [
      [("bidi", "bidi"), ("generalCategory", "properties/gc")]),
     ("CharsetDetectionData", "icu4s_charset_detection_data", "table", "Charset detection", [("table", "charsetdetection")]),
     ("GenderData", "icu4s_gender_data", "table", "The gender of a list of persons", [("table", "gender")]),
+    ("LocaleTransformData", "icu4s_locale_transform_data", "table", "The likely subtags and aliases of locales (maximize, minimize, canonicalize)",
+     [("table", "locales/transforms")]),
     ("UnicodeSetPatterns", "icu4s_unicodeset_patterns", "table", "The sets of the literal patterns of an app (decision 144)", [("table", "unicodeset/patterns")]),
     ("TransliterationData", "icu4s_transliteration_data", "tables", "Transliteration",
      [("rules", "transliteration"), ("canonical", "normalization"), ("compat", "normalization/compat"), ("casemap", "casemap"), ("title", "casemap/title"), ("word", "segmentation/word"), ("dictionaries", "segmentation/dictionaries")]),
@@ -253,7 +257,7 @@ def pack(args):
               SegmentationOther(segmentation, "segmentation/line"), SegmentationOther(segmentation, "segmentation/line/styles"),
               SegmentationDictionaries(args.dictionaries), SentenceAbbreviations(os.path.join(os.path.dirname(args.unidata), "brkitr")),
               PersonNames(args.cldr, kind_properties.EXPORT)]
-    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata), IDNA(), Spoof(), AlphaIndex(), AlphaIndexEnglish(), CollationImplicithanRoot(args.collation), CharsetDetection(), Gender(args.cldr)] + kind_stringprep.kinds() + [Transliteration(args.cldr), UnicodeSetPatterns()] + kind_properties.kinds()
+    kinds += [CaseMap(os.path.dirname(os.path.dirname(args.unidata)), args.unidata), CaseMapTitle(args.unidata), Collation(args.collation), CollationTypes(args.collation), Bidi(args.unidata), IDNA(), Spoof(), AlphaIndex(), AlphaIndexEnglish(), CollationImplicithanRoot(args.collation), CharsetDetection(), Gender(args.cldr), Locales(args.cldr)] + kind_stringprep.kinds() + [Transliteration(args.cldr), UnicodeSetPatterns()] + kind_properties.kinds()
     for locale, root in cldr.main_files(args.cldr, shipped):
         for kind in kinds:
             kind.read(locale, root)

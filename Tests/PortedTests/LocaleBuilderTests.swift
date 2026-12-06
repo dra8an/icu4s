@@ -75,7 +75,7 @@ struct LocaleBuilderTests {
     @Test func TestSetUnicodeLocaleKeywordWellFormed() throws {
         for (key, value) in [("aa", "123"), ("3b", "zyzbcdef"), ("0Z", "1ZB30zk9-abc"), ("cZ", "2ck30zfZ-adsf023-234kcZ"), ("ZZ", "Lant"), ("ko", "")] {
             let locale = try Locale(language: "und", keywords: [key: value])
-            #expect(locale.keywords == [key.lowercased(): value.isEmpty ? "true" : value.lowercased()], "\(key) \(value)")
+            #expect(locale.keyword(key.lowercased()) == (value.isEmpty ? "true" : value.lowercased()) && locale.keywords.count == 1, "\(key) \(value)")
         }
     }
 

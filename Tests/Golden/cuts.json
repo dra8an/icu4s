@@ -2738,6 +2738,33 @@
   }
  },
  {
+  "crc": 2501629906,
+  "helpers": 0,
+  "list": 48,
+  "locales": 2,
+  "requests": {
+   "locales/transforms": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "ids": null,
+    "likely": null,
+    "locales": [
+     "de"
+    ],
+    "recent_zones": null,
+    "regions": null,
+    "root": null,
+    "types": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "locales/transforms": 32612
+  }
+ },
+ {
   "crc": 3537271811,
   "helpers": 8,
   "list": 136,

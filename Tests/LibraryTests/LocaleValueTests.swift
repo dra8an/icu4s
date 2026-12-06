@@ -115,23 +115,29 @@ struct LocaleValueTests {
                 #expect(locale.identifier == identifier, "\(input)")
             case let .parts(language, script, region, variants, attributes, keywords, transformLanguage, transformFields, privateUse, otherExtensions):
                 #expect(locale.language == language && locale.script == script && locale.region == region && locale.variants == variants, "\(input)")
-                #expect(locale.attributes == attributes && locale.keywords == keywords, "\(input)")
-                #expect(locale.transformLanguage == transformLanguage && locale.transformFields == transformFields, "\(input)")
-                #expect(locale.privateUse == privateUse && locale.otherExtensions == otherExtensions, "\(input)")
+                #expect(locale.attributes == attributes && Dictionary(uniqueKeysWithValues: locale.keywords.map { ($0.key, $0.value) }) == keywords, "\(input)")
+                #expect(locale.keywords.map(\.key) == locale.keywords.map(\.key).sorted(), "\(input)")
+                #expect(locale.transformLanguage == transformLanguage, "\(input)")
+                #expect(Dictionary(uniqueKeysWithValues: locale.transformFields.map { ($0.key, $0.value) }) == transformFields, "\(input)")
+                #expect(locale.privateUse == privateUse, "\(input)")
+                #expect(Dictionary(uniqueKeysWithValues: locale.otherExtensions.map { ($0.singleton, $0.subtags) }) == otherExtensions, "\(input)")
                 // The identifier reads back as the same locale.
                 #expect(try Locale(locale.identifier) == locale, "\(input)")
             }
         }
         // As a Locale, a subtag of 1 character after the language starts an extension (ICU4X's LanguageIdentifier
         // takes none).
-        #expect(try Locale("pl-Latn-US-3-dd").otherExtensions == ["3": ["dd"]])
+        #expect(try Locale("pl-Latn-US-3-dd").otherExtensions.map { "\($0.singleton) \($0.subtags)" } == ["3 [\"dd\"]"])
         // ICU4X's "es-MX-u-ca-islamic-co-search-nu-roman" case, given by parts there.
         #expect(try Locale("es-MX-u-nu-roman-ca-islamic-co-search").identifier == "es-MX-u-ca-islamic-co-search-nu-roman")
     }
 
     @Test func theCanonicalSyntax() throws {
         #expect(try Locale("EN-us-u-CA-gregory-KN-true").identifier == "en-US-u-ca-gregory-kn")
-        #expect(try Locale("en-u-kn").keywords == ["kn": "true"])
+        #expect(try Locale("en-u-kn").keyword("kn") == "true")
+        #expect(try Locale("en-u-ca-gregory").keyword("ca") == "gregory" && Locale("en-u-ca-gregory").keyword("nu") == nil)
+        // A singleton digit and a letter that share their low bits are 2 extensions ("0" and "p").
+        #expect(try Locale("en-0-abc-p-def").identifier == "en-0-abc-p-def")
         #expect(try Locale("sr-Latn-RS-u-ca-gregory").languageIdentifier == "sr-Latn-RS")
         #expect(try Locale("und").identifier == "und")
         // ICU's form is not BCP 47 (decision 214).

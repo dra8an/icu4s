@@ -1,0 +1,19 @@
+# The bytes of each module in the app (the sizes of its symbols in the linker's map, by object file)
+# reference
+Core	37249
+BenchICUData	5986
+other	2112
+Bench	544
+# locale-parse
+Core	37249
+Locales	32303
+BenchICUData	5986
+other	2816
+Bench	981
+# locale-transforms
+BenchICUData	38598
+Core	37249
+Locales	32303
+LocaleTransforms	22229
+other	3156
+Bench	985

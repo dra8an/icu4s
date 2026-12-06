@@ -184,6 +184,16 @@ var total = 0
 for _ in 0..<Int(CommandLine.arguments.last!)! { for l in lines { total &+= (try? converter.encode(l))?.count ?? 0 } }
 print(total)
 ''', []),
+    # Question 25 (decisions 214–216): a locale read into its parts; and with its likely subtags and canonical form.
+    "locale-parse": (["Locales"], '''import Locales
+let locale = try! Locale(CommandLine.arguments.last!)
+print(locale.language, locale.region ?? "", locale.keyword("ca") ?? "")
+''', []),
+    "locale-transforms": (["Locales", "LocaleTransforms"], '''import Locales
+import LocaleTransforms
+let locale = try! Locale(CommandLine.arguments.last!)
+print(locale.maximized(), locale.minimized(), locale.canonicalized())
+''', []),
     # The code review of 2026-12-02: a converter with states by name with the names only (no tables): UTF-7.
     "converter-utf7-names": (["AllConverters"], '''import AllConverters
 import Core

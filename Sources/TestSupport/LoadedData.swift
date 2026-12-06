@@ -152,6 +152,9 @@ public final class LoadedData: @unchecked Sendable {
                                    normalization: UnsafePointer(tables["normalization"]!), locales: UnsafePointer(list))
     }
     public var charsetDetectionData: CharsetDetectionData { CharsetDetectionData(table: UnsafePointer(tables["charsetdetection"]!), locales: UnsafePointer(list)) }
+    public var localeTransformData: LocaleTransformData {
+        LocaleTransformData(table: UnsafePointer(tables["locales/transforms"]!), locales: UnsafePointer(list))
+    }
     public var genderData: GenderData { GenderData(table: UnsafePointer(tables["gender"]!), locales: UnsafePointer(list)) }
     public var messageFormatData: MessageFormatData {
         MessageFormatData(names: UnsafePointer(tables["dates/names"]!), patterns: UnsafePointer(tables["dates/patterns"]!), numbers: UnsafePointer(tables["numbers"]!),
