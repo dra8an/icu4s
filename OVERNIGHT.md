@@ -9,7 +9,10 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 ## Now
 
-No run in progress. The last run: 2026-12-02 18:33 to 2026-12-03 09:00 (the morning summary below).
+**Run in progress.** Started 2026-12-06 15:54 (the user's /overnight, no end time: the end is when the queue and the final
+checks are done, about 26–41 h, around 2026-12-08). caffeinate: task bljoo0991 (50 h). Retry job: 2f3e3ce8 (7,37 * * * *).
+Work folder: /tmp/overnight-2026-12-06. Queue order: T19, T17, T18, T20, T21, T22, T23, T24.
+Now: T19 (the full comparison with ICU4C), started 15:54, expected end about 17:00.
 
 ## Queue
 
@@ -222,7 +225,7 @@ or each new difference explained.
 
 ### T19. The full comparison with ICU4C after question 25 (run it first, before T17 and T18)
 
-- Status: to do
+- Status: running (since 15:54, expected end about 17:00)
 - From: the user, 2026-12-06: "add the full verify to tonight's overnight queue"
 - Estimate: about 1 h (the last full runs: dates about 29 min, numbers about 5 min, units about 2 min, all about 50 min; the release build of icu4s-verify first, after Core changed)
 - Where it stopped: —
@@ -434,7 +437,13 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 ## Morning summary
 
-**The run of 2026-12-02 18:33 to 09:00** (kept current during the run; the run log below has the details).
+**The run from 2026-12-06 15:54** (in progress; kept current during the run; the run log below has the details).
+
+| Task | Status | Numbers | Commit |
+|---|---|---|---|
+| T19 full comparison with ICU4C | running | | |
+
+### The run of 2026-12-02 18:33 to 2026-12-03 09:00 (reviewed with the user on 2026-12-04)
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
@@ -537,63 +546,5 @@ Comparisons with ICU4C after each task: nothing worse anywhere; better counts in
 (One line per event of the latest run: a task started or finished, a check, a decision made alone, a limit hit and the
 resume, a job killed for its pace. Older runs' logs are in git history.)
 
-- 18:33 Run started (until 09:00). Pre-flight: git clean, main 56 commits ahead of origin/main and not behind; disk 1.6 TB free; the oracle build, work/cldr, work/cldr-production and icu4s-verify present. Queue: T12–T16 (T16 the code review, last, at the user's word).
-- 18:35 T12 started.
-- 18:37 T12 parked: measured (new size cases date-plain, date-zone): DatePatterns' code is 167,924 bytes with or without zones, 34,705 of it the zones' (public format(secondsSince1970:in:) keeps it); a cache inside DatePatterns cannot be free for apps without zones. The way out, the zone names as a product behind a data hook, is an API change: for the user (decided alone: not done tonight).
-- 18:37 T13 started.
-- 18:41 T13: the property evaluation moved from UnicodeSets' parser into UnicodePropertySource behind a protocol and a data hook (icu4s_unicodeset_properties_hook); builds; 282 + 3 + 29 tests of the touched modules pass.
-- 18:44 T13 sizes: pattern-literal −64,897, regex-set −64,889; pattern-runtime +3,050, translit-greek +2,938 (the indirection). Speed of unicodeset.* and translit.* rows within noise (0.98–1.05).
-- 18:49 T13 verify unicodeset translit properties spoof idna alphaindex: all as committed (4 min).
-- 18:51 T13 docs: the 52 overview examples failed first in the shared example package (item 13's limitation: the hook named UnicodePropertySource); check-doc-examples.py now links it into every example, as the other hook products; 52 of 52; docs 3,009 of 3,009.
-- 18:52 T13 done.
-- 18:52 T14 started.
-- 18:55 T14: the pack rebuilt with the binary names (2 min; +3,725 bytes, only the names); the hook of T13 added to the header's generator (build.py: CData.h is generated, the hand edit had been dropped).
-- 18:57 T14: the reader read the rows of properties without the 4 counts before them (TestPropertyNames, TestAny failed); fixed; 283 + 3 + 29 tests pass.
-- 19:05 T14 done: sizes and speed in the report; properties, unicodeset, translit all as committed; doc examples.
-- 19:05 T15 started.
-- 19:10 T15 step 1: the branch's commit on main (cherry-pick, no conflict); the configuration key named "converter" as TableConverters' page had already promised (the branch had "encoding"); DataKitTests 30 pass (the new scan test too); a new size case converter-listed (a run-time name, windows-1252 listed): data 9,118 bytes, runs; converter doc examples 5 of 5. Decision 213.
-- 19:21 T15 step 2: the alias table cut (DataKit/AliasTableCut.swift, Registry.cutAliasTable) to the converters that ship and those that need no table (algorithmic, with states, the 4 byte-order names: one function converterForByteOrder in TableConverters, a switch, −132 bytes in every TableConverters app); not the 120 converters of ICU4C's list whose tables the data does not have. A test: every alias of the whole table opens the same converter in the cut one, or none. windows-1252 app data 73,176 → 17,638, content 320,801 → 265,133; ISO-2022-JP 538,657 → 483,421. Converter and data tool tests pass (60 + 12 + 31).
-- 19:28 T15 verify converters (256 s) and charsetdetection: all as committed; the converter doc examples 5 of 5.
-- 19:29 T15 done.
-- 19:29 T16 started (the code review of 76f384c..HEAD).
-- 19:29 T16: /code-review high 76f384c..HEAD running (forked); meanwhile a seeded verify round, seed 20261211.
-- 19:37 T16: the review's 7 findings (3 important, 4 nits) written into Verification/code-review-2026-12-02.md before any fix.
-- 20:18 the seeded verify (seed 20261211, 50 min): done; its files saved in /tmp/overnight-2026-12-02/seed-20261211, the committed ones restored; to classify.
-- 20:38 T16 fixes 1–7 built and checked (see the review file): tests pass; numbers, units, segmentation, messageformat as committed; finding 3 confirmed with ICU4C 80 by a small program.
-- 20:45 seed 20261211 classified (fallback 2): every difference in a known kind. bidi: the samples are auto texts with several paragraphs (some with angle brackets); numbers' range monkey 2,400 lines: skeletons with scale/-1 or scale/0.5 and a rounding (row 85) and rounding-mode-unnecessary (row 87), every collapse and fallback of 25 (skeleton, pair); usage monkey 273: the 64-bit overflow of mixed units (light-year as person-height, "-2 ft"; earth-mass in stones) and row 86 (cup-jp floor 0.001); the others are counts of the known kinds (decision 93's 7 locales, ku-GE, the converters with states, the transliteration rule monkeys' known groups). The numbers component was run again with the seed to read the lines (5 min); the committed files restored.
-- 20:46 T16 done. The queue is done (T12 parked for the user; T13–T16 done). The final checks start: the full swift test, then the full verify (~50 min).
-- 20:48 the full swift test: 986 + 211 + 31 tests pass.
-- 21:37 the full verify-icu4c.sh (default seed, 49 min): exit 0, every file exactly as committed.
-- 21:38 the fallback list (until 07:30; the final checks again then if code changes).
-- 21:41 fallback 4, ISO-2022-JP encode (3.5× ICU4C): half the samples in characterJP; deciding the kind once per call (ISO2022Kind's == is a call into TableConverters) gave nothing (0.99): reverted; left.
-- 21:47 found while measuring units.identifier: an app that calls MeasureUnit(identifier:) got no units (the data tool did not see the call, emitted into the app as icu4s_unit_format.unit(identifier:)), so every identifier was nil, with no note: now a run-time unit as the formatters' unitIdentifier: (the default units of the regions and the note); the unit-identifier app parses kilometer-per-hour (data 6,743 → 12,462 bytes).
-- 21:49 units.identifier (1.89×): already reworked in S2 (4.6× → 1.9×); the samples: the hash lookups of each candidate name (lowerBound, fnv1a) and the Strings made; a trie needs a new data format: left.
-- 21:49 fallback 2: seeded verify rounds, seed 20261212 first (~50 min, until about 22:40).
-- 22:38 seed 20261212 done (49 min), every difference in a known kind: collation lt 7 lines, U+1E67 U+0301 (ṧ + acute: the dot above's secondary weight, row 193's Lithuanian case); bidi samples: auto texts with several paragraphs, an angle bracket with a mark after it, an FSI ended by a paragraph separator; the range monkey 864 (rows 85/87's spread: every collapse and fallback), malformed skeletons 384 (the negative increment), usage 105 (the same locales as seed 20261211's, overflow and row 86), transliteration rule monkeys' known groups, the counts of decision 93's locales, ku-GE, the converters with states. Files in /tmp/overnight-2026-12-02/seed-20261212; the committed ones restored.
-- 22:39 seed 20261213 started.
-- 23:28 seed 20261213 done (49 min), every difference in a known kind: collation lt 7 lines (ż U+0300, row 193's Lithuanian case); bidi samples auto texts with paragraphs, angle brackets, a mark after a bracket; range 1,536 and malformed 414 (rows 85/87, the negative increment); usage 95 (en-GB stones, ussystem overflow); the counts of decision 93's locales, ku-GE, the converters with states; transliteration's known groups.
-- 23:29 seed 20261214 started.
-- 00:18 seed 20261214 done (49 min), every difference in a known kind: collation lt 7 (Ġ U+0300, row 193); bidi samples (auto paragraphs, angle brackets); range 864 and malformed 375 (rows 85/87, the negative increment); usage 120 (en-GB stones); spoof 1 line, new to spoof but a known bidi kind: the bidi skeleton of an identifier with marks after a paired bracket ("a mark after a paired bracket that N0 resolved"), written into known-differences.md under that kind.
-- 00:18 seed 20261215 started.
-- 01:07 seed 20261215 done (49 min), every difference in a known kind: no collation or usage difference; range 960 and malformed 225 (rows 85/87, the negative increment); bidi samples (auto paragraphs, angle brackets, a mark after a bracket, an FSI ended by a paragraph separator); transliteration's known groups; the counts of decision 93's locales, ku-GE, the converters with states.
-- 01:08 seed 20261216 started.
-- 01:57 seed 20261216 done (49 min), every difference in a known kind: dates ku-TM and es-JP (as committed, other counts), names 32 (the known styles), range 672 and malformed 279 (rows 85/87, the negative increment), usage 30 (en-GB stones), bidi samples (auto paragraphs, angle brackets), transliteration's known groups; no collation difference.
-- 01:57 seed 20261217 started.
-- 02:46 seed 20261217 done (49 min), every difference in a known kind: collation lt 7 (ż U+0301, row 193); names 23 (the known styles); range 96 and malformed 333 (rows 85/87, the negative increment); usage 252 (en-GB stones and the overflow of person-height in the US-system locales, the pattern of seed 20261211); bidi samples (auto paragraphs, angle brackets, FSI); transliteration's known groups.
-- 02:46 seed 20261218 started.
-- 03:35 seed 20261218 done (49 min): collation lt 14 (ż U+0303, ż U+0300: row 193), names 77, range 1,440, malformed 390, usage 186 (known kinds and patterns), bidi samples known, transliteration's known groups; and 1 spoof line that is NOT a known kind: the bidi skeleton of U+200F U+064B FSI U+05C2 U+05DD U+0300 U+0637 U+05E8 U+05E7 FSI (R). Bidi's levels and order agree with ICU4C; the reordering differs: icu4s wrote a line whose levels have one parity as one run (the rule of 2026-11-26), but ICU4C decides that by directionFromFlags, and the last FSI is empty (an LRI): mixed, several runs, so U+05C2 at the start of the isolate's run has no base before it and NFD puts it before U+0300.
-- 03:40 fixed: BidiText.isMixedDirection, ICU4C's flags after resolveExplicitLevels (FSI by P2/P3, explicit codes by their level's side, the paragraph's side, AN with possible neutrals); one run only when the levels have one parity and the text is not mixed. Spoof with seed 20261218 80,000 of 80,000; with the default seed, and bidi, as committed; spoof and bidi tests pass (30), a new test with ICU4C 80's skeleton.
-- 03:40 seed 20261219 started.
-- 04:30 seed 20261219 done (50 min), every difference in a known kind: collation lt 7 (ż U+0303, row 193); dates ku-TM, es-JP; names 60; range 480 and malformed 345; usage 120 (en-GB stones); bidi samples (auto paragraphs, angle brackets, FSI); transliteration's known groups; no spoof difference.
-- 04:30 seed 20261220 started.
-- 05:19 seed 20261220 done (49 min), every difference in a known kind: names 20; range 1,152 and malformed 270; usage 30 (en-GB stones); bidi samples (auto paragraphs, angle brackets, a mark after a bracket, FSI); transliteration's known groups; no collation or spoof difference.
-- 05:19 the final checks again (the unit fix and the bidi run rule changed code): the full swift test, then the full verify.
-- 05:22 the full swift test: 987 + 211 + 31 tests pass.
-- 06:12 the full verify-icu4c.sh (default seed, 50 min): exit 0, every file exactly as committed.
-- 06:12 seed 20261221 started (fallback 2; after 07:30 a finding is written down, not fixed).
-- 07:01 seed 20261221 done (49 min), every difference in a known kind: collation lt 7 (Ṧ U+0303, row 193); dates ku-TM, es-JP; names 4; malformed 384; usage 30 (en-GB stones); bidi samples (auto paragraphs, angle brackets, a mark after a bracket, FSI); transliteration's known groups.
-- 07:01 seed 20261222 started (the last round).
-- 07:51 seed 20261222 done (50 min), every difference in a known kind: collation 45 lines in 45 tailored locales, option numeric, "1mҙñch…" against "1０" (string 638 and the 7th after it): the sort keys are the same on both sides and agree with icu4s's order; ICU4C's ucol_strcoll after the equal prefix "1" says otherwise in tailored locales only ("Collation: numeric comparison after an equal prefix", Jira draft #30; checked with the two strings alone, da en root ar); names 78; range 2,016 and malformed 234; lists 42 (ICU4C #32, known); usage 139 (en-GB stones, the person-height overflow, row 86); bidi samples (auto paragraphs, angle brackets, a mark after a bracket); transliteration's known groups.
-- 07:52 seed 20261223 started (the last round, until about 08:48).
-- 08:41 seed 20261223 done (49 min), every difference in a known kind: collation lt 7 (ż U+0300, row 193); dates ku-TM, es-JP; names 18; range 672 and malformed 360; bidi samples (auto paragraphs, angle brackets: the synonym of Jira draft #33, a mark after a bracket); transliteration's known groups.
-- 08:41 the end of the run: the retry job 84ed05da cancelled, caffeinate stopped. The seeded rounds' files stay in /tmp/overnight-2026-12-02 for the review.
+- 15:54 run started (the user's /overnight). Pre-flight: tree clean, main 0 behind origin (109 ahead, not pushed), disk 1.6 TiB free, ICU4C oracle build, work/cldr, work/cldr-production and the release icu4s-verify present. caffeinate bljoo0991, retry job 2f3e3ce8.
+- 15:54 T19 started.
