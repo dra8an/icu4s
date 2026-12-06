@@ -261,7 +261,7 @@ Also fix the per-type copy code found by T12 (`assignWithCopy` for ZoneNames, 39
 project's rule), whichever module they end in.
 
 Measure: `Scripts/app-size.py date-plain date-zone zone-loop interval` and the other date cases (expected: date apps
-without zone names −20 to −30 KB; apps with zone names: the product's cost, for the user), the `date.zone.*` rows of
+without zone names −20 to −30 KB; apps with zone names: the product's cost, reported), the `date.zone.*` rows of
 the benchmark (short names ▲ about 1.4× faster expected with the cache). Checks: the date tests, `Scripts/verify-icu4c.sh`
 dates, intervals, relative, messageformat (every count as committed), the overview examples (`Scripts/check-doc-examples.py`:
 an example with zone names lists the product). The product's overview page and its `///` comments. Keep the cache only
@@ -411,7 +411,8 @@ rewritten), DECISIONS.md under 220.
    each position and gets the same text as the whole.
 4. **Decision 224:** measure what the offsets and `nextCodePoint` cost a converter app (the symbols and the offset tracking
    in the loops; `Scripts/app-size.py --map`). More than about 2 KB: find a way for the checks (TestSupport, icu4s-verify)
-   to keep them while apps do not carry them; if none is clean, write the options for the user.
+   to keep them while apps do not carry them; if none is clean, choose the best one alone (decided alone, QUESTIONS.md)
+   and go on. No task stops for the user: a choice is made and recorded for the morning review.
 
 **Checks.** The converter tests, `Scripts/verify-icu4c.sh converters charsetdetection` (every count as committed), the overview
 examples and `///` comments (every call in the docs and examples changed), the sizes of the converter apps before and after
