@@ -391,6 +391,33 @@ of random numbers; every difference explained. Sizes (a spell-out app per style,
 speed against ICU4C (`Tests/Benchmark`), the overview page and `///` comments, the audit (the hand file edited, not
 rewritten), DECISIONS.md under 220.
 
+### T24. The converters' API (question 26, decisions 221–224)
+
+- Status: to do
+- From: the user, 2026-12-06 (decisions 221–224)
+- Estimate: about 3–5 h (after T18, which splits the Unicode forms out of the core and removes the copy code)
+- Where it stopped: —
+
+**What.**
+1. **Decision 221:** no data in the public API. `Converter(named:)` takes any name, alias or option as ICU4C's ucnv_open (the
+   `swapLFNL:` form goes: ",swaplfnl" in the name); `Converter(ccsid:platform:)`; `Converter.availableNames`; the name
+   functions static on `Converter`. The forms with data become `package`. The data tool's reading stays as T15 made it
+   (check: `Scripts/check-example.sh`, the converter cases of `Scripts/app-size.py`).
+2. **Decision 223:** `Converter` a final class of `let`s; `with(toUnicode:fromUnicode:substitute:substituteText:useFallback:)`
+   gives a new converter sharing the tables. No `assignWithCopy for Converter` in an app (nm).
+3. **Decision 222:** `Converter.Decoder` and `Converter.Encoder` (final classes): `decode`/`encode` of a piece, `finish()`,
+   `pendingByteCount`/`pendingCount`; on the engine's `convert(_:flush:into:)`. Port D62's 2 tests of ccapitst.c
+   (TestToUCountPending, TestFromUCountPending) and ICU4C's streaming cases; a test that splits every comparison input at
+   each position and gets the same text as the whole.
+4. **Decision 224:** measure what the offsets and `nextCodePoint` cost a converter app (the symbols and the offset tracking
+   in the loops; `Scripts/app-size.py --map`). More than about 2 KB: find a way for the checks (TestSupport, icu4s-verify)
+   to keep them while apps do not carry them; if none is clean, write the options for the user.
+
+**Checks.** The converter tests, `Scripts/verify-icu4c.sh converters charsetdetection` (every count as committed), the overview
+examples and `///` comments (every call in the docs and examples changed), the sizes of the converter apps before and after
+(decision 190: the API change adds nothing to an app that only decodes UTF-8 beyond the streaming types, measured), DECISIONS.md
+under 221–224.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
