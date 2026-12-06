@@ -74,6 +74,8 @@ The region preferences of a locale's keyword rg ("en-US-u-rg-gbzzzz": 24 hours, 
 
 An identifier with no region that the data does not have ("dv", "und-Hira", "en-Shaw") takes the week and the hour cycle of the locale it falls back to. ICU4C takes those of its likely region (the Maldives, Japan, the United Kingdom) from the likely subtags of CLDR. An app that wants that asks for them in `icu-data.json`: `{"keys": {"likely-subtags": ["on"]}}` (12.9 KB more).
 
+Locale identifiers are BCP 47 ("de-AT", "sr-Latn-RS", "th-TH-u-ca-buddhist"), as in ICU4X (decision 214). ICU's form ("de_AT", "th_TH@calendar=buddhist") is not read: a formatter made with one has the data of the root, with no error, so the data tool notes each one it finds in the app's code or `icu-data.json` and writes its BCP 47 form. An app that has an identifier from Foundation passes `Locale.identifier(.bcp47)`. Old `.lproj` folders such as `pt_BR.lproj` are still read. The product `Locales` reads an identifier into its parts and checks it (`Locale`); `LocaleTransforms` adds its likely subtags and canonical form (`maximized()`, `minimized()`, `canonicalized()`; decisions 215–217).
+
 The library depends on nothing but the Swift standard library and the C library (decision 114): no Foundation.
 
 Relative dates ("in 3 days", "yesterday") are the product `RelativeDates`; the relative styles of the date format ("today, 10:30") are the product `RelativeDateStyles`; date intervals ("Jan 10 – 20, 2007") are the product `DateIntervals` (`DateIntervalSkeletonFormatter(skeleton: "yMMMd", among: [.gregorian], locale: "de")`). Each is a product of its own because the linker keeps all public code of a module that an app links.

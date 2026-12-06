@@ -155,6 +155,7 @@ struct LikelyTable {
     /// UTS #35's Add Likely Subtags, in ICU4X's order (expander.rs, `maximize`). True when a part changed.
     func maximize(_ parts: LocaleSyntax) -> Bool {
         var changed = false
+        let (originalScript, originalRegion) = (parts.script, parts.region)
         if parts.script == "Zzzz" { parts.script = nil; changed = true }
         if parts.region == "ZZ" { parts.region = nil; changed = true }
         func update(_ language: String?, _ script: String?, _ region: String?) -> Bool {
@@ -175,7 +176,10 @@ struct LikelyTable {
                 return update(nil, nil, region(Int(bytes[at])))
             }
             if let (script, region) = ofLanguage(parts.language) { return update(nil, script, region) }
-            return changed
+            // A language that CLDR does not know: unchanged, its placeholders too ("art-Zzzz-ZZ"; ICU4C, cloctst.c's
+            // TestLikelySubtags; ICU4X strips them).
+            (parts.script, parts.region) = (originalScript, originalRegion)
+            return false
         }
         if let script = parts.script {
             let scriptNumber = number(ofScript: script)

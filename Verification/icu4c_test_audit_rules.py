@@ -21,6 +21,12 @@ R["caltest.cpp"] = [
 ]
 LOC = "waiting", "a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags"
 NA_OBJ = "not applicable", "the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)"
+# Question 25 (decisions 214–216, 2026-12-06): the public Locale (module Locales) and its transforms (LocaleTransforms).
+D214 = "not applicable", "by design (decision 214): ICU's form of an identifier (\"de_DE@calendar=...\", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)"
+D215SET = "not applicable", "by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs"
+D215BUILD = "not applicable", "by design (decision 215): ICU4C's LocaleBuilder object (steps, clear, remove, setLocale, the default locale); the checks of each part are ported as Locale's validating initializers (LocaleBuilderTests)"
+D215MATCH = "not applicable", "by design (decision 215): no locale matcher (ICU4X has none; no app asked for one)"
+ISO3 = "not built", "the 3-letter ISO codes of a locale and ICU4C's lists of ISO codes (getISO3Language, getISO3Country, getISOLanguages): no such API or data in icu4s"
 R["calregts.cpp"] = [
  (r"test4106136|TestMalaysianInstance", "not applicable", "Calendar::createInstance for each available locale; nothing formats or reads fields"),
  (r".*", *D76),
@@ -32,7 +38,9 @@ R["loctest.cpp"] = [
  (r"TestEuroSupport|TestSierraLeoneCurrency21997|TestCurrencyByDate", "not built", "the currency of a region (ucurr_forLocale, ucurr_forLocaleAndDate): icu4s has no currency-by-region data yet"),
  (r"TestIsRightToLeft", "not built", "the direction of a locale's script: icu4s has no such data yet"),
  (r"TestGetLocale|TestDataDirectory|TestBug13554|TestMoveAssign|TestMoveCtor|TestRangeIterator|TestPointerConvertingIterator|TestTagConvertingIterator|TestCapturingTagConvertingIterator|TestSetIsBogus|TestSimpleObjectStuff|TestParallelAPIValues|TestGetAvailableLocales|TestBug11421|TestKnownCanonicalizedListCorrect|TestSetKeywordValueImp", *NA_OBJ),
- (r".*", *LOC),
+ (r"TestSetKeywordValue\w*|TestSetUnicodeKeywordValue\w*|TestLongLocaleSetKeyword\w*|TestLeak21419|TestNullDereferenceWrite21597|TestPayload|TestUndCAPI", *D215SET),
+ (r"TestISO3Fallback|TestGetLangsAndCountries|TestUninstalledISO3Names|Test20639_DeprecatesISO3Language|Test4147315|Test4147317|Test4147552|TestSimpleResourceInfo", *ISO3),
+ (r".*", *D214),
 ]
 
 D43 = "waiting", "decision 43: the getters and setters of DecimalFormat are in the library but not public"
@@ -88,10 +96,15 @@ R["cloctst.c"] = [
  (r"TestUResourceBundle|TestULocale", "not applicable", "ICU4C's resource bundles (ures_*): icu4s has its own data format"),
  (r"TestNullDefault|TestCDefaultLocale|TestDataDirectory|TestUnicodeDefines|Test21157CorrectTerminating|TestTrailingNull|TestUsingDefaultWarning|TestCanonicalizationBuffer|TestKeywordSetError|TestBug23031VaPosix\w*|TestCanonicalization21749StackUseAfterScope|TestBug20370", *NA_C),
  (r"TestGetAvailableLocales|TestGetAvailableLocalesByType|TestGetLocale", "not applicable", "the locales installed with ICU4C's data; in icu4s the list depends on the app's cut"),
- (r".*", *LOC),
+ (r"TestObsoleteNames|TestISOFunctions|TestISO3Fallback|TestUninstalledISO3Names|TestSimpleResourceInfo", *ISO3),
+ (r"TestAcceptLanguage", *D215MATCH),
+ (r"TestGetLocaleForLCID", "not applicable", "Windows LCIDs (uloc_getLocaleForLCID): not part of icu4s"),
+ (r"TestCalendar|TestDateFormat", "not applicable", "every locale of ICU4C's resource index (res_index) opened as a calendar and a date format: ICU4C's installed data; icu4s's locales depend on the app's cut"),
+ (r".*", *D214),
 ]
-LOCALL = [(r".*", *LOC)]
-for f in ("ulocbuildertst.c", "localebuildertest.cpp", "ulocaletst.c", "localematchertest.cpp"): R[f] = LOCALL
+for f in ("ulocbuildertst.c", "localebuildertest.cpp"): R[f] = [(r".*", *D215BUILD)]
+R["ulocaletst.c"] = [(r".*", *D215SET)]
+R["localematchertest.cpp"] = [(r".*", *D215MATCH)]
 LIST = "not built", "list formatting (ListFormatter): not one of the components yet (only the unit list patterns are in the data)"
 R["listformattertest.cpp"] = [(r".*", *LIST)]
 R["ulistfmttest.c"] = [(r".*", *LIST)]

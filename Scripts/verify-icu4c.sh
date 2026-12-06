@@ -525,7 +525,8 @@ awk -F'\t' '$1=="en" || $1=="de" || $1=="ar"' $W/ranges-icu.txt > Tests/Golden/r
 echo
 echo "== the keywords ms and mu with a usage: every identifier with 6 values, $(wc -l < Verification/usage-skeletons.txt | tr -d ' ') skeletons, 3 numbers =="
 awk '!/-NY$/ && !/^und$/ {print $0"-u-ms-metric"; print $0"-u-ms-ussystem"; print $0"-u-ms-uksystem"; print $0"-u-mu-celsius"; print $0"-u-mu-fahrenhe"; print $0"-u-mu-kelvin"}' $W/locales.txt > $W/usage-locales.txt
-printf 'en_US@measure=uksystem\nen_US@measure=metric\nen@mu=fahrenhe\nde@measure=ussystem\nen_GB@measure=uksystem\n' >> $W/usage-locales.txt
+# BCP 47 only (decision 214): the identifiers that were in ICU's form, written in BCP 47 (ICU4C reads both).
+printf 'en-US-u-ms-uksystem\nen-US-u-ms-metric\nen-u-mu-fahrenhe\nde-u-ms-ussystem\nen-GB-u-ms-uksystem\n' >> $W/usage-locales.txt
 $VERIFY numbers Verification/usage-skeletons.txt Verification/usage-numbers.txt < $W/usage-locales.txt > $W/usage-swift.txt
 icu $W/icu_numbers Verification/usage-skeletons.txt Verification/usage-numbers.txt < $W/usage-locales.txt > $W/usage-icu.txt
 python3 -I -B Verification/compare_lines.py $W/usage-swift.txt $W/usage-icu.txt | cut -c1-300
@@ -949,7 +950,8 @@ python3 -I -B Verification/compare_lines.py $W/segment-dictionary-swift.txt $W/s
 # No sentence break after abbreviations (overnight T7): ss=standard in every locale with a list, some of their regions, ja (none).
 python3 -I -B Verification/sentence_abbreviation_texts.py $ICU_DATA/brkitr > Verification/sentence-abbreviation-texts.txt
 echo "== sentences after abbreviations (ss=standard): $(wc -l < Verification/sentence-abbreviation-texts.txt | tr -d ' ') texts (Verification/sentence_abbreviation_texts.py), 13 locales and en without it =="
-printf "de@ss=standard\nen@ss=standard\nes@ss=standard\nfr@ss=standard\nit@ss=standard\npt@ss=standard\nru@ss=standard\nen-GB@ss=standard\npt-PT@ss=standard\nde-AT@ss=standard\nfr-CA@ss=standard\nes-MX@ss=standard\nja@ss=standard\nen\n" > $W/abbreviation-locales.txt
+# BCP 47 only (decision 214).
+printf "de-u-ss-standard\nen-u-ss-standard\nes-u-ss-standard\nfr-u-ss-standard\nit-u-ss-standard\npt-u-ss-standard\nru-u-ss-standard\nen-GB-u-ss-standard\npt-PT-u-ss-standard\nde-AT-u-ss-standard\nfr-CA-u-ss-standard\nes-MX-u-ss-standard\nja-u-ss-standard\nen\n" > $W/abbreviation-locales.txt
 $VERIFY segment Verification/sentence-abbreviation-texts.txt < $W/abbreviation-locales.txt | grep "	sentence	" > $W/segment-abbreviation-swift.txt
 icu $W/icu_segment Verification/sentence-abbreviation-texts.txt < $W/abbreviation-locales.txt | grep "	sentence	" > $W/segment-abbreviation-icu.txt
 python3 -I -B Verification/compare_lines.py $W/segment-abbreviation-swift.txt $W/segment-abbreviation-icu.txt --show 10

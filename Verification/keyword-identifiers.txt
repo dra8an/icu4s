@@ -5,7 +5,7 @@ fa-u-nu-latn
 hi-u-nu-native
 haw-u-nu-arab
 en-u-ca-buddhist-nu-deva
-de@numbers=arab
+de-u-nu-arab
 en-u-nu-roman
 en-u-nu-romanlow
 zh-u-nu-native

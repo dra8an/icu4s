@@ -263,6 +263,23 @@ The likely scripts in the data have the languages of the Latin script only when 
   and those are read as in ICU4C ("<unassigned-0378>", "<control-0009>"), so a name written by `extendedName(of:)` is
   always read back. Before the review, a wrong label of a named code point was taken ("<unassigned-0041>" was "A").
 
+## Locale identifiers: BCP 47 only (decision 214, 2026-12-06)
+
+ICU4C reads an identifier in BCP 47 or in ICU's form ("de_AT", "th_TH@calendar=buddhist", "en__POSIX", "root"). icu4s
+reads BCP 47 only, as ICU4X: an identifier in ICU's form is one subtag that no data has, so a formatter gets the data
+of the root (the data tool notes such an identifier in an app's code or configuration). The tests and comparisons that
+take ICU4C's identifiers convert them first (`LocaleForm.bcp47` in DataKit, as ICU4C's uloc_toLanguageTag). Not
+applicable by design: what only ICU's form can say, in BCP 47 nothing or something else: a keyword whose key is not one of
+2 characters or whose value is not one of BCP 47 ("de@foo=bar", "en@=b", "fr_TH@rg=SA"), an empty region ("en__US"),
+a POSIX charset ("en_US.UTF-8"), a variant of the wrong length ("en_US_Q"): 715 of the 3,160 identifiers in ICU's form
+of `Tests/Golden/locale-names-icu4c.txt`; and in ICU4C's display-name test TestUntranslatedKeywords. Where BCP 47 can
+say it, ICU4C gives the same for both forms (checked with ICU4C 80: "de-u-cu-xyz" is "German (Currency: xyz)", the
+value in small letters as BCP 47 writes it, where "de@currency=XYZ" keeps its capitals). One difference within BCP 47:
+ICU4C leaves out a keyword's value "yes" ("de-u-co-yes" gives "de-u-co"), its legacy word for true; `Locale` leaves out
+only "true", as UTS #35 and ICU4X (loctest.cpp TestToLanguageTagOmitTrue). And RFC 5646's extended language subtags and grandfathered tags ("zh-min-nan",
+"zh-yue", "en-GB-oed"), which ICU4C reads and canonicalizes ("nan", "yue", "en-GB-oxendict"), are not UTS #35 locale
+identifiers: `Locale` rejects them, as ICU4X (loctest.cpp TestBug20900, 4 of its 8 cases).
+
 ## 3. Not yet done
 
 | What | Why |

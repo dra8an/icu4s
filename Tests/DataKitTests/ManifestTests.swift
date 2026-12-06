@@ -248,7 +248,7 @@ struct Random {
 
     /// ICU's form as BCP 47 (decision 214), as ICU4C's uloc_toLanguageTag writes it.
     @Test func localeFormICUToBCP47() {
-        for (icu, bcp47) in [("en_US", "en-US"), ("sr_Latn_RS@calendar=gregorian", "sr-Latn-RS-u-ca-gregory"), ("root", "und"), ("", ""),
+        for (icu, bcp47) in [("en_US", "en-US"), ("sr_Latn_RS@calendar=gregorian", "sr-Latn-RS-u-ca-gregory"), ("root", "und"), ("", "und"),
                              ("en__POSIX", "en-u-va-posix"), ("th@x=private", "th-x-private"), ("_Cyrl", "und-Cyrl"), ("_AQ", "und-AQ"),
                              ("de@collation=phonebook;colStrength=primary", "de-u-co-phonebk-ks-level1"), ("en@colnumeric=yes", "en-u-kn"),
                              ("th_TH@calendar=buddhist;timezone=Asia/Bangkok", "th-TH-u-ca-buddhist-tz-thbkk"), ("fr_TH@rg=SA", "fr-TH"),

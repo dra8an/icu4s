@@ -15,6 +15,7 @@ public enum LocaleForm {
     /// returned as it is. A keyword whose value BCP 47 cannot hold ("rg=SA": a region needs 6 characters, which ICU4C
     /// ignores too) is left out.
     public static func bcp47(_ identifier: String) -> String {
+        if identifier.isEmpty { return "und" }    // ICU4C's empty identifier is the root
         guard isICUForm(identifier) else { return identifier }
         let at = identifier.firstIndex(of: "@")
         let base = identifier[..<(at ?? identifier.endIndex)]

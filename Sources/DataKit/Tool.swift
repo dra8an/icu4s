@@ -457,13 +457,27 @@ public struct Tool {
             }
         }
 
+        // Locales in ICU's form in the app's code ("de_AT", "en@calendar=japanese"): the library reads BCP 47 only
+        // (decision 214), so a formatter made with one has the data of the root, with no error. Said here in plain words.
+        let localeLiterals = try Tool.literalArguments(in: sourceFolders, dataTarget: dataTarget,
+                                                       call: #"\b(locale|inLocaleIdentifier|ofLocaleIdentifier)\s*:\s*"#, notLiteral: []).literals
+        for literal in Set(localeLiterals).sorted(by: byBytes) where LocaleForm.isICUForm(literal) {
+            notes.append("the code names the locale \"\(literal)\" in ICU's form, which the library does not read (it gets the data of the "
+                + "root): write it in BCP 47, \"\(LocaleForm.bcp47(literal))\"")
+        }
+
         // Source 3: the configuration.
         var listedCalendars: [String] = [], listedZones: [String] = [], listedCurrencies: [String] = []
         let configurationPath = package + "/" + Tool.configurationFile
         if let text = try? String(contentsOfFile: configurationPath, encoding: .utf8) {
             guard case .object(let configuration) = try JSON.parse(text) else { throw Stop("\(Tool.configurationFile): must be an object") }
             if case .array(let items)? = configuration["locales"] {
-                try result.add(source: "configuration", locales: items.compactMap { if case .string(let name) = $0 { return name } else { return nil } })
+                let names = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
+                try result.add(source: "configuration", locales: names)
+                // BCP 47 only (decision 214): the library does not read ICU's form; the tool still does, and says so.
+                for name in names where LocaleForm.isICUForm(name) {
+                    notes.append("\(Tool.configurationFile) lists the locale \"\(name)\" in ICU's form: write it in BCP 47, \"\(LocaleForm.bcp47(name))\"")
+                }
             }
             if case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["calendar"] {
                 listedCalendars = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }

@@ -356,129 +356,6 @@ itrbnfrt.cpp	TestJapaneseSpelloutRT	waiting	spelled-out numbers (RuleBasedNumber
 itrbnfrt.cpp	TestRussianSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
 itrbnfrt.cpp	TestPortugueseSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
 itrbnfrt.cpp	TestRBNFDisabled	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-localebuildertest.cpp	TestAddRemoveUnicodeLocaleAttribute	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestAddRemoveUnicodeLocaleAttributeWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestAddUnicodeLocaleAttributeIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestLocaleBuilder	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestLocaleBuilderBasic	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestLocaleBuilderBasicWithExtensionsOnDefaultLocale	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestPosixCases	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetExtensionOthers	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetExtensionPU	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetExtensionT	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetExtensionU	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetExtensionValidateOthersIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetExtensionValidateOthersWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetExtensionValidatePUIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetExtensionValidatePUWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetExtensionValidateTIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetExtensionValidateTWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetExtensionValidateUIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetExtensionValidateUWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetLanguageIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetLanguageWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetLocale	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetRegionIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetRegionWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetScriptIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetScriptWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetUnicodeLocaleKeywordIllFormedKey	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetUnicodeLocaleKeywordIllFormedValue	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetUnicodeLocaleKeywordWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetVariantIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestSetVariantWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localebuildertest.cpp	TestChromiumBug557076207	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localematchertest.cpp	testEmpty	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localematchertest.cpp	testCopyErrorTo	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localematchertest.cpp	testBasics	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localematchertest.cpp	testSupportedDefault	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localematchertest.cpp	testUnsupportedDefault	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localematchertest.cpp	testNoDefault	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localematchertest.cpp	testDemotion	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localematchertest.cpp	testDirection	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localematchertest.cpp	testMaxDistanceAndIsMatch	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localematchertest.cpp	testMatch	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localematchertest.cpp	testResolvedLocale	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-localematchertest.cpp	testDataDriven	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestBug11421	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-loctest.cpp	TestBasicGetters	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestVariantLengthLimit	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestSimpleResourceInfo	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestSimpleObjectStuff	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-loctest.cpp	TestPOSIXParsing	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestGetAvailableLocales	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-loctest.cpp	TestDataDirectory	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-loctest.cpp	TestISO3Fallback	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestGetLangsAndCountries	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestUninstalledISO3Names	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestAtypicalLocales	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestToString	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	Test4147315	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	Test4147317	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	Test4147552	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	Test20639_DeprecatesISO3Language	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestSetIsBogus	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-loctest.cpp	TestParallelAPIValues	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-loctest.cpp	TestPseudoLocales	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestAddLikelySubtags	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestMinimizeSubtags	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestAddLikelyAndMinimizeSubtags	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestDataDrivenLikelySubtags	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestKeywordVariants	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestCreateUnicodeKeywords	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestKeywordVariantParsing	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestCreateKeywordSet	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestCreateKeywordSetEmpty	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestCreateKeywordSetWithPrivateUse	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestCreateUnicodeKeywordSet	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestCreateUnicodeKeywordSetEmpty	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestCreateUnicodeKeywordSetWithPrivateUse	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestGetKeywordValueStdString	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestGetUnicodeKeywordValueStdString	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestSetKeywordValueImp	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-loctest.cpp	TestSetKeywordValue	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestSetKeywordValueStringPiece	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestSetUnicodeKeywordValueStringPiece	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestGetBaseName	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestGetLocale	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-loctest.cpp	TestVariantWithOutCountry	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestCanonicalization	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestCurrencyByDate	not built	the currency of a region (ucurr_forLocale, ucurr_forLocaleAndDate): icu4s has no currency-by-region data yet
-loctest.cpp	TestGetVariantWithKeywords	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestIsRightToLeft	not built	the direction of a locale's script: icu4s has no such data yet
-loctest.cpp	TestBug13277	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestBug13554	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-loctest.cpp	TestBug20410	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestBug20900	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestChromiumBug451657601	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestLocaleCanonicalizationFromFile	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestKnownCanonicalizedListCorrect	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-loctest.cpp	TestConstructorAcceptsBCP47	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestForLanguageTag	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestForLanguageTagLegacyTagBug21676	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestToLanguageTag	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestToLanguageTagOmitTrue	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestMoveAssign	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-loctest.cpp	TestMoveCtor	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-loctest.cpp	TestBug20407iVariantPreferredValue	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestBug13417VeryLongLanguageTag	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestBug11053UnderlineTimeZone	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestUnd	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestUndScript	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestUndRegion	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestUndCAPI	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestRangeIterator	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-loctest.cpp	TestPointerConvertingIterator	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-loctest.cpp	TestTagConvertingIterator	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-loctest.cpp	TestCapturingTagConvertingIterator	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-loctest.cpp	TestSetUnicodeKeywordValueInLongLocale	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestSetUnicodeKeywordValueNullInLongLocale	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestCanonicalize	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestLeak21419	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestNullDereferenceWrite21597	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestLongLocaleSetKeywordAssign	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestLongLocaleSetKeywordMoveAssign	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-loctest.cpp	TestPayload	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 measfmttest.cpp	TestBasic	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 measfmttest.cpp	TestCompatible53	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
 measfmttest.cpp	TestCompatible54	not applicable	the list of MeasureUnit factory functions of each ICU release (C++ API compatibility); the units are data in icu4s
@@ -873,62 +750,6 @@ cdtrgtst.c	Test4061287	waiting	parsing (not planned yet; your decision)
 cdtrgtst.c	Test4073003	waiting	parsing (not planned yet; your decision)
 cdtrgtst.c	Test4162071	waiting	parsing (not planned yet; your decision)
 cgendtst.c	TestGenderInfo	not built	GenderInfo (the gender of a list of persons): not one of the components
-cloctst.c	TestObsoleteNames	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestBasicGetters	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestNullDefault	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cloctst.c	TestPrefixes	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestVariantLengthLimit	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestSimpleResourceInfo	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestGetAvailableLocales	not applicable	the locales installed with ICU4C's data; in icu4s the list depends on the app's cut
-cloctst.c	TestGetAvailableLocalesByType	not applicable	the locales installed with ICU4C's data; in icu4s the list depends on the app's cut
-cloctst.c	TestDataDirectory	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cloctst.c	TestISOFunctions	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestISO3Fallback	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestUninstalledISO3Names	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestKeywordVariants	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestKeywordVariantParsing	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestCanonicalization	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestCanonicalizationBuffer	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cloctst.c	TestKeywordSet	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestKeywordSetError	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cloctst.c	TestCanonicalization21749StackUseAfterScope	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cloctst.c	TestGetBaseName	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestGetLocale	not applicable	the locales installed with ICU4C's data; in icu4s the list depends on the app's cut
-cloctst.c	Test21157CorrectTerminating	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cloctst.c	TestNonexistentLanguageExemplars	not built	exemplar characters (ulocdata): icu4s has no such data yet
-cloctst.c	TestLocDataErrorCodeChaining	not built	exemplar characters (ulocdata): icu4s has no such data yet
-cloctst.c	TestLocDataWithRgTag	not built	the measurement system of a locale (ulocdata_getMeasurementSystem): in the unit preferences, with no API of its own
-cloctst.c	TestLanguageExemplarsFallbacks	not built	exemplar characters (ulocdata): icu4s has no such data yet
-cloctst.c	TestCalendar	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestDateFormat	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestCollation	not built	collation (not in icu4s)
-cloctst.c	TestULocale	not applicable	ICU4C's resource bundles (ures_*): icu4s has its own data format
-cloctst.c	TestUResourceBundle	not applicable	ICU4C's resource bundles (ures_*): icu4s has its own data format
-cloctst.c	TestAcceptLanguage	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestGetLocaleForLCID	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestOrientation	not built	the direction of a locale's script: icu4s has no such data yet
-cloctst.c	TestLikelySubtags	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestToLanguageTag	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestBug20132	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestBug20149	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestCDefaultLocale	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cloctst.c	TestForLanguageTag	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestLangAndRegionCanonicalize	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestTrailingNull	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cloctst.c	TestUnicodeDefines	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cloctst.c	TestEnglishExemplarCharacters	not built	exemplar characters (ulocdata): icu4s has no such data yet
-cloctst.c	TestIsRightToLeft	not built	the direction of a locale's script: icu4s has no such data yet
-cloctst.c	TestToUnicodeLocaleKey	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestToLegacyKey	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestToUnicodeLocaleType	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestToLegacyType	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestBug20370	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cloctst.c	TestBug20321UnicodeLocaleKey	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-cloctst.c	TestUsingDefaultWarning	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cloctst.c	TestBug23031VaPosix	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cloctst.c	TestBug23031VaPosixManyExtensions	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cloctst.c	TestBug23031VaPosixManyVariants	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cloctst.c	TestExcessivelyLongIDs	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 cnmdptst.c	TestDoubleAttribute	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
 cnmdptst.c	TestCurrencyKeywords	not built	the currency of a region or keyword as API (ucurr_forLocale, keyword values)
 cnmdptst.c	TestGetKeywordValuesForLocale	not built	the currency of a region or keyword as API (ucurr_forLocale, keyword values)
@@ -993,48 +814,6 @@ udatpg_test.c	TestBuilder	waiting	decision 84: the public API of the pattern gen
 udatpg_test.c	TestGetFieldDisplayNames	waiting	decision 84: the public API of the pattern generator (skeletons, field names, date-time patterns, adding patterns)
 udatpg_test.c	TestGetDefaultHourCycleOnEmptyInstance	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 udatpg_test.c	TestDateTimePatterns	waiting	decision 84: the public API of the pattern generator (skeletons, field names, date-time patterns, adding patterns)
-ulocaletst.c	TestBasicGetters	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocaletst.c	TestForLanguageTag	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocaletst.c	TestGetKeywords	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocaletst.c	TestGetKeywordsEmpty	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocaletst.c	TestGetKeywordsWithPrivateUse	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocaletst.c	TestGetUnicodeKeywords	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocaletst.c	TestGetUnicodeKeywordsEmpty	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocaletst.c	TestGetUnicodeKeywordsWithPrivateUse	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocaletst.c	TestGetKeywordValue	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocaletst.c	TestGetUnicodeKeywordValue	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestLocaleBuilder	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestLocaleBuilderBasic	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestLocaleBuilderBasicWithExtensionsOnDefaultLocale	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetLanguageWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetLanguageIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetScriptWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetScriptIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetRegionWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetRegionIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetVariantWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetVariantIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetUnicodeLocaleKeywordWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetUnicodeLocaleKeywordIllFormedKey	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetUnicodeLocaleKeywordIllFormedValue	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestAddRemoveUnicodeLocaleAttribute	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestAddRemoveUnicodeLocaleAttributeWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestAddUnicodeLocaleAttributeIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetExtensionU	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetExtensionValidateUWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetExtensionValidateUIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetExtensionT	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetExtensionValidateTWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetExtensionValidateTIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetExtensionPU	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetExtensionValidatePUWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetExtensionValidatePUIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetExtensionOthers	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetExtensionValidateOthersWellFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetExtensionValidateOthersIllFormed	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestSetLocale	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestBuildULocale	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
-ulocbuildertst.c	TestPosixCases	waiting	a public locale type (open): Locale's parts, keywords, likely subtags, canonical forms, BCP 47 tags
 unumberformattertst.c	TestSkeletonFormatToFields	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
 unumberformattertst.c	TestSimpleNumberFormatterExample	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
 unumberformattertst.c	TestSimpleNumberFormatterFull	not built	SimpleNumberFormatter (ICU's small number formatter for integers): not in icu4s
@@ -1765,7 +1544,6 @@ idnatest.c	TestUTS46	not built	IDNA2003, deprecated by ICU4C (decision 134)
 spooftest.c	TestOpenFromSource	not built	Builds a checker with uspoof_openFromSource from confusables.txt and confusablesWholeScript.txt and checks it works; building checkers from other confusables data is not built (decisions 135, 154) (read 2026-11-23)
 ulistfmttest.c	TestUList21871_A	not built	formatted values (ulistfmt_formatStringsToResult) of lists: not built (decision 124)
 ulistfmttest.c	TestUList21871_B	not built	formatted values (ulistfmt_formatStringsToResult) of lists: not built (decision 124)
-
 spreptst.c	TestBEAMWarning	not applicable	by design (decision 101): ICU4C's C API with a null profile
 spreptst.c	TestCoverage	not applicable	by design (decision 101): ICU4C's C API (usprep_openByType with bad types, buffers)
 cpdtrtst.cpp	TestCloneEqual	not applicable	Checks CompoundTransliterator's copy constructor, operator= and clone by comparing getID and getCount, ICU4C object API (decision 101) (read 2026-11-23)
@@ -1841,16 +1619,165 @@ reapits.c	TestUTextAPI	not built	ICU4C's regular expressions are not ported; Swi
 reapits.c	TestRefreshInput	not built	ICU4C's regular expressions are not ported; Swift's own Regex is measured on regextst.txt (decision 143)
 reapits.c	TestBug8421	not built	ICU4C's regular expressions are not ported; Swift's own Regex is measured on regextst.txt (decision 143)
 reapits.c	TestBug10815	not built	ICU4C's regular expressions are not ported; Swift's own Regex is measured on regextst.txt (decision 143)
-loctest.cpp	TestDisplayNames	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
-loctest.cpp	TestSimpleDisplayNames	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
-loctest.cpp	TestVariantParsing	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
-cloctst.c	TestDisplayNames	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
-cloctst.c	TestGetDisplayScriptPreFlighting21160	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
-cloctst.c	TestSimpleDisplayNames	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
+localebuildertest.cpp	TestLocaleBuilder	not applicable	by design (decision 215): ICU4C's LocaleBuilder object (steps, clear, remove, setLocale, the default locale); the checks of each part are ported as Locale's validating initializers (LocaleBuilderTests)
+localebuildertest.cpp	TestLocaleBuilderBasicWithExtensionsOnDefaultLocale	not applicable	by design (decision 215): ICU4C's LocaleBuilder object (steps, clear, remove, setLocale, the default locale); the checks of each part are ported as Locale's validating initializers (LocaleBuilderTests)
+localebuildertest.cpp	TestPosixCases	not applicable	by design (decision 215): ICU4C's LocaleBuilder object (steps, clear, remove, setLocale, the default locale); the checks of each part are ported as Locale's validating initializers (LocaleBuilderTests)
+localebuildertest.cpp	TestSetLocale	not applicable	by design (decision 215): ICU4C's LocaleBuilder object (steps, clear, remove, setLocale, the default locale); the checks of each part are ported as Locale's validating initializers (LocaleBuilderTests)
+localebuildertest.cpp	TestChromiumBug557076207	not applicable	by design (decision 215): ICU4C's LocaleBuilder object (steps, clear, remove, setLocale, the default locale); the checks of each part are ported as Locale's validating initializers (LocaleBuilderTests)
+localematchertest.cpp	testEmpty	not applicable	by design (decision 215): no locale matcher (ICU4X has none; no app asked for one)
+localematchertest.cpp	testCopyErrorTo	not applicable	by design (decision 215): no locale matcher (ICU4X has none; no app asked for one)
+localematchertest.cpp	testBasics	not applicable	by design (decision 215): no locale matcher (ICU4X has none; no app asked for one)
+localematchertest.cpp	testSupportedDefault	not applicable	by design (decision 215): no locale matcher (ICU4X has none; no app asked for one)
+localematchertest.cpp	testUnsupportedDefault	not applicable	by design (decision 215): no locale matcher (ICU4X has none; no app asked for one)
+localematchertest.cpp	testNoDefault	not applicable	by design (decision 215): no locale matcher (ICU4X has none; no app asked for one)
+localematchertest.cpp	testDemotion	not applicable	by design (decision 215): no locale matcher (ICU4X has none; no app asked for one)
+localematchertest.cpp	testDirection	not applicable	by design (decision 215): no locale matcher (ICU4X has none; no app asked for one)
+localematchertest.cpp	testMaxDistanceAndIsMatch	not applicable	by design (decision 215): no locale matcher (ICU4X has none; no app asked for one)
+localematchertest.cpp	testMatch	not applicable	by design (decision 215): no locale matcher (ICU4X has none; no app asked for one)
+localematchertest.cpp	testResolvedLocale	not applicable	by design (decision 215): no locale matcher (ICU4X has none; no app asked for one)
+localematchertest.cpp	testDataDriven	not applicable	by design (decision 215): no locale matcher (ICU4X has none; no app asked for one)
+loctest.cpp	TestBug11421	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestBasicGetters	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestVariantLengthLimit	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestSimpleResourceInfo	not built	the 3-letter ISO codes of a locale and ICU4C's lists of ISO codes (getISO3Language, getISO3Country, getISOLanguages): no such API or data in icu4s
+loctest.cpp	TestDisplayNames	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestSimpleObjectStuff	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestPOSIXParsing	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestGetAvailableLocales	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestDataDirectory	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestISO3Fallback	not built	the 3-letter ISO codes of a locale and ICU4C's lists of ISO codes (getISO3Language, getISO3Country, getISOLanguages): no such API or data in icu4s
+loctest.cpp	TestGetLangsAndCountries	not built	the 3-letter ISO codes of a locale and ICU4C's lists of ISO codes (getISO3Language, getISO3Country, getISOLanguages): no such API or data in icu4s
+loctest.cpp	TestSimpleDisplayNames	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestUninstalledISO3Names	not built	the 3-letter ISO codes of a locale and ICU4C's lists of ISO codes (getISO3Language, getISO3Country, getISOLanguages): no such API or data in icu4s
+loctest.cpp	TestAtypicalLocales	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestToString	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	Test4147315	not built	the 3-letter ISO codes of a locale and ICU4C's lists of ISO codes (getISO3Language, getISO3Country, getISOLanguages): no such API or data in icu4s
+loctest.cpp	Test4147317	not built	the 3-letter ISO codes of a locale and ICU4C's lists of ISO codes (getISO3Language, getISO3Country, getISOLanguages): no such API or data in icu4s
+loctest.cpp	Test4147552	not built	the 3-letter ISO codes of a locale and ICU4C's lists of ISO codes (getISO3Language, getISO3Country, getISOLanguages): no such API or data in icu4s
+loctest.cpp	TestVariantParsing	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	Test20639_DeprecatesISO3Language	not built	the 3-letter ISO codes of a locale and ICU4C's lists of ISO codes (getISO3Language, getISO3Country, getISOLanguages): no such API or data in icu4s
+loctest.cpp	TestSetIsBogus	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestParallelAPIValues	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestKeywordVariants	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestKeywordVariantParsing	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestCreateKeywordSet	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestCreateKeywordSetEmpty	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestCreateKeywordSetWithPrivateUse	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestCreateUnicodeKeywordSetEmpty	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestCreateUnicodeKeywordSetWithPrivateUse	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestGetKeywordValueStdString	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestSetKeywordValueImp	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestSetKeywordValue	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+loctest.cpp	TestSetKeywordValueStringPiece	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+loctest.cpp	TestSetUnicodeKeywordValueStringPiece	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+loctest.cpp	TestGetBaseName	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestGetLocale	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestVariantWithOutCountry	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestCanonicalization	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestCurrencyByDate	not built	the currency of a region (ucurr_forLocale, ucurr_forLocaleAndDate): icu4s has no currency-by-region data yet
+loctest.cpp	TestGetVariantWithKeywords	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestIsRightToLeft	not built	the direction of a locale's script: icu4s has no such data yet
+loctest.cpp	TestBug13277	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestBug13554	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestBug20410	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestChromiumBug451657601	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestKnownCanonicalizedListCorrect	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestConstructorAcceptsBCP47	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestForLanguageTag	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestForLanguageTagLegacyTagBug21676	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestToLanguageTag	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestMoveAssign	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestMoveCtor	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestBug20407iVariantPreferredValue	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestBug11053UnderlineTimeZone	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+loctest.cpp	TestUndCAPI	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+loctest.cpp	TestRangeIterator	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestPointerConvertingIterator	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestTagConvertingIterator	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestCapturingTagConvertingIterator	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
+loctest.cpp	TestSetUnicodeKeywordValueInLongLocale	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+loctest.cpp	TestSetUnicodeKeywordValueNullInLongLocale	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+loctest.cpp	TestLeak21419	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+loctest.cpp	TestNullDereferenceWrite21597	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+loctest.cpp	TestLongLocaleSetKeywordAssign	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+loctest.cpp	TestLongLocaleSetKeywordMoveAssign	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+loctest.cpp	TestPayload	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+cloctst.c	TestObsoleteNames	not built	the 3-letter ISO codes of a locale and ICU4C's lists of ISO codes (getISO3Language, getISO3Country, getISOLanguages): no such API or data in icu4s
+cloctst.c	TestBasicGetters	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestNullDefault	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestPrefixes	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestVariantLengthLimit	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestSimpleResourceInfo	not built	the 3-letter ISO codes of a locale and ICU4C's lists of ISO codes (getISO3Language, getISO3Country, getISOLanguages): no such API or data in icu4s
+cloctst.c	TestDisplayNames	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestGetDisplayScriptPreFlighting21160	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestGetAvailableLocales	not applicable	the locales installed with ICU4C's data; in icu4s the list depends on the app's cut
+cloctst.c	TestGetAvailableLocalesByType	not applicable	the locales installed with ICU4C's data; in icu4s the list depends on the app's cut
+cloctst.c	TestDataDirectory	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestISOFunctions	not built	the 3-letter ISO codes of a locale and ICU4C's lists of ISO codes (getISO3Language, getISO3Country, getISOLanguages): no such API or data in icu4s
+cloctst.c	TestISO3Fallback	not built	the 3-letter ISO codes of a locale and ICU4C's lists of ISO codes (getISO3Language, getISO3Country, getISOLanguages): no such API or data in icu4s
+cloctst.c	TestUninstalledISO3Names	not built	the 3-letter ISO codes of a locale and ICU4C's lists of ISO codes (getISO3Language, getISO3Country, getISOLanguages): no such API or data in icu4s
+cloctst.c	TestSimpleDisplayNames	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
 cloctst.c	TestVariantParsing	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
-cloctst.c	TestDisplayKeywords	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
-cloctst.c	TestDisplayKeywordValues	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
-cloctst.c	TestDisplayNameWarning	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
-cloctst.c	TestDisplayName	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
+cloctst.c	TestKeywordVariants	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestKeywordVariantParsing	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestCanonicalization	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestCanonicalizationBuffer	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestKeywordSet	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestKeywordSetError	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestDisplayKeywords	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestCanonicalization21749StackUseAfterScope	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestDisplayKeywordValues	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestGetBaseName	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestGetLocale	not applicable	the locales installed with ICU4C's data; in icu4s the list depends on the app's cut
+cloctst.c	TestDisplayNameWarning	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	Test21157CorrectTerminating	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestNonexistentLanguageExemplars	not built	exemplar characters (ulocdata): icu4s has no such data yet
+cloctst.c	TestLocDataErrorCodeChaining	not built	exemplar characters (ulocdata): icu4s has no such data yet
+cloctst.c	TestLocDataWithRgTag	not built	the measurement system of a locale (ulocdata_getMeasurementSystem): in the unit preferences, with no API of its own
+cloctst.c	TestLanguageExemplarsFallbacks	not built	exemplar characters (ulocdata): icu4s has no such data yet
+cloctst.c	TestCalendar	not applicable	every locale of ICU4C's resource index (res_index) opened as a calendar and a date format: ICU4C's installed data; icu4s's locales depend on the app's cut
+cloctst.c	TestDateFormat	not applicable	every locale of ICU4C's resource index (res_index) opened as a calendar and a date format: ICU4C's installed data; icu4s's locales depend on the app's cut
+cloctst.c	TestCollation	not built	collation (not in icu4s)
+cloctst.c	TestULocale	not applicable	ICU4C's resource bundles (ures_*): icu4s has its own data format
+cloctst.c	TestUResourceBundle	not applicable	ICU4C's resource bundles (ures_*): icu4s has its own data format
+cloctst.c	TestDisplayName	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestAcceptLanguage	not applicable	by design (decision 215): no locale matcher (ICU4X has none; no app asked for one)
+cloctst.c	TestGetLocaleForLCID	not applicable	Windows LCIDs (uloc_getLocaleForLCID): not part of icu4s
+cloctst.c	TestOrientation	not built	the direction of a locale's script: icu4s has no such data yet
+cloctst.c	TestToLanguageTag	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestBug20132	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestBug20149	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestCDefaultLocale	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestForLanguageTag	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestTrailingNull	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestUnicodeDefines	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestEnglishExemplarCharacters	not built	exemplar characters (ulocdata): icu4s has no such data yet
+cloctst.c	TestIsRightToLeft	not built	the direction of a locale's script: icu4s has no such data yet
+cloctst.c	TestToUnicodeLocaleKey	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestToLegacyKey	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestToUnicodeLocaleType	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestToLegacyType	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
 cloctst.c	TestBadLocaleIDs	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
+cloctst.c	TestBug20370	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestBug20321UnicodeLocaleKey	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+cloctst.c	TestUsingDefaultWarning	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cloctst.c	TestBug21449InfiniteLoop	not applicable	by design (decision 52; the user, 2026-11-24: "yes, drop it"): ICU4C's older locale display functions (uloc_getDisplayName and its parts, Locale::getDisplay*); icu4s has only LocaleDisplayNames (LocaleNamesFormatter), which covers the same names
+cloctst.c	TestBug23031VaPosix	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestBug23031VaPosixManyExtensions	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestBug23031VaPosixManyVariants	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
+cloctst.c	TestExcessivelyLongIDs	not applicable	by design (decision 214): ICU's form of an identifier ("de_DE@calendar=...", POSIX names, legacy keyword names, ICU4C's lenient forLanguageTag and getName); icu4s reads BCP 47 only (its reading: LocaleValueTests with ICU4X's fixtures)
+ulocaletst.c	TestBasicGetters	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+ulocaletst.c	TestForLanguageTag	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+ulocaletst.c	TestGetKeywords	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+ulocaletst.c	TestGetKeywordsEmpty	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+ulocaletst.c	TestGetKeywordsWithPrivateUse	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+ulocaletst.c	TestGetUnicodeKeywords	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+ulocaletst.c	TestGetUnicodeKeywordsEmpty	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+ulocaletst.c	TestGetUnicodeKeywordsWithPrivateUse	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+ulocaletst.c	TestGetKeywordValue	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+ulocaletst.c	TestGetUnicodeKeywordValue	not applicable	by design (decision 215): Locale is a value; ICU4C's setters (setKeywordValue, setUnicodeKeywordValue), the C ULocale object and their memory bugs
+ulocbuildertst.c	TestLocaleBuilder	not applicable	by design (decision 215): ICU4C's LocaleBuilder object (steps, clear, remove, setLocale, the default locale); the checks of each part are ported as Locale's validating initializers (LocaleBuilderTests)
+ulocbuildertst.c	TestLocaleBuilderBasicWithExtensionsOnDefaultLocale	not applicable	by design (decision 215): ICU4C's LocaleBuilder object (steps, clear, remove, setLocale, the default locale); the checks of each part are ported as Locale's validating initializers (LocaleBuilderTests)
+ulocbuildertst.c	TestSetLocale	not applicable	by design (decision 215): ICU4C's LocaleBuilder object (steps, clear, remove, setLocale, the default locale); the checks of each part are ported as Locale's validating initializers (LocaleBuilderTests)
+ulocbuildertst.c	TestBuildULocale	not applicable	by design (decision 215): ICU4C's LocaleBuilder object (steps, clear, remove, setLocale, the default locale); the checks of each part are ported as Locale's validating initializers (LocaleBuilderTests)
+ulocbuildertst.c	TestPosixCases	not applicable	by design (decision 215): ICU4C's LocaleBuilder object (steps, clear, remove, setLocale, the default locale); the checks of each part are ported as Locale's validating initializers (LocaleBuilderTests)

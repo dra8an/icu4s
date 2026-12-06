@@ -1005,8 +1005,10 @@ case "segment":
     let grapheme = data.graphemeSegmentation.segmenter()
     while let line = readLine() {
         var out = ""
-        // "en@ss=standard": no sentence break after the abbreviations of en (overnight T7), as the oracle's locale keyword.
-        let locale = line, base = String(line.prefix { $0 != "@" }), abbreviations = line.hasSuffix("@ss=standard")
+        // "en-u-ss-standard": no sentence break after the abbreviations of en (overnight T7), as the oracle's locale keyword
+        // (BCP 47, decision 214).
+        let keywords = LocaleKeywords(line)
+        let locale = line, base = keywords.base, abbreviations = keywords["ss"] == "standard"
         let word = data.wordSegmentation.segmenter(inLocaleIdentifier: base)
         let sentence = abbreviations
             ? data.sentenceAbbreviationSegmentation.segmenter(inLocaleIdentifier: base, breaksAfterAbbreviations: false)
