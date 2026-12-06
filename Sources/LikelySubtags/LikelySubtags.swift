@@ -5,7 +5,7 @@
 // this code through a hook that the app's data defines (as RuleNumbers, decision 91), so that only an app that lists the
 // product LikelySubtags and asks for the data links it.
 
-/// The likely region of a locale identifier ("dv", "und-Hira", "en_Shaw", "und-u-rg-zzzzzz"), packed: its 2 or 3 ASCII
+/// The likely region of a locale identifier ("dv", "und-Hira", "en-Shaw", "und-u-rg-zzzzzz"), packed: its 2 or 3 ASCII
 /// bytes, the first in the lowest 8 bits ("JP" is 0x504A); 0 when there is none. `table`: key 1 of regions/preferences.
 /// The order of UTS #35: the language and the script, the language, "und" and the script, "und" (en-Latn-US); a
 /// language that CLDR does not know has none.
@@ -28,7 +28,7 @@
     var k = 0
     while identifier[k] != 0 {
         let c = UInt8(bitPattern: identifier[k])
-        if c == UInt8(ascii: "-") || c == UInt8(ascii: "_") {
+        if c == UInt8(ascii: "-") {
             if parts.count > 1, parts.last!.count == 1 { parts.removeLast(); break }
             parts.append([])
         } else {

@@ -3,6 +3,7 @@
 
 import Foundation
 import Testing
+import DataKit
 @testable import Core
 @testable import DatePatterns
 import RelativeDateStyles
@@ -12,7 +13,7 @@ import TestSupport
     func zone(_ identifier: String) throws -> TimeZoneRules { try #require(full.timeZones.zone(identifier: identifier), "\(identifier)") }
 
     func styles(_ date: DateStyle?, _ time: DateStyle?, _ locale: String, calendar: String = "gregorian") throws -> DatePatternFormatter {
-        try #require(full.dateFormat.formatter(date: date, time: time, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
+        try #require(full.dateFormat.formatter(date: date, time: time, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: LocaleForm.bcp47(locale)))
     }
 
     // MARK: cdtdptst.c
@@ -76,7 +77,7 @@ import TestSupport
             ("cs", .standalone, "\u{10D}ervenec 2008"),
         ]
         for (locale, context, expected) in cases {
-            var formatter = try #require(full.dateFormat.formatter(skeleton: "yMMMM", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            var formatter = try #require(full.dateFormat.formatter(skeleton: "yMMMM", calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: LocaleForm.bcp47(locale)))
             formatter.capitalization = context
             #expect(formatter.format(secondsSince1970: 1_215_000_000, in: gmt) == expected, "\(locale) \(context)")
         }
@@ -89,7 +90,7 @@ import TestSupport
         ]
         let now = 1_763_000_000.0
         for (locale, context, today, yesterday) in relative {
-            let formatter = try #require(tables.formatter(date: .long, capitalization: context, among: allCalendars, inLocaleIdentifier: locale))
+            let formatter = try #require(tables.formatter(date: .long, capitalization: context, among: allCalendars, inLocaleIdentifier: LocaleForm.bcp47(locale)))
             #expect(formatter.format(secondsSince1970: now, in: gmt, now: now) == today, "\(locale) \(context)")
             #expect(formatter.format(secondsSince1970: now - 86_400, in: gmt, now: now) == yesterday, "\(locale) \(context)")
         }
@@ -147,7 +148,7 @@ import TestSupport
         ]
         let gmt = try zone("GMT")
         for (locale, skeleton, year, month, day, expected) in cases {
-            let formatter = try #require(full.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            let formatter = try #require(full.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: LocaleForm.bcp47(locale)))
             #expect(formatter.format(secondsSince1970: Double(GregorianCalendar.daysFromCivil(year, month, day) * 86_400), in: gmt) == expected, "\(locale) \(day)")
         }
     }
@@ -179,7 +180,7 @@ import TestSupport
         var missing: [String] = []
         for identifier in LoadedData.full.data.locales.locales {
             for date in DateStyle.allCases {
-                for time in DateStyle.allCases where full.dateFormat.formatter(date: date, time: time, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: identifier) == nil {
+                for time in DateStyle.allCases where full.dateFormat.formatter(date: date, time: time, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: LocaleForm.bcp47(identifier)) == nil {
                     missing.append("\(identifier) \(date) \(time)")
                 }
             }
@@ -200,7 +201,7 @@ import TestSupport
             ("it-IT", .medium, .medium, "10 lug 1996, 16:05:28"),
         ]
         for (locale, dateStyle, timeStyle, expected) in cases {
-            let formatter = try #require(full.dateFormat.formatter(date: dateStyle, time: timeStyle, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            let formatter = try #require(full.dateFormat.formatter(date: dateStyle, time: timeStyle, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: LocaleForm.bcp47(locale)))
             #expect(formatter.format(secondsSince1970: date, in: TestSetup.zone) == expected, "\(locale)")
         }
     }
@@ -212,7 +213,7 @@ import TestSupport
 /// uses), and the localized pattern letters.
 @Suite struct DateSymbolsCTests {
     func names(_ locale: String, _ calendar: String = "gregorian") throws -> CalendarNames {
-        try #require(full.dateNames.names(forCalendarIdentifier: calendar, inLocaleIdentifier: locale))
+        try #require(full.dateNames.names(forCalendarIdentifier: calendar, inLocaleIdentifier: LocaleForm.bcp47(locale)))
     }
 
     @Test func TestSymbols() throws {

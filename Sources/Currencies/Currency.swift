@@ -127,7 +127,7 @@ extension CurrencyFormat {
             return code
         }
         // The region: a part of 2 letters after the language.
-        let parts = keywords.base.split(whereSeparator: { $0 == "-" || $0 == "_" }).dropFirst()
+        let parts = keywords.base.split(separator: "-").dropFirst()
         guard let region = parts.first(where: { $0.utf8.count == 2 && $0.utf8.allSatisfy { ($0 | 0x20) >= 97 && ($0 | 0x20) <= 122 } }) else { return nil }
         return currencyCode(ofRegion: String(region))
     }

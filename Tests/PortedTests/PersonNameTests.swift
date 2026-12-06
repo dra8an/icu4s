@@ -3,6 +3,7 @@
 
 import PersonNames
 import Testing
+import DataKit
 import TestSupport
 
 @Suite struct PersonNameTests {
@@ -13,12 +14,12 @@ import TestSupport
         for line in golden("person-names.tsv") {
             let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             if f[0] == "N" {
-                fileLocale = f[1]
+                fileLocale = LocaleForm.bcp47(f[1])    // CLDR's file names are in ICU's form (decision 214)
                 name = PersonName()
                 for field in f[2].split(separator: "\u{1F}") {
                     let pair = field.split(separator: "=", maxSplits: 1).map(String.init)
                     switch pair[0] {
-                    case "locale": name.locale = pair[1]
+                    case "locale": name.locale = LocaleForm.bcp47(pair[1])
                     case "title": name.title = pair[1]
                     case "given": name.given = pair[1]
                     case "given-informal": name.givenInformal = pair[1]

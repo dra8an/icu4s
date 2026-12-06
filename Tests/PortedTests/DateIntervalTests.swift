@@ -6,6 +6,7 @@
 // which Verification/dtifmtts_cases.py takes from the C++ file (with the points in time of its dates).
 
 import Testing
+import DataKit
 @testable import Core
 @testable import DatePatterns
 @testable import DateIntervals
@@ -24,7 +25,7 @@ import TestSupport
             identifier = String(locale[..<range.lowerBound])
         }
         return try #require(data.dateIntervalFormat.formatter(skeleton: skeleton, capitalization: capitalization, calendarIdentifier: calendar,
-                                                              among: allCalendars, inLocaleIdentifier: identifier))
+                                                              among: allCalendars, inLocaleIdentifier: LocaleForm.bcp47(identifier)))
     }
 
     static func format(_ formatter: DateIntervalSkeletonFormatter, _ from: Double, _ to: Double, in zone: TimeZoneRules = zone) -> String {
@@ -211,7 +212,7 @@ import TestSupport
             for skeleton in skeletons {
                 let interval = Self.format(try Self.formatter(locale, skeleton), point * 1000, point * 1000)
                 let single = try #require(Self.data.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: "gregorian", among: allCalendars,
-                                                                         inLocaleIdentifier: locale)).format(secondsSince1970: point, in: Self.zone)
+                                                                         inLocaleIdentifier: LocaleForm.bcp47(locale))).format(secondsSince1970: point, in: Self.zone)
                 if interval != single { wrong.append("\(locale) \(skeleton): \(interval) | \(single)") }
             }
         }

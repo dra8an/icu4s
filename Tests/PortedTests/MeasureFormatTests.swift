@@ -3,6 +3,7 @@
 // "unit/<identifier> unit-width-…" here, as ICU4C's MeasureFormat is a LocalizedNumberFormatter inside.
 
 import Testing
+import DataKit
 @testable import Numbers
 @testable import CompactNumbers
 @testable import Currencies
@@ -27,14 +28,14 @@ import TestSupport
     func measures(_ list: [(Double, String)], _ width: NumberOptions.CurrencyWidth, _ locale: String, last: NumberOptions? = nil) throws -> String {
         var options = last ?? NumberOptions()
         options.currencyWidth = width
-        return try #require(full.unitFormat.format(measures: list.map { (value: $0.0, unitIdentifier: $0.1) }, options, inLocaleIdentifier: locale))
+        return try #require(full.unitFormat.format(measures: list.map { (value: $0.0, unitIdentifier: $0.1) }, options, inLocaleIdentifier: LocaleForm.bcp47(locale)))
     }
 
     /// MeasureFormat with the numeric width: hours, minutes and seconds in the locale's pattern; else the narrow width.
     func numeric(_ list: [(Double, String)], _ locale: String, maxFraction: Int = 3) throws -> String {
         var options = NumberOptions()
         options.precision = .fraction(min: 0, max: maxFraction)
-        return try #require(full.unitFormat.formatNumeric(measures: list.map { (value: $0.0, unitIdentifier: $0.1) }, options, inLocaleIdentifier: locale))
+        return try #require(full.unitFormat.formatNumeric(measures: list.map { (value: $0.0, unitIdentifier: $0.1) }, options, inLocaleIdentifier: LocaleForm.bcp47(locale)))
     }
 
     @Test func TestNumericTime() throws {
@@ -156,7 +157,7 @@ import TestSupport
             ("second", "pt", .fullName, "segundos"),
         ]
         for (unit, locale, width, expected) in cases {
-            #expect(full.unitFormat.displayName(ofUnitIdentifier: unit, width: width, inLocaleIdentifier: locale) == expected, "\(unit) \(locale) \(width)")
+            #expect(full.unitFormat.displayName(ofUnitIdentifier: unit, width: width, inLocaleIdentifier: LocaleForm.bcp47(locale)) == expected, "\(unit) \(locale) \(width)")
         }
     }
 }

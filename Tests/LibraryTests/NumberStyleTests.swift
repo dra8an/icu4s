@@ -126,7 +126,7 @@ import TestSupport
         #expect(money.currencyCode(ofRegion: "DE") == "EUR" && money.currencyCode(ofRegion: "jp") == "JPY" && money.currencyCode(ofRegion: "ZW") == "ZWG")
         #expect(money.currencyCode(ofRegion: "QQ") == nil && money.currencyCode(ofRegion: "419") == nil)
         #expect(money.localCurrencyCode(inLocaleIdentifier: "en-US") == "USD" && money.localCurrencyCode(inLocaleIdentifier: "zh-Hant-TW") == "TWD")
-        #expect(money.localCurrencyCode(inLocaleIdentifier: "sr_Latn_RS") == "RSD")
+        #expect(money.localCurrencyCode(inLocaleIdentifier: "sr-Latn-RS") == "RSD")
         // A locale with no region has no currency, as in ICU4C.
         #expect(money.localCurrencyCode(inLocaleIdentifier: "en") == nil && money.localCurrencyCode(inLocaleIdentifier: "es-419") == nil)
         let code = money.localCurrencyCode(inLocaleIdentifier: "de-CH") ?? "XXX"

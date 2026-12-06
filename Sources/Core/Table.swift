@@ -206,32 +206,20 @@ package struct LocaleStart: Sendable {
     }
 }
 
-/// The keywords of a locale identifier: the `-u-` extension of BCP 47 ("th-TH-u-ca-buddhist-nu-thai") or ICU's form
-/// ("th_TH@calendar=buddhist;numbers=thai"), by their keys of BCP 47 ("ca", "nu", "hc", "fw", "rg", "tz"), and the
-/// identifier without them. The values are in lower case, and a calendar has the name that ICU4C and the data use
-/// ("gregory" is "gregorian", "ethioaa" is "ethiopic-amete-alem").
+/// The keywords of a locale identifier: the `-u-` extension of BCP 47 ("th-TH-u-ca-buddhist-nu-thai"), by their keys
+/// ("ca", "nu", "hc", "fw", "rg", "tz"), and the identifier without them. The values are in lower case, and a calendar
+/// has the name that ICU4C and the data use ("gregory" is "gregorian", "ethioaa" is "ethiopic-amete-alem"). BCP 47 only
+/// (decision 214): ICU's form ("th_TH@calendar=buddhist") is not read; the data tool notes it in an app's code.
 package struct LocaleKeywords: Sendable {
-    /// The identifier up to its first extension ("-u-", "-t-", "-x-", ...) or "@", with "-" between its parts.
+    /// The identifier up to its first extension ("-u-", "-t-", "-x-", ...).
     package let base: String
     package let values: [String: String]
 
-    /// The keys of ICU4C's form that have another key in BCP 47.
-    static let legacyKeys = ["calendar": "ca", "numbers": "nu", "hours": "hc", "timezone": "tz", "collation": "co", "currency": "cu",
-                             "measure": "ms"]
     static let calendarAliases = ["gregory": "gregorian", "ethioaa": "ethiopic-amete-alem", "islamicc": "islamic-civil"]
 
     package init(_ identifier: String) {
         var values: [String: String] = [:]
-        var text = Substring(identifier)
-        if let at = text.firstIndex(of: "@") {
-            for pair in text[text.index(after: at)...].split(separator: ";") {
-                let sides = pair.split(separator: "=", maxSplits: 1).map { $0.trimmingSpaces.lowercased() }
-                guard sides.count == 2, !sides[0].isEmpty else { continue }
-                values[LocaleKeywords.legacyKeys[sides[0]] ?? sides[0]] = sides[1]
-            }
-            text = text[..<at]
-        }
-        let parts = text.split(separator: "-", omittingEmptySubsequences: false).flatMap { $0.split(separator: "_", omittingEmptySubsequences: false) }
+        let parts = identifier.split(separator: "-", omittingEmptySubsequences: false)
         var baseCount = parts.count
         if let singleton = parts.indices.dropFirst().first(where: { parts[$0].count == 1 }) {
             baseCount = singleton
@@ -275,19 +263,11 @@ package struct LocaleKeywords: Sendable {
     package subscript(key: String) -> String? { values[key] }
 }
 
-extension Substring {
-    var trimmingSpaces: Substring {
-        var text = self
-        while text.first == " " { text = text.dropFirst() }
-        while text.last == " " { text = text.dropLast() }
-        return text
-    }
-}
-
-/// "de_at" and "de-AT" give "de-AT". "root" gives "und". Keywords are left out. This is not a full BCP 47 parser.
+/// "de-at" and "de-AT" give "de-AT"; "" gives "und". Keywords are left out. BCP 47 only (decision 214): "de_AT" is one
+/// subtag, a language that no data has. This is not a full BCP 47 parser (the module Locales has one).
 package func canonicalLocale(_ identifier: String) -> String {
-    let parts = LocaleKeywords(identifier).base.split(whereSeparator: { $0 == "-" || $0 == "_" }).map(String.init)
-    guard let language = parts.first?.lowercased(), language != "root" else { return "und" }
+    let parts = LocaleKeywords(identifier).base.split(separator: "-").map(String.init)
+    guard let language = parts.first?.lowercased() else { return "und" }
     var result = [language]
     for part in parts.dropFirst() {
         if part.count == 4, part.allSatisfy(\.isLetter) {

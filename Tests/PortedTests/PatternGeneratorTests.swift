@@ -4,6 +4,7 @@
 
 import Foundation
 import Testing
+import DataKit
 @testable import Core
 @testable import DatePatterns
 import TestSupport
@@ -15,7 +16,7 @@ import TestSupport
         let calendar = parts.count > 1 ? String(parts[1].dropFirst("calendar=".count)) : "gregorian"
         let identifier = parts[0] == "root" ? "und" : parts[0].replacingOccurrences(of: "_", with: "-")
         return try #require(full.dateFormat.formatter(skeleton: skeleton, options: options, calendarIdentifier: calendar, among: allCalendars,
-                                                      inLocaleIdentifier: identifier)).pattern
+                                                      inLocaleIdentifier: LocaleForm.bcp47(identifier))).pattern
     }
 
     @Test func testOptions() throws {
@@ -122,9 +123,9 @@ import TestSupport
 
     @Test func testISO8601() throws {
         for locale in ["de-AT", "de-CH"] {
-            let formatter = try #require(full.dateFormat.formatter(skeleton: "jms", calendarIdentifier: "iso8601", among: allCalendars, inLocaleIdentifier: locale))
+            let formatter = try #require(full.dateFormat.formatter(skeleton: "jms", calendarIdentifier: "iso8601", among: allCalendars, inLocaleIdentifier: LocaleForm.bcp47(locale)))
             #expect(!formatter.pattern.contains("\u{251C}") && !formatter.pattern.contains("Minute"))
-            let medium = try #require(full.dateFormat.formatter(date: nil, time: .medium, calendarIdentifier: "iso8601", among: allCalendars, inLocaleIdentifier: locale))
+            let medium = try #require(full.dateFormat.formatter(date: nil, time: .medium, calendarIdentifier: "iso8601", among: allCalendars, inLocaleIdentifier: LocaleForm.bcp47(locale)))
             let text = medium.format(secondsSince1970: 1_700_000_000)
             #expect(!text.contains("\u{251C}") && !text.contains("Minute"))
         }
@@ -154,7 +155,7 @@ import TestSupport
 /// here (h is 12, H is 23).
 @Suite struct PatternGeneratorRegionTests {
     func best(_ locale: String, _ skeleton: String) throws -> String {
-        try #require(full.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale)).pattern
+        try #require(full.dateFormat.formatter(skeleton: skeleton, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: LocaleForm.bcp47(locale))).pattern
     }
 
     @Test func testRegionOverride() throws {
@@ -167,7 +168,7 @@ import TestSupport
         let cases = [("ars", "h\u{202F}a", "h:mm a"), ("en_NH", "h\u{202F}a", "h:mm\u{202F}a"), ("cn_ZH", "HH", "HH:mm"), ("ja_TRADITIONAL", "H時", "H:mm")]
         for (locale, j, time) in cases {
             #expect(try best(locale, "j") == j, "\(locale)")
-            let formatter = try #require(full.dateFormat.formatter(time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            let formatter = try #require(full.dateFormat.formatter(time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: LocaleForm.bcp47(locale)))
             #expect(formatter.pattern == time, "\(locale) time")
         }
     }
@@ -178,7 +179,7 @@ extension PatternGeneratorRegionTests {
     /// that the data does not have (another region, an unknown region, an unknown language) and for alias locales.
     @Test func test_jConsistencyOddLocales() throws {
         for locale in ["en", "ro", "en-RO", "ro-US", "en-XZ", "ro-XZ", "xz-RO", "xz-US", "xz", "xz-ZX", "ars", "wuu"] {
-            let time = try #require(full.dateFormat.formatter(time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
+            let time = try #require(full.dateFormat.formatter(time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: LocaleForm.bcp47(locale)))
             #expect(time.pattern == (try best(locale, "jm")), "\(locale)")
         }
     }
@@ -190,7 +191,7 @@ extension PatternGeneratorRegionTests {
         var wrong: [String] = []
         for locale in full.data.locales.locales where locale != "ku-Latn-IQ" {
             let j = try best(locale, "j")
-            let time = try #require(full.dateFormat.formatter(time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale)).pattern
+            let time = try #require(full.dateFormat.formatter(time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: LocaleForm.bcp47(locale))).pattern
             func letters(_ pattern: String) -> String {
                 var out = "", quoted = false
                 for character in pattern {
@@ -209,9 +210,9 @@ extension PatternGeneratorRegionTests {
 /// read by the formatter. The default hour cycle is the hour letter of "j" (h is 12, H is 23).
 @Suite struct PatternGeneratorCTests {
     func best(_ locale: String, _ skeleton: String, _ options: SkeletonOptions = []) throws -> String {
-        let calendar = full.dateFormat.calendarIdentifier(ofLocaleIdentifier: locale)
+        let calendar = full.dateFormat.calendarIdentifier(ofLocaleIdentifier: LocaleForm.bcp47(locale))
         return try #require(full.dateFormat.formatter(skeleton: skeleton, options: options, calendarIdentifier: calendar, among: allCalendars,
-                                                      inLocaleIdentifier: locale), "\(locale) \(skeleton)").pattern
+                                                      inLocaleIdentifier: LocaleForm.bcp47(locale)), "\(locale) \(skeleton)").pattern
     }
 
     /// The best pattern of TestUsage (the rest is the API of the generator: getSkeleton, addPattern, setters).

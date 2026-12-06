@@ -121,7 +121,9 @@ public struct LocaleNamesFormatter: Sendable {
     /// The name of a locale: "English (United States)", "Chinese (Traditional, Taiwan)". nil for an identifier
     /// with a part that has no name, when the settings ask for that.
     public func localeDisplayName(_ identifier: String) -> String? {
-        // An identifier that ICU4C does not take has no name.
+        // An identifier that ICU4C does not take has no name; nor has ICU's form ("zh_Hant_TW", "en@calendar=..."):
+        // BCP 47 only (decision 214).
+        guard !identifier.utf8.contains(UInt8(ascii: "_")), !identifier.utf8.contains(UInt8(ascii: "@")) else { return nil }
         guard let parts = LocaleParts(identifier, legacy: { group, name in self.name(group: group, name) }) else { return nil }
         let language = parts.language.isEmpty ? "root" : parts.language
         var hasScript = !parts.script.isEmpty, hasRegion = !parts.region.isEmpty

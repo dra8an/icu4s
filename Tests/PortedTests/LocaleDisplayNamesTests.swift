@@ -19,10 +19,15 @@ import TestSupport
 private func displayNames(_ locale: String, _ change: (inout DisplayNameOptions) -> Void = { _ in }) -> LocaleNamesFormatter {
     var options = DisplayNameOptions()
     change(&options)
-    let identifier = locale.replacing("_", with: "-")
+    let identifier = LocaleForm.bcp47(locale)    // ICU4C's identifiers are in ICU's form (decision 214)
     var names = full.localeDisplayNames.names(options, inLocaleIdentifier: identifier)
     names.currencyName = { full.currencyFormat.displayName(ofCurrencyCode: $0, inLocaleIdentifier: identifier) }
     return names
+}
+
+extension LocaleNamesFormatter {
+    /// The name of an identifier that ICU4C's test writes in ICU's form, read as BCP 47 (decision 214).
+    func localeDisplayName(icu identifier: String) -> String? { localeDisplayName(LocaleForm.bcp47(identifier)) }
 }
 
 /// The cases of one test: the display locale, the function, the argument, the expected text.
@@ -38,7 +43,7 @@ private func cases(_ test: String) -> [(display: String, function: String, argum
 private func function(_ names: LocaleNamesFormatter, _ function: String, _ argument: String) -> String? {
     switch function {
     case "region": return names.regionDisplayName(argument)
-    case "locale": return names.localeDisplayName(argument)
+    case "locale": return names.localeDisplayName(LocaleForm.bcp47(argument))
     default: preconditionFailure("not a function of LocaleDisplayNames: \(function)")
     }
 }
@@ -54,47 +59,51 @@ private func wrong(_ test: String) -> [String] {
 /// intltest/locnmtst.cpp
 @Suite struct LocaleDisplayNamesTests {
     @Test func TestCreate() {
-        #expect(displayNames("de_DE").localeDisplayName("de_DE") == "Deutsch (Deutschland)")
+        #expect(displayNames("de_DE").localeDisplayName(icu: "de_DE") == "Deutsch (Deutschland)")
     }
 
     @Test func TestCreateDialect() {
-        #expect(displayNames("en_US") { $0.dialectNames = true }.localeDisplayName("en_GB") == "British English")
+        #expect(displayNames("en_US") { $0.dialectNames = true }.localeDisplayName(icu: "en_GB") == "British English")
     }
 
     /// Also TestUldnWithKeywordsAndEverything: the same case through the C functions.
     @Test func TestWithKeywordsAndEverything() {
-        #expect(displayNames("en_US").localeDisplayName("en_Hant_US_VALLEY@calendar=gregorian;collation=phonebook")
+        #expect(displayNames("en_US").localeDisplayName(icu: "en_Hant_US_VALLEY@calendar=gregorian;collation=phonebook")
                 == "English (Traditional, United States, VALLEY, Gregorian Calendar, Phonebook Sort Order)")
     }
 
     @Test func TestCurrencyKeyword() {
-        #expect(displayNames("en_US").localeDisplayName("ja@currency=JPY") == "Japanese (Japanese Yen)")
+        #expect(displayNames("en_US").localeDisplayName(icu: "ja@currency=JPY") == "Japanese (Japanese Yen)")
     }
 
     @Test func TestUnknownCurrencyKeyword() {
-        #expect(displayNames("en_US").localeDisplayName("de@currency=XYZ") == "German (Currency: XYZ)")
+        // ICU4C's case is ICU's form ("de@currency=XYZ": "German (Currency: XYZ)"); in BCP 47 the value is in small
+        // letters, and ICU4C 80 gives "German (Currency: xyz)" for "de-u-cu-xyz" (checked 2026-12-06, decision 214).
+        #expect(displayNames("en_US").localeDisplayName("de-u-cu-xyz") == "German (Currency: xyz)")
     }
 
     @Test func TestUntranslatedKeywords() {
-        #expect(displayNames("en_US").localeDisplayName("de@foo=bar") == "German (foo=bar)")
+        // Not applicable (decision 214): a keyword of ICU's form that BCP 47 cannot hold ("foo", a key of 3 letters;
+        // ICU4C: "German (foo=bar)"). ICU's form gives no name.
+        #expect(displayNames("en_US").localeDisplayName("de@foo=bar") == nil)
     }
 
     @Test func TestPrivateUse() {
-        #expect(displayNames("en_US").localeDisplayName("de@x=foobar") == "German (Private-Use: foobar)")
+        #expect(displayNames("en_US").localeDisplayName(icu: "de@x=foobar") == "German (Private-Use: foobar)")
     }
 
     /// The C functions give the same names. (Not here: the default locale of a process, which this library does not have.)
     @Test func TestUldnOpen() {
-        #expect(displayNames("de_DE").localeDisplayName("de_DE") == "Deutsch (Deutschland)")
+        #expect(displayNames("de_DE").localeDisplayName(icu: "de_DE") == "Deutsch (Deutschland)")
     }
 
     @Test func TestUldnOpenDialect() {
-        #expect(displayNames("en_US") { $0.dialectNames = true }.localeDisplayName("en_GB") == "British English")
+        #expect(displayNames("en_US") { $0.dialectNames = true }.localeDisplayName(icu: "en_GB") == "British English")
     }
 
     /// An identifier that is not one has no name.
     @Test func TestUldnWithGarbage() {
-        #expect(displayNames("en_US") { $0.dialectNames = true }.localeDisplayName("english (United States) [w") == nil)
+        #expect(displayNames("en_US") { $0.dialectNames = true }.localeDisplayName(icu: "english (United States) [w") == nil)
     }
 
     @Test func TestUldnComponents() {
@@ -118,7 +127,7 @@ private func wrong(_ test: String) -> [String] {
             }
             // uldn_getContext gives the settings back.
             #expect(names.options.dialectNames == (settings[1] == "DIALECT_NAMES") && names.options.shortNames == (settings[3] == "SHORT"))
-            let text = names.localeDisplayName(one.argument)
+            let text = names.localeDisplayName(LocaleForm.bcp47(one.argument))
             if text != one.expected { different.append("\(one.display) \(one.function) \(one.argument): \(text ?? "nil"), expected \(one.expected)") }
         }
         #expect(different == [] && all.count == 40)
@@ -126,7 +135,7 @@ private func wrong(_ test: String) -> [String] {
 
     @Test func TestRootEtc() {
         let names = displayNames("en_US")
-        #expect(names.localeDisplayName("@collation=phonebook") == "root (Phonebook Sort Order)")
+        #expect(names.localeDisplayName(icu: "@collation=phonebook") == "root (Phonebook Sort Order)")
         #expect(names.languageDisplayName("root") == "root" && names.languageDisplayName("en_GB") == "en_GB")
     }
 
@@ -179,7 +188,7 @@ private func wrong(_ test: String) -> [String] {
 
     @Test func TestIllegalArgumentWhenNoDataWithNoSubstitute() {
         let names = displayNames("en") { $0.substitute = false }
-        #expect(names.localeDisplayName("efg") == nil && names.languageDisplayName("zz") == nil && names.scriptDisplayName("Aaaa") == nil)
+        #expect(names.localeDisplayName(icu: "efg") == nil && names.languageDisplayName("zz") == nil && names.scriptDisplayName("Aaaa") == nil)
         #expect(names.regionDisplayName("KK") == nil && names.variantDisplayName("ZZ") == nil && names.keyDisplayName("zz") == nil)
         #expect(names.keyValueDisplayName(key: "ca", value: "zz") == nil)
     }

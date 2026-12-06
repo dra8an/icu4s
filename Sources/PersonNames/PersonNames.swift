@@ -172,7 +172,15 @@ struct NameLocale: Equatable {
         }
     }
 
-    /// ICU's name of the locale ("ja_JP", "und" for root).
+    /// The locale in BCP 47 ("ja-JP", "und" for root), for the lookups in the data (decision 214: Core reads BCP 47 only).
+    var identifier: String {
+        var result = language.isEmpty ? "und" : language
+        if !script.isEmpty { result += "-" + script }
+        if !region.isEmpty { result += "-" + region }
+        return result
+    }
+
+    /// ICU's name of the locale ("ja_JP", "und" for root), as the lists of the data write it.
     var name: String {
         var result = language.isEmpty ? "und" : language
         if !script.isEmpty { result += "_" + script }
@@ -271,10 +279,10 @@ final class PersonNameFormatterState: @unchecked Sendable {
         self.usage = usage
         self.displayOrder = displayOrder
         reader = TableReader(table: data.names, locales: data.locales, kind: 57, name: "names/person")
-        start = LocaleStart(table: reader, kind: "names/person", identifier: locale.name).start
+        start = LocaleStart(table: reader, kind: "names/person", identifier: locale.identifier).start
         caseMapper = CaseMapData(table: data.casemap, locales: data.locales).caseMapper()
         titlecaseMapper = TitleCaseMapData(casemap: data.casemap, title: data.title, locales: data.locales).titlecaseMapper()
-        words = WordSegmentation(table: data.word, dictionaries: data.dictionaries, locales: data.locales).segmenter(inLocaleIdentifier: locale.name)
+        words = WordSegmentation(table: data.word, dictionaries: data.dictionaries, locales: data.locales).segmenter(inLocaleIdentifier: locale.identifier)
         graphemes = GraphemeSegmentation(table: data.grapheme, locales: data.locales).segmenter()
         script = CodePointValues(data.script, data.locales, kind: 186, name: "properties/sc")
     }
@@ -464,7 +472,7 @@ final class PersonNameFormatterState: @unchecked Sendable {
 
     /// formattingLocaleExists: the data has the locale's language, and its lists of name orders.
     func formattingLocaleExists(_ locale: NameLocale) -> Bool {
-        let start = LocaleStart(table: reader, kind: "names/person", identifier: locale.name).start
+        let start = LocaleStart(table: reader, kind: "names/person", identifier: locale.identifier).start
         for key in [0, 1] {
             if let found = reader.find(from: start, key: key), NameLocale(reader.locales.name(found.locale)).language == locale.language { return true }
         }
@@ -531,8 +539,8 @@ struct Pattern {
         for modifier in modifiers where remaining.contains(modifier) {
             switch modifier {
             case "prefix": result = ""
-            case "allCaps": result = state.caseMapper.uppercase(result, locale: state.locale.name)
-            case "initialCap": result = state.titlecaseMapper.titlecaseSegment(result, locale: state.locale.name, trailingCase: .unchanged)
+            case "allCaps": result = state.caseMapper.uppercase(result, locale: state.locale.identifier)
+            case "initialCap": result = state.titlecaseMapper.titlecaseSegment(result, locale: state.locale.identifier, trailingCase: .unchanged)
             case "initial": result = initials(result, retainPunctuation: modifiers.contains("retain"))
             case "monogram": result = state.firstGrapheme(result)
             default: break   // informal, core, retain, genitive, vocative

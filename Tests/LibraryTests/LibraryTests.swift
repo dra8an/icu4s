@@ -14,7 +14,7 @@ import TestSupport
         #expect(german["DE"] == "Deutschland" && german["001"] == "Welt" && german["jp"] == "Japan")
         #expect(german.isComplete && german.locale == "de" && german.requestedLocale == "de")
         #expect(german["XX"] == nil && german["D"] == nil && german["1234"] == nil)
-        #expect(full.regions.names(inLocaleIdentifier: "de_at").requestedLocale == "de-AT")
+        #expect(full.regions.names(inLocaleIdentifier: "de-at").requestedLocale == "de-AT")
         let austrian = full.regions.names(inLocaleIdentifier: "de-AT")
         #expect(austrian.name(for: "DE")?.locale == "de")
         // A locale that CLDR does not have: the names of the language, and "not complete".
@@ -180,7 +180,7 @@ import TestSupport
 @Suite struct AliasLocaleTests {
     /// ICU has 53 locales that are another name for a locale: "zh-TW" is "zh-Hant-TW", "iw" is "he", "sr-CS" is "sr-Cyrl-RS".
     @Test func anAliasHasTheDataOfItsLocale() throws {
-        for (alias, locale) in [("zh-TW", "zh-Hant-TW"), ("zh_TW", "zh-Hant-TW"), ("iw", "he"), ("sr-ME", "sr-Latn-ME"), ("sr-CS", "sr-Cyrl-RS"), ("no-NO-NY", "nn-NO"), ("pa-PK", "pa-Arab-PK")] {
+        for (alias, locale) in [("zh-TW", "zh-Hant-TW"), ("iw", "he"), ("sr-ME", "sr-Latn-ME"), ("sr-CS", "sr-Cyrl-RS"), ("no-NO-NY", "nn-NO"), ("pa-PK", "pa-Arab-PK")] {
             let one = try #require(full.dateFormat.formatter(date: .full, time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: alias))
             let other = try #require(full.dateFormat.formatter(date: .full, time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
             #expect(one.format(secondsSince1970: 1_704_445_623) == other.format(secondsSince1970: 1_704_445_623), "\(alias)")

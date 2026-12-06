@@ -229,7 +229,7 @@ extension LineStyleSegmentation {
 
     func segmenter(_ strictness: LineSegmenter.Strictness, _ phrases: Bool, _ locale: String) -> LineSegmenter {
         // BreakIterator::makeInstance of ICU4C: "line", "_" and the strictness, "_phrase" for ja and ko.
-        let language = locale.prefix { $0 != "-" && $0 != "_" }
+        let language = locale.prefix { $0 != "-" }
         var style = strictness == .loose ? 1 : strictness == .normal ? 2 : strictness == .strict ? 3 : 0
         if phrases && (language == "ja" || language == "ko") { style = style == 0 ? 4 : style + 4 }
         let reader = TableReader(table: self.styles, locales: self.locales, kind: 29, name: "segmentation/line/styles")

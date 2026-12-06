@@ -246,6 +246,17 @@ struct Random {
         #expect(Tool.sharedDataTargetProblems(dataTarget: "AppData", engines: [], dataUsers: users).isEmpty)
     }
 
+    /// ICU's form as BCP 47 (decision 214), as ICU4C's uloc_toLanguageTag writes it.
+    @Test func localeFormICUToBCP47() {
+        for (icu, bcp47) in [("en_US", "en-US"), ("sr_Latn_RS@calendar=gregorian", "sr-Latn-RS-u-ca-gregory"), ("root", "und"), ("", ""),
+                             ("en__POSIX", "en-u-va-posix"), ("th@x=private", "th-x-private"), ("_Cyrl", "und-Cyrl"), ("_AQ", "und-AQ"),
+                             ("de@collation=phonebook;colStrength=primary", "de-u-co-phonebk-ks-level1"), ("en@colnumeric=yes", "en-u-kn"),
+                             ("th_TH@calendar=buddhist;timezone=Asia/Bangkok", "th-TH-u-ca-buddhist-tz-thbkk"), ("fr_TH@rg=SA", "fr-TH"),
+                             ("ja_JP@attribute=attr1;calendar=japanese", "ja-JP-u-attr1-ca-japanese"), ("de-AT", "de-AT"), ("es_419", "es-419")] {
+            #expect(LocaleForm.bcp47(icu) == bcp47, "\(icu)")
+        }
+    }
+
     @Test func smallParts() {
         #expect(Tool.grouped(1134161) == "1,134,161" && Tool.grouped(596) == "596" && Tool.grouped(1000) == "1,000")
         #expect(Tool.plain("\u{1B}[1;31merror:\u{1B}[0m x") == "error: x")

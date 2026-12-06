@@ -174,7 +174,7 @@ public struct RelativeDateFormatter: Sendable {
         start = place.start
         isComplete = place.isComplete
         (self.style, self.capitalization) = (style, capitalization)
-        language = String(locale.split(whereSeparator: { $0 == "-" || $0 == "_" }).first ?? "")
+        language = String(locale.split(separator: "-").first ?? "")
         // ICU4C's NumberFormat::createInstance(locale, UNUM_DECIMAL): a DecimalFormat, which groups as the pattern does.
         var options = numberOptions ?? NumberOptions()
         if numberOptions == nil { options.groupingAsDecimalFormat = true }

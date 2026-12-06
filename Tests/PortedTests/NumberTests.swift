@@ -3,6 +3,7 @@
 
 import Foundation
 import Testing
+import DataKit
 @testable import Core
 @testable import Numbers
 @testable import CompactNumbers
@@ -48,7 +49,7 @@ import TestSupport
         for line in golden("numbertest-range-cases.tsv") {
             let f = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             guard f[0] == test else { continue }
-            let formatter = try #require(numberFormatter(skeleton: f[3], locale: f[2]), "\(f[2]) \(f[3])")
+            let formatter = try #require(numberFormatter(skeleton: f[3], locale: LocaleForm.bcp47(f[2])), "\(f[2]) \(f[3])")
             let text = formatter.formatRange(Double(f[6])!, Double(f[7])!, collapse: collapses[f[4]]!, identityFallback: fallbacks[f[5]]!)
             if text != f[8] { wrong.append("\(f[1]) \(f[2]) \(f[3]) \(f[6])–\(f[7]): \(text) | ICU4C \(f[8])") }
             done += 1
@@ -470,7 +471,7 @@ import TestSupport
             ("ru", 5, "many", "other"), ("ru", 10, "many", "other"), ("ru", 11, "many", "other"),
         ]
         for (locale, value, plain, twoDecimals) in cases {
-            let rules = full.pluralRules.rules(inLocaleIdentifier: locale)
+            let rules = full.pluralRules.rules(inLocaleIdentifier: LocaleForm.bcp47(locale))
             #expect(rules.category(for: value).rawValue == plain, "\(locale) \(value)")
             let text = try #require(numberFormatter(skeleton: ".00 group-off", locale: "en")).format(value)
             #expect(rules.category(forDecimal: text)?.rawValue == twoDecimals, "\(locale) \(text)")
@@ -488,7 +489,7 @@ import TestSupport
             ("cs", ["one", "few", "many", "other"]), ("ar", ["zero", "one", "two", "few", "many", "other"]),
         ]
         for (locale, expected) in cases {
-            #expect(Set(full.pluralRules.rules(inLocaleIdentifier: locale).categories.map(\.rawValue)) == expected, "\(locale)")
+            #expect(Set(full.pluralRules.rules(inLocaleIdentifier: LocaleForm.bcp47(locale)).categories.map(\.rawValue)) == expected, "\(locale)")
         }
     }
 
@@ -646,22 +647,22 @@ import TestSupport
             ("si", .one, .one, 0.01), ("hsb", .few, .few, 1.03), ("hsb", .few, .other, 1.3),
         ]
         for (locale, plain, formatted, value) in cases {
-            #expect(full.pluralRules.rules(inLocaleIdentifier: locale).category(for: value) == plain, "\(locale) \(value)")
+            #expect(full.pluralRules.rules(inLocaleIdentifier: LocaleForm.bcp47(locale)).category(for: value) == plain, "\(locale) \(value)")
             // PluralRules::select(FormattedNumber): the rules of the locale on the number as the formatter rounds it.
             var options = NumberOptions()
             options.precision = .fraction(min: 2, max: 2)
             var quantity = DecimalQuantity(value)
             full.numberFormat.resolve(options, locale).round(&quantity)
-            #expect(full.pluralRules.rules(inLocaleIdentifier: locale).rules.category(quantity.pluralOperands()) == formatted, "\(locale) \(value)")
+            #expect(full.pluralRules.rules(inLocaleIdentifier: LocaleForm.bcp47(locale)).rules.category(quantity.pluralOperands()) == formatted, "\(locale) \(value)")
         }
     }
 
     /// Keywords and a region in the identifier do not change the rules of the language.
     @Test func testLocaleExtension() {
-        #expect(full.pluralRules.rules(inLocaleIdentifier: "pt@calendar=gregorian").category(for: 1) == .one)
+        #expect(full.pluralRules.rules(inLocaleIdentifier: LocaleForm.bcp47("pt@calendar=gregorian")).category(for: 1) == .one)
         for identifiers in [["ar", "ar_SA", "ar_SA@calendar=gregorian"], ["ru", "ru_UA", "ru-u-cu-RUB"], ["fr", "fr_CH", "fr@ms=uksystem"]] {
             for value in 0...12 {
-                let found = identifiers.map { full.pluralRules.rules(inLocaleIdentifier: $0).category(for: value) }
+                let found = identifiers.map { full.pluralRules.rules(inLocaleIdentifier: LocaleForm.bcp47($0)).category(for: value) }
                 #expect(Set(found).count == 1, "\(identifiers) \(value)")
             }
         }
@@ -672,7 +673,7 @@ import TestSupport
 /// case is made from a skeleton with the same settings.
 @Suite struct NumberFormatterApiUnitTests {
     func format(_ skeleton: String, _ value: Double, _ locale: String) -> String? {
-        numberFormatter(skeleton: skeleton, locale: locale)?.format(value)
+        numberFormatter(skeleton: skeleton, locale: LocaleForm.bcp47(locale))?.format(value)
     }
 
     @Test func formatUnitsAliases() {

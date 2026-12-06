@@ -26,7 +26,8 @@ import TestSupport
         #expect(english.localeDisplayName("zh-Hant-TW") == "Chinese (Traditional, Taiwan)" && english.localeDisplayName("sr-Latn-BA") == "Serbian (Latin, Bosnia & Herzegovina)")
         #expect(english.localeDisplayName("ca-ES-valencia") == "Catalan (Spain, Valencian)" && english.localeDisplayName("de") == "German")
         // ICU4C's form of an identifier is read too.
-        #expect(english.localeDisplayName("zh_Hant_TW") == "Chinese (Traditional, Taiwan)")
+        // ICU's form is not read (decision 214): no name.
+        #expect(english.localeDisplayName("zh-Hant-TW") == "Chinese (Traditional, Taiwan)" && english.localeDisplayName("zh_Hant_TW") == nil)
         #expect(names("ja").localeDisplayName("zh-Hant-TW") == "中国語 (繁体字、台湾)" && names("de").localeDisplayName("en-US") == "Englisch (Vereinigte Staaten)")
     }
 
@@ -44,13 +45,12 @@ import TestSupport
     @Test func theKeywordsOfALocale() {
         let english = names()
         #expect(english.localeDisplayName("en-u-ca-japanese-nu-arab") == "English (Japanese Calendar, Arabic-Indic Digits)")
-        #expect(english.localeDisplayName("en@calendar=japanese;numbers=arab") == "English (Japanese Calendar, Arabic-Indic Digits)")
+        #expect(english.localeDisplayName("en@calendar=japanese;numbers=arab") == nil)
         #expect(english.localeDisplayName("ja-JP-x-private") == "Japanese (Japan, Private-Use: private)")
         // The name of a currency comes from the caller: the data of currencies is another kind.
-        #expect(english.localeDisplayName("en_US@currency=EUR") == "English (United States, Currency: EUR)")
         var withCurrencies = english
         withCurrencies.currencyName = { full.currencyFormat.displayName(ofCurrencyCode: $0, inLocaleIdentifier: "en") }
-        #expect(withCurrencies.localeDisplayName("en_US@currency=EUR") == "English (United States, Euro)" && withCurrencies.localeDisplayName("en-u-cu-usd") == "English (US Dollar)")
+        #expect(withCurrencies.localeDisplayName("en-u-cu-usd") == "English (US Dollar)")
         // A currency that has no name at all is written as given, in the form "key: value" (ICU4C 80, found by the
         // name monkey 2026-11-25); root has the code as the name of the currencies it lists.
         #expect(withCurrencies.localeDisplayName("en-u-cu-xyz") == "English (Currency: xyz)")
@@ -161,7 +161,7 @@ import TestSupport
     @Test func againstICU4C() {
         var sets: [String: LocaleNamesFormatter] = [:]
         var same = 0, different: [String] = []
-        var dialectDiffers = 0
+        var dialectDiffers = 0, icuForm = 0, icuFormDiffers: [String] = []
         for line in golden("locale-names-icu4c.txt") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             let key = fields[0] + "\t" + fields[1]
@@ -187,7 +187,7 @@ import TestSupport
                                        omittingEmptySubsequences: false).map(String.init)
             let text: String?
             switch item[0] {
-            case "locale": text = names.localeDisplayName(item[1])
+            case "locale": text = names.localeDisplayName(LocaleForm.bcp47(item[1]))    // ICU4C's identifiers: ICU's form (decision 214)
             case "language": text = names.languageDisplayName(item[1])
             case "script": text = names.scriptDisplayName(item[1])
             case "region": text = names.regionDisplayName(item[1])
@@ -200,11 +200,18 @@ import TestSupport
             let subtags = item.count > 1 ? item[1].split(whereSeparator: { $0 == "_" || $0 == "-" }) : []
             let dialectWithScriptAndRegion = fields[1].hasPrefix("dialect") && item[0] == "locale" && subtags.count >= 3
                 && subtags[1].count == 4 && subtags[1].allSatisfy(\.isLetter)
+            let isICUForm = item[0] == "locale" && LocaleForm.isICUForm(item[1])
+            if isICUForm { icuForm += 1 }
             if (text ?? "NULL") == fields[3] { same += 1 }
             else if dialectWithScriptAndRegion { dialectDiffers += 1 }
+            else if isICUForm { icuFormDiffers.append("\(line): \(text ?? "NULL")") }
             else if different.count < 5 { different.append("\(line): \(text ?? "NULL")") }
         }
         #expect(different == [])
-        #expect(same + dialectDiffers == 37_800, "\(same) + \(dialectDiffers)")
+        // Decision 214: ICU4C's identifiers in ICU's form are read as BCP 47 (LocaleForm); 715 of the 3,160 cannot be
+        // written in BCP 47 as ICU4C reads them ("en@Calendar=Gregorian", "en_US.UTF-8", "en__US", "en@=b", "de@foo=bar"):
+        // not applicable by design.
+        #expect(same + dialectDiffers + icuFormDiffers.count == 37_800, "\(same) + \(dialectDiffers) + \(icuFormDiffers.count)")
+        #expect(icuForm == 3_160 && icuFormDiffers.count == 715, "\(icuForm) \(icuFormDiffers.count)")
     }
 }

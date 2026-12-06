@@ -364,12 +364,11 @@ extension Collator {
     }
 }
 
-/// True when an identifier has keywords: an "@", or a part of one letter after the first (an extension, as "-u-").
+/// True when an identifier has keywords: a part of one letter after the first (an extension, as "-u-").
 func hasKeywords(_ identifier: String) -> Bool {
     var length = 0, isFirst = true
     for byte in identifier.utf8 {
-        if byte == UInt8(ascii: "@") { return true }
-        if byte == UInt8(ascii: "-") || byte == UInt8(ascii: "_") {
+        if byte == UInt8(ascii: "-") {
             if !isFirst && length == 1 { return true }
             (isFirst, length) = (false, 0)
         } else {

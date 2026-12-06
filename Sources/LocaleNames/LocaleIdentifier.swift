@@ -2,6 +2,7 @@
 // ICU4C: uloc.cpp (ulocimp_getName, ulocimp_getSubtags, ulocimp_getKeywords), uloc_tag.cpp (ulocimp_forLanguageTag,
 // for an identifier with an extension) and locid.cpp (Locale::init). It reads what ICU4C reads, and in the same way:
 // "zh-Hant-TW", "zh_Hant_TW", "de_DE_1901", "en-u-ca-gregory", "en@calendar=gregorian", "x-private", "eng-USA".
+// The public entry (`localeDisplayName`) takes BCP 47 only (decision 214); ICU's form is how the parts are kept inside.
 
 /// The parts of a locale identifier: "zh-Hant-TW" is zh, Hant, TW; "ca-ES-valencia" has the variant VALENCIA;
 /// "en-u-ca-gregory" and "en@calendar=gregorian" have the keyword calendar with the value gregorian.

@@ -4,6 +4,7 @@
 
 import Foundation
 import Testing
+import DataKit
 @testable import Core
 @testable import Numbers
 @testable import CompactNumbers
@@ -39,21 +40,21 @@ import TestSupport
         let locales = ["ca_ES", "de_AT", "de_DE", "de_LU", "el_GR", "en_BE", "en_IE", "en_GB@currency=EUR", "en_US@currency=EUR",
                        "es_ES", "eu_ES", "fi_FI", "fr_BE", "fr_FR", "fr_LU", "ga_IE", "gl_ES", "it_IT", "nl_BE", "nl_NL", "pt_PT"]
         for locale in locales {
-            let code = full.currencyFormat.localCurrencyCode(inLocaleIdentifier: locale)
+            let code = full.currencyFormat.localCurrencyCode(inLocaleIdentifier: LocaleForm.bcp47(locale))
             #expect(code == "EUR", "\(locale)")
-            let formatter = full.currencyFormat.formatter(style: .standard, currencyCode: code ?? "XXX", inLocaleIdentifier: locale)
+            let formatter = full.currencyFormat.formatter(style: .standard, currencyCode: code ?? "XXX", inLocaleIdentifier: LocaleForm.bcp47(locale))
             #expect(formatter.format(271828.182845).contains("\u{20AC}") && formatter.format(-271828.182845).contains("\u{20AC}"), "\(locale)")
         }
         let currency = full.currencyFormat
-        #expect(currency.localCurrencyCode(inLocaleIdentifier: "en_US") == "USD")
-        #expect(currency.localCurrencyCode(inLocaleIdentifier: "en_US@currency=EUR") == "EUR")
-        #expect(currency.localCurrencyCode(inLocaleIdentifier: "en_GB@currency=EUR") == "EUR")
-        #expect(currency.localCurrencyCode(inLocaleIdentifier: "en_US_Q") == "USD")
-        #expect(currency.localCurrencyCode(inLocaleIdentifier: "en_QQ") == nil)
-        #expect(currency.localCurrencyCode(inLocaleIdentifier: "en_US@currency=euro") == "USD")
+        #expect(currency.localCurrencyCode(inLocaleIdentifier: LocaleForm.bcp47("en_US")) == "USD")
+        #expect(currency.localCurrencyCode(inLocaleIdentifier: LocaleForm.bcp47("en_US@currency=EUR")) == "EUR")
+        #expect(currency.localCurrencyCode(inLocaleIdentifier: LocaleForm.bcp47("en_GB@currency=EUR")) == "EUR")
+        #expect(currency.localCurrencyCode(inLocaleIdentifier: LocaleForm.bcp47("en_US_Q")) == "USD")
+        #expect(currency.localCurrencyCode(inLocaleIdentifier: LocaleForm.bcp47("en_QQ")) == nil)
+        #expect(currency.localCurrencyCode(inLocaleIdentifier: LocaleForm.bcp47("en_US@currency=euro")) == "USD")
     }
 
     @Test func TestSierraLeoneCurrency21997() {
-        #expect(full.currencyFormat.localCurrencyCode(inLocaleIdentifier: "en_SL") == "SLE")
+        #expect(full.currencyFormat.localCurrencyCode(inLocaleIdentifier: LocaleForm.bcp47("en_SL")) == "SLE")
     }
 }

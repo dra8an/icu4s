@@ -5,6 +5,7 @@
 // of the other calendar. The operation cases (add, roll) are not here: the library has no calendar arithmetic.
 
 import Testing
+import DataKit
 import Dates
 @testable import Core
 @testable import DatePatterns
@@ -109,7 +110,7 @@ import TestSupport
 
     /// simpleTest: the full date style.
     func fullDate(_ locale: String, _ calendar: String, _ milliseconds: Double) throws -> String {
-        try #require(TestSupport.full.dateFormat.formatter(date: .full, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale))
+        try #require(TestSupport.full.dateFormat.formatter(date: .full, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: LocaleForm.bcp47(locale)))
             .format(secondsSince1970: milliseconds / 1000, in: TestSetup.zone)
     }
 
@@ -355,7 +356,7 @@ import TestSupport
 /// ccaltst.c). ICU4C's days are 1 Sunday to 7 Saturday; here 0 to 6.
 @Suite struct CalendarKeywordTests {
     func week(_ locale: String, calendar: String = "gregorian") throws -> (firstWeekday: Int, minimalDays: Int) {
-        try #require(full.dateFormat.formatter(pattern: "y", calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale)).week
+        try #require(full.dateFormat.formatter(pattern: "y", calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: LocaleForm.bcp47(locale))).week
     }
 
     /// calregts.cpp: an invalid fw changes nothing.
@@ -378,7 +379,7 @@ import TestSupport
             ("en-u-sd-mv00", 5), ("en-u-sd-aeaj", 1), ("en-u-sd-usca", 0), ("dv-u-sd-gbsct", 1),
         ]
         for (locale, day) in cases {
-            let calendar = full.dateFormat.calendarIdentifier(ofLocaleIdentifier: locale)
+            let calendar = full.dateFormat.calendarIdentifier(ofLocaleIdentifier: LocaleForm.bcp47(locale))
             #expect(try week(locale, calendar: calendar).firstWeekday == day, "\(locale)")
         }
     }
@@ -408,7 +409,7 @@ import TestSupport
                      ("fr_CH@calendar=japanese;rg=sazzzz", "japanese"), ("fr_CH@rg=twcyi", "gregorian"), ("fr_CH@rg=ugw", "gregorian"),
                      ("fr_TH@rg=SA", "buddhist"), ("th@rg=SA", "buddhist")]
         for (locale, calendar) in cases {
-            #expect(full.dateFormat.calendarIdentifier(ofLocaleIdentifier: locale) == calendar, "\(locale)")
+            #expect(full.dateFormat.calendarIdentifier(ofLocaleIdentifier: LocaleForm.bcp47(locale)) == calendar, "\(locale)")
         }
     }
 }
@@ -434,7 +435,7 @@ import TestSupport
         ]
         let all = Set(allCalendars.map { String(cString: $0.identifier) })
         for (locale, expected) in cases {
-            let found = full.dateFormat.preferredCalendarIdentifiers(ofLocaleIdentifier: locale)
+            let found = full.dateFormat.preferredCalendarIdentifiers(ofLocaleIdentifier: LocaleForm.bcp47(locale))
             #expect(found == expected, "\(locale)")
             #expect(found.allSatisfy { all.contains($0) }, "\(locale)")
         }
@@ -487,7 +488,7 @@ import TestSupport
                      ("th_TH@calendar=buddhist", "buddhist"), ("en_US", "gregorian"), ("th_TH", "buddhist"), ("th", "buddhist"),
                      ("en_TH", "buddhist"), ("en-TH-u-ca-gregory", "gregorian")]
         for (locale, calendar) in cases {
-            #expect(full.dateFormat.calendarIdentifier(ofLocaleIdentifier: locale) == calendar, "\(locale)")
+            #expect(full.dateFormat.calendarIdentifier(ofLocaleIdentifier: LocaleForm.bcp47(locale)) == calendar, "\(locale)")
         }
     }
 

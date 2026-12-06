@@ -122,7 +122,7 @@ public struct DateIntervalSkeletonFormatter: Sendable {
         // skeleton as the matcher keeps it and makes it from that skeleton.
         func best(_ text: String) -> String { generator.bestPattern(DateIntervalSkeletonFormatter.matcherSkeleton(text)) }
 
-        if base.calendar == "japanese", locale.split(whereSeparator: { $0 == "-" || $0 == "_" }).first == "ja" {
+        if base.calendar == "japanese", locale.split(separator: "-").first == "ja" {
             gannen = format.resolve(nil, nil, "y\u{5E74}", calendar, locale)?.fieldDigits[UInt8(ascii: "y")]
         } else {
             gannen = nil

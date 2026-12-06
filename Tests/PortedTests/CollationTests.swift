@@ -155,7 +155,7 @@ private func keyOrder(_ a: [UInt8], _ b: [UInt8]) -> Collator.Order {
                 let tag = String(line.dropFirst(9)).trimmed
                 var keywords = Collator.Options()
                 if CollationTest.applyKeywords(tag, &keywords) {
-                    collator = full.collationTypeTables.collator(keywords, inLocaleIdentifier: tag)
+                    collator = full.collationTypeTables.collator(keywords, inLocaleIdentifier: LocaleForm.bcp47(tag))
                     options = collator!.options
                 } else {
                     collator = nil
@@ -338,11 +338,11 @@ private func keyOrder(_ a: [UInt8], _ b: [UInt8]) -> Collator.Order {
     @Test func keywords() {
         // -u-kn-true: digits as numbers; "-u-kn" alone is true (BCP 47).
         for identifier in ["de-u-kn-true", "de-u-kn", "de@colNumeric=yes"] {
-            #expect(tables.collator(inLocaleIdentifier: identifier).compare("a2", "a10") == .ascending, "\(identifier)")
+            #expect(tables.collator(inLocaleIdentifier: LocaleForm.bcp47(identifier)).compare("a2", "a10") == .ascending, "\(identifier)")
         }
         #expect(tables.collator(inLocaleIdentifier: "de").compare("a2", "a10") == .descending)
         // -u-ks-level1 and ICU4C's legacy form give the same keys.
-        let level1 = tables.collator(inLocaleIdentifier: "en-u-ks-level1"), legacy = tables.collator(inLocaleIdentifier: "en@colStrength=primary")
+        let level1 = tables.collator(inLocaleIdentifier: "en-u-ks-level1"), legacy = tables.collator(inLocaleIdentifier: LocaleForm.bcp47("en@colStrength=primary"))
         #expect(level1.compare("a", "Á") == .same && level1.sortKey("Résumé") == legacy.sortKey("Résumé"))
         // An argument wins over the identifier's keyword.
         let argument = tables.collator(Collator.Options(strength: .tertiary), inLocaleIdentifier: "en-u-ks-level1")
@@ -487,7 +487,7 @@ private func keyOrder(_ a: [UInt8], _ b: [UInt8]) -> Collator.Order {
     @Test func numericDigitsOfTwoScriptsAfterAnEqualPrefix() {
         let a = "\u{666}\u{967}x", b = "\u{666}S"
         for locale in ["ar", "da", "ja", "und"] {
-            let collator = full.collationTables.collator(Collator.Options(numeric: true), inLocaleIdentifier: locale)
+            let collator = full.collationTables.collator(Collator.Options(numeric: true), inLocaleIdentifier: LocaleForm.bcp47(locale))
             #expect(collator.compare(a, b) == .descending, "\(locale)")
             #expect(!collator.sortKey(a).lexicographicallyPrecedes(collator.sortKey(b)), "\(locale)")
         }
@@ -501,7 +501,7 @@ private func keyOrder(_ a: [UInt8], _ b: [UInt8]) -> Collator.Order {
         let locales = try String(contentsOfFile: LoadedData.checkout + "/work/verify/locales.txt", encoding: .utf8).split(separator: "\n").map(String.init)
         #expect(locales.count > 500)
         for locale in locales {
-            let collator = full.collationTables.collator(Collator.Options(strength: .identical), inLocaleIdentifier: locale)
+            let collator = full.collationTables.collator(Collator.Options(strength: .identical), inLocaleIdentifier: LocaleForm.bcp47(locale))
             for (a, b) in cases { #expect(collator.compare(a, b) == .same, "\(locale)") }
         }
     }
@@ -574,7 +574,7 @@ private let invalidThai = ["\u{E44}\u{E01}\u{E44}\u{E01}", "\u{E44}\u{E01}\u{E01
     /// Misplaced prevowels: sorted by code units, the strings are in a consistent order of the Thai collator. (ICU4C also
     /// runs a CollationElementIterator back and forth: object API.)
     @Test func TestInvalidThai() {
-        let collator = full.collationTables.collator(inLocaleIdentifier: "th_TH")
+        let collator = full.collationTables.collator(inLocaleIdentifier: LocaleForm.bcp47("th_TH"))
         let sorted = invalidThai.sorted { $0.utf16.lexicographicallyPrecedes($1.utf16) }
         for i in sorted.indices {
             for j in (i + 1)..<sorted.count { #expect(collator.compare(sorted[i], sorted[j]) != .descending, "\(i) \(j)") }

@@ -93,8 +93,9 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
     @Test func localeKeywords() {
         let thai = LocaleKeywords("th-TH-u-ca-buddhist-nu-thai")
         #expect(thai.base == "th-TH" && thai["ca"] == "buddhist" && thai["nu"] == "thai")
+        // ICU's form is not read (decision 214).
         let icu = LocaleKeywords("de_DE@calendar=gregorian;numbers=arab")
-        #expect(icu.base == "de-DE" && icu["ca"] == "gregorian" && icu["nu"] == "arab")
+        #expect(icu["ca"] == nil && icu["nu"] == nil)
         #expect(LocaleKeywords("en-u-ca-gregory")["ca"] == "gregorian")
         let long = LocaleKeywords("en-u-ca-islamic-umalqura-hc-h23")
         #expect(long["ca"] == "islamic-umalqura" && long["hc"] == "h23")
@@ -102,7 +103,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         #expect(privateUse.base == "ja-JP" && privateUse["nu"] == nil)
         let attribute = LocaleKeywords("en-US-POSIX-u-attr-nu-latn")
         #expect(attribute.base == "en-US-POSIX" && attribute["nu"] == "latn")
-        #expect(canonicalLocale("th_th@calendar=buddhist") == "th-TH" && canonicalLocale("en-u-hc-h23") == "en")
+        #expect(canonicalLocale("th-th-u-ca-buddhist") == "th-TH" && canonicalLocale("en-u-hc-h23") == "en" && canonicalLocale("th_TH") != "th-TH")
     }
 
     /// The keyword fw: the first day of the week changes the week fields; the days of the first week stay
@@ -355,7 +356,7 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
         for line in golden("format-keywords-icu4c.txt") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             let numbers = fields[2].split(whereSeparator: { $0 == "d" || $0 == "t" }).map { DateStyle(rawValue: Int($0)!)! }
-            let formatter = try formatter(fields[2].hasPrefix("d") ? numbers.first : nil, fields[2].contains("t") ? numbers.last : nil, fields[0])
+            let formatter = try formatter(fields[2].hasPrefix("d") ? numbers.first : nil, fields[2].contains("t") ? numbers.last : nil, LocaleForm.bcp47(fields[0]))
             if formatter.format(secondsSince1970: Double(fields[3])!) != fields[4] { different.append("\(fields[0]) \(fields[2]) \(fields[3])") }
             count += 1
         }
