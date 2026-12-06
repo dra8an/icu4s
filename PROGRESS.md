@@ -633,3 +633,11 @@ The user's instructions: the areas of ICU4C that are not started, each in a modu
 - [x] P36 (2026-11-24, decision 182). Numbering systems written by rules in an app: `icu-data.json`'s `numbering-system` (question 39); `Scripts/check-example.sh` case 15.
 - [x] M3b (2026-11-21, decision 141). StringPrep (RFC 3454 profiles; ICU4C's usprep). Module `StringPrep`, one data kind for each of ICU4C's 12 profile files. Every code point and 20,000 random texts in the 12 profiles: 2,979,648 lines, all the same as ICU4C.
 
+
+## A public locale value (plan of 2026-12-06, question 25, decisions 214–216)
+
+Worked on in the day with the user's word ("lets implement this now. work on your own"). Three phases:
+
+- [x] L1 (2026-12-06). `Locale` (module and product `Locales`, no data, no other module): a BCP 47 identifier read into its parts (UTS #35 syntax, canonical case and order), the validating initializer from parts (ICU4C's LocaleBuilder as initializers). ICU4X's fixtures of icu_locale_core (87 cases) as `LocaleValueTests`; 21 of ICU4C's LocaleBuilder tests ported as `LocaleBuilderTests` (and 6 more of its steps), the 4-letter language and "_" between variants as the differences on purpose.
+- [ ] L2. Likely subtags (maximize, minimize) and canonical forms (aliases) in the product LikelySubtags: a data kind of CLDR's likely subtags and one of its aliases, cut for each app; CLDR's test files likelySubtags.txt and localeCanonicalization.txt (as ICU4C 80 has them).
+- [ ] L3. BCP 47 only everywhere (decision 214): Core's `canonicalLocale` and `LocaleKeywords`, LocaleNames, LikelySubtags' reading; the data tool's note on ICU's form and the conversion of `.lproj` names; the tests and comparisons that pass ICU's form converted on their side; the audit (the locale tests "ported" or "not applicable by design"); the full checks.
