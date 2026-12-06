@@ -365,6 +365,32 @@ applicable by design (decisions 102, 219)". A comparison with ICU4C 80 (strict):
 for the field sets and patterns of the date comparisons, in every locale and calendar (round trips), and texts that must
 fail. Sizes, speed against ICU4C, overview pages, `///` comments, the audit (hand file edited), DECISIONS.md under 219.
 
+### T23. Spelled-out numbers: SpelledOutNumberFormatter (question 27, decision 220)
+
+- Status: to do
+- From: the user, 2026-12-06 ("B, formatting only for now", "add custom rules, take all suggestions, add to overnight")
+- Estimate: about 4–7 h
+- Where it stopped: —
+
+**What.** Decision 220, its six points. Extend RuleNumbers' engine (no second engine) with what spell-out needs that the
+numbering systems did not: the plural substitution `$(cardinal,...)$` / `$(ordinal,...)$` (on Plurals), the rest of ICU4C's
+rule syntax (rbnf.cpp, nfrs.cpp, nfrule.cpp, nfsubs.cpp: fraction rules, infinity and NaN, `>>>`, `%%` private sets, the
+lenient-parse section read and ignored), `DecimalNumber` input beyond Int64 and Double, and RBNF's capitalization context.
+The formatter: typed styles with gender and case, the fallback of point 1, nil for a style the locale lacks, the caller's
+rules (throwing, hardened: limits on mutual calls and depth). Data: the spell-out rule sets in the data (a set of the kind
+numbers or a kind of its own; measure both), cut by style and by the sets a style calls; the data tool's reading of the
+styles in the code (literal styles: their sets; a style at run time: all public spell-out sets of the locales, with a note).
+A product of its own: a number app that does not spell out carries none of it, and a numbering-system app (RuleNumbers)
+not more than now (measure both).
+
+**Checks.** Port ICU4C's waiting RBNF tests of formatting (the audit: itrbnf.cpp's format tests, with its 12 of caller rules;
+cnumtst.c's spell-out cases; reldatefmttest.cpp's one); parsing ones "not built (decision 220)", durations "not applicable
+(decision 208)". A comparison with ICU4C 80 in `Scripts/verify-icu4c.sh` (part of numbers): every public spell-out rule
+set of every locale on a set of numbers (0–200, round and large numbers, negatives, fractions, Int64's ends) and on a monkey
+of random numbers; every difference explained. Sizes (a spell-out app per style, a numbering-system app before and after),
+speed against ICU4C (`Tests/Benchmark`), the overview page and `///` comments, the audit (the hand file edited, not
+rewritten), DECISIONS.md under 220.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
