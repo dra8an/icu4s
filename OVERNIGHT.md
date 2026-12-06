@@ -299,6 +299,72 @@ and data tool tests, `Scripts/verify-icu4c.sh converters charsetdetection` (ever
 examples. The product's overview page and its `///` comments; DECISIONS.md (a follow-up of 211/213). No renaming
 suggestions; the product's name is a working name for the user.
 
+### T20. The machine forms of dates: ISO 8601 and RFC 9557 into the values (question 27, option A)
+
+- Status: to do
+- From: the user, 2026-12-06 (decisions 218, 219: "go with your suggestions for all four ... add those to overnight")
+- Estimate: about 1–2 h
+- Where it stopped: —
+
+**What.** `PlainDate(iso8601: "2025-01-05")`, `PlainTime(iso8601: "10:07:03.5")`, `PlainDateTime(iso8601: ...)` and
+`ZonedDateTime(rfc9557: "2025-01-05T10:07:03+01:00[Europe/Berlin]")` (with `[u-ca=hebrew]` for a calendar), each a failable
+initializer (nil for text that is not the form), as ICU4X's `Date::try_from_str` and the rest of `components/time/src/ixdtf.rs`
+(port its syntax and its test cases; the offset against the zone's rules as ICU4X decides it, recorded). No locale data.
+**Size:** decision 190's second part: an app that uses `PlainDate` and does not read these forms must not carry the reading
+code. Measure a date app (`Scripts/app-size.py`) before and after; if it grows, put the initializers in a module of their own
+(a working name, e.g. `DateParsing`, shared with T22), whose import adds them. Tests: ICU4X's ixdtf cases, round trips with
+the values' own ISO form. `///` comments; DECISIONS.md under 219.
+
+### T21. The number parsers: DecimalParser, PercentParser, CurrencyParser (question 27, option B)
+
+- Status: to do
+- From: the user, 2026-12-06 (decisions 218, 219)
+- Estimate: about 4–6 h
+- Where it stopped: —
+
+**What.** A port of ICU4C's number parser in its **strict** mode (numparse_*.cpp, `NumberParserImpl`, `PARSE_MODE_STRICT` as
+`setLenient(false)` gives it) on icu4s's number data: `DecimalParser` (grouping, signs, exponents, the digits of the
+locale's numbering system and of others ICU4C reads), `PercentParser` (% and ‰ when the pattern has them; the value divided
+as ICU4C does), `CurrencyParser` (an amount and its currency: the symbols and names of the currencies that the app's data
+has, decision 219). Each made from the same settings as its formatter (`NumberOptions`, a skeleton, a pattern, a style:
+the same initializers as `DecimalFormatter`, `PercentFormatter`, `CurrencyFormatter`), so that a parser reads what its
+formatter writes; the result a `DecimalNumber` (and a currency code), with ICU4C's parse position (how far it read) where
+the API needs it. Modules of their own (working names, e.g. `NumberParsing`, `CurrencyParsing`): an app that only formats
+carries none of it (measure the number apps before and after: no growth). No code copied from the formatters: share the
+symbols and patterns through package API (the project's rule).
+
+**Checks.** Port ICU4C's waiting parse tests (the audit: numfmtst 34, numrgts 17, cnumtst 14, numbertest_parse 6, nmfmtrt 1,
+currtest 1, static_unisets_test 2) and the parse rows of numberformattestspecification.txt (about 437), in strict mode; a test
+that checks only lenient behaviour becomes "not applicable by design (decision 219)". A comparison with ICU4C 80 in
+`Scripts/verify-icu4c.sh` (a component or a part of numbers): an oracle that parses with `setLenient(false)`, on the texts
+that icu4s's formatters write in every locale (round trips) and on a set of texts that must fail; every difference
+explained. Sizes of a parsing app and of the formatting apps (`Scripts/app-size.py`); speed of a parse against ICU4C
+(`Tests/Benchmark`). Overview pages, `///` comments, the audit regenerated (the hand file edited, not rewritten: its
+2026-12-06 lesson), DECISIONS.md under 219.
+
+### T22. The date parsers: DateTimeParser and DatePatternParser (question 27, option C)
+
+- Status: to do
+- From: the user, 2026-12-06 (decisions 218, 219)
+- Estimate: about 5–8 h (after T20 and T21)
+- Where it stopped: —
+
+**What.** A port of ICU4C's `SimpleDateFormat::parse` and `subParse` in its **strict** mode (`setLenient(false)` and the 4
+`UDAT_PARSE_*` leniencies off), on icu4s's date data: `DatePatternParser` (an explicit pattern and a locale, as
+`DatePatternFormatter`) and `DateTimeParser` (the field set and locale of a `DateTimeFormatter`, reading the pattern that the
+formatter writes). The answers of decision 219: an impossible date is an error (`overflow: .reject`); a 2-digit year only
+with a reference the caller gives (a year or the window's start); the result is the value of the field set (`PlainDate`,
+`PlainTime`, `PlainDateTime`, `ZonedDateTime`), and only field sets that have such a type (not `.yearMonth`, `.monthDay`);
+zones: offsets always, names of the zones that the app's data has (generic names by metazone and region, as ICU4C's
+TimeZoneFormat::parse). Every calendar of the formatters (eras, leap months). A module of its own (shared with T20 if T20
+made one); an app that only formats carries none of it (measure).
+
+**Checks.** Port ICU4C's waiting date parse tests (the audit: dtfmttst 33, dtfmrgts 22, cdtrgtst 7, cdattst 5, cdtdptst 3,
+dtfmtrtts 2, miscdtfm 1, incaltst 1, tzfmttst 4) in strict mode; the lenient ones and those of lenient Calendar fields "not
+applicable by design (decisions 102, 219)". A comparison with ICU4C 80 (strict): the texts that icu4s's formatters write
+for the field sets and patterns of the date comparisons, in every locale and calendar (round trips), and texts that must
+fail. Sizes, speed against ICU4C, overview pages, `///` comments, the audit (hand file edited), DECISIONS.md under 219.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
