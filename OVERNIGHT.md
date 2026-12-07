@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 **Run in progress.** Started 2026-12-06 15:54 (the user's /overnight, no end time: the end is when the queue and the final
 checks are done, about 26–41 h, around 2026-12-08). caffeinate: task bljoo0991 (50 h). Retry job: 2f3e3ce8 (7,37 * * * *).
 Work folder: /tmp/overnight-2026-12-06. Queue order: T19, T17, T18, T20, T21, T22, T23, T24.
-Now: T24 (the converters' API), from 22:47.
+Now: the final checks (the full swift test, the full verify-icu4c.sh), from 23:14.
 
 ## Queue
 
@@ -397,7 +397,7 @@ rewritten), DECISIONS.md under 220.
 
 ### T24. The converters' API (question 26, decisions 221–224)
 
-- Status: running (since 22:47, expected end about 02:30)
+- Status: done (23:14): decision 231; converter apps within ±0.7 KB (UTF-8 +554 B with the streaming types); converters and charsetdetection as committed
 - From: the user, 2026-12-06 (decisions 221–224)
 - Estimate: about 3–5 h (after T18, which splits the Unicode forms out of the core and removes the copy code)
 - Where it stopped: —
@@ -456,6 +456,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
+| T24 converters' API | done | Converter(named:) for any name, name functions static, no data in the public API (decision 221); Converter a final class with with(...) (223); Decoder/Encoder for text in pieces, 20 converters split at every position as the whole, 2 ccapitst tests (222); nextCodePoint and checked setters out of apps (224); UTF-8 app +554 B, 1252 +661, ISO-2022-JP −597; no copy code; comparisons as committed | 099d464 … 87c6368 |
 | T23 spelled-out numbers | done | SpelledOutNumberFormatter (SpelledOutNumbers): a German spell-out app 211,035 B of code + 15,268 B of data; DecimalNumber through SpelledOutDecimalNumbers (−84.5 KB for apps without it); numbering-system apps +31,132 B (one engine, decided alone); 3,145,340 lines of every locale's public rule sets the same as ICU4C (known: the smallest Int64, ICU4C's rbnf locale tree); 32 itrbnf tests ported, 130,000 fuzzed caller rules; speed ▼ 1.24–1.34× (en 555 ns, ICU4C 445; the first version ▼ 6.4×); an ICU4C hang written up (pl, 1.000000000001); the cut by style proposed as T25 | dc5997d … db83e12 |
 | T22 date parsers | done | DatePatternParser (+47,048 B in a date app), DateTimeParser (+51,470 B); formatting apps −180 B; 382,902 of 385,056 texts as ICU4C (the rest explained, 2 ICU4C bugs written up); speed even with ICU4C (en 1,365 ns, ICU4C 1,368); zone names, week fields, numbers by rules not read yet | 64e00a3 … ea23a4c |
 | T21 number parsers | done | DecimalParser, PercentParser (+41,300 B in a decimal app), CurrencyParser (+71,838 B); formatting apps +24 B; 442,169 of 448,101 texts as ICU4C (the rest explained, 2 ICU4C bugs written up); speed ▼ 1.0–1.44× (en decimal 367 ns, ICU4C 316); 89 strict spec cases + 5 tests ported, 68 strict tests left | f194567 … b1fc81e, this commit |
@@ -603,3 +604,4 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 21:12 T22 step 5 (60db210): speed ▼ 2× -> even with ICU4C (a guess for the search, no era search, one call per month, no fold lookup for uncased scripts); numberparse and dateparse unchanged.
 - 21:15 T22 checks: all tests, docs coverage, 62 overview examples; 2 ICU4C tests ported, the audit updated (ea23a4c). T22 done. T23 started.
 - 22:47 T23 done: the kind numbers/spellout (99 locales), the engine with all of ICU4C's rule syntax, SpelledOutNumberFormatter and the glue SpelledOutDecimalNumbers, the spellout comparison (3,145,340 lines the same), 32 itrbnf tests, fuzzing (3 crashes found in the reader and fixed), speed ▼ 6.4× -> ▼ 1.24–1.34× (a String built by a generic path), sizes, docs, audit, decision 230 (db83e12). T24 started.
+- 23:14 T24 done (099d464 step A, 47f8301 B, 039988e C, 87c6368 D): decision 231. The queue is empty; the final checks start.
