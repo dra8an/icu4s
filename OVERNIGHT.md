@@ -552,3 +552,4 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 16:48 icu4s-verify localenames reads the items through LocaleForm.bcp47 (as the golden test); names again: 312,202 = 166,751 as committed + 145,451 on 75 identifiers that exist only in ICU's form (x_private, i_klingon, en@a=b;c, en_US.UTF-8, ...; the golden test's 715 in its sample). T19 done.
 - 16:48 T17 started.
 - 16:52 T17 step 1: TimeZoneNames built, all tests pass; a1dfa80. 16:55 sizes before/after started.
+- 16:59 T17 sizes (content, clean builds of 6fbf5e5 and a1dfa80): date-plain 281,170 -> 261,678 (−19,492), date-zone without the product 309,334 -> 289,538 (−19,796, data −317), zone-loop −19,796, interval −19,652; with TimeZoneNames +4,962 (date-zone-names 314,296): too much, the writer has the old method's ISO and no-names branches (dead, duplicated): to remove with the copy-code fix after the comparisons (dates, messageformat, 16:58–~17:30).
