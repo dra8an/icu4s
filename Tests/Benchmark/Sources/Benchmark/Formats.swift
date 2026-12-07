@@ -5,6 +5,8 @@
 import Core
 import Numbers
 import Currencies
+import NumberParsing
+import CurrencyParsing
 import CompactNumbers
 import NumberSkeletons
 import Plurals
@@ -53,6 +55,34 @@ func numberRows() {
         measure("number.compact.\(locale)", items: values.count) {
             var hash = OutputHash()
             for value in values { hash.add(compact.format(value)) }
+            return hash.value
+        }
+        // The parsers (overnight T21): what the formatters wrote, read back; the hash of the value in hundredths (in
+        // ten-thousandths for the percent: its value is a hundredth of the number).
+        let decimalTexts = values.map { decimal.format($0) }, percentTexts = values.map { percent.format($0) }
+        // Swiss francs: ICU4C does not read a currency of one character at the end after the currency spacing ("1.234,50 €";
+        // Docs/ICU4C-bugs/numbers/Currency-after-spacing-at-the-end-not-read.md).
+        let francs = CurrencyFormatter(currency: "CHF", locale: locale)
+        let currencyTexts = values.map { francs.format($0) }
+        let decimalParser = DecimalParser(locale: locale), percentParser = PercentParser(locale: locale)
+        let currencyParser = CurrencyParser(currency: "CHF", locale: locale)
+        func scaled(_ number: DecimalNumber?, _ factor: Double) -> String {
+            guard let number, let value = Double(number.description) else { return "fail" }
+            return String(Int64((value * factor).rounded()))
+        }
+        measure("number.parse.decimal.\(locale)", items: values.count) {
+            var hash = OutputHash()
+            for text in decimalTexts { hash.add(scaled(decimalParser.parse(text), 100)) }
+            return hash.value
+        }
+        measure("number.parse.percent.\(locale)", items: values.count) {
+            var hash = OutputHash()
+            for text in percentTexts { hash.add(scaled(percentParser.parse(text), 10_000)) }
+            return hash.value
+        }
+        measure("number.parse.currency.\(locale)", items: values.count) {
+            var hash = OutputHash()
+            for text in currencyTexts { hash.add(scaled(currencyParser.parse(text)?.amount, 100)) }
             return hash.value
         }
         measure("number.create.decimal.\(locale)", items: 1) {

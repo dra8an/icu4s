@@ -39,9 +39,9 @@ package final class NumberParseRules: Sendable {
     /// The power of 10 that the value is divided by: 2 for a percent pattern, 3 for per mille.
     let magnitudeDivisor: Int
     /// For a currency: the currency's own strings and those of the other currencies of the data.
-    let currency: CurrencyParseNames?
+    let currency: (any CurrencyMatching)?
 
-    package init(writer: NumberWriter, integerOnly: Bool = false, currency: CurrencyParseNames? = nil) {
+    package init(writer: NumberWriter, integerOnly: Bool = false, currency: (any CurrencyMatching)? = nil) {
         let symbols = writer.symbols
         let pattern = writer.pattern
         let monetary = currency != nil || pattern.positive.hasCurrencySign
@@ -107,12 +107,19 @@ package final class NumberParseRules: Sendable {
         // A stable sort: longest prefix first, then longest suffix (AffixMatcher::compareTo, a bubble sort in ICU4C).
         let lengths = affixPatternLengths
         func length(_ index: Int) -> Int { index < 0 ? 0 : lengths[index] }
-        affixMatchers = matchers.enumerated().sorted { a, b in
-            let (x, y) = (a.element, b.element)
-            if length(x.prefix) != length(y.prefix) { return length(x.prefix) > length(y.prefix) }
-            if length(x.suffix) != length(y.suffix) { return length(x.suffix) > length(y.suffix) }
-            return a.offset < b.offset
-        }.map { $0.element }
+        // An insertion sort (at most 4 matchers; the standard library's stable sort is kilobytes of code).
+        for i in matchers.indices {
+            var j = i
+            while j > 0 {
+                let (x, y) = (matchers[j - 1], matchers[j])
+                let after = length(x.prefix) != length(y.prefix) ? length(x.prefix) < length(y.prefix)
+                    : length(x.suffix) < length(y.suffix)
+                guard after else { break }
+                matchers.swapAt(j - 1, j)
+                j -= 1
+            }
+        }
+        affixMatchers = matchers
     }
 }
 
@@ -206,7 +213,7 @@ enum ParseSet: UInt8, Sendable {
 
 /// The text helpers of ICU4C's StringSegment, on UTF-16 code units, with case folding (the parse is not case
 /// sensitive, ICU4C's default).
-enum ParseText {
+package enum ParseText {
     static func codePointLength(_ text: [UInt16], _ at: Int) -> Int {
         at + 1 < text.count && UTF16.isLeadSurrogate(text[at]) && UTF16.isTrailSurrogate(text[at + 1]) ? 2 : 1
     }
@@ -243,7 +250,7 @@ enum ParseText {
         return lower.count == 1 ? lower.first!.value : c
     }
 
-    static func equalFolded(_ a: UInt32, _ b: UInt32) -> Bool { a == b || fold(a) == fold(b) }
+    package static func equalFolded(_ a: UInt32, _ b: UInt32) -> Bool { a == b || fold(a) == fold(b) }
 
     /// The code points whose simple case folding (CaseFolding.txt of ICU4C 80, Unicode 18) is not the standard library's
     /// lowercase mapping, in runs with the same difference: (first, last, folded minus the code point). Made from the
@@ -300,131 +307,13 @@ enum ParseText {
     ]
 }
 
-/// The currencies that a currency parser reads (CombinedCurrencyMatcher and uprv_parseCurrency of ICU4C): the
-/// formatter's currency by its symbol (case sensitive) and its ISO code, and every currency of the locale's data by its
-/// symbols, ISO codes and names (decision 219: the currencies that the app's data has). A final class of lets.
-package final class CurrencyParseNames: Sendable {
-    /// The codes; 0 is the formatter's currency.
-    let codes: [String]
-    let symbol: [UInt16], isoCode: [UInt16]
-    /// The text between a currency and a number (CLDR's currency spacing: a no-break space).
-    let insert: [UInt16] = [0xA0]
-    /// ICU4C's sorted lists: the names in capitals (each at the length of the name before, as ICU4C keeps it) and the
-    /// symbols with the ISO codes and their equivalents; with the index of their code.
-    let names: [(units: [UInt16], code: Int)]
-    let symbols: [(units: [UInt16], code: Int)]
-    var hasEmptySymbol: Bool { symbol.isEmpty }
-
-    /// `currencies`: the currencies of the locale's data, each with its symbol, name and plural names; the formatter's
-    /// currency is `code` with `symbol`.
-    package init(code: String, symbol: String, currencies: [(code: String, symbol: String?, name: String?, plurals: [String])]) {
-        var codes = [code]
-        var index: [String: Int] = [code: 0]
-        func number(_ code: String) -> Int {
-            if let found = index[code] { return found }
-            codes.append(code)
-            index[code] = codes.count - 1
-            return codes.count - 1
-        }
-        var names: [(units: [UInt16], code: Int)] = [], symbols: [(units: [UInt16], code: Int)] = []
-        for currency in currencies {
-            let at = number(currency.code)
-            if let symbol = currency.symbol {
-                symbols.append((Array(symbol.utf16), at))
-                for other in CurrencyParseNames.equivalents(symbol) { symbols.append((Array(other.utf16), at)) }
-            }
-            if let name = currency.name { names.append((CurrencyParseNames.upper(name), at)) }
-            symbols.append((Array(currency.code.utf16), at))
-            for plural in currency.plurals { names.append((CurrencyParseNames.upper(plural), at)) }
-        }
-        func before(_ a: (units: [UInt16], code: Int), _ b: (units: [UInt16], code: Int)) -> Bool {
-            for i in 0..<min(a.units.count, b.units.count) where a.units[i] != b.units[i] { return a.units[i] < b.units[i] }
-            return a.units.count < b.units.count
-        }
-        self.codes = codes
-        self.names = names.sorted(by: before)
-        self.symbols = symbols.sorted(by: before)
-        self.symbol = Array(symbol.utf16)
-        isoCode = Array(code.utf16)
-    }
-
-    /// The name in capitals, at its length before (ICU4C's toUpperCase in collectCurrencyNames keeps the length of the
-    /// name; what is beyond the capitals is zero here).
-    static func upper(_ name: String) -> [UInt16] {
-        let length = name.utf16.count
-        var units = Array(name.uppercased().utf16.prefix(length))
-        while units.count < length { units.append(0) }
-        return units
-    }
-
-    /// The symbols that ICU4C takes as the same (root's parse sets of currencies: getCurrSymbolsEquiv).
-    static func equivalents(_ symbol: String) -> [String] {
-        let groups = [["$", "\u{FF04}", "\u{FE69}"], ["\u{A3}", "\u{FFE1}", "\u{20A4}"], ["\u{20B9}", "Rp", "Rs", "\u{20A8}"],
-                      ["\u{A5}", "\u{FFE5}"], ["\u{20A9}", "\u{FFE6}"]]
-        guard let group = groups.first(where: { $0.contains(symbol) }) else { return [] }
-        return group.filter { $0 != symbol }
-    }
-
-    /// searchCurrencyName of ICU4C: the longest name of a sorted list that the text starts with, by its binary search
-    /// for each character and a linear search when fewer than 10 names are left.
-    static func search(_ list: [(units: [UInt16], code: Int)], _ text: [UInt16], _ textLength: Int) -> (length: Int, index: Int) {
-        var maxLength = 0, maxIndex = -1
-        var begin = 0, end = list.count - 1
-        for index in 0..<textLength {
-            let key = index < text.count ? text[index] : 0
-            let match = binarySearch(list, index, key, &begin, &end)
-            if begin == -1 { break }
-            if match != -1 { (maxLength, maxIndex) = (index + 1, match) }
-            if end - begin < 10 {
-                for candidate in begin...max(begin, end) where candidate <= end {
-                    let name = list[candidate].units
-                    if name.count > maxLength && name.count <= textLength && name.count <= text.count
-                        && Array(text[0..<name.count]) == name {
-                        (maxLength, maxIndex) = (name.count, candidate)
-                    }
-                }
-                break
-            }
-        }
-        return (maxLength, maxIndex)
-    }
-
-    static func binarySearch(_ list: [(units: [UInt16], code: Int)], _ index: Int, _ key: UInt16, _ begin: inout Int, _ end: inout Int) -> Int {
-        var first = begin, last = end
-        while first <= last {
-            let mid = (first + last) / 2
-            let name = list[mid].units
-            if index >= name.count {
-                first = mid + 1
-            } else if key > name[index] {
-                first = mid + 1
-            } else if key < name[index] {
-                last = mid - 1
-            } else {
-                var l = begin, r = mid
-                while l < r {
-                    let m = (l + r) / 2
-                    if index >= list[m].units.count || list[m].units[index] < key { l = m + 1 } else { r = m }
-                }
-                begin = l
-                l = mid
-                r = end
-                while l < r {
-                    let m = (l + r) / 2
-                    if list[m].units.count < index {
-                        l = m + 1
-                    } else if index < list[m].units.count && list[m].units[index] > key {
-                        r = m
-                    } else {
-                        l = m + 1
-                    }
-                }
-                end = index < list[r].units.count && list[r].units[index] > key ? r - 1 : r
-                return list[begin].units.count == index + 1 ? begin : -1
-            }
-        }
-        begin = -1
-        end = -1
-        return -1
-    }
+/// The currencies that a currency parser reads (CombinedCurrencyMatcher of ICU4C, after the currency spacing): the
+/// product CurrencyParsing has them, so that a parser of numbers carries none of their code.
+package protocol CurrencyMatching: Sendable {
+    /// The ISO codes of the currencies that `match` gives the index of.
+    var codes: [String] { get }
+    /// Whether the formatter's currency has an empty symbol (the affixes are then also read without the currency).
+    var hasEmptySymbol: Bool { get }
+    /// The currency at `start` of the text (UTF-16 units, up to `end`): its length and the index of its code.
+    func match(_ text: [UInt16], _ start: Int, _ end: Int) -> (length: Int, currency: Int)?
 }

@@ -487,7 +487,7 @@ case "numberparse":
             if fields[1].hasPrefix("currency ") {
                 let code = String(fields[1].dropFirst(9))
                 let formatter = LoadedData.full.currencyFormat.currencyFormatter(currencyCode: code, inLocaleIdentifier: fields[0])
-                let made = CurrencyParser(formatter, tables: LoadedData.full.currencyFormat, locale: fields[0]).rules
+                let made = CurrencyParser(formatter, code: code, tables: LoadedData.full.currencyFormat, locale: fields[0]).rules
                 rules[key] = made
                 return made
             }

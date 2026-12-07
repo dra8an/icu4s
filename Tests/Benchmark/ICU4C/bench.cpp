@@ -5,6 +5,9 @@
 //     bench <corpora folder> [row prefix ...]
 // Each line: the row, the nanoseconds of one operation for the bar and for the context, the hash.
 
+#include "unicode/curramt.h"
+#include "unicode/numfmt.h"
+#include "unicode/parsepos.h"
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
@@ -348,6 +351,42 @@ static void numberRows() {
                 for (auto &value : values) { UErrorCode e = U_ZERO_ERROR; sum += kind.formatter.formatDecimal(value, e).toString(e).length(); }
                 return sum;
             });
+        }
+        // The parsers (overnight T21): DecimalFormat in strict mode reads what the formatters wrote; the hash of the
+        // value in hundredths (ten-thousandths for the percent).
+        {
+            UErrorCode e = U_ZERO_ERROR;
+            std::unique_ptr<NumberFormat> decimalFormat(NumberFormat::createInstance(locale, e));
+            std::unique_ptr<NumberFormat> percentFormat(NumberFormat::createPercentInstance(locale, e));
+            std::unique_ptr<NumberFormat> currencyFormat(NumberFormat::createCurrencyInstance(locale, e));
+            currencyFormat->setCurrency(u"CHF", e);
+            LocalizedNumberFormatter francs = NumberFormatter::withLocale(locale).unit(CurrencyUnit(u"CHF", e));
+            for (NumberFormat *f : {decimalFormat.get(), percentFormat.get(), currencyFormat.get()}) { f->setLenient(false); }
+            struct Parse { const char *name; NumberFormat *format; LocalizedNumberFormatter writer; double factor; bool currency; };
+            Parse parses[] = {{"decimal", decimalFormat.get(), kinds[0].formatter, 100, false},
+                              {"percent", percentFormat.get(), kinds[1].formatter, 10000, false},
+                              {"currency", currencyFormat.get(), francs, 100, true}};
+            for (auto &parse : parses) {
+                std::vector<UnicodeString> texts;
+                for (auto &value : values) { UErrorCode e2 = U_ZERO_ERROR; texts.push_back(parse.writer.formatDecimal(value, e2).toString(e2)); }
+                row(std::string("number.parse.") + parse.name + "." + name, (int)values.size(), [&] {
+                    Hash hash;
+                    for (auto &text : texts) {
+                        ParsePosition position(0);
+                        Formattable result;
+                        if (parse.currency) {
+                            std::unique_ptr<CurrencyAmount> amount(parse.format->parseCurrency(text, position));
+                            if (amount) { result = amount->getNumber(); }
+                        } else {
+                            parse.format->parse(text, result, position);
+                        }
+                        if (position.getIndex() != text.length()) { hash.add(UnicodeString(u"fail")); continue; }
+                        UErrorCode e2 = U_ZERO_ERROR;
+                        hash.add(UnicodeString::fromUTF8(std::to_string(llround(result.getDouble(e2) * parse.factor))));
+                    }
+                    return hash.value;
+                }, nullptr);
+            }
         }
         row(std::string("number.create.decimal.") + name, 1, [&] {
             Hash hash; UErrorCode e = U_ZERO_ERROR;

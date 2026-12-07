@@ -129,6 +129,27 @@ print(total)
 ''', []),
     # Overnight T12 (2026-12-02): a date app that shows no zone (its pattern has none; no TimeZoneRules), and one that
     # shows the short name of a zone: what the zone code costs an app without zones.
+    # Overnight T21: the number formatters without and with their parsers (NumberParsing, CurrencyParsing).
+    "decimal-format": (["Numbers"], '''import Numbers
+print(DecimalFormatter(locale: "de").format(DecimalNumber(CommandLine.arguments.last!) ?? DecimalNumber(1234)))
+''', []),
+    "decimal-parse": (["Numbers", "NumberParsing"], '''import Numbers
+import NumberParsing
+print(DecimalParser(locale: "de").parse(CommandLine.arguments.last!) as Any)
+''', []),
+    "percent-parse": (["Numbers", "NumberParsing"], '''import Numbers
+import NumberParsing
+print(PercentParser(locale: "de").parse(CommandLine.arguments.last!) as Any)
+''', []),
+    "currency-format": (["Numbers", "Currencies"], '''import Numbers
+import Currencies
+print(CurrencyFormatter(currency: "EUR", locale: "de").format(DecimalNumber(CommandLine.arguments.last!) ?? DecimalNumber(1234)))
+''', []),
+    "currency-parse": (["Numbers", "Currencies", "NumberParsing", "CurrencyParsing"], '''import Numbers
+import Currencies
+import CurrencyParsing
+print(CurrencyParser(currency: "EUR", locale: "de").parse(CommandLine.arguments.last!) as Any)
+''', []),
     # Overnight T20: the date values without and with their machine forms (DateParsing, ZonedDateParsing).
     "plaindate": (["Dates"], '''import Dates
 let date = try! PlainDate(year: .extended(Int32(CommandLine.arguments.count) + 2023), month: .new(1), day: 5, calendar: Gregorian())
