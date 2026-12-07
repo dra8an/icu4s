@@ -422,10 +422,10 @@ examples and `///` comments (every call in the docs and examples changed), the s
 (decision 190: the API change adds nothing to an app that only decodes UTF-8 beyond the streaming types, measured), DECISIONS.md
 under 221–224.
 
-### T25. Spelled-out numbers: the data cut by style (decision 220, point 5; proposed by T23, not decided)
+### T25. Spelled-out numbers: the data cut by style (decision 220, point 5)
 
-- Status: proposed (for the user's word; not in this run's queue)
-- From: T23, 2026-12-06 (decided alone: all of a locale's sets ship for now)
+- Status: to do
+- From: proposed by T23, 2026-12-06; queued by the user 2026-12-07 ("queue it")
 - Estimate: about 3–4 h
 
 **What.** Today an app that spells out numbers gets all the spell-out and ordinal sets of its locales (de 8.4 KB, ru
@@ -480,7 +480,7 @@ with the most weight:
   `Converter(named:)`); the offsets stay in the machines.
 
 **For the user to decide:**
-1. T25 (proposed, not queued): the spell-out data cut by style, about 3–4 h; a Russian cardinal app would ship 4.2 KB of
+1. T25 (queued by the user 2026-12-07): the spell-out data cut by style, about 3–4 h; a Russian cardinal app would ship 4.2 KB of
    rules instead of 68.6 KB.
 2. T23: the numbering-system apps' +31 KB from the shared engine: keep, or move the spell-out paths behind hooks.
 3. The rest of the decided-alone rows of T17–T24 in `QUESTIONS.md`.
