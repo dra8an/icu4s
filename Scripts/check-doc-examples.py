@@ -67,10 +67,10 @@ def main():
     hooked = set()
     for code, _, _ in examples.values():
         for imported in re.findall(r"^import (\w+)$", code, re.M):
-            if imported in ("LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "StatefulConverters", "UnicodePropertySource", "TimeZoneNames"):
+            if imported in ("LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "StatefulConverters", "UnicodePropertySource", "TimeZoneNames", "UnicodeConverters"):
                 hooked.add(imported)
             if imported == "AllConverters":
-                hooked.add("StatefulConverters")
+                hooked.update(["StatefulConverters", "UnicodeConverters"])
             if imported == "SegmentationDictionariesCJ":
                 hooked.add("SegmentationDictionaries")
     for module, (code, _, _) in examples.items():

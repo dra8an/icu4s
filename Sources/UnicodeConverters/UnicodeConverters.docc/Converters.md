@@ -1,0 +1,3 @@
+# ``UnicodeConverters/Converters``
+
+The `Converter` of the module Converters, with the converters of the forms of Unicode, Latin-1 and ASCII as its constants: `Converter.utf8`, `Converter.utf16LE`, `Converter.latin1`, ...

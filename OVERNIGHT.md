@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 **Run in progress.** Started 2026-12-06 15:54 (the user's /overnight, no end time: the end is when the queue and the final
 checks are done, about 26–41 h, around 2026-12-08). caffeinate: task bljoo0991 (50 h). Retry job: 2f3e3ce8 (7,37 * * * *).
 Work folder: /tmp/overnight-2026-12-06. Queue order: T19, T17, T18, T20, T21, T22, T23, T24.
-Now: T18 (the forms of Unicode out of the Converters core), from 18:42, expected end 21:42–23:42.
+Now: T20 (the machine forms of dates), from 19:18, expected end 20:18–21:18.
 
 ## Queue
 
@@ -273,10 +273,10 @@ for the user.
 
 ### T18. The forms of Unicode out of the Converters core, opened by name through a data hook (item 11, option C)
 
-- Status: running (since 18:42, expected end 21:42–23:42)
+- Status: done (19:18): UnicodeConverters (decision 226): windows-1252 and ISO-2022-JP apps −30.5 to −30.8 KB, a UTF-8 app −6.2 KB; converters and charsetdetection as committed; speed within noise
 - From: the review of 2026-12-04, item 3 (item 11 of 12-02; the user: "C, add it to overnight")
 - Estimate: about 3–5 h
-- Where it stopped: step 1 done (7b165db), all tests pass; now the sizes before and after (18:47, ~15 min), then the copy code, the comparisons (converters, charsetdetection), the speed rows, the examples.
+- Where it stopped: —
 
 **What a tables-only app carries.** Measured 2026-12-04 (`Scripts/app-size.py --label item11 --map converter-utf8
 converter-1252`; `Verification/benchmarks/app-size-item11*.txt`): Converters is 95,918 bytes in a windows-1252 app, of
@@ -304,7 +304,7 @@ suggestions; the product's name is a working name for the user.
 
 ### T20. The machine forms of dates: ISO 8601 and RFC 9557 into the values (question 27, option A)
 
-- Status: to do
+- Status: running (since 19:18, expected end 20:18–21:18)
 - From: the user, 2026-12-06 (decisions 218, 219: "go with your suggestions for all four ... add those to overnight")
 - Estimate: about 1–2 h
 - Where it stopped: —
@@ -441,6 +441,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
+| T18 Unicode forms out of the Converters core | done | a windows-1252 or ISO-2022-JP app −30.5 to −30.8 KB of code, a UTF-8 app −6.2 KB; converters and charsetdetection as committed; speed within noise | 7b165db, 3bd4eaa |
 | T17 zone names as a product | done | date apps without zone names −20.3 to −20.8 KB; with TimeZoneNames +2.3 KB and short names ▲ 1.39–1.47× faster (one-slot cache), long names and locations ▲ 1.11–1.14×; no copy code | a1dfa80, 2977d4c, 01abfe9 |
 | T19 full comparison with ICU4C | done | 22 components, 50 min: all as committed but by design (keyword identifiers 5,005, usage 5,988; names +145,451 differences on 75 identifiers in ICU's form, decision 214) | |
 
@@ -564,3 +565,6 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 18:52 T18 sizes (content): converter-utf8 139,890 -> 134,266 (−5,624), converter-1252 259,513 -> 229,187 (−30,326), ISO-2022-JP −30,318, converter-listed −30,318, converter-utf7-names (AllConverters) −5,606, converter-loop −30,326. The UTF-8 app smaller too.
 - 18:58 T18 step 2: copy code left in the windows-1252 app 3,412 bytes (Converter 1,284 left to T24; the machines and outputs on the hot path left). ConverterInfo, MBCSPaths, ConverterSelector, ConverterNamePieces as final classes: +1,062 in converter-1252 (worse); only ConverterInfo and MBCSPaths: every app smaller (−607, −128, −504): kept (3bd4eaa); decided alone, QUESTIONS.md.
 - 18:59 T18 comparisons (converters, charsetdetection) started, ~5 min.
+- 19:04 T18 comparisons: converters and charsetdetection as committed.
+- 19:09 T18 speed: converter rows within noise but windows-1252 decode (34.8 committed -> 39 now); the commit before T18 in the same session: 43.3–48.2: not T18 (an older machine state in the committed file).
+- 19:18 T18 checks: docs coverage (the extended module's page added), the 56 overview examples (the script links UnicodeConverters as a hook product), the example apps pass. T18 done. T20 started.

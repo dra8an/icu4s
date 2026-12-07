@@ -45,3 +45,26 @@ Speed (`Tests/Benchmark` rows date.zone, ns per operation, best of 7; the output
 
 Decision 190: the cache adds 1,297 bytes, only in apps with TimeZoneNames; short names gain 31–37% per KB, long names and
 locations 9–11% per KB. The "no cache" column is the same speed as before T17 (short.en 531 then): the move costs no speed.
+
+## T18: the forms of Unicode, Latin-1 and ASCII in a product of their own
+
+Sizes (content in bytes, clean builds of 26c65b0 before and of each step after):
+
+| App | Before | Step 1 (the move) | Step 2 (ConverterInfo, MBCSPaths as classes) |
+|---|---:|---:|---:|
+| converter-utf8 (now with UnicodeConverters) | 139,890 | 134,266 | 133,659 |
+| converter-1252 | 259,513 | 229,187 | 229,059 |
+| converter-iso2022jp | 477,801 | 447,483 | 446,979 |
+| converter-listed | 251,153 | 220,835 | — |
+| converter-utf7-names (AllConverters) | 442,073 | 436,467 | — |
+| converter-loop | 5,569,915 | 5,539,589 | — |
+
+Tried and not kept: ConverterSelector and ConverterNamePieces as final classes too (converter-1252 230,249, +1,062 over
+step 1). The copy code left in a windows-1252 app (3,412 bytes before step 2): Converter 1,284 (T24), MBCSToUnicode 460 and
+MBCSFromUnicode 436 (per conversion), ConverterSelector 244, ConverterNamePieces 212, UnicodeOutput 184, ConverterUnicodeSet
+168, BytesOutput 16, UnicodeSetBuilder 16.
+
+Speed (ns, Tests/Benchmark rows converter.*): all rows within 1–5% of the committed numbers but windows-1252 decode (34.8
+committed, 38.9–39.7 now); the commit before T18, measured in the same session: 43.3–48.2 for that row, ISO-8859-1 29.0–30.9
+(now 29.3–30.7): no slowdown by T18. All outputs the same as ICU4C's.
+
