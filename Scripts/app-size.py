@@ -129,6 +129,27 @@ print(total)
 ''', []),
     # Overnight T12 (2026-12-02): a date app that shows no zone (its pattern has none; no TimeZoneRules), and one that
     # shows the short name of a zone: what the zone code costs an app without zones.
+    # Overnight T20: the date values without and with their machine forms (DateParsing, ZonedDateParsing).
+    "plaindate": (["Dates"], '''import Dates
+let date = try! PlainDate(year: .extended(Int32(CommandLine.arguments.count) + 2023), month: .new(1), day: 5, calendar: Gregorian())
+print(date.weekday, date.dayOfYear)
+''', []),
+    "plaindate-iso": (["Dates", "DateParsing"], '''import Dates
+import DateParsing
+let date = PlainDate(iso8601: CommandLine.arguments.last!, calendar: Gregorian())
+print(date?.weekday as Any, date?.dayOfYear as Any)
+''', []),
+    "zoned": (["Dates", "DateTimeFormats"], '''import Dates
+import DateTimeFormats
+let zoned = ZonedDateTime(secondsSince1970: Double(CommandLine.arguments.last!) ?? 1_700_000_000, zone: "Europe/Berlin", calendar: Gregorian())
+print(zoned.dateTime, zoned.offsetSeconds)
+''', []),
+    "zoned-rfc9557": (["Dates", "DateTimeFormats", "ZonedDateParsing"], '''import Dates
+import DateTimeFormats
+import ZonedDateParsing
+let zoned = ZonedDateTime(rfc9557: CommandLine.arguments.last!, calendar: Gregorian())
+print(zoned?.dateTime as Any, zoned?.offsetSeconds as Any)
+''', []),
     "date-plain": (["DatePatterns"], '''import DatePatterns
 let formatter = DatePatternFormatter(pattern: "d. MMMM y, HH:mm", calendar: .gregorian, locale: "de")
 print(formatter.format(secondsSince1970: Double(CommandLine.arguments.last!) ?? 1_700_000_000, offsetFromUTC: 3600))

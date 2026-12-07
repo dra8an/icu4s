@@ -1,0 +1,5 @@
+# Scripts/app-size.py at df44cc6+
+# case	stripped	over reference	content	content over reference	data bytes	property kinds (bytes)
+reference	95600	+0	40241	+0	5986	0 kinds, 0 bytes
+plaindate-iso	264912	+169312	198908	+158667	5986	0 kinds, 0 bytes
+zoned-rfc9557	596368	+500768	495624	+455383	33607	0 kinds, 0 bytes

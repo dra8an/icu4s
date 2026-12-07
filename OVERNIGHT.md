@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 **Run in progress.** Started 2026-12-06 15:54 (the user's /overnight, no end time: the end is when the queue and the final
 checks are done, about 26–41 h, around 2026-12-08). caffeinate: task bljoo0991 (50 h). Retry job: 2f3e3ce8 (7,37 * * * *).
 Work folder: /tmp/overnight-2026-12-06. Queue order: T19, T17, T18, T20, T21, T22, T23, T24.
-Now: T20 (the machine forms of dates), from 19:18, expected end 20:18–21:18.
+Now: T21 (the number parsers), from 19:41, expected end 23:41–01:41.
 
 ## Queue
 
@@ -304,7 +304,7 @@ suggestions; the product's name is a working name for the user.
 
 ### T20. The machine forms of dates: ISO 8601 and RFC 9557 into the values (question 27, option A)
 
-- Status: running (since 19:18, expected end 20:18–21:18)
+- Status: done (19:41): DateParsing and ZonedDateParsing (decision 227); +11 KB only in apps that read the forms; swift-foundation's Gregorian before 4717 BCE fixed
 - From: the user, 2026-12-06 (decisions 218, 219: "go with your suggestions for all four ... add those to overnight")
 - Estimate: about 1–2 h
 - Where it stopped: —
@@ -320,7 +320,7 @@ the values' own ISO form. `///` comments; DECISIONS.md under 219.
 
 ### T21. The number parsers: DecimalParser, PercentParser, CurrencyParser (question 27, option B)
 
-- Status: to do
+- Status: running (since 19:41, expected end 23:41–01:41)
 - From: the user, 2026-12-06 (decisions 218, 219)
 - Estimate: about 4–6 h
 - Where it stopped: —
@@ -441,6 +441,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
+| T20 ISO 8601 / RFC 9557 into the date values | done | DateParsing (+11,050 B in a plain-date app that reads them), ZonedDateParsing (+12,149 B); apps without them +4 B; ICU4X ixdtf cases pass; found and fixed a swift-foundation Gregorian bug before 4717 BCE | df44cc6, this commit |
 | T18 Unicode forms out of the Converters core | done | a windows-1252 or ISO-2022-JP app −30.5 to −30.8 KB of code, a UTF-8 app −6.2 KB; converters and charsetdetection as committed; speed within noise | 7b165db, 3bd4eaa |
 | T17 zone names as a product | done | date apps without zone names −20.3 to −20.8 KB; with TimeZoneNames +2.3 KB and short names ▲ 1.39–1.47× faster (one-slot cache), long names and locations ▲ 1.11–1.14×; no copy code | a1dfa80, 2977d4c, 01abfe9 |
 | T19 full comparison with ICU4C | done | 22 components, 50 min: all as committed but by design (keyword identifiers 5,005, usage 5,988; names +145,451 differences on 75 identifiers in ICU's form, decision 214) | |
@@ -568,3 +569,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 19:04 T18 comparisons: converters and charsetdetection as committed.
 - 19:09 T18 speed: converter rows within noise but windows-1252 decode (34.8 committed -> 39 now); the commit before T18 in the same session: 43.3–48.2: not T18 (an older machine state in the committed file).
 - 19:18 T18 checks: docs coverage (the extended module's page added), the 56 overview examples (the script links UnicodeConverters as a hook product), the example apps pass. T18 done. T20 started.
+- 19:30 T20 step 1 (df44cc6): DateParsing and ZonedDateParsing, ICU4X's ixdtf cases pass. The round trip found swift-foundation's Gregorian day numbers a day late before 4717 BCE (truncating division); fixed in icu4s's copy, bug file written; all tests pass.
+- 19:38 T20 sizes: apps without the readers +4 bytes; with them +11,050 (plain date) and +12,149 (zoned), after an internal record of plain numbers saved 3,525. Docs coverage complete, 58 overview examples pass. T20 done. T21 started.

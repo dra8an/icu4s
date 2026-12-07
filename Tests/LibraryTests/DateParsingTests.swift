@@ -80,10 +80,10 @@ private func gregorian(_ year: Int32, _ month: UInt8, _ day: UInt8) throws -> Pl
         // The first calendar is kept when none is critical.
         #expect(try #require(ISOText("2021-01-29 02:12:48+01:00:00[u-ca=japanese][u-ca=iso8601][u-ca=gregorian]", time: false)).calendar == "japanese")
         let hour = try #require(ISOText("2024-08-24T14:00:00-05[-05]", time: false))
-        #expect(hour.record.offset == .offset && hour.record.offsetSeconds == -18_000)
-        #expect(hour.record.zone == .offset && hour.record.zoneOffsetSeconds == -18_000)
+        #expect(hour.record.offset == ISORecord.offset && hour.record.offsetSeconds == -18_000)
+        #expect(hour.record.zone == ISORecord.offset && hour.record.zoneOffsetSeconds == -18_000)
         let zulu = try #require(ISOText("2024-08-24T14:00:00Z[America/Chicago]", time: false))
-        #expect(zulu.record.offset == .utc && zulu.zoneName == "America/Chicago")
+        #expect(zulu.record.offset == ISORecord.utc && zulu.zoneName == "America/Chicago")
         let seconds = try #require(ISOText("2024-08-24T14:00:00-00:00:30", time: false))
         #expect(seconds.record.offsetSeconds == -30 && seconds.record.offsetHasSeconds)
         #expect(try #require(ISOText("2022-06-05 043422.000", time: false)).record.fractionDigits == 3)

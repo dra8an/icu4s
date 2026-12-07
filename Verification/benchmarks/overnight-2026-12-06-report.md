@@ -68,3 +68,19 @@ Speed (ns, Tests/Benchmark rows converter.*): all rows within 1–5% of the comm
 committed, 38.9–39.7 now); the commit before T18, measured in the same session: 43.3–48.2 for that row, ISO-8859-1 29.0–30.9
 (now 29.3–30.7): no slowdown by T18. All outputs the same as ICU4C's.
 
+## T20: the machine forms of the date values
+
+Sizes (content in bytes; before: a58cacd, after: the commit of T20):
+
+| App | Before | After |
+|---|---:|---:|
+| plaindate (`PlainDate`, no reader) | 187,854 | 187,858 |
+| plaindate-iso (with `PlainDate(iso8601:)`) | — | 198,908 (first try: 202,433) |
+| zoned (`ZonedDateTime`, no reader) | 483,471 | 483,475 |
+| zoned-rfc9557 (with `ZonedDateTime(rfc9557:)`) | — | 495,624 (first try: 499,273) |
+
+The +4 bytes is the fix of the Gregorian day numbers before 4717 BCE. The first try had a package record with two
+raw-value enums (their conformances, witness tables and metadata, which an app keeps); as an internal record of plain
+numbers, −3,525 bytes. Of the 11,050 bytes left, the reader's own functions are about 6.5 KB; the rest is the class of
+the result, its strings and the code of the standard library they use.
+

@@ -25,20 +25,17 @@ extension ZonedDateTime {
     /// The value of a text that was read, with its zone.
     @usableFromInline
     package init?(read: ISOText, zoneIdentifier: String, zone: TimeZoneRules?, calendar: C) {
-        let record = read.record
-        guard record.zone == .name, let date = read.date(calendar: calendar), let time = read.time else { return nil }
+        guard read.zoneName != nil, let date = read.date(calendar: calendar), let time = read.time else { return nil }
         let dateTime = PlainDateTime(date: date, time: time)
         let local = Double((date.rataDie.dayNumber - RataDie.unixEpoch.dayNumber) * 86_400 + Int64(time.secondOfDay))
             + Double(time.nanosecond) / 1e9
-        switch record.offset {
-        case .utc:
+        if read.isUTC {
             self.init(secondsSince1970: local, zoneIdentifier: zoneIdentifier, zone: zone, calendar: calendar)
-        case .offset:
-            guard abs(record.offsetSeconds) <= 18 * 3600 else { return nil }
-            let instant = local - Double(record.offsetSeconds)
-            self.init(secondsSince1970: instant, zoneIdentifier: zoneIdentifier, zone: zone, calendar: calendar)
-            guard offsetSeconds == Int(record.offsetSeconds) else { return nil }
-        case .none:
+        } else if let offset = read.offsetSeconds {
+            guard abs(offset) <= 18 * 3600 else { return nil }
+            self.init(secondsSince1970: local - Double(offset), zoneIdentifier: zoneIdentifier, zone: zone, calendar: calendar)
+            guard offsetSeconds == Int(offset) else { return nil }
+        } else {
             self.init(dateTime, zoneIdentifier: zoneIdentifier, zone: zone)
         }
     }

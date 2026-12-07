@@ -6,38 +6,38 @@
 import CalendarCore
 import CalendarSimple
 
-/// What a text in the form gives, as plain numbers (the project's copy rule): the zone's name and the calendar as the
-/// ranges of their bytes in the text.
-package struct ISORecord: Sendable {
-    package enum Offset: UInt8, Sendable { case none, utc, offset }
-    package enum Zone: UInt8, Sendable { case none, offset, name }
+/// What a text in the form gives, as plain numbers (the project's copy rule; internal, with no enums, so that an app
+/// carries no metadata of it): the zone's name and the calendar as the ranges of their bytes in the text.
+struct ISORecord {
+    /// The kinds of `offset` and `zone`.
+    static let none: UInt8 = 0, utc: UInt8 = 1, offset: UInt8 = 2, name: UInt8 = 3
 
-    package var hasDate = false
-    package var year: Int32 = 0
-    package var month: UInt8 = 0, day: UInt8 = 0
-    package var hasTime = false
-    package var hour: UInt8 = 0, minute: UInt8 = 0, second: UInt8 = 0
+    var hasDate = false
+    var year: Int32 = 0
+    var month: UInt8 = 0, day: UInt8 = 0
+    var hasTime = false
+    var hour: UInt8 = 0, minute: UInt8 = 0, second: UInt8 = 0
     /// The digits of the fraction of the second (any number), and the first 9 of them as nanoseconds.
-    package var fractionDigits = 0
-    package var nanosecond: UInt32 = 0
-    /// The offset after the time: none, "Z", or "+01:00" (`offsetSeconds`, with its sign).
-    package var offset = Offset.none
-    package var offsetSeconds: Int32 = 0
+    var fractionDigits = 0
+    var nanosecond: UInt32 = 0
+    /// The offset after the time: none, utc ("Z"), or offset ("+01:00", `offsetSeconds`, with its sign).
+    var offset = ISORecord.none
+    var offsetSeconds: Int32 = 0
     /// Whether the offset has seconds ("+01:00:00"): ICU4X's full-precision offset, which is never the same as an
     /// annotation's offset (minutes only).
-    package var offsetHasSeconds = false
-    /// The time zone annotation: none, an offset ("[+01:00]", `zoneOffsetSeconds`), or a name ("[Europe/Berlin]").
-    package var zone = Zone.none
-    package var zoneOffsetSeconds: Int32 = 0
-    package var zoneStart = 0, zoneEnd = 0
+    var offsetHasSeconds = false
+    /// The time zone annotation: none, offset ("[+01:00]", `zoneOffsetSeconds`), or name ("[Europe/Berlin]").
+    var zone = ISORecord.none
+    var zoneOffsetSeconds: Int32 = 0
+    var zoneStart = 0, zoneEnd = 0
     /// The value of the first calendar annotation ("[u-ca=hebrew]"); an empty range: none.
-    package var calendarStart = 0, calendarEnd = 0
+    var calendarStart = 0, calendarEnd = 0
 }
 
 /// A text read in the form: a final class of lets (the project's copy rule).
 @usableFromInline
 package final class ISOText: Sendable {
-    package let record: ISORecord
+    let record: ISORecord
     /// The calendar annotation's value ("hebrew"), or nil.
     package let calendar: String?
     /// The zone annotation's name ("Europe/Berlin"), or nil.
@@ -61,6 +61,11 @@ package final class ISOText: Sendable {
         guard let read else { return nil }
         (record, calendar, zoneName) = read
     }
+
+    /// Whether the text has "Z" after its time.
+    package var isUTC: Bool { record.offset == ISORecord.utc }
+    /// The offset after the time in seconds ("+01:00": 3600), or nil.
+    package var offsetSeconds: Int32? { record.offset == ISORecord.offset ? record.offsetSeconds : nil }
 
     /// Whether the calendar annotation, if any, names the calendar `identifier` (the data's name: "gregorian"). As ICU4X,
     /// the annotation must be the calendar's identifier of BCP 47 ("gregory"), exactly.
@@ -256,12 +261,12 @@ struct ISOReader {
     /// "Z", an offset, or none, after a time.
     mutating func readDateTimeOffset() -> Bool {
         if take({ $0 == 0x5A || $0 == 0x7A }) != nil {    // Z z
-            record.offset = .utc
+            record.offset = ISORecord.utc
             return true
         }
         guard let sign = peek, ISOReader.isSign(sign) else { return true }
         guard let (sign, seconds, separated) = readMinuteOffset() else { return false }
-        record.offset = .offset
+        record.offset = ISORecord.offset
         var total = seconds
         let secondSeparated = take(ISOReader.colon)
         if !separated && secondSeparated { return false }
@@ -319,7 +324,7 @@ struct ISOReader {
         if let sign = peek, ISOReader.isSign(sign) {
             guard let (sign, seconds, _) = readMinuteOffset() else { return false }
             if let next = peek, next == ISOReader.colon || ISOReader.isDigit(next) { return false }
-            (record.zone, record.zoneOffsetSeconds) = (.offset, sign * seconds)
+            (record.zone, record.zoneOffsetSeconds) = (ISORecord.offset, sign * seconds)
         } else {
             let start = at
             guard take(ISOReader.isZoneLeading) != nil else { return false }
@@ -330,7 +335,7 @@ struct ISOReader {
                     return false
                 }
             }
-            (record.zone, record.zoneStart, record.zoneEnd) = (.name, start, at)
+            (record.zone, record.zoneStart, record.zoneEnd) = (ISORecord.name, start, at)
         }
         return take(ISOReader.close)
     }
