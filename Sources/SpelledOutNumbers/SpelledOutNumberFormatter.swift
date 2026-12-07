@@ -228,3 +228,20 @@ extension SpelledOutNumberFormatter {
         self = try SpelledOutNumberData.tables.formatter(rules: rules, set: set, capitalization: capitalization, inLocaleIdentifier: locale)
     }
 }
+
+// The spell-out's questions to the rules, here and not in RuleNumbers: a numbering-system app (which links RuleNumbers
+// and not this product) does not carry them.
+extension RuleNumbers {
+    /// The index of a rule set by its name ("%spellout-cardinal"); nil if the rules have none.
+    package func setIndex(named name: String) -> Int? { sets.firstIndex { $0.name == name } }
+
+    /// The names of the rule sets, in their order.
+    package var setNames: [String] { sets.map(\.name) }
+
+    /// The rule set that ICU4C's RuleBasedNumberFormat formats with by default (initDefaultRuleSet): "%spellout-numbering",
+    /// "%digits-ordinal" or "%duration", else the last public set.
+    package var defaultSet: Int {
+        if let named = sets.firstIndex(where: { ["%spellout-numbering", "%digits-ordinal", "%duration"].contains($0.name) }) { return named }
+        return sets.lastIndex { !$0.name.hasPrefix("%%") } ?? sets.count - 1
+    }
+}

@@ -158,9 +158,10 @@ package final class RuleNumbers: Sendable {
         var divisor: Int64 { RuleNumbers.power(radix, exponent) }
     }
 
-    /// A rule set while the rules are read.
-    struct RuleSetDraft {
-        var name: String
+    /// A rule set while the rules are read (a class: a struct of this many arrays and optionals had 6 KB of copy code).
+    final class RuleSetDraft {
+        let name: String
+        init(name: String) { self.name = name }
         var rules: [RuleDraft] = []
         var negative: RuleDraft?, improperFraction: RuleDraft?, properFraction: RuleDraft?, master: RuleDraft?
         var infinity: RuleDraft?, notANumber: RuleDraft?
@@ -188,16 +189,19 @@ package final class RuleNumbers: Sendable {
     }
 
     /// A rule set, read.
-    final class RuleSet: Sendable {
-        let name: String
+    package final class RuleSet: Sendable {
+        package let name: String
+        /// A fraction rule set: a fraction substitution (">%%spellout-fraction>") names it; its rule is the one whose
+        /// base fits the fraction best and its "<<" is the numerator (NFRuleSet::makeIntoFractionRuleSet).
+        let isFraction: Bool
         let rules: [Rule]
         let negative: Rule?, improperFraction: Rule?, properFraction: Rule?, master: Rule?
         let infinity: Rule?, notANumber: Rule?
 
         /// The fraction rules for a decimal point ("." or ","): of that point, else of the other (NFRuleSet keeps the
         /// rule of the symbols' decimal point).
-        init(_ draft: RuleSetDraft, comma: Bool) {
-            (name, rules) = (draft.name, draft.rules.map(Rule.init))
+        init(_ draft: RuleSetDraft, comma: Bool, isFraction: Bool) {
+            (name, rules, self.isFraction) = (draft.name, draft.rules.map(Rule.init), isFraction)
             negative = draft.negative.map(Rule.init)
             improperFraction = ((comma ? draft.commaImproper : nil) ?? draft.improperFraction ?? draft.commaImproper).map(Rule.init)
             properFraction = ((comma ? draft.commaProper : nil) ?? draft.properFraction ?? draft.commaProper).map(Rule.init)
@@ -206,11 +210,8 @@ package final class RuleNumbers: Sendable {
         }
     }
 
-    let sets: [RuleSet]
+    package let sets: [RuleSet]
     let symbols: Symbols
-    /// The rule sets that a fraction substitution names (">%%spellout-fraction>"): fraction rule sets, whose rule is
-    /// the one whose base fits the fraction best and whose "<<" is the numerator (NFRuleSet::makeIntoFractionRuleSet).
-    let fractionSets: Set<Int>
     /// The plural keyword of a number for the plural texts of the rules ("one", "few", "other"), cardinal or ordinal,
     /// from the locale's plural rules; nil: "other" (the numbering systems have no plural texts).
     let pluralKeyword: (@Sendable (_ ordinal: Bool, _ value: Int) -> String)?
@@ -257,16 +258,16 @@ package final class RuleNumbers: Sendable {
             drafts.append(set)
         }
         let comma = symbols.decimal == ","
-        sets = drafts.map { RuleSet($0, comma: comma) }
-        var fractions = Set<Int>()
-        for set in sets {
-            for rule in set.rules + [set.improperFraction, set.properFraction, set.master].compactMap({ $0 }) {
+        var isFraction = [Bool](repeating: false, count: drafts.count)
+        for draft in drafts {
+            for rule in draft.rules + [draft.improperFraction, draft.properFraction, draft.master, draft.commaImproper,
+                                       draft.commaProper, draft.commaMaster].compactMap({ $0 }) {
                 for substitution in rule.substitutions where substitution.kind == .fraction && !substitution.byDigits {
-                    if case .set(let index) = substitution.target { fractions.insert(index) }
+                    if case .set(let index) = substitution.target { isFraction[index] = true }
                 }
             }
         }
-        fractionSets = fractions
+        sets = drafts.indices.map { RuleSet(drafts[$0], comma: comma, isFraction: isFraction[$0]) }
     }
 
     // MARK: Reading the rules
@@ -451,18 +452,6 @@ package final class RuleNumbers: Sendable {
     /// would apply 2^64 rules within ICU4C's depth limit of 64). CLDR's rules take fewer than 100.
     static let stepLimit = 20_000
 
-    /// The index of a rule set by its name ("%spellout-cardinal"); nil if the rules have none.
-    package func setIndex(named name: String) -> Int? { sets.firstIndex { $0.name == name } }
-
-    /// The names of the rule sets, in their order.
-    package var setNames: [String] { sets.map(\.name) }
-
-    /// The rule set that ICU4C's RuleBasedNumberFormat formats with by default (initDefaultRuleSet): "%spellout-numbering",
-    /// "%digits-ordinal" or "%duration", else the last public set.
-    package var defaultSet: Int {
-        if let named = sets.firstIndex(where: { ["%spellout-numbering", "%digits-ordinal", "%duration"].contains($0.name) }) { return named }
-        return sets.lastIndex { !$0.name.hasPrefix("%%") } ?? sets.count - 1
-    }
 
     /// A number in a rule set: a whole number below 2^63 by the rules of whole numbers, else as a Double.
     package func text(_ number: Int64, set index: Int) -> String {
@@ -521,7 +510,7 @@ package final class RuleNumbers: Sendable {
         budget -= 1
         guard budget > 0 else { return }
         guard depth < 64 else { out.append(contentsOf: String(number).unicodeScalars); return }
-        if fractionSets.contains(index), let rule = fractionRule(number, set) { return apply(rule, set: index, double: number, depth: depth, budget: &budget, into: &out) }
+        if set.isFraction, let rule = fractionRule(number, set) { return apply(rule, set: index, double: number, depth: depth, budget: &budget, into: &out) }
         // NFRuleSet::findDoubleRule: NaN, a negative number, an infinity (the rule of the set, else the symbol).
         if number.isNaN {
             if let rule = set.notANumber { return apply(rule, set: index, double: number, depth: depth, budget: &budget, into: &out) }
@@ -623,7 +612,7 @@ package final class RuleNumbers: Sendable {
         }
         assemble(rule, pluralValue: pluralValue, into: &out) { substitution, out in
             switch substitution.kind {
-            case .multiplier where self.fractionSets.contains(index):
+            case .multiplier where self.sets[index].isFraction:
                 // NumeratorSubstitution: the fraction times the rule's base, with its zeros first for "<<".
                 let value = (number * Double(rule.base)).rounded()
                 let whole = RuleNumbers.whole(value)

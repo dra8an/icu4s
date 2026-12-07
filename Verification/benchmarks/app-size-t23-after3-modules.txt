@@ -1,0 +1,19 @@
+# The bytes of each module in the app (the sizes of its symbols in the linker's map, by object file)
+# reference
+Core	31681
+BenchICUData	5986
+other	2000
+Bench	544
+# rule-numbers
+Numbers	88108
+NumberSkeletons	87816
+RuleNumbers	81048
+Core	31697
+Plurals	24669
+CompactNumbers	23914
+Currencies	23635
+NumberingSystems	19798
+other	8288
+BenchICUData	6513
+PluralDigits	2111
+Bench	740
