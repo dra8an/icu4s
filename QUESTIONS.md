@@ -574,7 +574,7 @@ Decided alone during the overnight run of 2026-12-06 (for the user's review):
 - T20: `ZonedDateTime(rfc9557:)` as Temporal's `from` with `offset: "reject"`: an offset must be the zone's at that time (else nil; ICU4X does not check it); "Z" with a zone gives that instant (ICU4X: an error); a zone must be a name in brackets ("[+01:00]" is nil: ZonedDateTime has no fixed-offset zones); a text without a time is nil (as ICU4X; Temporal takes the start of the day); an unknown zone name is UTC, as `ZonedDateTime(_:zone: String)`.
 - T20: the plain values read and ignore an offset and a zone ("2025-01-05T10:00Z" is a PlainDate), as ICU4X; Temporal's `PlainDate.from` rejects "Z". A leap second ":60" is 59, as Temporal.
 - T20: "100703" is no PlainTime (ICU4X's ambiguity check reads "1007" at the start as a month and day); "T100703" is.
-- T20: the text's date is proleptic Gregorian (ISO 8601); before 1582-10-15, `Gregorian` and `Iso` (ICU4C's calendars) give the same day with Julian fields ("1000-01-01" is 1000-01-06... in Julian fields, the same day).
+- T20: the text's date is proleptic Gregorian (ISO 8601); before 1582-10-15, `Gregorian` and `Iso` (ICU4C's calendars) give the same day with Julian fields ("1000-01-01" is 999-12-27 in `Gregorian`, the same day).
 - T20: swift-foundation's Gregorian day numbers before 4717 BCE fixed in icu4s's copy (a bug file in Docs/Swift-Foundation-bugs/main), outside T20's task, because the round trip found it and the fix is one line that ICU4C agrees with.
 
 Decided alone during the work on question 25, 2026-12-06 (for the user's review):
