@@ -1,6 +1,7 @@
 // The parsers of the number formatters (decisions 218, 219, 228): each made with the same settings as its formatter,
 // so that it reads what the formatter writes, in ICU4C's strict mode.
 
+import ParsingCore
 import Core
 import Numbers
 

@@ -2,6 +2,7 @@
 // (numparse_impl.cpp, numparse_decimal.cpp, numparse_scientific.cpp, numparse_symbols.cpp, numparse_affixes.cpp,
 // numparse_compositions.cpp, numparse_validators.cpp, numparse_parsednumber.cpp; overnight T21, decision 228).
 
+import ParsingCore
 import Numbers
 
 /// What a parse found (ICU4C's ParsedNumber), as plain numbers: where the number's digits are in the text, and

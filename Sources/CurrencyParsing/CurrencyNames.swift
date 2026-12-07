@@ -2,6 +2,7 @@
 // uprv_parseCurrency of ICU4C (i18n/numparse_currency.cpp, common/ucurr.cpp), behind NumberParsing's CurrencyMatching,
 // so that a parser of plain numbers carries none of it.
 
+import ParsingCore
 import NumberParsing
 
 /// The currencies that a currency parser reads (CombinedCurrencyMatcher and uprv_parseCurrency of ICU4C): the

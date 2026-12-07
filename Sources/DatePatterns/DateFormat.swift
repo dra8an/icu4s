@@ -35,12 +35,12 @@ public enum DateCapitalization: Sendable {
 }
 
 /// One part of a date pattern: text as it is, or a field (a letter and how many times it is written).
-enum PatternItem: Sendable, Equatable {
+package enum PatternItem: Sendable, Equatable {
     case literal(String)
     case field(UInt8, Int)
 }
 
-enum DatePattern {
+package enum DatePattern {
     /// Whether a pattern has the year character 年 outside quotes (ICU4C's fHasHanYearChar).
     static func hasHanYearCharacter(_ pattern: String) -> Bool {
         var quoted = false
@@ -51,7 +51,7 @@ enum DatePattern {
     }
 
     /// The parts of a pattern. Letters are fields. Text between single quotes is literal; 2 single quotes are one.
-    static func parse(_ pattern: String) -> [PatternItem] {
+    package static func parse(_ pattern: String) -> [PatternItem] {
         var items: [PatternItem] = []
         var literal = ""
         var quoted = false
@@ -86,7 +86,7 @@ enum DatePattern {
     /// A date-time pattern from its glue pattern: {1} is the date, {0} is the time.
     /// The rules are those of the simple formatter of ICU: a single quote before a brace starts
     /// quoted text, 2 single quotes are one, and any other single quote stays as it is.
-    static func combine(glue: String, date: String, time: String) -> String {
+    package static func combine(glue: String, date: String, time: String) -> String {
         var out = ""
         let scalars = Array(glue.unicodeScalars)
         var index = 0, quoted = false
@@ -857,16 +857,16 @@ package final class DatePatternState: @unchecked Sendable {
     let calendar: String
     let requestedLocale: String
     let isComplete: Bool
-    let unsupportedFields: [Character]
-    let items: [PatternItem]
-    let names: CalendarNames
-    let digits: Digits
-    let calendarFunction: icu4s_calendar_function
-    let fieldDigits: [UInt8: Digits]
+    package let unsupportedFields: [Character]
+    package let items: [PatternItem]
+    package let names: CalendarNames
+    package let digits: Digits
+    package let calendarFunction: icu4s_calendar_function
+    package let fieldDigits: [UInt8: Digits]
     let capitalization: DateCapitalization
     let hasMinute: Bool
     let hasSecond: Bool
-    let dayPeriodRule: [UInt8]?
+    package let dayPeriodRule: [UInt8]?
     let weekRule: (firstWeekday: Int, minimalDays: Int)
 
     init(pattern: String, calendar: String, requestedLocale: String, isComplete: Bool, unsupportedFields: [Character], items: [PatternItem],

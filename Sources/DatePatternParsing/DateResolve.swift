@@ -1,0 +1,210 @@
+// The fields of a parse as a point in time (overnight T22, decision 229): the time of day as ICU4C's non-lenient
+// Calendar takes it (am and pm, the day periods' middle, the ranges of the hours), and the day by the formatter's
+// calendar function: the day whose fields are the text's, found by a search over the days (an impossible date has none).
+
+import CData
+import Core
+import DatePatterns
+
+extension DateParse {
+    /// The fields of the calendar at noon of a day (days since 1970-01-01).
+    func calendarFields(_ day: Int) -> icu4s_date_fields {
+        var fields = icu4s_date_fields()
+        rules.calendarFunction(Double(day) * 86_400 + 43_200, 0, &fields)
+        return fields
+    }
+
+    /// The first day in [low, high] whose key is at least `target` (keys grow with the days); nil if none.
+    func firstDay(atLeast target: Int, _ key: (icu4s_date_fields) -> Int, low: Int = -12_000_000, high: Int = 12_000_000) -> Int? {
+        var low = low, high = high
+        guard key(calendarFields(high)) >= target else { return nil }
+        while low < high {
+            let middle = low + (high - low) / 2
+            if key(calendarFields(middle)) >= target { high = middle } else { low = middle + 1 }
+        }
+        return low
+    }
+
+    /// The day of the text's date (days since 1970), or nil: no year, no month and day (or day of the year), or no
+    /// such date in the calendar.
+    func resolveDay() -> Int? {
+        let unset = DateParseFields.unset
+        var key: (icu4s_date_fields) -> Int
+        var target: Int
+        let era = fields.era != unset ? fields.era : rules.defaultEra
+        if fields.relatedYear != unset {
+            (key, target) = ({ Int($0.relatedYear) }, fields.relatedYear)
+        } else if fields.extendedYear != unset {
+            (key, target) = ({ Int($0.extendedYear) }, fields.extendedYear)
+        } else if fields.year != unset {
+            // The extended year of the era's year: eras grow with the days; in an era its years grow or shrink (BC).
+            guard let inEra = firstDay(atLeast: era, { Int($0.era) }) else { return nil }
+            let first = calendarFields(inEra)
+            guard Int(first.era) == era else { return nil }
+            let later = calendarFields(inEra + 800)
+            let direction = Int(later.era) == era && later.year < first.year ? -1 : 1
+            (key, target) = ({ Int($0.extendedYear) }, Int(first.extendedYear) + direction * (fields.year - Int(first.year)))
+        } else {
+            return nil
+        }
+        guard let yearStart = firstDay(atLeast: target, key), key(calendarFields(yearStart)) == target else { return nil }
+        // The year of an era is the era's (the given one or the default); a year that the related or the extended year
+        // fixes only has to be the text's year in its era (a Chinese year's name in its cycle).
+        let yearOfEra = fields.relatedYear == unset && fields.extendedYear == unset
+        func matches(_ f: icu4s_date_fields) -> Bool {
+            guard key(f) == target else { return false }
+            if fields.year != unset && Int(f.year) != fields.year { return false }
+            if yearOfEra && fields.year != unset && Int(f.era) != era { return false }
+            if fields.era != unset && Int(f.era) != fields.era { return false }
+            return true
+        }
+        if fields.dayOfYear != unset && fields.monthNumber == unset && fields.monthName == unset {
+            guard fields.dayOfYear >= 1 else { return nil }
+            let candidate = yearStart + fields.dayOfYear - Int(calendarFields(yearStart).dayOfYear)
+            let f = calendarFields(candidate)
+            return matches(f) && Int(f.dayOfYear) == fields.dayOfYear && (fields.day == unset || Int(f.day) == fields.day) ? candidate : nil
+        }
+        guard fields.day != unset, fields.monthNumber != unset || fields.monthName != unset else { return nil }
+        // The months of the year in turn, from the year's first day.
+        var monthStart = yearStart - (Int(calendarFields(yearStart).day) - 1)
+        for _ in 0..<15 {
+            let f = calendarFields(max(monthStart, yearStart))
+            if key(f) > target { return nil }
+            let isMonth = fields.monthName != unset
+                ? Int(f.monthName >= 0 ? f.monthName : f.month - 1) == fields.monthName
+                : Int(f.month) == fields.monthNumber
+            if isMonth && (f.leapMonth != 0) == fields.isLeapMonth {
+                let candidate = monthStart + fields.day - 1
+                let g = calendarFields(candidate)
+                if Int(g.day) == fields.day && g.month == f.month && g.leapMonth == f.leapMonth && matches(g)
+                    && (fields.dayOfYear == unset || Int(g.dayOfYear) == fields.dayOfYear) {
+                    return candidate
+                }
+                if !yearOfEra || fields.era == unset && fields.year == unset || Int(f.era) == era { return nil }
+            }
+            // The next month's first day.
+            var next = monthStart + 27
+            while Int(calendarFields(next).day) != 1 { next += 1 }
+            monthStart = next
+        }
+        return nil
+    }
+
+    /// The time of day in milliseconds, as ICU4C's Calendar takes the fields: the hour of a 24-hour clock, or of a
+    /// 12-hour one with am or pm (am when there is none), the day period's middle when there is no hour; nil for an
+    /// hour out of range (non-lenient).
+    func resolveTime() -> Int? {
+        let unset = DateParseFields.unset
+        var hourOfDay = fields.hourOfDay
+        if hourOfDay == unset && fields.hour != unset {
+            guard fields.hour >= 0 && fields.hour <= 11 else { return nil }
+            hourOfDay = fields.hour + (fields.amPm == 1 ? 12 : 0)
+        }
+        var minute = fields.minute == unset ? 0 : fields.minute
+        if fields.dayPeriod != unset, let middle = dayPeriodMiddle(fields.dayPeriod) {
+            if hourOfDay == unset {
+                hourOfDay = Int(middle)
+                if fields.minute == unset { minute = middle - Double(Int(middle)) > 0 ? 30 : 0 }
+            } else {
+                // A 12-hour value with a day period: am or pm by the period's middle (SimpleDateFormat::parse).
+                var hour = hourOfDay
+                if fields.hourOfDay == unset, fields.amPm == unset { hour = fields.hour == 0 ? 12 : fields.hour }
+                if !(hour == 0 || (13...23).contains(hour)) {
+                    let current = Double(hour == 12 ? 0 : hour) + Double(minute) / 60
+                    let ahead = current - middle
+                    hourOfDay = (hour == 12 ? 0 : hour) + ((-6 <= ahead && ahead < 6) ? 0 : 12)
+                }
+            }
+        }
+        if hourOfDay == unset { hourOfDay = 0 }
+        guard (0...23).contains(hourOfDay), (0...59).contains(minute) else { return nil }
+        let second = fields.second == unset ? 0 : fields.second
+        let millisecond = fields.millisecond == unset ? 0 : fields.millisecond
+        guard (0...59).contains(second), (0...999).contains(millisecond) else { return nil }
+        return ((hourOfDay * 60 + minute) * 60 + second) * 1000 + millisecond
+    }
+
+    /// The middle of a day period of the locale's rule (DayPeriodRules::getMidPointForDayPeriod): midnight 0, noon
+    /// 12, else the middle of its hours.
+    func dayPeriodMiddle(_ item: Int) -> Double? {
+        if item == 2 { return 0 }
+        if item == 3 { return 12 }
+        guard let rule = rules.dayPeriodRule else { return nil }
+        let hours = (0..<24).filter { Int(rule[2 + $0]) - 97 == item }
+        guard let first = hours.first else { return nil }
+        // A period over midnight (night: 21 to 6): from its first hour after a gap.
+        var start = first
+        if hours.count < 24, hours.contains(0), hours.contains(23) {
+            start = hours.first { !hours.contains(($0 + 23) % 24) } ?? first
+        }
+        let end = start + hours.count
+        let middle = Double(start + end) / 2
+        return middle >= 24 ? middle - 24 : middle
+    }
+}
+
+/// Reads a date and time as `DatePatternFormatter` writes it with the same pattern, calendar and locale: strictly, as
+/// ICU4C's SimpleDateFormat with `setLenient(false)` (decision 219): the literals of the pattern as they are, the names
+/// of the locale without regard to case, a number for each numeric field, an impossible date is no date, and a year of
+/// 2 digits only with the window that the parser is given.
+public struct DatePatternParser: Sendable {
+    package let rules: DateParseRules
+
+    @usableFromInline
+    package init(_ formatter: DatePatternFormatter, twoDigitYearStart: Int?) {
+        rules = DateParseRules(formatter, twoDigitYearStart: twoDigitYearStart)
+    }
+
+    /// The point in time of the whole text, in seconds since 1970-01-01 00:00 UTC: the date and time in the text, at
+    /// the text's offset from UTC (a zone field read as an offset) or else at `offsetFromUTC` (seconds). Nil if the
+    /// text is not a date of the pattern, if the pattern has no year, month and day (or day of the year), or if it
+    /// has a field that the parser does not read yet (week fields, zone names, numbers written by rules).
+    public func parse(_ text: String, offsetFromUTC: Int = 0) -> Double? {
+        let units = Array(text.utf16)
+        guard rules.isSupported else { return nil }
+        var parse = DateParse(units, rules)
+        guard parse.parse() == units.count, let day = parse.resolveDay(), let time = parse.resolveTime() else { return nil }
+        let offset = parse.fields.offset == DateParseFields.unset ? offsetFromUTC : parse.fields.offset
+        return Double(day) * 86_400 + Double(time) / 1000 - Double(offset)
+    }
+}
+
+extension DateParseRules {
+    /// ICU4C's parse from a position, for the comparisons and tests: whether it read something (the parse position,
+    /// or the error index), and the fields.
+    package func parse(_ text: String, from start: Int = 0) -> (success: Bool, end: Int, day: Int?, time: Int?, offset: Int?) {
+        let units = Array(text.utf16)
+        var parse = DateParse(units, self)
+        let end = parse.parse(from: start)
+        guard end >= 0 else { return (false, -end - 1, nil, nil, nil) }
+        let offset = parse.fields.offset == DateParseFields.unset ? nil : parse.fields.offset
+        return (true, end, parse.resolveDay(), parse.resolveTime(), offset)
+    }
+}
+
+extension DatePatternParser {
+    /// A parser of the dates that a pattern writes ("d. MMMM y, HH:mm") in a locale known at run time;
+    /// `twoDigitYearStart`: the first year of the window of a year of 2 digits ("yy": 1950 reads "49" as 2049).
+    @_alwaysEmitIntoClient
+    public init(pattern: String, calendar: CalendarIdentifier, locale: String, twoDigitYearStart: Int? = nil) {
+        self.init(DatePatternFormatter(pattern: pattern, calendar: calendar, locale: locale), twoDigitYearStart: twoDigitYearStart)
+    }
+
+    /// A parser of the dates of the locale's date and time styles.
+    @_alwaysEmitIntoClient
+    public init(date: DateStyle? = nil, time: DateStyle? = nil, calendar: CalendarIdentifier, locale: String, twoDigitYearStart: Int? = nil) {
+        self.init(DatePatternFormatter(date: date, time: time, calendar: calendar, locale: locale), twoDigitYearStart: twoDigitYearStart)
+    }
+
+    /// A parser of the dates of the locale's date and time styles, in a locale that the code names (`.de`).
+    @_alwaysEmitIntoClient
+    public init(date: DateStyle? = nil, time: DateStyle? = nil, calendar: CalendarIdentifier, locale: LocaleIdentifier, twoDigitYearStart: Int? = nil) {
+        self.init(DatePatternFormatter(date: date, time: time, calendar: calendar, locale: locale), twoDigitYearStart: twoDigitYearStart)
+    }
+
+    /// A parser of the dates of a skeleton's pattern in the locale ("yMMMd").
+    @_alwaysEmitIntoClient
+    public init(skeleton: String, calendar: CalendarIdentifier, locale: String, twoDigitYearStart: Int? = nil) {
+        self.init(DatePatternFormatter(skeleton: skeleton, calendar: calendar, locale: locale), twoDigitYearStart: twoDigitYearStart)
+    }
+}

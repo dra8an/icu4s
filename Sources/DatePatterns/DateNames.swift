@@ -93,7 +93,7 @@ public struct CalendarNames: Sendable {
     }
 
     /// The name of one item: the locale and its parents, then the same for the fallback of the set.
-    func name(_ group: Int, _ item: Int) -> String? {
+    package func name(_ group: Int, _ item: Int) -> String? {
         CalendarTable(table: table).text(from: start, group: group, item: item, kind: "dates/names")
     }
 
