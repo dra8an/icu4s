@@ -176,25 +176,6 @@ extension Converter {
     }
 }
 
-// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
-// types are `package`, the initializers are the API).
-extension Converter {
-    /// A converter with a mapping table, by ICU4C's name of it ("ibm-1252_P100-2000"). nil: the data does not have it.
-    @_alwaysEmitIntoClient
-    public convenience init?(named name: String) {
-        guard let made = ConverterTables.table.converter(named: name) else { return nil }
-        self.init(made)
-    }
-
-    /// With `swapLFNL`: ICU4C's option swaplfnl, for EBCDIC with LF and NL the other way round; the name of the
-    /// converter then ends with ",swaplfnl". On a table where it does not apply, the option is left out, as in ICU4C.
-    @_alwaysEmitIntoClient
-    public convenience init?(named name: String, swapLFNL: Bool) {
-        guard let made = ConverterTables.table.converter(named: name, swapLFNL: swapLFNL) else { return nil }
-        self.init(made)
-    }
-}
-
 extension Converter {
     /// The mapping table of a converter with one (for the tests); nil for the others.
     package var mbcs: MBCSTable? { (table as? MBCSPaths)?.table }

@@ -21,11 +21,10 @@ public struct ConverterSelector: Sendable {
     let lowMasks: [UInt64]
     static let lowLimit: UInt32 = 0x800
 
-    /// ucnvsel_open: a selector for the converters of these names (all available converters, if nil), with their
-    /// round-trip sets or their sets with fallbacks. Excluded code points are taken to be in every set. Strings in a
-    /// set are not used, as in ICU4C. Nil if a name does not open.
-    public init?(names given: [String]? = nil, excluding excluded: [ClosedRange<UInt32>] = [], kind: UnicodeSetKind = .roundtrip,
-                 converterNames: ConverterNames, tables: ConverterTables?) {
+    /// The selector of the names with the data given (the tests).
+    @usableFromInline
+    package init?(names given: [String]? = nil, excluding excluded: [ClosedRange<UInt32>] = [], kind: UnicodeSetKind = .roundtrip,
+                  converterNames: ConverterNames, tables: ConverterTables?) {
         let names = given ?? Converter.available(names: converterNames, tables: tables)
         var sets: [[ClosedRange<UInt32>]] = []
         for name in names {
@@ -132,5 +131,15 @@ public struct ConverterSelector: Sendable {
             }
         }
         return select(codePoints: codePoints)
+    }
+}
+
+extension ConverterSelector {
+    /// ucnvsel_open: a selector for the converters of these names (all available converters, if nil), with their
+    /// round-trip sets or their sets with fallbacks. Excluded code points are taken to be in every set. Strings in a
+    /// set are not used, as in ICU4C. Nil if a name does not open.
+    @_alwaysEmitIntoClient
+    public init?(names: [String]? = nil, excluding excluded: [ClosedRange<UInt32>] = [], kind: UnicodeSetKind = .roundtrip) {
+        self.init(names: names, excluding: excluded, kind: kind, converterNames: ConverterNames.table, tables: ConverterTables.table)
     }
 }

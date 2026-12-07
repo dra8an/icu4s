@@ -9,9 +9,8 @@ ICU4C's converters.
 
 ```swift
 import AllConverters
-import Core
 
-let converter = Converter(named: "ISO-2022-JP", names: ConverterNames.table, tables: ConverterTables.table)!
+let converter = Converter(named: "ISO-2022-JP")!
 print(try converter.encode("日本"))   // [27, 36, 66, 70, 124, 75, 92, 27, 40, 66]
 ```
 

@@ -953,7 +953,7 @@ public struct Tool {
     static func converterNameLiterals(in folders: [String], dataTarget: String) throws -> (names: [String], allLiteral: Bool) {
         let found = try literalArguments(in: folders, dataTarget: dataTarget, call: #"\bConverter\s*\(\s*named\s*:\s*"#,
                                          notLiteral: [#"\.init\s*\(\s*named\s*:"#, #"\bConverter\s*\(\s*ccsid\s*:"#, #"\bConverterSelector\b"#,
-                                                      #"\bavailable\s*\("#, #"\.converter\s*\(\s*named\s*:"#])
+                                                      #"\bavailable\s*\("#, #"\bavailableNames\b"#, #"\.converter\s*\(\s*named\s*:"#])
         return (found.literals, found.allLiteral)
     }
 

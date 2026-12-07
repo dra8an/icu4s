@@ -159,7 +159,7 @@ let converterCases: [(name: String, locale: String)] = [("windows-1252", "de"), 
 
 func converterRows(_ folder: String) {
     for (name, locale) in converterCases {
-        let converter = Converter(named: name, names: ConverterNames.table, tables: ConverterTables.table)!
+        let converter = Converter(named: name)!
         let lines = corpus(folder, locale)
         let bytes = lines.map { (try? converter.encode($0)) ?? [] }
         measure("converter.encode.\(name)", items: lines.count) {
@@ -181,7 +181,7 @@ let selectorNames = ["UTF-8", "ISO-8859-1", "windows-1252", "windows-1251", "KOI
 
 func selectorRows(_ folder: String) {
     let lines = corpusLocales.flatMap { corpus(folder, $0) }
-    let selector = ConverterSelector(names: selectorNames, converterNames: ConverterNames.table, tables: ConverterTables.table)!
+    let selector = ConverterSelector(names: selectorNames)!
     measure("selector.select", items: lines.count) {
         var hash = OutputHash()
         for line in lines { hash.add(selector.select(line).sorted().joined(separator: ",")) }
@@ -189,7 +189,7 @@ func selectorRows(_ folder: String) {
     }
     measure("selector.create", items: 1) {
         var hash = OutputHash()
-        hash.add(ConverterSelector(names: selectorNames, converterNames: ConverterNames.table, tables: ConverterTables.table)!.select("abc").sorted().joined(separator: ","))
+        hash.add(ConverterSelector(names: selectorNames)!.select("abc").sorted().joined(separator: ","))
         return hash.value
     }
 }
@@ -202,7 +202,7 @@ func detectionRows(_ folder: String) {
     let detector = CharsetDetector()
     var samples: [[UInt8]] = []
     for (name, locale) in detectionCases {
-        let converter = Converter(named: name, names: ConverterNames.table, tables: ConverterTables.table)!
+        let converter = Converter(named: name)!
         let lines = corpus(folder, locale)
         // Samples of 20 lines, as a short text file has them.
         for start in stride(from: 0, to: lines.count, by: 20) {

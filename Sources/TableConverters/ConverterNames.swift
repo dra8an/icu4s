@@ -164,7 +164,8 @@ extension ConverterNames {
 
     /// The canonical name of the converter that a name opens (ucnv_io_getConverterName): "windows-1252" →
     /// "ibm-5348_P100-1997". A name with "x-" before it is tried without it too. nil: no converter has the name.
-    public func canonicalName(of name: String) -> String? {
+    @usableFromInline
+    package func canonicalName(of name: String) -> String? {
         let table = aliasTable
         for candidate in [name, name.hasPrefix("x-") ? String(name.dropFirst(2)) : nil].compactMap({ $0 }) where !candidate.isEmpty {
             if let (converter, _) = table.findConverter(Array(candidate.utf8)), converter < table.converterCount {
@@ -176,10 +177,12 @@ extension ConverterNames {
 
     /// True when the name is a name of more than one converter (ICU4C's U_AMBIGUOUS_ALIAS_WARNING); the name
     /// opens the converter of the standard listed first in ICU4C's list.
-    public func isAmbiguous(_ name: String) -> Bool { aliasTable.findConverter(Array(name.utf8))?.ambiguous ?? false }
+    @usableFromInline
+    package func isAmbiguous(_ name: String) -> Bool { aliasTable.findConverter(Array(name.utf8))?.ambiguous ?? false }
 
     /// All names of the converter that a name opens, its canonical name first (ucnv_getAliases).
-    public func aliases(of name: String) -> [String] {
+    @usableFromInline
+    package func aliases(of name: String) -> [String] {
         let table = aliasTable
         guard !name.isEmpty, let (converter, _) = table.findConverter(Array(name.utf8)), converter < table.converterCount else { return [] }
         return table.names(table.listOffset(tag: table.tagCount - 1, converter: converter)).map(table.string)
@@ -187,14 +190,16 @@ extension ConverterNames {
 
     /// The standards (ucnv_getStandard): "UTR22", "IBM", "WINDOWS", "JAVA", "IANA", "MIME", ..., and last "", the
     /// names that no standard lists.
-    public var standards: [String] {
+    @usableFromInline
+    package var standards: [String] {
         let table = aliasTable
         return (0..<(table.tagCount - AliasTable.hiddenTags)).map { table.string(table.unit(table.tagList + $0)) }
     }
 
     /// The preferred name in a standard of the converter that a name opens (ucnv_getStandardName):
     /// ("ibm-5348_P100-1997", "MIME") → "windows-1252". nil: the standard has no preferred name for it.
-    public func standardName(of name: String, standard: String) -> String? {
+    @usableFromInline
+    package func standardName(of name: String, standard: String) -> String? {
         let table = aliasTable
         guard !name.isEmpty, let offset = table.taggedListOffset(Array(name.utf8), standard), offset > 0, offset < table.taggedAliasListsSize else {
             return nil
@@ -205,7 +210,8 @@ extension ConverterNames {
 
     /// The names in a standard of the converter that a name opens, the preferred one first (ucnv_openStandardNames).
     /// nil: no such converter or standard.
-    public func standardNames(of name: String, standard: String) -> [String]? {
+    @usableFromInline
+    package func standardNames(of name: String, standard: String) -> [String]? {
         let table = aliasTable
         guard !name.isEmpty, let offset = table.taggedListOffset(Array(name.utf8), standard), offset < table.taggedAliasListsSize else { return nil }
         return table.names(offset).map(table.string)
@@ -213,7 +219,8 @@ extension ConverterNames {
 
     /// The canonical name of the converter that has a name in a standard (ucnv_getCanonicalName):
     /// ("windows-936", "IBM") → "ibm-1386_P100-2001", and ("windows-936", "WINDOWS") → "windows-936-2000".
-    public func canonicalName(of name: String, standard: String) -> String? {
+    @usableFromInline
+    package func canonicalName(of name: String, standard: String) -> String? {
         let table = aliasTable
         guard !name.isEmpty, let converter = table.taggedConverter(Array(name.utf8), standard) else { return nil }
         return table.string(table.unit(table.converterList + converter))
@@ -221,7 +228,7 @@ extension ConverterNames {
 
     /// The canonical names of all converters of ICU4C, in the order of its list (ucnv_openAllNames). Not all of them
     /// are in this library yet.
-    public var allNames: [String] {
+    package var allNames: [String] {
         let table = aliasTable
         return (0..<table.converterCount).map { table.string(table.unit(table.converterList + $0)) }
     }
@@ -279,7 +286,8 @@ extension Converter {
     /// A converter by any name of it, with options, as ICU4C's ucnv_open: "windows-1252", "Shift_JIS", "utf8",
     /// "UnicodeBig", "UTF-16,version=1", "SCSU,locale=ja". The name is found in `names`; a converter with a mapping
     /// table comes from `tables`. nil: no converter has the name, or this library does not have that converter yet.
-    public convenience init?(named name: String, names: ConverterNames, tables: ConverterTables? = nil) {
+    @usableFromInline
+    package convenience init?(named name: String, names: ConverterNames, tables: ConverterTables? = nil) {
         var pieces = ConverterNamePieces()
         guard let base = pieces.parse(name) else { return nil }
         // A name that is not in the list of names: ICU4C's names of its algorithmic converters, compared as names are
@@ -341,7 +349,7 @@ extension ConverterNames {
     /// Whether ucnv_open gives U_AMBIGUOUS_ALIAS_WARNING for a name: the name is one of more than one converter, or
     /// the converter loads a table by such a name (ISO-2022-JP loads "Shift-JIS", HZ "GBK", ...), whose warning
     /// ICU4C passes on.
-    public func isAmbiguousToOpen(_ name: String) -> Bool {
+    package func isAmbiguousToOpen(_ name: String) -> Bool {
         var pieces = ConverterNamePieces()
         guard let base = pieces.parse(name) else { return false }
         if isAmbiguous(base) { return true }
@@ -378,7 +386,8 @@ extension ConverterNames {
 // The parts of ICU4C's converter API that read the names (overnight T11: moved from the product Converters).
 extension Converter {
     /// ucnv_getCCSID: the codepage of the static data, or else the number of the converter's IBM name ("ibm-5054").
-    public func ccsid(names: ConverterNames?) -> Int {
+    @usableFromInline
+    package func ccsid(names: ConverterNames?) -> Int {
         if info.codepage != 0 { return info.codepage }
         guard let names, let standard = names.standardName(of: name, standard: "IBM"), let dash = standard.firstIndex(of: "-") else { return 0 }
         // atol: the digits after the dash, up to the first other character.
@@ -387,7 +396,8 @@ extension Converter {
 
     /// ucnv_openCCSID: the converter of a codepage number, by the name "ibm-<number>" (platform 0, IBM) or
     /// "<number>" (any other platform).
-    public convenience init?(ccsid: Int, platform: Int = 0, names: ConverterNames, tables: ConverterTables? = nil) {
+    @usableFromInline
+    package convenience init?(ccsid: Int, platform: Int = 0, names: ConverterNames, tables: ConverterTables? = nil) {
         self.init(named: (platform == 0 ? "ibm-" : "") + String(ccsid), names: names, tables: tables)
     }
 
@@ -403,7 +413,73 @@ extension Converter {
 extension Converter {
     /// ucnv_countAvailable and ucnv_getAvailableName: the converters of ICU4C's list of names that open, with their
     /// canonical names, in the order of the list.
-    public static func available(names: ConverterNames, tables: ConverterTables?) -> [String] {
+    @usableFromInline
+    package static func available(names: ConverterNames, tables: ConverterTables?) -> [String] {
         names.allNames.filter { Converter(named: $0, names: names, tables: tables) != nil }
     }
+}
+
+// Decision 221: the public API takes no data. Each function reaches the data inside, in the app's code (so that the data
+// tool sees which kinds the app uses); the forms with the data are package (the tests, the data tool).
+extension Converter {
+    /// A converter by any name of it, with options, as ICU4C's ucnv_open: "windows-1252", "Shift_JIS", "utf8",
+    /// "UnicodeBig", "UTF-16,version=1", "SCSU,locale=ja", "ibm-1047,swaplfnl" (ICU4C's option for EBCDIC with LF and
+    /// NL the other way round). nil: no converter has the name, or the app's data does not have that converter (the
+    /// data tool ships the converters whose names the code writes as literals, or those that icu-data.json lists).
+    @_alwaysEmitIntoClient
+    public convenience init?(named name: String) {
+        guard let made = Converter(named: name, names: ConverterNames.table, tables: ConverterTables.table) else { return nil }
+        self.init(made)
+    }
+
+    /// ucnv_openCCSID: the converter of a codepage number, by the name "ibm-<number>" (platform 0, IBM) or
+    /// "<number>" (any other platform).
+    @_alwaysEmitIntoClient
+    public convenience init?(ccsid: Int, platform: Int = 0) {
+        guard let made = Converter(ccsid: ccsid, platform: platform, names: ConverterNames.table, tables: ConverterTables.table) else { return nil }
+        self.init(made)
+    }
+
+    /// ucnv_countAvailable and ucnv_getAvailableName: the canonical names of the converters that open, in the order of
+    /// ICU4C's list of names.
+    @_alwaysEmitIntoClient
+    public static func availableNames() -> [String] { available(names: ConverterNames.table, tables: ConverterTables.table) }
+
+    /// ucnv_getCCSID: the codepage of the converter, or else the number of its IBM name ("ibm-5054").
+    @_alwaysEmitIntoClient
+    public func ccsid() -> Int { ccsid(names: ConverterNames.table) }
+
+    /// The canonical name of the converter that a name opens (ucnv_io_getConverterName): "windows-1252" ->
+    /// "ibm-5348_P100-1997". A name with "x-" before it is tried without it too. nil: no converter has the name.
+    @_alwaysEmitIntoClient
+    public static func canonicalName(of name: String) -> String? { ConverterNames.table.canonicalName(of: name) }
+
+    /// True when the name is a name of more than one converter (ICU4C's U_AMBIGUOUS_ALIAS_WARNING); the name opens the
+    /// converter of the standard listed first in ICU4C's list.
+    @_alwaysEmitIntoClient
+    public static func isAmbiguous(_ name: String) -> Bool { ConverterNames.table.isAmbiguous(name) }
+
+    /// All names of the converter that a name opens, its canonical name first (ucnv_getAliases).
+    @_alwaysEmitIntoClient
+    public static func aliases(of name: String) -> [String] { ConverterNames.table.aliases(of: name) }
+
+    /// The standards (ucnv_getStandard): "UTR22", "IBM", "WINDOWS", "JAVA", "IANA", "MIME", ..., and last "", the names
+    /// that no standard lists.
+    @_alwaysEmitIntoClient
+    public static func standards() -> [String] { ConverterNames.table.standards }
+
+    /// The preferred name in a standard of the converter that a name opens (ucnv_getStandardName):
+    /// ("ibm-5348_P100-1997", "MIME") -> "windows-1252". nil: the standard has no preferred name for it.
+    @_alwaysEmitIntoClient
+    public static func standardName(of name: String, standard: String) -> String? { ConverterNames.table.standardName(of: name, standard: standard) }
+
+    /// All names in a standard of the converter that a name opens (ucnv_openStandardNames), the preferred one first.
+    /// nil: the standard does not know the name.
+    @_alwaysEmitIntoClient
+    public static func standardNames(of name: String, standard: String) -> [String]? { ConverterNames.table.standardNames(of: name, standard: standard) }
+
+    /// The canonical name of the converter that a name of a standard opens (ucnv_getCanonicalName): ("windows-1252",
+    /// "MIME") -> "ibm-5348_P100-1997". nil: the standard does not have the name.
+    @_alwaysEmitIntoClient
+    public static func canonicalName(of name: String, standard: String) -> String? { ConverterNames.table.canonicalName(of: name, standard: standard) }
 }
