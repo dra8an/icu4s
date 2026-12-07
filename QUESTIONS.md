@@ -563,6 +563,14 @@ Decided alone during the run (for the user's review; reviewed by group from 2026
 - H2: percent stays in Numbers; the currency information functions stay (decision 186).
 - H1: the locale identifiers, keywords and canonicalization stay in Core (H0 measured 2.2 KB of them never called; every module reads identifiers) — decision 185.
 
+Decided alone during the overnight run of 2026-12-06 (for the user's review):
+- T17: without TimeZoneNames, the pattern field VV writes the zone's identifier (it needs no names); before, without the zone names, it fell back to the GMT offset as the other name forms. With the product, as before.
+- T17: the cache of zone names has one slot (the last table and locale): the same speed as a 4-entry LRU in one locale, 1,297 bytes against 3,111 (the user's "small, aggressive eviction"); an app that alternates locales makes the names again at each change, as before T17.
+- T18: `Converter`'s own copy code (1,284 bytes) is left to T24, which makes `Converter` a final class (decision 223), rather than reshaping the same type twice.
+- T18: `ConverterSelector` and `ConverterNamePieces` stay structs with their copy code: as final classes they made the table apps larger (+1,062 bytes in a windows-1252 app with all four changes; with only ConverterInfo and MBCSPaths as classes every app is smaller). The copy rule is bent here for size, which comes first.
+- T18: the alias table keeps the names of the forms of Unicode whether the app links UnicodeConverters or not (a few hundred bytes; without the product such a name opens nothing, as a converter the app does not ship), rather than a new key of the cut.
+- T18: the per-conversion machines' copy code (MBCSToUnicode, MBCSFromUnicode, 896 bytes; the outputs' 200) is not changed: they are the per-call state with their buffers on the hot path; plain-number buffers are a larger change, for a later task.
+
 Decided alone during the work on question 25, 2026-12-06 (for the user's review):
 - Decision 219 (question 27): parsing only the field sets that have a value type (no `.yearMonth`, `.monthDay` until the user decides on `PlainYearMonth` and `PlainMonthDay`); numbers parsed strictly too; `CurrencyParser` reads the currencies of the app's data.
 - Decision 217: likely subtags and canonical forms in a product of their own, `LocaleTransforms` (not in LikelySubtags as decision 215 said, so that a date app with T5's likely regions carries none of it); `Locale`'s keywords as a sorted list of pairs and `keyword(_:)`, not a dictionary (23.5 KB less code).
