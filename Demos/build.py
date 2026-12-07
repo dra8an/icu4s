@@ -181,7 +181,7 @@ import Converters
 let bytes: [UInt8] = Array("Grüße aus Köln, schöne Äpfel und Bären. Ça va? Où est la gare?".unicodeScalars.map { UInt8(truncatingIfNeeded: $0.value) })
 let match = CharsetDetector().detect(bytes)!
 print(match.name, match.language?.code ?? "", match.confidence)
-let converter = Converter(named: match.name, names: ConverterNames.table, tables: ConverterTables.table)!
+let converter = Converter(named: match.name)!
 print(try! converter.decode(bytes))
 """, ["CharsetDetector().detect", "CharsetMatch.charset/.language", "Converter(named:names:tables:)", "Converter.decode"],
      config={"locales": []})
@@ -303,7 +303,7 @@ print(ComposingNormalizer.nfc().normalize("e\\u{301}"), WordSegmenter(locale: .d
 print(BidiResolver().resolve("abc שלום").paragraphs.count, try! Transliterator(.greekLatin).transliterate("Αθήνα"))
 print(DomainNameConverter().toASCII("bücher.de").text, SpoofChecker().skeleton("paypal"))
 print(try! UnicodeSet(pattern: "[[:Greek:]&[:Lu:]]").count, CharsetDetector().detect(Array("Grüße".utf8))?.name ?? "")
-print(try! Converter(named: "windows-1252", names: ConverterNames.table, tables: ConverterTables.table)!.decode([0x80]))
+print(try! Converter(named: "windows-1252")!.decode([0x80]))
 print(AlphabeticIndex(locale: .de).label(of: "Ärger"))
 """, ["one call of each module"], config={"locales": ["de"], "keys": {"zone": ["Europe/Berlin"]}}, group="mixed")
 

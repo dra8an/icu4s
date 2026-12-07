@@ -48,7 +48,7 @@ EXTRA.update({
 print(try! Converter.utf8.decode([0x47, 0x72, 0xC3, 0xBC, 0xC3, 0x9F, 0x65]))
 '''),
     "converter-table": (["Converters"], '''import Converters
-let converter = Converter(named: "windows-1252", names: ConverterNames.table, tables: ConverterTables.table)!
+let converter = Converter(named: "windows-1252")!
 print(try! converter.decode([0x47, 0x72, 0xFC, 0xDF, 0x65]))
 '''),
     "plaindate": (["Dates"], '''import Dates

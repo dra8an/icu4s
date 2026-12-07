@@ -91,13 +91,13 @@ print(try! Converter.utf8.decode(Array(CommandLine.arguments.last!.utf8)))
 ''', []),
     "converter-1252": (["TableConverters"], '''import TableConverters
 import Core
-let converter = Converter(named: "windows-1252", names: ConverterNames.table, tables: ConverterTables.table)!
+let converter = Converter(named: "windows-1252")!
 print(try! converter.decode(Array(CommandLine.arguments.last!.utf8)))
 ''', []),
     "converter-iso2022jp": (["TableConverters", "StatefulConverters"], '''import TableConverters
 import StatefulConverters
 import Core
-let converter = Converter(named: "ISO-2022-JP", names: ConverterNames.table, tables: ConverterTables.table)!
+let converter = Converter(named: "ISO-2022-JP")!
 print(try! converter.encode(CommandLine.arguments.last!))
 ''', []),
     "words-loop": (["Segmentation", "SegmentationDictionaries", "SegmentationDictionariesCJ"], '''import Segmentation
@@ -259,7 +259,7 @@ print(total)
     "converter-loop": (["TableConverters", "StatefulConverters"], '''import TableConverters
 import StatefulConverters
 import Core
-let converter = Converter(named: CommandLine.arguments[1], names: ConverterNames.table, tables: ConverterTables.table)!
+let converter = Converter(named: CommandLine.arguments[1])!
 var lines: [String] = []
 var line = ""
 for c in CommandLine.arguments[2].unicodeScalars { line.unicodeScalars.append(c) }
@@ -279,11 +279,13 @@ let locale = try! Locale(CommandLine.arguments.last!)
 print(locale.maximized(), locale.minimized(), locale.canonicalized())
 ''', []),
     # The code review of 2026-12-02: a converter with states by name with the names only (no tables): UTF-7.
+    # Overnight T24 (decision 221): one Converter(named:); a name made at run time ships every table unless
+    # icu-data.json lists the converters, here UTF-7 (no table).
     "converter-utf7-names": (["AllConverters"], '''import AllConverters
 import Core
-let converter = Converter(named: CommandLine.arguments.last!, names: ConverterNames.table)
+let converter = Converter(named: CommandLine.arguments.last!)
 print(converter.map { (try? $0.encode("a+b")) ?? [] } ?? [0])
-''', []),
+''', {"keys": {"converter": ["UTF-7"]}}),
     # Overnight T15: a name made at run time, with the converters listed in icu-data.json: only that table ships.
     "converter-listed": (["TableConverters"], '''import TableConverters
 let converter = Converter(named: CommandLine.arguments.last!)!

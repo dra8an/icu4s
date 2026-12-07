@@ -1,0 +1,7 @@
+# Scripts/app-size.py at 039988e+
+# case	stripped	over reference	content	content over reference	data bytes	property kinds (bytes)
+reference	95600	+0	40241	+0	5986	0 kinds, 0 bytes
+converter-utf8	196608	+101008	134213	+93972	5986	0 kinds, 0 bytes
+converter-1252	307152	+211552	229720	+189479	17638	0 kinds, 0 bytes
+converter-iso2022jp	523824	+428224	446382	+406141	105878	0 kinds, 0 bytes
+converter-utf7-names	459488	+363888	378300	+338059	14576	0 kinds, 0 bytes
