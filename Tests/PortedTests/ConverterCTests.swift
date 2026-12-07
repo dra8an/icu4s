@@ -31,7 +31,7 @@ import TestSupport
                 wrong.append("\(place) \(codepage): no converter")
                 continue
             }
-            converter.useFallback = fields[6] == "1"
+            converter = converter.with(useFallback: fields[6] == "1")
             let offsets = fields[5].isEmpty ? nil : fields[5].split(separator: ",").map { Int32($0)! }
             for step in 0...9 {
                 var problems: [String] = []
@@ -85,10 +85,10 @@ import TestSupport
                 wrong.append("\(function) \(name): no converter")
                 continue
             }
-            converter.useFallback = fields[3].hasPrefix("1")
+            converter = converter.with(useFallback: fields[3].hasPrefix("1"))
             switch fields[3].dropFirst() {
-            case "0": converter.toUnicodeCallback = .skip()
-            case ".": converter.toUnicodeCallback = .stop
+            case "0": converter = converter.with(toUnicode: .skip())
+            case ".": converter = converter.with(toUnicode: .stop)
             default: break
             }
             let bytes = ConverterCTests.hex(fields[4], width: 2).map(UInt8.init)
@@ -192,7 +192,7 @@ import TestSupport
                 wrong.append("\(place) \(codepage): no converter")
                 continue
             }
-            converter.useFallback = fields[6] == "1"
+            converter = converter.with(useFallback: fields[6] == "1")
             let offsets = fields[5].isEmpty ? nil : fields[5].split(separator: ",").map { Int32($0)! }
             for step in 0...6 {
                 var problems: [String] = []

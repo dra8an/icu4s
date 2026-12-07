@@ -1645,7 +1645,7 @@ case "next-uchar":
             print(line + "\t-")
             continue
         }
-        if parts[1] == "0" { converter.toUnicodeCallback = .skip() } else if parts[1] == "." { converter.toUnicodeCallback = .stop }
+        if parts[1] == "0" { converter = converter.with(toUnicode: .skip()) } else if parts[1] == "." { converter = converter.with(toUnicode: .stop) }
         let hex = Array(parts[2].utf8)
         let bytes = stride(from: 0, to: hex.count, by: 2).map { UInt8(String(decoding: hex[$0..<$0 + 2], as: UTF8.self), radix: 16)! }
         var conversion = converter.toUnicode()

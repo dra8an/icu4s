@@ -74,7 +74,7 @@ final class MBCSPaths: ConverterTablePaths {
 
 extension Converter {
     /// A converter with a mapping table.
-    package init(table: MBCSTable, name: String) {
+    package convenience init(table: MBCSTable, name: String) {
         let paths = MBCSPaths(table: table, isGB18030: name.contains("gb18030") || name.contains("GB18030"))
         let unicodeSet: @Sendable (UnicodeSetKind) -> ConverterUnicodeSet
         // The option for GB 18030 (ucnv_MBCSGetUnicodeSet): all but the surrogates.
@@ -181,17 +181,17 @@ extension Converter {
 extension Converter {
     /// A converter with a mapping table, by ICU4C's name of it ("ibm-1252_P100-2000"). nil: the data does not have it.
     @_alwaysEmitIntoClient
-    public init?(named name: String) {
+    public convenience init?(named name: String) {
         guard let made = ConverterTables.table.converter(named: name) else { return nil }
-        self = made
+        self.init(made)
     }
 
     /// With `swapLFNL`: ICU4C's option swaplfnl, for EBCDIC with LF and NL the other way round; the name of the
     /// converter then ends with ",swaplfnl". On a table where it does not apply, the option is left out, as in ICU4C.
     @_alwaysEmitIntoClient
-    public init?(named name: String, swapLFNL: Bool) {
+    public convenience init?(named name: String, swapLFNL: Bool) {
         guard let made = ConverterTables.table.converter(named: name, swapLFNL: swapLFNL) else { return nil }
-        self = made
+        self.init(made)
     }
 }
 

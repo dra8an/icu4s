@@ -44,7 +44,7 @@ import TestSupport
             }
             ran += 1
             let callback = String(decoding: one.callback, as: UTF16.self)
-            if let first = callback.first, "?0.&".contains(first) { converter.toUnicodeCallback = conversionCallback(callback) }
+            if let first = callback.first, "?0.&".contains(first) { converter = converter.with(toUnicode: conversionCallback(callback)) }
             let source = ConversionTests.bytes(one.fields[3]), expected = ConversionTests.units(one.fields[4])
             var conversion = converter.toUnicode()
             for step in [0, 1, 3, 7] {
@@ -91,18 +91,18 @@ import TestSupport
                 continue
             }
             ran += 1
-            converter.useFallback = one.fields[7] == "1"
+            converter = converter.with(useFallback: one.fields[7] == "1")
             // The callback, and after it: NUL and substitution bytes, or "=" and a substitution text.
             var callback = one.callback
             if let zero = callback.firstIndex(of: 0) {
-                converter.substitute = callback[(zero + 1)...].map { UInt8($0) }
+                converter = converter.with(substitute: callback[(zero + 1)...].map { UInt8($0) })
                 callback = Array(callback[..<zero])
             } else if let equals = callback.firstIndex(of: 0x3D) {
-                converter.substituteText = String(decoding: callback[(equals + 1)...], as: UTF16.self)
+                converter = converter.with(substituteText: String(decoding: callback[(equals + 1)...], as: UTF16.self))
                 callback = Array(callback[..<equals])
             }
             let text = String(decoding: callback, as: UTF16.self)
-            if let first = text.first, "?0.&".contains(first) { converter.fromUnicodeCallback = conversionCallback(text) }
+            if let first = text.first, "?0.&".contains(first) { converter = converter.with(fromUnicode: conversionCallback(text)) }
             let source = ConversionTests.units(one.fields[3]), expected = ConversionTests.bytes(one.fields[4])
             var conversion = converter.fromUnicode()
             for step in [0, 1, 3, 7] {
@@ -126,7 +126,7 @@ import TestSupport
                 guard let utf8 = String(validating: source.map { $0 }, as: UTF16.self).map({ Array($0.utf8) }) else { continue }
                 fromUTF8 += step == 0 ? 1 : 0
                 var reader = Converter.utf8
-                reader.toUnicodeCallback = .stop
+                reader = reader.with(toUnicode: .stop)
                 var toU = reader.toUnicode(), fromU = converter.fromUnicode(), bytes = BytesOutput()
                 error = nil
                 start = 0

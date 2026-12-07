@@ -67,7 +67,7 @@ import TestSupport
                 }
             } else {
                 let callback = conversionCallback(fields[7])
-                if kind == "fromUnicode" { converter.fromUnicodeCallback = callback } else { converter.toUnicodeCallback = callback }
+                if kind == "fromUnicode" { converter = converter.with(fromUnicode: callback) } else { converter = converter.with(toUnicode: callback) }
                 let runs: [(Int, Bool, Bool, String)] = kind == "fromUnicode"
                     ? [(0, false, true, "all at once"), (0, true, false, "all at once, flush"), (1, true, false, "pieces of one")]
                     : [(0, true, true, "all at once"), (0, false, false, "all at once, no flush"), (1, false, false, "pieces of one")]
@@ -108,7 +108,7 @@ import TestSupport
         ]
         for (name, bytes) in cases {
             var converter = try #require(open(name))
-            converter.toUnicodeCallback = .stop
+            converter = converter.with(toUnicode: .stop)
             var conversion = converter.toUnicode(), out = UnicodeOutput()
             let first = conversion.convert(bytes, flush: false, into: &out)
             #expect(first.error == nil && first.consumed == bytes.count && out.units.isEmpty, "\(name) \(bytes) 1a")
@@ -123,7 +123,7 @@ import TestSupport
     /// ISO-2022-CN-CNS with the escape callback on input that once made ICU4C crash: it must convert.
     @Test func TestISO2022Crash() throws {
         var converter = try #require(open("ISO_2022,locale=zh,version=2"))
-        converter.toUnicodeCallback = .escape(.icu)
+        converter = converter.with(toUnicode: .escape(.icu))
         let text: [UInt8] = [0x6d, 0x1b, 0x24, 0x29, 0x45, 0x65, 0x6c, 0x3a, 0x6c, 0x2e, 0x27, 0x41, 0x41, 0x0e, 0x41, 0x6c]
         #expect((try? converter.decodeUnits(text)) != nil)
     }

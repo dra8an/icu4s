@@ -145,32 +145,20 @@ extension Converter {
     /// with no table (ICU4C: U_ILLEGAL_ARGUMENT_ERROR).
     public var starters: [Bool]? { info.starters }
 
-    /// ucnv_setSubstChars: sets the substitution bytes, if there are at least minCharSize and at most maxCharSize of
-    /// them (else ICU4C gives U_ILLEGAL_ARGUMENT_ERROR, here false, and nothing changes). A substitution text is
-    /// cleared.
-    @discardableResult
-    public mutating func setSubstituteChars(_ bytes: [UInt8]) -> Bool {
-        guard (minCharSize...maxCharSize).contains(bytes.count) else { return false }
-        substitute = bytes
-        substituteText = nil
-        return true
+    /// ucnv_setSubstChars: the converter with these substitution bytes, if there are at least minCharSize and at most
+    /// maxCharSize of them (else ICU4C gives U_ILLEGAL_ARGUMENT_ERROR, here nil). A substitution text is cleared. (The
+    /// API is `with(substitute:)`; this is ICU4C's checked form, for the ported tests.)
+    package func settingSubstituteChars(_ bytes: [UInt8]) -> Converter? {
+        guard (minCharSize...maxCharSize).contains(bytes.count) else { return nil }
+        return with(substitute: bytes)
     }
 
-    /// ucnv_setSubstString: sets the substitution as a text. It must convert with no error, to at most 32 bytes (else
-    /// false, and nothing changes). A stateful converter (ISO-2022, HZ, EBCDIC_STATEFUL) keeps the text and converts
-    /// it at each substitution; any other keeps the bytes, which substituteChars then gives.
-    @discardableResult
-    public mutating func setSubstituteString(_ text: String) -> Bool {
-        var stopping = self
-        stopping.fromUnicodeCallback = .stop
-        guard let bytes = try? stopping.encodeUnits(Array(text.utf16)), bytes.count <= 32 else { return false }
-        if [.iso2022, .hz, .ebcdicStateful].contains(type) {
-            substituteText = text
-        } else {
-            substitute = bytes
-            substituteText = nil
-        }
-        return true
+    /// ucnv_setSubstString: the converter with the substitution as a text. It must convert with no error, to at most 32
+    /// bytes (else nil). A stateful converter (ISO-2022, HZ, EBCDIC_STATEFUL) keeps the text and converts it at each
+    /// substitution; any other keeps the bytes, which substituteChars then gives.
+    package func settingSubstituteString(_ text: String) -> Converter? {
+        guard let bytes = try? with(fromUnicode: .stop).encodeUnits(Array(text.utf16)), bytes.count <= 32 else { return nil }
+        return [.iso2022, .hz, .ebcdicStateful].contains(type) ? with(substituteText: text) : with(substitute: bytes)
     }
 
     /// ucnv_getSubstChars: the substitution bytes; none while a substitution text is set (SCSU has one from the start).

@@ -4,39 +4,33 @@
 import Core
 import CData
 
-/// A converter between Unicode and one charset. The settings are those of ICU4C's UConverter.
-public struct Converter: Sendable {
+/// A converter between Unicode and one charset. The settings are those of ICU4C's UConverter; a converter does not
+/// change: `with(toUnicode:fromUnicode:substitute:substituteText:useFallback:)` gives one with other settings, which
+/// shares the tables.
+// Decision 223: a final class of lets (a struct of these fields had about 1.2 KB of copy code in every converter app).
+public final class Converter: Sendable {
     /// ICU4C's name of the converter: "UTF-8", "ISO-8859-1".
     public let name: String
     /// For input that cannot be converted to Unicode. ICU4C's default: U+FFFD in its place.
-    public var toUnicodeCallback = ConversionCallback.substitute()
+    public let toUnicodeCallback: ConversionCallback
     /// For a character that the charset does not have. ICU4C's default: the substitution bytes in its place.
-    public var fromUnicodeCallback = ConversionCallback.substitute()
-    /// The substitution bytes (ucnv_setSubstChars). As in ICU4C, setting them turns off the substitution byte for
-    /// characters below U+0100 that some charsets have.
-    public var substitute: [UInt8] { didSet { substitute1 = 0 } }
+    public let fromUnicodeCallback: ConversionCallback
+    /// The substitution bytes (ucnv_setSubstChars).
+    public let substitute: [UInt8]
     /// A text in the place of the substitution bytes (ucnv_setSubstString).
-    public var substituteText: String? { didSet { substitute1 = 0 } }
+    public let substituteText: String?
     /// The substitution byte of the charset for a character below U+0100 (ICU4C's subChar1). 0: none.
-    package var substitute1: UInt8 = 0
-    /// Use the fallbacks from Unicode of the charset (ucnv_setFallback). Fallbacks of private use characters and
-    /// fallbacks to Unicode are always used, as in ICU4C.
-    public var useFallback = false {
-        didSet {
-            if let table { fromUnicodeMachine = table.fromUnicodeMachine(useFallback: useFallback) }
-            if let withFallback = fromUnicodeWithFallback {
-                let use = useFallback
-                fromUnicodeMachine = { withFallback(use) }
-            }
-        }
-    }
+    package let substitute1: UInt8
+    /// Whether the fallbacks from Unicode of the charset are used (ucnv_setFallback). Fallbacks of private use
+    /// characters and fallbacks to Unicode are always used, as in ICU4C.
+    public let useFallback: Bool
     /// For a converter with states that reads tables: its machine from Unicode, with or without fallbacks.
-    package var fromUnicodeWithFallback: (@Sendable (Bool) -> any FromUnicodeMachine)?
+    package let fromUnicodeWithFallback: (@Sendable (Bool) -> any FromUnicodeMachine)?
     /// A converter with a mapping table (the product TableConverters): its fast paths and its machines. nil for others.
     package let table: (any ConverterTablePaths)?
 
     let toUnicodeMachine: @Sendable () -> any ToUnicodeMachine
-    var fromUnicodeMachine: @Sendable () -> any FromUnicodeMachine
+    let fromUnicodeMachine: @Sendable () -> any FromUnicodeMachine
 
     /// The code points that the converter can write and read back (ucnv_getUnicodeSet), as ranges in rising order.
     public var unicodeRanges: [ClosedRange<UInt32>] { unicodeSet().ranges }
@@ -44,12 +38,12 @@ public struct Converter: Sendable {
     /// The set of the code points, and strings, that the converter can write and read back; with fallbacks, also
     /// those that it only writes (ucnv_getUnicodeSet).
     public func unicodeSet(_ kind: UnicodeSetKind = .roundtrip) -> ConverterUnicodeSet { unicodeSetMaker(kind) }
-    package var unicodeSetMaker: @Sendable (UnicodeSetKind) -> ConverterUnicodeSet
+    package let unicodeSetMaker: @Sendable (UnicodeSetKind) -> ConverterUnicodeSet
     /// The static data that ucnv_getType and the like read.
     package let info: ConverterInfo
     /// How `encode` and `decode` write a text straight from or to its UTF-8 when they can (S2, 2026-11-24); nil: always
     /// the conversion.
-    var directEncoding: DirectEncoding?
+    let directEncoding: DirectEncoding?
 
     /// The algorithmic encodings that `encode` and `decode` write straight from or to the UTF-8 of a text.
     package enum DirectEncoding: Sendable {
@@ -129,13 +123,18 @@ public struct Converter: Sendable {
     /// All code points; all but the surrogates (a form of Unicode that has no place for a surrogate alone).
     package static let complete: [ClosedRange<UInt32>] = [0...0x10FFFF], noSurrogates: [ClosedRange<UInt32>] = [0...0xD7FF, 0xE000...0x10FFFF]
 
+    /// A converter with no table. `fromWithFallback`: a converter with states whose machine from Unicode has a
+    /// fallback setting; `unicodeSet`: its set, else `ranges`.
     package init(_ name: String, substitute: [UInt8], substituteText: String? = nil, ranges: [ClosedRange<UInt32>] = Converter.complete,
-         to: @escaping @Sendable () -> any ToUnicodeMachine, from: @escaping @Sendable () -> any FromUnicodeMachine, direct: DirectEncoding? = nil) {
+                 to: @escaping @Sendable () -> any ToUnicodeMachine, from: @escaping @Sendable () -> any FromUnicodeMachine, direct: DirectEncoding? = nil,
+                 fromWithFallback: (@Sendable (Bool) -> any FromUnicodeMachine)? = nil,
+                 unicodeSet: (@Sendable (UnicodeSetKind) -> ConverterUnicodeSet)? = nil) {
         (self.name, self.substitute, self.substituteText, toUnicodeMachine, fromUnicodeMachine) = (name, substitute, substituteText, to, from)
         directEncoding = direct
-        unicodeSetMaker = { _ in ConverterUnicodeSet(ranges: ranges, strings: []) }
+        unicodeSetMaker = unicodeSet ?? { _ in ConverterUnicodeSet(ranges: ranges, strings: []) }
         info = ConverterInfo.fixed(named: name) ?? ConverterInfo(type: .mbcs, minCharSize: 1, maxCharSize: 4, codepage: 0, platform: 0)
-        table = nil
+        (table, fromUnicodeWithFallback) = (nil, fromWithFallback)
+        (toUnicodeCallback, fromUnicodeCallback, substitute1, useFallback) = (.substitute(), .substitute(), 0, false)
     }
 
     /// A converter with a mapping table (the product TableConverters makes it).
@@ -145,6 +144,50 @@ public struct Converter: Sendable {
         (self.name, self.table, self.info, self.substitute) = (name, table, info, substitute)
         (unicodeSetMaker, toUnicodeMachine, fromUnicodeMachine) = (unicodeSet, to, from)
         self.substitute1 = substitute1
+        (substituteText, directEncoding, fromUnicodeWithFallback) = (nil, nil, nil)
+        (toUnicodeCallback, fromUnicodeCallback, useFallback) = (.substitute(), .substitute(), false)
+    }
+
+    /// A converter that is another one (the initializers of the other products, which a class reaches only through
+    /// a designated initializer): it shares everything with it.
+    @usableFromInline
+    package init(_ other: Converter) {
+        (name, table, info, unicodeSetMaker, toUnicodeMachine) = (other.name, other.table, other.info, other.unicodeSetMaker, other.toUnicodeMachine)
+        (directEncoding, fromUnicodeWithFallback, fromUnicodeMachine) = (other.directEncoding, other.fromUnicodeWithFallback, other.fromUnicodeMachine)
+        (toUnicodeCallback, fromUnicodeCallback, substitute, substituteText) = (other.toUnicodeCallback, other.fromUnicodeCallback, other.substitute, other.substituteText)
+        (substitute1, useFallback) = (other.substitute1, other.useFallback)
+    }
+
+    /// The same converter with other settings.
+    init(_ base: Converter, toUnicode: ConversionCallback, fromUnicode: ConversionCallback, substitute: [UInt8], substituteText: String?,
+         substitute1: UInt8, useFallback: Bool) {
+        (name, table, info, unicodeSetMaker, toUnicodeMachine) = (base.name, base.table, base.info, base.unicodeSetMaker, base.toUnicodeMachine)
+        (directEncoding, fromUnicodeWithFallback) = (base.directEncoding, base.fromUnicodeWithFallback)
+        (toUnicodeCallback, fromUnicodeCallback, self.substitute, self.substituteText) = (toUnicode, fromUnicode, substitute, substituteText)
+        (self.substitute1, self.useFallback) = (substitute1, useFallback)
+        if useFallback == base.useFallback {
+            fromUnicodeMachine = base.fromUnicodeMachine
+        } else if let table = base.table {
+            fromUnicodeMachine = table.fromUnicodeMachine(useFallback: useFallback)
+        } else if let withFallback = base.fromUnicodeWithFallback {
+            fromUnicodeMachine = { withFallback(useFallback) }
+        } else {
+            fromUnicodeMachine = base.fromUnicodeMachine
+        }
+    }
+
+    /// This converter with other settings; each one not given stays. `toUnicode`: for input that cannot be converted
+    /// to Unicode; `fromUnicode`: for a character the charset does not have; `substitute`: the substitution bytes
+    /// (ucnv_setSubstChars); `substituteText`: a text in their place (ucnv_setSubstString); `useFallback`: the
+    /// charset's fallbacks from Unicode (ucnv_setFallback). As in ICU4C, new substitution bytes or text turn off the
+    /// charset's substitution byte for characters below U+0100, and the last of the two that is set is used.
+    public func with(toUnicode: ConversionCallback? = nil, fromUnicode: ConversionCallback? = nil, substitute: [UInt8]? = nil,
+                     substituteText: String? = nil, useFallback: Bool? = nil) -> Converter {
+        let changesSubstitute = substitute != nil || substituteText != nil
+        return Converter(self, toUnicode: toUnicode ?? toUnicodeCallback, fromUnicode: fromUnicode ?? fromUnicodeCallback,
+                         substitute: substitute ?? self.substitute,
+                         substituteText: substituteText ?? (substitute != nil ? nil : self.substituteText),
+                         substitute1: changesSubstitute ? 0 : substitute1, useFallback: useFallback ?? self.useFallback)
     }
 
     /// A converter of the forms of Unicode, Latin-1 or ASCII by ICU4C's name ("UTF-8", "UTF-16,version=1"), when the app

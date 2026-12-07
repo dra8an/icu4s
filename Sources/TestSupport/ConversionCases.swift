@@ -47,7 +47,7 @@ public func conversionCase(_ line: String, tables: ConverterTables? = nil) -> St
     let step = Int(fields[3])!
     var result = "", offsets: [Int32] = [], error: ConversionError?, invalid = ""
     if fields[1] == "to" {
-        converter.toUnicodeCallback = conversionCallback(String(fields[2]))
+        converter = converter.with(toUnicode: conversionCallback(String(fields[2])))
         let source = fromHex(fields[4], 2).map { UInt8($0) }
         var conversion = converter.toUnicode(), out = UnicodeOutput()
         var start = 0
@@ -60,7 +60,7 @@ public func conversionCase(_ line: String, tables: ConverterTables? = nil) -> St
         offsets = out.offsets
         if error != nil { invalid = conversion.invalidBytes.map { hex2($0) }.joined() }
     } else {
-        converter.fromUnicodeCallback = conversionCallback(String(fields[2]))
+        converter = converter.with(fromUnicode: conversionCallback(String(fields[2])))
         let source = fromHex(fields[4], 4).map { UInt16($0) }
         var conversion = converter.fromUnicode(), out = BytesOutput()
         var start = 0

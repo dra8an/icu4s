@@ -54,7 +54,7 @@ import TestSupport
         for (name, bytes) in cases {
             var converter = try #require(open(name))
             #expect((try? converter.decodeUnits(bytes)) != nil, "\(name)")
-            converter.toUnicodeCallback = .stop
+            converter = converter.with(toUnicode: .stop)
             do {
                 _ = try converter.decodeUnits(bytes)
             } catch {

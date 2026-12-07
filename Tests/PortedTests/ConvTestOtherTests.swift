@@ -22,9 +22,9 @@ import TestSupport
         for name in ["UTF-8", "UTF-7", "UTF-16", "US-ASCII", "ISO-8859-1", "windows-1252", "Shift-JIS", "ibm-1390", "ibm-16684", "HZ",
                      "ISO-2022-JP", "JIS7", "ISO-2022-CN", "ISO-2022-CN-EXT", "LMBCS"] {
             var converter = try #require(open(name), "\(name)")
-            converter.fromUnicodeCallback = .stop
+            converter = converter.with(fromUnicode: .stop)
             for kind in [UnicodeSetKind.roundtrip, .roundtripAndFallback] {
-                if kind == .roundtripAndFallback { converter.useFallback = true }
+                if kind == .roundtripAndFallback { converter = converter.with(useFallback: true) }
                 var expected = [Bool](repeating: true, count: 0x10000)
                 var conversion = converter.fromUnicode(), out = BytesOutput()
                 conversion.callbackSeesDefaultIgnorables = true
@@ -73,7 +73,7 @@ import TestSupport
         ]
         let privateUse: [ClosedRange<UInt32>] = [0xE000...0xF8FF, 0xF0000...0xFFFFD, 0x100000...0x10FFFD]
         var converter = try #require(open("euc-jp-2007"))
-        converter.fromUnicodeCallback = .substitute()
+        converter = converter.with(fromUnicode: .substitute())
         // All of them in one conversion, with offsets: the bytes of each code point have its index.
         var codePoints: [UInt32] = [], units: [UInt16] = [], unitIndex: [Int] = []
         for c in UInt32(1)...0x10FFFF {
@@ -102,7 +102,7 @@ import TestSupport
     @Test func TestUTF8ToUTF8Overflow() throws {
         for text in ["aä", "a🚲"] { #expect(try Converter.utf8.convert(Array(text.utf8), from: .utf8) == Array(text.utf8)) }
         var reader = Converter.utf8
-        reader.toUnicodeCallback = .stop
+        reader = reader.with(toUnicode: .stop)
         let illFormed: [UInt8] = [0xf1, 0x91, 0x93, 0x96, 0x91, 0x94]  // U+514D6 and two more trail bytes
         var toU = reader.toUnicode(), pivot = UnicodeOutput()
         // Two bytes, flushed: a truncated character, with the 2 bytes as its input.

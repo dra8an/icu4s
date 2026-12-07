@@ -22,8 +22,8 @@ import TestSupport
                 continue
             }
             let callback = conversionCallback(fields[3])
-            if kind == "fromUnicode" { converter.fromUnicodeCallback = callback } else { converter.toUnicodeCallback = callback }
-            if !fields[4].isEmpty { converter.substitute = ConverterCTests.hex(fields[4], width: 2).map(UInt8.init) }
+            if kind == "fromUnicode" { converter = converter.with(fromUnicode: callback) } else { converter = converter.with(toUnicode: callback) }
+            if !fields[4].isEmpty { converter = converter.with(substitute: ConverterCTests.hex(fields[4], width: 2).map(UInt8.init)) }
             let offsets = fields[7].isEmpty ? nil : fields[7].split(separator: ",").map { Int32($0)! }
             let expectedError = conversionErrorNames.first { $0.value == fields[8] }?.key
             for step in [0, 1] {

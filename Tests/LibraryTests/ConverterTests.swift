@@ -36,25 +36,25 @@ import TestSupport
         // ICU4C's default: a substitution character.
         #expect(try Converter.utf8.decode([0x61, 0xFF, 0x62]) == "a\u{FFFD}b" && Converter.ascii.encode("aéb") == [0x61, 0x1A, 0x62])
         var converter = Converter.ascii
-        converter.fromUnicodeCallback = .skip()
+        converter = converter.with(fromUnicode: .skip())
         #expect(try converter.encode("aéb") == [0x61, 0x62])
-        converter.fromUnicodeCallback = .escape(.xmlDecimal)
+        converter = converter.with(fromUnicode: .escape(.xmlDecimal))
         #expect(try converter.encode("aéb") == Array("a&#233;b".utf8))
-        converter.fromUnicodeCallback = .escape(.c)
+        converter = converter.with(fromUnicode: .escape(.c))
         #expect(try converter.encode("a😀b") == Array("a\\U0001F600b".utf8))
-        converter.fromUnicodeCallback = .stop
+        converter = converter.with(fromUnicode: .stop)
         #expect(throws: ConversionError.invalidCharacter) { try converter.encode("aéb") }
-        converter.fromUnicodeCallback = .substitute()
-        converter.substitute = [0x3F]
+        converter = converter.with(fromUnicode: .substitute())
+        converter = converter.with(substitute: [0x3F])
         #expect(try converter.encode("aéb") == Array("a?b".utf8))
-        converter.substituteText = "[?]"
+        converter = converter.with(substituteText: "[?]")
         #expect(try converter.encode("aéb") == Array("a[?]b".utf8))
         // A character that a reader does not see (the soft hyphen) is left out, whatever the callback.
         #expect(try converter.encode("a\u{AD}b") == [0x61, 0x62])
         var utf8 = Converter.utf8
-        utf8.toUnicodeCallback = .escape(.c)
+        utf8 = utf8.with(toUnicode: .escape(.c))
         #expect(try utf8.decode([0x61, 0xC3, 0x28]) == "a\\xC3(")
-        utf8.toUnicodeCallback = .stop
+        utf8 = utf8.with(toUnicode: .stop)
         #expect(throws: ConversionError.illegalCharacter) { try utf8.decode([0x61, 0xC3, 0x28]) }
         #expect(throws: ConversionError.truncatedCharacter) { try utf8.decode([0x61, 0xE2, 0x82]) }
     }
@@ -175,9 +175,9 @@ import TestSupport
             let others: [UInt32] = [0x20AC, 0x4E00, 0xAC00, 0x1F600, 0x10400, 0xFFFD, 0x0301, 0xE000, 0xFEFF, 0x00A0]
             let callbacks: [ConversionCallback] = [.substitute(), .substitute(), .stop, .skip(), .escape(.icu), .escape(.xmlHex), .escape(.java)]
             for fallback in [false, true] {
-                converter.useFallback = fallback
+                converter = converter.with(useFallback: fallback)
                 for _ in 0..<60 {
-                    converter.fromUnicodeCallback = callbacks[next(callbacks.count)]
+                    converter = converter.with(fromUnicode: callbacks[next(callbacks.count)])
                     var scalars = String.UnicodeScalarView()
                     for _ in 0..<next(16) {
                         let c = next(8) == 0 ? others[next(others.count)] : mapped[next(mapped.count)]

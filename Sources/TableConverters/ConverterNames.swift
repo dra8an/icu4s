@@ -279,7 +279,7 @@ extension Converter {
     /// A converter by any name of it, with options, as ICU4C's ucnv_open: "windows-1252", "Shift_JIS", "utf8",
     /// "UnicodeBig", "UTF-16,version=1", "SCSU,locale=ja". The name is found in `names`; a converter with a mapping
     /// table comes from `tables`. nil: no converter has the name, or this library does not have that converter yet.
-    public init?(named name: String, names: ConverterNames, tables: ConverterTables? = nil) {
+    public convenience init?(named name: String, names: ConverterNames, tables: ConverterTables? = nil) {
         var pieces = ConverterNamePieces()
         guard let base = pieces.parse(name) else { return nil }
         // A name that is not in the list of names: ICU4C's names of its algorithmic converters, compared as names are
@@ -304,20 +304,20 @@ extension Converter {
         if canonical == "SCSU" && locale.starts(with: Array("ja".utf8)) && (locale.count == 2 || locale[2] == 0x5F) { full += ",locale=ja" }
         if canonical == "ISCII" {
             guard let converter = Converter.stateful(named: "ISCII,version=\(pieces.version)", tables: tables) else { return nil }
-            self = converter
+            self.init(converter)
         } else if canonical.hasPrefix("LMBCS-") {
             guard let converter = tables?.converter(named: canonical + (pieces.locale.isEmpty ? "" : ",locale=\(pieces.locale)")) else { return nil }
-            self = converter
+            self.init(converter)
         } else if canonical == "ISO_2022" {
             guard let converter = tables?.converter(named: "ISO_2022,locale=\(pieces.locale),version=\(pieces.version)") else { return nil }
-            self = converter
+            self.init(converter)
         } else if let converter = Converter.unicodeForm(named: full) {
-            self = converter
+            self.init(converter)
         } else if StatefulConverterNames.algorithmic.contains(full) {
             guard let converter = Converter.stateful(named: full, tables: tables) else { return nil }
-            self = converter
+            self.init(converter)
         } else if let converter = tables?.converter(named: canonical, swapLFNL: pieces.swapLFNL) {
-            self = converter
+            self.init(converter)
         } else {
             return nil
         }
@@ -387,7 +387,7 @@ extension Converter {
 
     /// ucnv_openCCSID: the converter of a codepage number, by the name "ibm-<number>" (platform 0, IBM) or
     /// "<number>" (any other platform).
-    public init?(ccsid: Int, platform: Int = 0, names: ConverterNames, tables: ConverterTables? = nil) {
+    public convenience init?(ccsid: Int, platform: Int = 0, names: ConverterNames, tables: ConverterTables? = nil) {
         self.init(named: (platform == 0 ? "ibm-" : "") + String(ccsid), names: names, tables: tables)
     }
 

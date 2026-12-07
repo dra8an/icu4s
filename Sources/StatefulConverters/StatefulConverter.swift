@@ -49,11 +49,9 @@ extension ConverterTables {
             let korean = kind == .kr ? tables[0] : nil
             let setup = ISO2022Setup(kind: kind, version: version, name: "ISO_2022,locale=\(locale),version=\(version)", tables: CharsetTables(tables), korean: korean)
             let substitute = kind == .kr && version == 1 ? korean!.subChar : [0x1A]
-            var converter = Converter(setup.name, substitute: substitute, ranges: [], to: { ISO2022ToUnicode(setup) },
-                                         from: { ISO2022FromUnicode(setup, useFallback: false) })
-            converter.fromUnicodeWithFallback = { ISO2022FromUnicode(setup, useFallback: $0) }
-            converter.unicodeSetMaker = { setup.unicodeSet($0) }
-            return converter
+            return Converter(setup.name, substitute: substitute, ranges: [], to: { ISO2022ToUnicode(setup) },
+                             from: { ISO2022FromUnicode(setup, useFallback: false) },
+                             fromWithFallback: { ISO2022FromUnicode(setup, useFallback: $0) }, unicodeSet: { setup.unicodeSet($0) })
         }
         if name == "x11-compound-text" {
             var tables: [Int: MBCSTable] = [:]
@@ -62,11 +60,9 @@ extension ConverterTables {
                 tables[number] = table
             }
             let sets = tables
-            var converter = Converter(name, substitute: [0xEF], ranges: [], to: { CompoundTextToUnicode(sets) },
-                                         from: { CompoundTextFromUnicode(sets, useFallback: false) })
-            converter.fromUnicodeWithFallback = { CompoundTextFromUnicode(sets, useFallback: $0) }
-            converter.unicodeSetMaker = { StatefulSets.compoundText(sets, $0) }
-            return converter
+            return Converter(name, substitute: [0xEF], ranges: [], to: { CompoundTextToUnicode(sets) },
+                             from: { CompoundTextFromUnicode(sets, useFallback: false) },
+                             fromWithFallback: { CompoundTextFromUnicode(sets, useFallback: $0) }, unicodeSet: { StatefulSets.compoundText(sets, $0) })
         }
         if name.hasPrefix("ISCII,") {
             var pieces = ConverterNamePieces()
@@ -86,10 +82,8 @@ extension ConverterTables {
         }
         if name == "HZ" {
             guard let gbData = data("windows-936-2000"), let gb = MBCSTable(gbData, base: data) else { return nil }
-            var converter = Converter("HZ", substitute: [0x1A], ranges: [], to: { HZToUnicode(gb) }, from: { HZFromUnicode(gb, useFallback: false) })
-            converter.fromUnicodeWithFallback = { HZFromUnicode(gb, useFallback: $0) }
-            converter.unicodeSetMaker = { StatefulSets.hz(gb, $0) }
-            return converter
+            return Converter("HZ", substitute: [0x1A], ranges: [], to: { HZToUnicode(gb) }, from: { HZFromUnicode(gb, useFallback: false) },
+                             fromWithFallback: { HZFromUnicode(gb, useFallback: $0) }, unicodeSet: { StatefulSets.hz(gb, $0) })
         }
         return nil
     }

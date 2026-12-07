@@ -23,7 +23,7 @@ import TestSupport
         #expect(one.name == "LMBCS-1" && two.name == "LMBCS-2")
         #expect(one.substituteChars == [0x3F])
         var changed = two
-        changed.substitute = [0x7F]
+        changed = changed.with(substitute: [0x7F])
         #expect(changed.substituteChars == [0x7F])
     }
 
@@ -82,7 +82,7 @@ import TestSupport
         var position = 0
         let (c, error) = conversion.nextCodePoint([], &position)
         #expect(c == nil && error == nil)  // U_INDEX_OUTOFBOUNDS_ERROR
-        converter.toUnicodeCallback = .stop
+        converter = converter.with(toUnicode: .stop)
         func run(_ bytes: [UInt8]) -> ([UInt16], ConversionError?, Int) {
             var conversion = converter.toUnicode(), out = UnicodeOutput()
             let (error, consumed) = conversion.convert(bytes, flush: true, into: &out)

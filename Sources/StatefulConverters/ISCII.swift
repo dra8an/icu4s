@@ -411,9 +411,7 @@ extension Converter {
     /// ISCII with its first script (versions 0 to 8); it needs no data. nil for another version, as in ICU4C.
     public static func iscii(version: Int) -> Converter? {
         guard (0...8).contains(version) else { return nil }
-        var converter = Converter("ISCII,version=\(version)", substitute: [0x1A], to: { ISCIIToUnicode(version: version) },
-                                     from: { ISCIIFromUnicode(version: version) })
-        converter.unicodeSetMaker = { _ in StatefulSets.iscii }
-        return converter
+        return Converter("ISCII,version=\(version)", substitute: [0x1A], to: { ISCIIToUnicode(version: version) },
+                         from: { ISCIIFromUnicode(version: version) }, unicodeSet: { _ in StatefulSets.iscii })
     }
 }

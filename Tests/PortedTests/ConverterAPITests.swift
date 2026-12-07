@@ -67,11 +67,12 @@ import TestSupport
         #expect(converter.maxCharSize == 2 && converter.minCharSize == 1)
         #expect(converter.substituteChars == [0xAF, 0xFE])
         let saved = converter.substituteChars
-        let setSame = converter.setSubstituteChars(saved)
-        #expect(setSame && converter.substituteChars == saved)
+        let setSame = converter.settingSubstituteChars(saved)
+        #expect(setSame?.substituteChars == saved)
         // ucnv_setSubstChars: no bytes, or more than maxCharSize, is an error that changes nothing.
-        let setNone = converter.setSubstituteChars([]), setThree = converter.setSubstituteChars(Array("abc".utf8))
-        #expect(!setNone && !setThree && converter.substituteChars == saved)
+        let setNone = converter.settingSubstituteChars([]), setThree = converter.settingSubstituteChars(Array("abc".utf8))
+        #expect(setNone == nil && setThree == nil && converter.substituteChars == saved)
+        converter = setSame ?? converter
         #expect(converter.ccsid(names: Self.names) == 949 && converter.platform == 0)
 
         let file = [UInt8](try Data(contentsOf: URL(fileURLWithPath: LoadedData.checkout + "/Tests/Golden/uni-text.bin")))
@@ -242,7 +243,7 @@ import TestSupport
             let (char, char0, char1) = testChar(converter)
             // Truncated sequences: with the stop callback, U_TRUNCATED_CHAR_FOUND and the sequence as invalid bytes.
             var stopping = try #require(open("UTF-8"))
-            stopping.toUnicodeCallback = .stop
+            stopping = stopping.with(toUnicode: .stop)
             var truncated = 0
             for bad in Self.badUTF8 where isOneTruncated(bad) {
                 truncated += 1
@@ -252,7 +253,7 @@ import TestSupport
             #expect(truncated == 18)
             // Bad sequences with the skip callback: each is left out.
             var skipping = try #require(open("UTF-8"))
-            skipping.toUnicodeCallback = .skip()
+            skipping = skipping.with(toUnicode: .skip())
             let input = char + Self.badUTF8.flatMap { $0 + char }
             let expected = char0 + Self.badUTF8.flatMap { _ in char1 }
             for chunk in [1, 3, 7] {
@@ -268,7 +269,7 @@ import TestSupport
         let utf8 = try #require(open("UTF-8"))
         for name in ["windows-1251", "shift-jis", "us-ascii", "iso-8859-1", "utf-8"] {
             var converter = try #require(open(name))
-            converter.fromUnicodeCallback = .escape(.xmlDecimal)
+            converter = converter.with(fromUnicode: .escape(.xmlDecimal))
             let expected = name == "utf-8" ? [0xef, 0xbf, 0xbd, 0xef, 0xbf, 0xbd] : Array("&#65533;&#65533;".utf8)
             #expect(try converter.convert([0xC5, 0xF0], from: utf8) == expected, "\(name)")
         }
@@ -360,12 +361,12 @@ import TestSupport
         let utf32 = try Converter.utf32.encodeUnits([0xd900])
         #expect(utf32.count == 8 && Converter.detectUnicodeSignature(utf32) != nil)
         // A stateless converter keeps the bytes; a stateful one the text, and then has no substitution bytes.
-        var latin1 = try #require(open("ISO-8859-1"))
-        let setLatin1 = latin1.setSubstituteString("abcde")
-        #expect(setLatin1 && latin1.substituteChars == Array("abcde".utf8))
-        var hz = try #require(open("HZ"))
-        let setHZ = hz.setSubstituteString("abcde")
-        #expect(setHZ && hz.substituteChars == [])
+        let latin1 = try #require(open("ISO-8859-1"))
+        let setLatin1 = latin1.settingSubstituteString("abcde")
+        #expect(setLatin1?.substituteChars == Array("abcde".utf8))
+        let hz = try #require(open("HZ"))
+        let setHZ = hz.settingSubstituteString("abcde")
+        #expect(setHZ?.substituteChars == [])
     }
 
     @Test func TestUTFBOM() throws {
