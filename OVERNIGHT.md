@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 **Run in progress.** Started 2026-12-06 15:54 (the user's /overnight, no end time: the end is when the queue and the final
 checks are done, about 26–41 h, around 2026-12-08). caffeinate: task bljoo0991 (50 h). Retry job: 2f3e3ce8 (7,37 * * * *).
 Work folder: /tmp/overnight-2026-12-06. Queue order: T19, T17, T18, T20, T21, T22, T23, T24.
-Now: T22 (the date parsers), from 20:33, expected end 01:33–04:33.
+Now: T23 (spelled-out numbers), from 21:16.
 
 ## Queue
 
@@ -347,10 +347,10 @@ explained. Sizes of a parsing app and of the formatting apps (`Scripts/app-size.
 
 ### T22. The date parsers: DateTimeParser and DatePatternParser (question 27, option C)
 
-- Status: running (since 20:33, expected end 01:33–04:33)
+- Status: done (21:15): DatePatternParsing and DateTimeParsing (decision 229); 382,902 of 385,056 texts as ICU4C, the rest explained; as fast as ICU4C; +47/+51 KB only in parsing apps; zone names, week fields, numbers by rules not read yet
 - From: the user, 2026-12-06 (decisions 218, 219)
 - Estimate: about 5–8 h (after T20 and T21)
-- Where it stopped: steps 1–2 done (DatePatternParser, the comparison); next DateTimeParser (field sets), sizes, speed, ICU4C's tests, docs.
+- Where it stopped: —
 
 **What.** A port of ICU4C's `SimpleDateFormat::parse` and `subParse` in its **strict** mode (`setLenient(false)` and the 4
 `UDAT_PARSE_*` leniencies off), on icu4s's date data: `DatePatternParser` (an explicit pattern and a locale, as
@@ -441,6 +441,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
+| T22 date parsers | done | DatePatternParser (+47,048 B in a date app), DateTimeParser (+51,470 B); formatting apps −180 B; 382,902 of 385,056 texts as ICU4C (the rest explained, 2 ICU4C bugs written up); speed even with ICU4C (en 1,365 ns, ICU4C 1,368); zone names, week fields, numbers by rules not read yet | 64e00a3 … ea23a4c |
 | T21 number parsers | done | DecimalParser, PercentParser (+41,300 B in a decimal app), CurrencyParser (+71,838 B); formatting apps +24 B; 442,169 of 448,101 texts as ICU4C (the rest explained, 2 ICU4C bugs written up); speed ▼ 1.0–1.44× (en decimal 367 ns, ICU4C 316); 89 strict spec cases + 5 tests ported, 68 strict tests left | f194567 … b1fc81e, this commit |
 | T20 ISO 8601 / RFC 9557 into the date values | done | DateParsing (+11,050 B in a plain-date app that reads them), ZonedDateParsing (+12,149 B); apps without them +4 B; ICU4X ixdtf cases pass; found and fixed a swift-foundation Gregorian bug before 4717 BCE | df44cc6, this commit |
 | T18 Unicode forms out of the Converters core | done | a windows-1252 or ISO-2022-JP app −30.5 to −30.8 KB of code, a UTF-8 app −6.2 KB; converters and charsetdetection as committed; speed within noise | 7b165db, 3bd4eaa |
@@ -581,3 +582,7 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 20:33 T21 checks: all tests, 60 overview examples, docs coverage; the audit: 5 ported, 68 strict tests "missing" (portable). T21 done. T22 started.
 - 20:47 T22 step 1 (64e00a3): DatePatternParser (module DatePatternParsing): ICU4C's strict SimpleDateFormat parse; the day by the formatter's own calendar function (a search); ParsingCore shared with the number parsers; round trips in 11 calendars and 8 locales.
 - 20:54 T22 step 2 (3cd4ede): comparison dateparse (new): 382,902 of 385,056 texts as ICU4C (the oracle with all 4 leniencies off: setLenient turns off only 2); the 2,154 others: locale data already different (1,220), two ICU4C bugs written up (Chinese r(U) read into the first cycle, 821; Hebrew numeric month + weekday, 113). Next: DateTimeParser, sizes, speed, tests.
+- 20:55 T22 step 3 (b6e24c1): DateTimeParser (DateTimeParsing): PlainDate, PlainTime, PlainDateTime of the field sets.
+- 21:07 T22 step 4 (4881409): sizes: formatting apps had grown 362 B (package internals); DatePattern internal again, PatternItem without Equatable: 180 B smaller than before. Parsers +47 KB / +51 KB.
+- 21:12 T22 step 5 (60db210): speed ▼ 2× -> even with ICU4C (a guess for the search, no era search, one call per month, no fold lookup for uncased scripts); numberparse and dateparse unchanged.
+- 21:15 T22 checks: all tests, docs coverage, 62 overview examples; 2 ICU4C tests ported, the audit updated (ea23a4c). T22 done. T23 started.

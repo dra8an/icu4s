@@ -118,3 +118,27 @@ Comparison (`Scripts/verify-icu4c.sh numberparse`): 448,101 texts, 442,169 the s
 `Verification/known-differences.md`, Number parsing. Two ICU4C bugs found (Docs/ICU4C-bugs/numbers/): the currency
 spacing's `||` skips the currency at the end of the text; the currency names fall back by truncation.
 
+## T22: the date parsers
+
+Sizes (content in bytes; before: 37f8987):
+
+| App | Before | After |
+|---|---:|---:|
+| datepattern-format (DatePatternFormatter, medium date and time, de) | 260,807 | 260,627 (first try 261,169) |
+| datepattern-parse (DatePatternParser) | — | 307,675 |
+| datetime-format (DateTimeFormatter, yearMonthDay long, de) | 466,571 | 466,411 (first try 466,953) |
+| datetime-parse (DateTimeParser) | — | 517,881 |
+
+Speed (ns per text; the long date and medium time of 1,000 moments in UTC, read back; all outputs as ICU4C's):
+
+| Row | First | Final | ICU4C | |
+|---|---:|---:|---:|---|
+| en | 2,508.6 | 1,365.4 | 1,368.1 | ▲ 1.00× |
+| de | 2,318.8 | 1,181.6 | 1,242.0 | ▲ 1.05× faster |
+| ar | 2,862.0 | 1,312.9 | 1,298.3 | ▼ 1.01× |
+| hi | 2,866.3 | 1,389.3 | 1,303.5 | ▼ 1.07× |
+| ja | 2,354.9 | 1,216.1 | 1,230.0 | ▲ 1.01× |
+
+Comparison (`Scripts/verify-icu4c.sh dateparse`): 385,056 texts, 382,902 the same; the others in
+`Verification/known-differences.md`, Date parsing. Two ICU4C bugs found (Docs/ICU4C-bugs/calendars/).
+
