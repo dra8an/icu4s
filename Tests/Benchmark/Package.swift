@@ -3,7 +3,7 @@
 // icu4s by path, its data written by the data tool into BenchmarkData as an app gets it. Run with Tests/Benchmark/run.sh.
 import PackageDescription
 
-let products = ["SpoofBidi", "NumberSkeletons", "Core", "Collation", "Normalization", "Segmentation", "CaseMapping", "Numbers", "Currencies", "CompactNumbers",
+let products = ["TimeZoneNames", "SpoofBidi", "NumberSkeletons", "Core", "Collation", "Normalization", "Segmentation", "CaseMapping", "Numbers", "Currencies", "CompactNumbers",
                 "Plurals", "RuleNumbers", "MeasureUnits", "DatePatterns", "Bidi", "UnicodeProperties", "UnicodeNames", "IDNA", "Spoof", "StringPrep", "Transliteration",
                 "AllConverters", "SegmentationDictionaries", "SegmentationDictionariesCJ", "CharsetDetection", "Units", "Lists", "LocaleNames", "AlphabeticIndexes", "Genders", "MessageFormats",
                 "Dates", "DateTimeFormats", "DateIntervals", "RelativeDates", "Calendars", "NumberRanges", "UnicodeSets", "DisplayNames",

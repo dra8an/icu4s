@@ -1,0 +1,17 @@
+# Tests/Benchmark/run.sh (Tests/Benchmark/method.md), 2026-12-06, commit 2977d4c
+# Apple M5 Max, macOS 27.2.1; Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1); ICU4C 80
+# nanoseconds for one operation, the best of 7 rounds; bar: ICU4C as a Swift app calls it (UTF-8 API, or with the
+# conversion); context: ICU4C on UTF-16 made ahead of time; same: the hashes of all outputs agree
+# row	icu4s	bar	context	icu4s/bar	icu4s/context	same
+date.zone.short.en	535.5	317.5	271.3	1.69	1.97	yes
+date.zone.short.de	560.1	319.1	271.2	1.76	2.07	yes
+date.zone.short.ja	620.2	331.9	279.6	1.87	2.22	yes
+date.zone.long.en	393.6	333.4	259.0	1.18	1.52	yes
+date.zone.long.de	408.7	349.6	257.7	1.17	1.59	yes
+date.zone.long.ja	411.2	317.3	244.6	1.30	1.68	yes
+date.zone.generic.en	2586.2	3005.2	2910.8	0.86	0.89	yes
+date.zone.generic.de	2628.2	2893.4	2772.4	0.91	0.95	yes
+date.zone.generic.ja	2624.5	2972.9	2898.9	0.88	0.91	yes
+date.zone.location.en	379.5	223.1	167.7	1.70	2.26	yes
+date.zone.location.de	417.2	234.4	173.2	1.78	2.41	yes
+date.zone.location.ja	375.6	232.3	168.8	1.62	2.23	yes
