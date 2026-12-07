@@ -77,15 +77,21 @@ public enum ConverterType: Int, Sendable {
 }
 
 /// The static data of a converter that these functions read.
-package struct ConverterInfo: Sendable {
-    package var type: ConverterType
-    package var minCharSize: Int, maxCharSize: Int
+/// A final class of lets, made once with the converter (the project's copy rule; overnight T18).
+package final class ConverterInfo: Sendable {
+    package let type: ConverterType
+    package let minCharSize: Int, maxCharSize: Int
     /// The codepage of the static data; 0: none (then ICU4C takes the number of the converter's IBM name).
-    package var codepage: Int
+    package let codepage: Int
     /// 0: IBM, -1: unknown (UConverterPlatform).
-    package var platform: Int
+    package let platform: Int
     /// The lead bytes of a converter with a table (ucnv_getStarters); nil: the converter has none to give.
-    package var starters: [Bool]? = nil
+    package let starters: [Bool]?
+
+    package init(type: ConverterType, minCharSize: Int, maxCharSize: Int, codepage: Int, platform: Int, starters: [Bool]? = nil) {
+        (self.type, self.minCharSize, self.maxCharSize, self.codepage, self.platform, self.starters) =
+            (type, minCharSize, maxCharSize, codepage, platform, starters)
+    }
 
     /// ICU4C's static data of the converters with no table, by their base name.
     package static let fixed: [String: ConverterInfo] = [
@@ -121,10 +127,6 @@ package struct ConverterInfo: Sendable {
             return types[group].map { ConverterInfo(type: $0, minCharSize: 1, maxCharSize: 3, codepage: 0, platform: 0) }
         }
         return nil
-    }
-
-    package init(type: ConverterType, minCharSize: Int, maxCharSize: Int, codepage: Int, platform: Int) {
-        (self.type, self.minCharSize, self.maxCharSize, self.codepage, self.platform) = (type, minCharSize, maxCharSize, codepage, platform)
     }
 }
 

@@ -7,11 +7,14 @@ import CData
 import Core
 
 /// The fast paths and the machines of a table, for `Converter`.
-struct MBCSPaths: ConverterTablePaths {
+/// A final class (the project's copy rule; overnight T18): made once with the converter.
+final class MBCSPaths: ConverterTablePaths {
     let table: MBCSTable
     /// ICU4C's option for GB 18030 (a table whose name has "gb18030" or "GB18030"): its 4-byte sequences that are ranges
     /// of code points, and all code points but the surrogates in its set.
     let isGB18030: Bool
+
+    init(table: MBCSTable, isGB18030: Bool) { (self.table, self.isGB18030) = (table, isGB18030) }
 
     func decodeMapped(_ bytes: [UInt8]) -> String? { table.decodeMapped(bytes) }
 
@@ -199,25 +202,23 @@ extension Converter {
 
 extension ConverterInfo {
     /// From the static data of a table, with ucnv_MBCSGetType and the size that ucnv_MBCSOpen works out.
-    init(table: MBCSTable) {
-        self.init(type: .mbcs, minCharSize: 1, maxCharSize: 1, codepage: 0, platform: 0)
+    convenience init(table: MBCSTable) {
         let staticType = table.staticType
+        let type: ConverterType
         if staticType == 2 {
             type = table.countStates == 1 ? .sbcs : table.outputType == MBCS.output2SISO ? .ebcdicStateful
                 : table.minBytes == 2 && table.maxBytes == 2 ? .dbcs : .mbcs
         } else {
             type = ConverterType(rawValue: staticType) ?? .mbcs
         }
-        minCharSize = table.minBytes
-        maxCharSize = table.maxBytes
+        var maxCharSize = table.maxBytes
         if table.outputType == MBCS.output2SISO { maxCharSize = 3 }
         if let ext = table.ext {
             var extMax = ExtensionTable(cx: ext).index(17) & 0xff
             if table.outputType == MBCS.output2SISO { extMax += 1 }
             maxCharSize = max(maxCharSize, extMax)
         }
-        codepage = table.codepage
-        platform = table.platform
-        starters = (0..<256).map { table.stateTable[table.dbcsOnlyState * 256 + $0] & 0x80000000 == 0 }
+        self.init(type: type, minCharSize: table.minBytes, maxCharSize: maxCharSize, codepage: table.codepage, platform: table.platform,
+                  starters: (0..<256).map { table.stateTable[table.dbcsOnlyState * 256 + $0] & 0x80000000 == 0 })
     }
 }
