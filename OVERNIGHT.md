@@ -276,7 +276,7 @@ for the user.
 - Status: running (since 18:42, expected end 21:42–23:42)
 - From: the review of 2026-12-04, item 3 (item 11 of 12-02; the user: "C, add it to overnight")
 - Estimate: about 3–5 h
-- Where it stopped: —
+- Where it stopped: step 1 done (7b165db), all tests pass; now the sizes before and after (18:47, ~15 min), then the copy code, the comparisons (converters, charsetdetection), the speed rows, the examples.
 
 **What a tables-only app carries.** Measured 2026-12-04 (`Scripts/app-size.py --label item11 --map converter-utf8
 converter-1252`; `Verification/benchmarks/app-size-item11*.txt`): Converters is 95,918 bytes in a windows-1252 app, of
@@ -560,3 +560,4 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 18:19 T17 comparisons with the cache (zones, messageformat, dates): as committed.
 - 18:22 T17 checks: build, DataKit tests (33), docs coverage (0 without a comment), the 55 overview examples (one fixed: the TimeZoneNames page passed .de to a String). check-example.sh failed: its sed edits of the demo app's dependency line no longer matched (the line got TimeZoneNames): the demo app's line kept on one line, the edits match from .product(name: "Core"; then the two-apps case stopped with item 13 B's message as designed (SecondApp shares the data target): SecondApp lists TimeZoneNames too.
 - 18:42 check-example.sh passes (only the apps' sizes change). T17 done. T18 started.
+- 18:47 T18 step 1 (7b165db): UnicodeConverters (UTF8.swift, UTF16.swift, the constants, algorithmic(named:)) out of Converters; TableConverters opens them by name through icu4s_unicode_converters_hook (the data tool's key "unicode" of the converters' kinds, AllConverters re-exports the product); all tests pass. Sizes before/after started (worktree of 26c65b0).
