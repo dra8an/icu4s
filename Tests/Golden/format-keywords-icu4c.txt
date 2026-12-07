@@ -26,6 +26,34 @@ ar-u-nu-latn	gregorian	d3t2	0	1‏/1‏/1970، 12:00:00 ص
 ar-u-nu-latn	gregorian	d3t2	1700000000	14‏/11‏/2023، 10:13:20 م
 ar-u-nu-latn	gregorian	d3t3	0	1‏/1‏/1970، 12:00 ص
 ar-u-nu-latn	gregorian	d3t3	1700000000	14‏/11‏/2023، 10:13 م
+de-u-nu-arab	gregorian	t2	0	٠٠:٠٠:٠٠
+de-u-nu-arab	gregorian	t2	1700000000	٢٢:١٣:٢٠
+de-u-nu-arab	gregorian	t3	0	٠٠:٠٠
+de-u-nu-arab	gregorian	t3	1700000000	٢٢:١٣
+de-u-nu-arab	gregorian	d0	0	Donnerstag, ١. Januar ١٩٧٠
+de-u-nu-arab	gregorian	d0	1700000000	Dienstag, ١٤. November ٢٠٢٣
+de-u-nu-arab	gregorian	d0t2	0	Donnerstag, ١. Januar ١٩٧٠ um ٠٠:٠٠:٠٠
+de-u-nu-arab	gregorian	d0t2	1700000000	Dienstag, ١٤. November ٢٠٢٣ um ٢٢:١٣:٢٠
+de-u-nu-arab	gregorian	d0t3	0	Donnerstag, ١. Januar ١٩٧٠ um ٠٠:٠٠
+de-u-nu-arab	gregorian	d0t3	1700000000	Dienstag, ١٤. November ٢٠٢٣ um ٢٢:١٣
+de-u-nu-arab	gregorian	d1	0	١. Januar ١٩٧٠
+de-u-nu-arab	gregorian	d1	1700000000	١٤. November ٢٠٢٣
+de-u-nu-arab	gregorian	d1t2	0	١. Januar ١٩٧٠ um ٠٠:٠٠:٠٠
+de-u-nu-arab	gregorian	d1t2	1700000000	١٤. November ٢٠٢٣ um ٢٢:١٣:٢٠
+de-u-nu-arab	gregorian	d1t3	0	١. Januar ١٩٧٠ um ٠٠:٠٠
+de-u-nu-arab	gregorian	d1t3	1700000000	١٤. November ٢٠٢٣ um ٢٢:١٣
+de-u-nu-arab	gregorian	d2	0	٠١.٠١.١٩٧٠
+de-u-nu-arab	gregorian	d2	1700000000	١٤.١١.٢٠٢٣
+de-u-nu-arab	gregorian	d2t2	0	٠١.٠١.١٩٧٠, ٠٠:٠٠:٠٠
+de-u-nu-arab	gregorian	d2t2	1700000000	١٤.١١.٢٠٢٣, ٢٢:١٣:٢٠
+de-u-nu-arab	gregorian	d2t3	0	٠١.٠١.١٩٧٠, ٠٠:٠٠
+de-u-nu-arab	gregorian	d2t3	1700000000	١٤.١١.٢٠٢٣, ٢٢:١٣
+de-u-nu-arab	gregorian	d3	0	٠١.٠١.٧٠
+de-u-nu-arab	gregorian	d3	1700000000	١٤.١١.٢٣
+de-u-nu-arab	gregorian	d3t2	0	٠١.٠١.٧٠, ٠٠:٠٠:٠٠
+de-u-nu-arab	gregorian	d3t2	1700000000	١٤.١١.٢٣, ٢٢:١٣:٢٠
+de-u-nu-arab	gregorian	d3t3	0	٠١.٠١.٧٠, ٠٠:٠٠
+de-u-nu-arab	gregorian	d3t3	1700000000	١٤.١١.٢٣, ٢٢:١٣
 fa-u-nu-latn	gregorian	t2	0	0:00:00
 fa-u-nu-latn	gregorian	t2	1700000000	22:13:20
 fa-u-nu-latn	gregorian	t3	0	0:00
@@ -222,34 +250,6 @@ en-u-ca-buddhist-nu-deva	gregorian	d3t2	0	१/१/७०, १२:००:००�
 en-u-ca-buddhist-nu-deva	gregorian	d3t2	1700000000	११/१४/२३, १०:१३:२० PM
 en-u-ca-buddhist-nu-deva	gregorian	d3t3	0	१/१/७०, १२:०० AM
 en-u-ca-buddhist-nu-deva	gregorian	d3t3	1700000000	११/१४/२३, १०:१३ PM
-de@numbers=arab	gregorian	t2	0	٠٠:٠٠:٠٠
-de@numbers=arab	gregorian	t2	1700000000	٢٢:١٣:٢٠
-de@numbers=arab	gregorian	t3	0	٠٠:٠٠
-de@numbers=arab	gregorian	t3	1700000000	٢٢:١٣
-de@numbers=arab	gregorian	d0	0	Donnerstag, ١. Januar ١٩٧٠
-de@numbers=arab	gregorian	d0	1700000000	Dienstag, ١٤. November ٢٠٢٣
-de@numbers=arab	gregorian	d0t2	0	Donnerstag, ١. Januar ١٩٧٠ um ٠٠:٠٠:٠٠
-de@numbers=arab	gregorian	d0t2	1700000000	Dienstag, ١٤. November ٢٠٢٣ um ٢٢:١٣:٢٠
-de@numbers=arab	gregorian	d0t3	0	Donnerstag, ١. Januar ١٩٧٠ um ٠٠:٠٠
-de@numbers=arab	gregorian	d0t3	1700000000	Dienstag, ١٤. November ٢٠٢٣ um ٢٢:١٣
-de@numbers=arab	gregorian	d1	0	١. Januar ١٩٧٠
-de@numbers=arab	gregorian	d1	1700000000	١٤. November ٢٠٢٣
-de@numbers=arab	gregorian	d1t2	0	١. Januar ١٩٧٠ um ٠٠:٠٠:٠٠
-de@numbers=arab	gregorian	d1t2	1700000000	١٤. November ٢٠٢٣ um ٢٢:١٣:٢٠
-de@numbers=arab	gregorian	d1t3	0	١. Januar ١٩٧٠ um ٠٠:٠٠
-de@numbers=arab	gregorian	d1t3	1700000000	١٤. November ٢٠٢٣ um ٢٢:١٣
-de@numbers=arab	gregorian	d2	0	٠١.٠١.١٩٧٠
-de@numbers=arab	gregorian	d2	1700000000	١٤.١١.٢٠٢٣
-de@numbers=arab	gregorian	d2t2	0	٠١.٠١.١٩٧٠, ٠٠:٠٠:٠٠
-de@numbers=arab	gregorian	d2t2	1700000000	١٤.١١.٢٠٢٣, ٢٢:١٣:٢٠
-de@numbers=arab	gregorian	d2t3	0	٠١.٠١.١٩٧٠, ٠٠:٠٠
-de@numbers=arab	gregorian	d2t3	1700000000	١٤.١١.٢٠٢٣, ٢٢:١٣
-de@numbers=arab	gregorian	d3	0	٠١.٠١.٧٠
-de@numbers=arab	gregorian	d3	1700000000	١٤.١١.٢٣
-de@numbers=arab	gregorian	d3t2	0	٠١.٠١.٧٠, ٠٠:٠٠:٠٠
-de@numbers=arab	gregorian	d3t2	1700000000	١٤.١١.٢٣, ٢٢:١٣:٢٠
-de@numbers=arab	gregorian	d3t3	0	٠١.٠١.٧٠, ٠٠:٠٠
-de@numbers=arab	gregorian	d3t3	1700000000	١٤.١١.٢٣, ٢٢:١٣
 en-u-nu-roman	gregorian	t2	0	XII:N:N AM
 en-u-nu-roman	gregorian	t2	1700000000	X:XIII:XX PM
 en-u-nu-roman	gregorian	t3	0	XII:N AM

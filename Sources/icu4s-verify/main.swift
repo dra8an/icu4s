@@ -1518,7 +1518,8 @@ case "localenames":
                 if parts[0].hasPrefix("u") && name != "std" { continue }
                 let text: String?
                 switch parts[0] {
-                case "locale": text = names.localeDisplayName(parts[1])
+                // ICU4C's identifiers in ICU's form, read as BCP 47 (decision 214; as LocaleDisplayNamesTests.againstICU4C).
+                case "locale": text = names.localeDisplayName(LocaleForm.bcp47(parts[1]))
                 case "language": text = names.languageDisplayName(parts[1])
                 case "script": text = names.scriptDisplayName(parts[1])
                 case "region": text = names.regionDisplayName(parts[1])

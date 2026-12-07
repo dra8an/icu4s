@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 **Run in progress.** Started 2026-12-06 15:54 (the user's /overnight, no end time: the end is when the queue and the final
 checks are done, about 26–41 h, around 2026-12-08). caffeinate: task bljoo0991 (50 h). Retry job: 2f3e3ce8 (7,37 * * * *).
 Work folder: /tmp/overnight-2026-12-06. Queue order: T19, T17, T18, T20, T21, T22, T23, T24.
-Now: T19 (the full comparison with ICU4C), started 15:54, expected end about 17:00.
+Now: T17 (the names of zones in a product of their own), from 16:51, expected end 20:00–22:00.
 
 ## Queue
 
@@ -225,7 +225,7 @@ or each new difference explained.
 
 ### T19. The full comparison with ICU4C after question 25 (run it first, before T17 and T18)
 
-- Status: running (since 15:54, expected end about 17:00)
+- Status: done (16:50): every component as committed but by design: dates keywords 5,006 -> 5,005 identifiers (720 differences as before), numbers usage 5,993 -> 5,988 (265 as before), names 166,751 -> 312,202 differences: +145,451 on 75 identifiers in ICU's form (decision 214), after icu4s-verify reads ICU4C's items through LocaleForm.bcp47
 - From: the user, 2026-12-06: "add the full verify to tonight's overnight queue"
 - Estimate: about 1 h (the last full runs: dates about 29 min, numbers about 5 min, units about 2 min, all about 50 min; the release build of icu4s-verify first, after Core changed)
 - Where it stopped: —
@@ -246,7 +246,7 @@ pinned tests (`keywordsAgainstICU4C`: 448 cases).
 
 ### T17. The names of zones in a product of their own, behind a data hook (T12, option A)
 
-- Status: to do
+- Status: running (since 16:51, expected end 20:00–22:00)
 - From: the review of 2026-12-04, item 1 (the user: "A, add it to overnight"); T12's measurement
 - Estimate: about 3–5 h
 - Where it stopped: —
@@ -441,7 +441,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
-| T19 full comparison with ICU4C | running | | |
+| T19 full comparison with ICU4C | done | 22 components, 50 min: all as committed but by design (keyword identifiers 5,005, usage 5,988; names +145,451 differences on 75 identifiers in ICU's form, decision 214) | |
 
 ### The run of 2026-12-02 18:33 to 2026-12-03 09:00 (reviewed with the user on 2026-12-04)
 
@@ -548,3 +548,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 
 - 15:54 run started (the user's /overnight). Pre-flight: tree clean, main 0 behind origin (109 ahead, not pushed), disk 1.6 TiB free, ICU4C oracle build, work/cldr, work/cldr-production and the release icu4s-verify present. caffeinate bljoo0991, retry job 2f3e3ce8.
 - 15:54 T19 started.
+- 16:44 T19 comparison done (22 components, 15:54–16:44; dates 1,731 s, numbers 294, converters 254, names 161, translit 138, units 128, zones 91): all as committed but dates (keyword identifiers 5,006 -> 5,005, as expected), numbers (usage 5,993 -> 5,988, as expected) and names (709,271 differences: icu4s-verify's localenames passed ICU4C's items in ICU's form to the library).
+- 16:50 icu4s-verify localenames reads the items through LocaleForm.bcp47 (as the golden test); names again: 312,202 = 166,751 as committed + 145,451 on 75 identifiers that exist only in ICU's form (x_private, i_klingon, en@a=b;c, en_US.UTF-8, ...; the golden test's 715 in its sample). T19 done.

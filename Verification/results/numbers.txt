@@ -10,7 +10,7 @@ compared: 1920000 (locales: 1000). The same: 1914448. Different: 5552
     by style: all 1388, auto 1388, none 1388, unit 1388
 
 == the keywords ms and mu with a usage: every identifier with 6 values, 10 skeletons, 3 numbers ==
-compared: 179790 (locales: 5993). The same: 179525. Different: 265
+compared: 179640 (locales: 5988). The same: 179375. Different: 265
     locales with a difference: 38. ky-TR-u-ms-metric 25, ky-TR-u-ms-uksystem 25, ky-TR-u-ms-ussystem 25, ky-TR-u-mu-celsius 25, ky-TR-u-mu-fahrenhe 25, ky-TR-u-mu-kelvin 24, ku-AM-u-ms-ussystem 8, ku-AZ-u-ms-ussystem 8, ku-GE-u-ms-ussystem 8, ku-TM-u-ms-ussystem 8, ku-AM-u-ms-metric 3, ku-AM-u-ms-uk
     by style: -40 88, 1.23 89, 300 88
 

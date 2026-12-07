@@ -272,7 +272,7 @@ take ICU4C's identifiers convert them first (`LocaleForm.bcp47` in DataKit, as I
 applicable by design: what only ICU's form can say, in BCP 47 nothing or something else: a keyword whose key is not one of
 2 characters or whose value is not one of BCP 47 ("de@foo=bar", "en@=b", "fr_TH@rg=SA"), an empty region ("en__US"),
 a POSIX charset ("en_US.UTF-8"), a variant of the wrong length ("en_US_Q"): 715 of the 3,160 identifiers in ICU's form
-of `Tests/Golden/locale-names-icu4c.txt`; and in ICU4C's display-name test TestUntranslatedKeywords. Where BCP 47 can
+of `Tests/Golden/locale-names-icu4c.txt`, and in the full comparison of display names 145,451 names of 75 such identifiers (`x_private`, `i_klingon`, `en@a=b;c`, ...; 2026-12-06, overnight T19); and in ICU4C's display-name test TestUntranslatedKeywords. Where BCP 47 can
 say it, ICU4C gives the same for both forms (checked with ICU4C 80: "de-u-cu-xyz" is "German (Currency: xyz)", the
 value in small letters as BCP 47 writes it, where "de@currency=XYZ" keeps its capitals). One difference within BCP 47:
 ICU4C leaves out a keyword's value "yes" ("de-u-co-yes" gives "de-u-co"), its legacy word for true; `Locale` leaves out

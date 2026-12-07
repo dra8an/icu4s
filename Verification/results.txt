@@ -122,7 +122,7 @@ patterns, list: compared: 30000 (locales: 1000). The same: 29814. Different: 186
 patterns, alone: compared: 30000 (locales: 1000). The same: 29814. Different: 186     locales with a difference: 7. ky-TR 30, sr-RO 30, sr-TR 30, ku-AM 24, ku-AZ 24, ku-GE 24, ku-TM 24 
 
 == date formatting with the keyword nu: every identifier with -u-nu-native, -u-nu-latn, -u-nu-arab, -u-nu-traditio, -u-nu-finance; special identifiers ==
-compared: 140168 (locales: 5006). The same: 139448. Different: 720
+compared: 140140 (locales: 5005). The same: 139420. Different: 720
     locales with a difference: 35. ku-AM-u-nu-arab 24, ku-AM-u-nu-finance 24, ku-AM-u-nu-latn 24, ku-AM-u-nu-native 24, ku-AM-u-nu-traditio 24, ku-AZ-u-nu-arab 24, ku-AZ-u-nu-finance 24, ku-AZ-u-nu-latn 24, ku-AZ-u-nu-native 24, ku-AZ-u-nu-traditio 24, ku-GE-u-nu-arab 24, ku-GE-u-nu-finance 24, ku-G
     by style: d0 70, d0t2 70, d0t3 70, d1 70, d1t2 70, d1t3 70, d2 50, d2t2 50, d2t3 50, d3 50, d3t2 50, d3t3 50
 
@@ -357,7 +357,7 @@ compared: 1920000 (locales: 1000). The same: 1914448. Different: 5552
     by style: all 1388, auto 1388, none 1388, unit 1388
 
 == the keywords ms and mu with a usage: every identifier with 6 values, 10 skeletons, 3 numbers ==
-compared: 179790 (locales: 5993). The same: 179525. Different: 265
+compared: 179640 (locales: 5988). The same: 179375. Different: 265
     locales with a difference: 38. ky-TR-u-ms-metric 25, ky-TR-u-ms-uksystem 25, ky-TR-u-ms-ussystem 25, ky-TR-u-mu-celsius 25, ky-TR-u-mu-fahrenhe 25, ky-TR-u-mu-kelvin 24, ku-AM-u-ms-ussystem 8, ku-AZ-u-ms-ussystem 8, ku-GE-u-ms-ussystem 8, ku-TM-u-ms-ussystem 8, ku-AM-u-ms-metric 3, ku-AM-u-ms-uk
     by style: -40 88, 1.23 89, 300 88
 
@@ -486,8 +486,8 @@ names/regions: compared 256961 values. The same: 256959. Different: 2 {'only ICU
 names/locales: compared 150783 values. The same: 150783. Different: 0 
 
 == display names: 2726 items with 8 settings, 0 items of the older functions ==
-compared: 21800000 (locales: 1000). The same: 21633249. Different: 166751
-    locales with a difference: 765. ku-AM 21067, ku-AZ 21067, ku-GE 21067, ku-TM 21067, sr-RO 18063, sr-TR 18063, ky-TR 16089, sr-Cyrl-ME 76, en 50, en-001 50, en-150 50, en-AE 50, en-AG 50, en-AI 50, en-AS 50, en-AT 50, en-AU 50, en-BB 50, en-BE 50, en-BI 50, en-BM 50, en-BS 50, en-BW 50, en-BZ 50,
+compared: 21800000 (locales: 1000). The same: 21487798. Different: 312202
+    locales with a difference: 1000. ku-AM 21100, ku-AZ 21100, ku-GE 21100, ku-TM 21100, sr-RO 18103, sr-TR 18103, ky-TR 16122, sr-Cyrl-ME 219, kok-Latn 210, kok-Latn-IN 210, tyv 209, tyv-RU 209, haw 207, haw-US 207, lkt 205, lkt-US 205, ee 201, ee-GH 201, ee-TG 201, os 201, os-GE 201, os-RU 201, se
     by style: key calendar 52, key cf 56, key colAlternate 56, key colBackwards 56, key colCaseFirst 56, key colCaseLevel 56, key colNormalization 56, key colNumeric 56, key colReorder 56, key colStrength 56, key collation 56, key currency 52, key d0 56, key dx 56, key em 56, key fw 56, key h0 56, k
 == CLDR's locale display name tests (/Users/draganm5studio/Projects/dra8an/cldr/common/testData/localeIdentifiers/localeDisplayName.txt; Verification/compare_cldr_display_names.py) (known: dialect names with a script and a region, D50b, where icu4s follows CLDR) ==
 cases: 3433 (display locales: 111). icu4s = ICU4C: 3250. ICU4C = CLDR's name: 1613. icu4s = CLDR's name: 1787. Not run: 0

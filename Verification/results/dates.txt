@@ -118,7 +118,7 @@ patterns, list: compared: 30000 (locales: 1000). The same: 29814. Different: 186
 patterns, alone: compared: 30000 (locales: 1000). The same: 29814. Different: 186     locales with a difference: 7. ky-TR 30, sr-RO 30, sr-TR 30, ku-AM 24, ku-AZ 24, ku-GE 24, ku-TM 24 
 
 == date formatting with the keyword nu: every identifier with -u-nu-native, -u-nu-latn, -u-nu-arab, -u-nu-traditio, -u-nu-finance; special identifiers ==
-compared: 140168 (locales: 5006). The same: 139448. Different: 720
+compared: 140140 (locales: 5005). The same: 139420. Different: 720
     locales with a difference: 35. ku-AM-u-nu-arab 24, ku-AM-u-nu-finance 24, ku-AM-u-nu-latn 24, ku-AM-u-nu-native 24, ku-AM-u-nu-traditio 24, ku-AZ-u-nu-arab 24, ku-AZ-u-nu-finance 24, ku-AZ-u-nu-latn 24, ku-AZ-u-nu-native 24, ku-AZ-u-nu-traditio 24, ku-GE-u-nu-arab 24, ku-GE-u-nu-finance 24, ku-G
     by style: d0 70, d0t2 70, d0t3 70, d1 70, d1t2 70, d1t3 70, d2 50, d2t2 50, d2t3 50, d3 50, d3t2 50, d3t3 50
 
