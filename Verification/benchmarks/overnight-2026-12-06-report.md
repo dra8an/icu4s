@@ -142,3 +142,50 @@ Speed (ns per text; the long date and medium time of 1,000 moments in UTC, read 
 Comparison (`Scripts/verify-icu4c.sh dateparse`): 385,056 texts, 382,902 the same; the others in
 `Verification/known-differences.md`, Date parsing. Two ICU4C bugs found (Docs/ICU4C-bugs/calendars/).
 
+## T23: spelled-out numbers
+
+Sizes (content, clean builds; `app-size-t23-before.txt`, `app-size-t23-final.txt`):
+
+| App | Code | Data |
+|---|---:|---:|
+| German decimal app (reference) | 154,183 | 6,505 |
+| German spell-out app, first version (with Numbers) | 298,032 | 15,268 |
+| German spell-out app, final (SpelledOutNumbers only) | 211,035 | 15,268 |
+| Numbering-system app (RuleNumbers), before T23 | 372,796 | 6,505 |
+| Numbering-system app, after T23 | 403,928 | 6,505 |
+
+The engine's growth in the numbering-system app: 54,662 -> 89,692 bytes first, cut to 81,048 (drafts as a class, a flag
+instead of a Set, the spell-out's questions moved out), 85,256 with the rest of ICU4C's caller-rule syntax.
+
+Speed (ns per number, `number.spellout.*`, the numbering style; `speed-spellout-t23.txt`):
+
+| Row | First | Final | ICU4C | |
+|---|---:|---:|---:|---|
+| en | 2,768.4 | 554.9 | 445.0 | ▼ 1.25× slower |
+| de | 3,394.8 | 908.7 | 717.8 | ▼ 1.27× slower |
+| ru | 3,377.2 | 1,194.4 | 959.4 | ▼ 1.24× slower |
+| ar | 2,590.7 | 661.5 | 515.8 | ▼ 1.28× slower |
+| hi | 1,962.5 | 579.4 | 458.7 | ▼ 1.26× slower |
+| ja | 1,162.1 | 504.1 | 374.9 | ▼ 1.34× slower |
+
+The first version turned its scalars into a String by the standard library's generic path (78% of the time); then the
+rule search went through the rules' references (18%).
+
+Comparison (`Scripts/verify-icu4c.sh spellout`): 3,145,340 lines, all the same; the known lines left out are in
+`Verification/known-differences.md`, Spelled-out numbers. A cut by style would keep (bytes of rules): ru 4,165 of 68,628,
+de 2,373 of 8,407, en 641 of 4,136, pl 5,447 of 31,561 (T25, proposed).
+
+## T24: the converters' API
+
+Sizes (content, clean builds; `app-size-t24-before.txt`, `app-size-t24-after2.txt`):
+
+| App | Before | After | |
+|---|---:|---:|---:|
+| UTF-8 decode | 133,659 | 134,213 | +554 (the streaming types) |
+| windows-1252 | 229,059 | 229,720 | +661 |
+| ISO-2022-JP | 446,979 | 446,382 | −597 |
+| UTF-7 by a name made at run time (data) | 435,499 (70,044) | 378,300 (14,576) | with {"converter": ["UTF-7"]} |
+
+In the UTF-8 app: the copy code of the struct gone (−1,084 bytes), the streaming types about +2 KB, `nextCodePoint`
+(832) and the checked setters (1,340) moved to TestSupport. Comparisons (converters, charsetdetection): as committed.
+
