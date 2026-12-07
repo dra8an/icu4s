@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 **Run in progress.** Started 2026-12-06 15:54 (the user's /overnight, no end time: the end is when the queue and the final
 checks are done, about 26–41 h, around 2026-12-08). caffeinate: task bljoo0991 (50 h). Retry job: 2f3e3ce8 (7,37 * * * *).
 Work folder: /tmp/overnight-2026-12-06. Queue order: T19, T17, T18, T20, T21, T22, T23, T24.
-Now: the final checks (the full swift test, the full verify-icu4c.sh), from 23:14.
+Now: the final checks: swift test (1,334 pass), example apps and 64 overview examples pass; the full verify-icu4c.sh from 23:21, about 50 min, until about 00:15.
 
 ## Queue
 
