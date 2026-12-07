@@ -423,6 +423,20 @@ examples and `///` comments (every call in the docs and examples changed), the s
 (decision 190: the API change adds nothing to an app that only decodes UTF-8 beyond the streaming types, measured), DECISIONS.md
 under 221–224.
 
+### T25. Spelled-out numbers: the data cut by style (decision 220, point 5; proposed by T23, not decided)
+
+- Status: proposed (for the user's word; not in this run's queue)
+- From: T23, 2026-12-06 (decided alone: all of a locale's sets ship for now)
+- Estimate: about 3–4 h
+
+**What.** Today an app that spells out numbers gets all the spell-out and ordinal sets of its locales (de 8.4 KB, ru
+68.6 KB). A style and the sets it calls are 6–65% of that (ru cardinal 4,165 bytes). The kind numbers/spellout with one
+entry per rule set (a key per set name, a map of names in the data), the formatter assembling a style's sets at run
+time, the data tool cutting by the styles the code names (`SpelledOutNumberFormatter(.ordinal, ...)`: its sets and the
+sets they call; a style chosen at run time: all public sets, with a note), the Python reference cut the same
+(byte-identical, cuts.json). **Checks.** The spellout comparison as now; sizes of a German and a Russian cardinal app
+before and after; DataKit's tests.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
