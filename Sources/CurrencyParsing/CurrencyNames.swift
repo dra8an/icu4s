@@ -16,6 +16,12 @@ package final class CurrencyParseNames: CurrencyMatching {
     let names: [(units: [UInt16], code: Int)]
     let symbols: [(units: [UInt16], code: Int)]
     package var hasEmptySymbol: Bool { symbol.isEmpty }
+    /// The ASCII characters that start a name or a symbol: bits 0–63 and 64–127.
+    let asciiStarts: (UInt64, UInt64)
+
+    func startsSome(_ unit: UInt16) -> Bool {
+        unit < 64 ? asciiStarts.0 & (1 << UInt64(unit)) != 0 : asciiStarts.1 & (1 << UInt64(unit - 64)) != 0
+    }
 
     /// `currencies`: the currencies of the locale's data, each with its symbol, name and plural names; the formatter's
     /// currency is `code` with `symbol`.
@@ -48,16 +54,29 @@ package final class CurrencyParseNames: CurrencyMatching {
         self.symbols = symbols.sorted(by: before)
         self.symbol = Array(symbol.utf16)
         isoCode = Array(code.utf16)
+        var starts: (UInt64, UInt64) = (0, 0)
+        for entry in self.names + self.symbols {
+            guard let unit = entry.units.first, unit < 0x80 else { continue }
+            if unit < 64 { starts.0 |= 1 << UInt64(unit) } else { starts.1 |= 1 << UInt64(unit - 64) }
+        }
+        asciiStarts = starts
     }
 
     /// CombinedCurrencyMatcher::matchCurrency: the formatter's symbol (case sensitive), its ISO code, then the
     /// currencies of the data (uprv_parseCurrency: the names in capitals, the symbols as they are).
     package func match(_ text: [UInt16], _ start: Int, _ end: Int) -> (length: Int, currency: Int)? {
         let length = end - start
+        guard length > 0 else { return nil }
         if !symbol.isEmpty && symbol.count <= length && Array(text[start..<start + symbol.count]) == symbol { return (symbol.count, 0) }
         if !isoCode.isEmpty && isoCode.count <= length
             && (0..<isoCode.count).allSatisfy({ ParseText.equalFolded(UInt32(text[start + $0]), UInt32(isoCode[$0])) }) {
             return (isoCode.count, 0)
+        }
+        // An ASCII character that starts no name (in capitals) and no symbol: no search ("1" before a number).
+        let first = text[start]
+        if first < 0x80 {
+            let upper = first >= 0x61 && first <= 0x7A ? first - 0x20 : first
+            if !startsSome(first) && !startsSome(upper) { return nil }
         }
         let input = Array(text[start..<min(end, start + 100)])
         let upper = Array(String(decoding: input, as: UTF16.self).uppercased().utf16.prefix(100))

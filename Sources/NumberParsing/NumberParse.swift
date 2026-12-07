@@ -94,19 +94,11 @@ struct NumberParse {
     static let nanMatcher = -10, infinityMatcher = -11, ignorablesMatcher = -12, decimalMatcher = -13,
                scientificMatcher = -14, currencyMatcher = -15
 
-    var matchers: [Int] {
-        var list = Array(rules.affixMatchers.indices)
-        if rules.currency != nil { list.append(NumberParse.currencyMatcher) }
-        list += [NumberParse.nanMatcher, NumberParse.infinityMatcher, NumberParse.ignorablesMatcher, NumberParse.decimalMatcher,
-                 NumberParse.scientificMatcher]
-        return list
-    }
-
     /// parseGreedy, then the matchers' and the validators' post-processing.
     mutating func parse(from start: Int = 0) -> ParsedNumber {
         var result = ParsedNumber()
         at = start
-        let matchers = self.matchers
+        let matchers = rules.matchers
         var index = 0
         while index < matchers.count {
             if length == 0 { break }
@@ -275,7 +267,9 @@ struct NumberParse {
         guard length > 0 else { return nil }
         let c = codePoint
         if c >= 0 {
-            let value = ParseText.decimalDigit(UInt32(c))
+            let code = UInt32(c)
+            if code >= rules.zero && code <= rules.zero + 9 && rules.zero != 0 { return (Int(code - rules.zero), c > 0xFFFF ? 2 : 1) }
+            let value = ParseText.decimalDigit(code)
             if value >= 0 { return (value, c > 0xFFFF ? 2 : 1) }
         }
         for (value, string) in rules.digitStrings.enumerated() where !string.isEmpty {
@@ -432,22 +426,34 @@ struct NumberParse {
     /// `DecimalNumber` does not have (decision 228).
     func value(_ result: ParsedNumber) -> DecimalNumber? {
         guard result.success, result.flags & (ParsedNumber.nan | ParsedNumber.infinity) == 0, result.hasQuantity else { return nil }
+        // The digits as a number while they fit in 18 digits, else as a text.
+        var whole: Int64 = 0, count = 0
         var digits = ""
         var reader = self
         reader.at = result.numberStart
         reader.end = result.numberEnd
         while reader.length > 0 {
             if let (digit, length) = reader.digit() {
-                digits.unicodeScalars.append(Unicode.Scalar(UInt8(48 + digit)))
+                if count < 18 { whole = whole * 10 + Int64(digit) } else {
+                    if digits.isEmpty { digits = String(whole) }
+                    digits.unicodeScalars.append(Unicode.Scalar(UInt8(48 + digit)))
+                }
+                count += 1
                 reader.at += length
             } else {
                 reader.advanceCodePoint()
             }
         }
         var magnitude = -result.digitsAfterDecimal + result.exponent
-        if result.exponentMakesZero { (digits, magnitude) = ("0", 0) }
+        if result.exponentMakesZero { (whole, digits, magnitude) = (0, "", 0) }
         magnitude -= rules.magnitudeDivisor    // MultiplierParseHandler: the pattern's scale, whatever was read
         let negative = result.flags & ParsedNumber.negative != 0
+        if digits.isEmpty {
+            var quantity = DecimalQuantity(Int(whole))
+            quantity.adjustMagnitude(magnitude)
+            quantity.isNegative = negative
+            return DecimalNumber(quantity: quantity)
+        }
         guard let number = DecimalNumber((negative ? "-" : "") + digits + "e" + String(magnitude)) else { return nil }
         return number.trimmedStart().trimmedEnd()
     }

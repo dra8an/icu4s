@@ -38,6 +38,10 @@ package final class NumberParseRules: Sendable {
     let affixMatchers: [(prefix: Int, suffix: Int, negative: Bool)]
     /// The power of 10 that the value is divided by: 2 for a percent pattern, 3 for per mille.
     let magnitudeDivisor: Int
+    /// The matchers of the main loop, in ICU4C's order (NumberParse's numbers for the others than the affixes).
+    let matchers: [Int]
+    /// The zero of the numbering system when it is a decimal digit of Unicode (its digits follow it), else 0.
+    let zero: UInt32
     /// For a currency: the currency's own strings and those of the other currencies of the data.
     let currency: (any CurrencyMatching)?
 
@@ -63,6 +67,7 @@ package final class NumberParseRules: Sendable {
         let zero = ParseText.firstCodePoint(Array(writer.digits[0].utf16))
         let zeroIsDigit = writer.digits[0].unicodeScalars.count == 1 && ParseText.decimalDigit(zero) == 0
         digitStrings = zeroIsDigit ? [] : writer.digits.map { Array($0.utf16) }
+        self.zero = zeroIsDigit ? zero : 0
         let affixSymbols = writer.affixSymbols
         minus = Array(affixSymbols.minus.utf16)
         plus = Array(affixSymbols.plus.utf16)
@@ -120,6 +125,10 @@ package final class NumberParseRules: Sendable {
             }
         }
         affixMatchers = matchers
+        var list = Array(matchers.indices)
+        if currency != nil { list.append(NumberParse.currencyMatcher) }
+        self.matchers = list + [NumberParse.nanMatcher, NumberParse.infinityMatcher, NumberParse.ignorablesMatcher,
+                                NumberParse.decimalMatcher, NumberParse.scientificMatcher]
     }
 }
 
@@ -176,20 +185,31 @@ enum ParseSet: UInt8, Sendable {
     func contains(_ c: UInt32) -> Bool {
         switch self {
         case .none: return false
-        case .strictIgnorables: return c == 0x061C || c == 0x200E || c == 0x200F || (0x202A...0x202E).contains(c) || (0x2066...0x2069).contains(c)
-        case .comma: return [0x2C, 0xFF0C, 0xFE50, 0xFE10, 0x2E41, 0x060C, 0x066B, 0x3001, 0xFE51, 0xFF64, 0xFE11].contains(c)
-        case .period: return [0x2E, 0xFF0E, 0x2024, 0xFE52, 0x3002, 0xFF61, 0xFE12].contains(c)
-        case .strictComma: return [0x2C, 0xFF0C, 0xFE50, 0xFE10, 0x2E41, 0x066B].contains(c)
-        case .strictPeriod: return [0x2E, 0xFF0E, 0x2024, 0xFE52, 0xFF61].contains(c)
+        case .strictIgnorables:
+            switch c { case 0x061C, 0x200E, 0x200F, 0x202A...0x202E, 0x2066...0x2069: return true; default: return false }
+        case .comma:
+            switch c { case 0x2C, 0xFF0C, 0xFE50, 0xFE10, 0x2E41, 0x060C, 0x066B, 0x3001, 0xFE51, 0xFF64, 0xFE11: return true; default: return false }
+        case .period:
+            switch c { case 0x2E, 0xFF0E, 0x2024, 0xFE52, 0x3002, 0xFF61, 0xFE12: return true; default: return false }
+        case .strictComma:
+            switch c { case 0x2C, 0xFF0C, 0xFE50, 0xFE10, 0x2E41, 0x066B: return true; default: return false }
+        case .strictPeriod:
+            switch c { case 0x2E, 0xFF0E, 0x2024, 0xFE52, 0xFF61: return true; default: return false }
         case .otherGrouping:
-            return [0x066C, 0x2018, 0x20, 0xA0, 0x202F, 0x205F, 0x3000, 0x27, 0xFF07, 0x2019, 0x055A, 0x1FBD, 0x1FBF, 0x02BC].contains(c)
-                || (0x2000...0x200A).contains(c)
-        case .minusSign: return [0x2D, 0xFF0D, 0xFE63, 0x2010, 0x2011, 0x2012, 0x2013, 0x2212, 0x207B, 0x208B, 0x2796].contains(c)
-        case .plusSign: return [0x2B, 0xFF0B, 0xFB29, 0xFE62, 0x207A, 0x208A, 0x2795].contains(c)
-        case .percentSign: return [0x25, 0xFF05, 0xFE6A, 0x066A].contains(c)
+            switch c {
+            case 0x066C, 0x2018, 0x20, 0xA0, 0x202F, 0x205F, 0x3000, 0x27, 0xFF07, 0x2019, 0x055A, 0x1FBD, 0x1FBF, 0x02BC, 0x2000...0x200A: return true
+            default: return false
+            }
+        case .minusSign:
+            switch c { case 0x2D, 0xFF0D, 0xFE63, 0x2010, 0x2011, 0x2012, 0x2013, 0x2212, 0x207B, 0x208B, 0x2796: return true; default: return false }
+        case .plusSign:
+            switch c { case 0x2B, 0xFF0B, 0xFB29, 0xFE62, 0x207A, 0x208A, 0x2795: return true; default: return false }
+        case .percentSign:
+            switch c { case 0x25, 0xFF05, 0xFE6A, 0x066A: return true; default: return false }
         case .perMilleSign: return c == 0x2030 || c == 0x0609
         case .infinitySign: return c == 0x221E
-        case .approximatelySign: return [0x223C, 0x7E, 0x2248, 0x2243, 0x7D04].contains(c)
+        case .approximatelySign:
+            switch c { case 0x223C, 0x7E, 0x2248, 0x2243, 0x7D04: return true; default: return false }
         }
     }
 
@@ -228,6 +248,8 @@ package enum ParseText {
 
     /// u_digit(c, 10) for a decimal digit of Unicode (general category Nd), else -1.
     static func decimalDigit(_ c: UInt32) -> Int {
+        if c >= 0x30 && c <= 0x39 { return Int(c - 0x30) }
+        if c < 0x660 { return -1 }    // no decimal digit of Unicode below the Arabic-Indic ones
         guard let scalar = Unicode.Scalar(c), scalar.properties.generalCategory == .decimalNumber,
               let value = scalar.properties.numericValue else { return -1 }
         return Int(value)
