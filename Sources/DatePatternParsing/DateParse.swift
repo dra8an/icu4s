@@ -47,6 +47,10 @@ package final class DateParseRules: Sendable {
     let maxMonth: Int, maxDay: Int, minYear: Int
     /// The era of a pattern with no era field (see init).
     let defaultEra: Int
+    /// The era, year and extended year of 2026-01-01 (the day 20,454), and the calendar's mean year in days: the start of
+    /// the search for a year.
+    let reference: (era: Int, year: Int, extendedYear: Int)
+    let yearLength: Double
     let isChinese: Bool
     /// The names, by letter and count: each a list of (item, text in UTF-16).
     let nameLists: [Int: [(item: Int, text: [UInt16])]]
@@ -90,6 +94,8 @@ package final class DateParseRules: Sendable {
         var fields = icu4s_date_fields()
         state.calendarFunction(1_767_225_600, 0, &fields)    // 2026-01-01
         defaultEra = isChinese ? 1 : Int(fields.era)
+        reference = (era: Int(fields.era), year: Int(fields.year), extendedYear: Int(fields.extendedYear))
+        yearLength = calendar.hasPrefix("islamic") ? 354.367 : 365.2425
         dayPeriodRule = state.dayPeriodRule
         // The names that the pattern's fields read.
         var lists: [Int: [(item: Int, text: [UInt16])]] = [:]

@@ -31,6 +31,8 @@ package enum ParseText {
     /// into every parsing app.
     package static func fold(_ c: UInt32) -> UInt32 {
         if c < 0x80 { return c >= 0x41 && c <= 0x5A ? c + 0x20 : c }
+        // Blocks with no letter case (Hebrew to Myanmar; CJK to Yi; Hangul): as they are, with no lookup.
+        if (0x0590..<0x10A0).contains(c) || (0x3000..<0xA640).contains(c) || (0xAC00..<0xD800).contains(c) { return c }
         var low = 0, high = foldRuns.count
         while low < high {
             let middle = (low + high) / 2
