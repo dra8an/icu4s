@@ -525,67 +525,67 @@ intltest	incaltst.cpp	TestIslamicUmalquraCalendarSlow	not applicable	by design (
 intltest	incaltst.cpp	TestJapaneseLargeEra	not applicable	by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests
 intltest	intltesttest.cpp	testAssertEquals	not applicable	by design (decision 140): ICU4C's string, UTF and utility API (Swift's String, Character and the standard library have these; icu4s works on String)
 intltest	intltesttest.cpp	testAssertNotEquals	not applicable	by design (decision 140): ICU4C's string, UTF and utility API (Swift's String, Character and the standard library have these; icu4s works on String)
-intltest	itrbnf.cpp	TestEnglishSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestOrdinalAbbreviations	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestDurations	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestSpanishSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestFrenchSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestSwissFrenchSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestItalianSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestGermanSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestThaiSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestAPI	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestFractionalRuleSet	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestSwedishSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestBelgianFrenchSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestSmallValues	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestLocalizations	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestAllLocales	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestHebrewFraction	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestPortugueseSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestMultiplierSubstitution	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestSetDecimalFormatSymbols	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestPluralRules	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestMultiplePluralRules	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestInfinityNaN	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestVariableDecimalPoint	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestLargeNumbers	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestCompactDecimalFormatStyle	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestParseFailure	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestMinMaxIntegerDigitsIgnored	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestNorwegianSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestNumberingSystem	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestDFRounding	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestMemoryLeak22899	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestParseRuleDescriptorOverflow23002	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestInfiniteRecursion	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	testOmissionReplacementWithPluralRules	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestNullDereferenceWRITE23149	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestNullDereferenceREAD23184	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestUnparseableConflictingSubstitutions	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestAmbiguousDelimiter	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestDividedByZero	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestTurkishSpellout	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestNumeratorSubstitutionOverflow	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnf.cpp	TestRBNFDisabled	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfp.cpp	TestParse	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfp.cpp	TestNullRuleSet	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfp.cpp	Test23407NullDereferenceREAD	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfp.cpp	TestICU23144	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfp.cpp	TestRBNFParseDisabled	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfrt.cpp	TestEnglishSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfrt.cpp	TestDurationsRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfrt.cpp	TestSpanishSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfrt.cpp	TestFrenchSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfrt.cpp	TestSwissFrenchSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfrt.cpp	TestItalianSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfrt.cpp	TestGermanSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfrt.cpp	TestSwedishSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfrt.cpp	TestDutchSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfrt.cpp	TestJapaneseSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfrt.cpp	TestRussianSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfrt.cpp	TestPortugueseSpelloutRT	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-intltest	itrbnfrt.cpp	TestRBNFDisabled	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+intltest	itrbnf.cpp	TestEnglishSpellout	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestOrdinalAbbreviations	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestDurations	not applicable	RBNF durations (deprecated by ICU4C): decision 208's DurationFormatter
+intltest	itrbnf.cpp	TestSpanishSpellout	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestFrenchSpellout	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestSwissFrenchSpellout	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestItalianSpellout	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestGermanSpellout	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestThaiSpellout	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestAPI	not applicable	by design (decisions 101, 220): ICU4C's object API of RuleBasedNumberFormat (setters, clone, ==, rule set display names, DecimalFormatSymbols, digit settings, the compact style); the formatter is made once with its style
+intltest	itrbnf.cpp	TestFractionalRuleSet	ported	RuleBasedNumberFormatCallerRuleTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestSwedishSpellout	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestBelgianFrenchSpellout	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestSmallValues	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestLocalizations	not applicable	by design (decision 220): the localized display names of rule sets (ICU4C's localizations argument) are not part of the formatter
+intltest	itrbnf.cpp	TestAllLocales	ported	by Scripts/verify-icu4c.sh spellout (every public rule set of every locale against ICU4C); its parse round trip not built (decision 220)
+intltest	itrbnf.cpp	TestHebrewFraction	ported	RuleBasedNumberFormatCallerRuleTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestPortugueseSpellout	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestMultiplierSubstitution	ported	RuleBasedNumberFormatCallerRuleTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestSetDecimalFormatSymbols	not applicable	by design (decisions 101, 220): ICU4C's object API of RuleBasedNumberFormat (setters, clone, ==, rule set display names, DecimalFormatSymbols, digit settings, the compact style); the formatter is made once with its style
+intltest	itrbnf.cpp	TestPluralRules	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestMultiplePluralRules	ported	RuleBasedNumberFormatCallerRuleTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestInfinityNaN	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestVariableDecimalPoint	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestLargeNumbers	ported	RuleBasedNumberFormatCallerRuleTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestCompactDecimalFormatStyle	not applicable	by design (decisions 101, 220): ICU4C's object API of RuleBasedNumberFormat (setters, clone, ==, rule set display names, DecimalFormatSymbols, digit settings, the compact style); the formatter is made once with its style
+intltest	itrbnf.cpp	TestParseFailure	not built	parsing of spelled-out numbers (decision 220)
+intltest	itrbnf.cpp	TestMinMaxIntegerDigitsIgnored	not applicable	by design (decisions 101, 220): ICU4C's object API of RuleBasedNumberFormat (setters, clone, ==, rule set display names, DecimalFormatSymbols, digit settings, the compact style); the formatter is made once with its style
+intltest	itrbnf.cpp	TestNorwegianSpellout	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestNumberingSystem	not applicable	by design: RuleBasedNumberFormat with the numbering systems' rules; icu4s formats them through the number formatters (decision 91), compared in Scripts/verify-icu4c.sh numbers
+intltest	itrbnf.cpp	TestDFRounding	missing	caller rules whose decimal patterns have affixes ("<##K<") and a rounding mode (setRoundingMode): the rules' decimal patterns of icu4s have no affixes yet (overnight T23, decided alone)
+intltest	itrbnf.cpp	TestMemoryLeak22899	ported	RuleBasedNumberFormatCallerRuleTests (overnight T23) malformedRuleRegressions: read or refused, no crash or hang (ICU4C's status codes and parse halves not compared)
+intltest	itrbnf.cpp	TestParseRuleDescriptorOverflow23002	ported	RuleBasedNumberFormatCallerRuleTests (overnight T23) malformedRuleRegressions: read or refused, no crash or hang (ICU4C's status codes and parse halves not compared)
+intltest	itrbnf.cpp	TestInfiniteRecursion	ported	RuleBasedNumberFormatCallerRuleTests (overnight T23) malformedRuleRegressions: read or refused, no crash or hang (ICU4C's status codes and parse halves not compared)
+intltest	itrbnf.cpp	testOmissionReplacementWithPluralRules	ported	RuleBasedNumberFormatCallerRuleTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestNullDereferenceWRITE23149	ported	RuleBasedNumberFormatCallerRuleTests (overnight T23) malformedRuleRegressions: read or refused, no crash or hang (ICU4C's status codes and parse halves not compared)
+intltest	itrbnf.cpp	TestNullDereferenceREAD23184	ported	RuleBasedNumberFormatCallerRuleTests (overnight T23) malformedRuleRegressions: read or refused, no crash or hang (ICU4C's status codes and parse halves not compared)
+intltest	itrbnf.cpp	TestUnparseableConflictingSubstitutions	ported	RuleBasedNumberFormatCallerRuleTests (overnight T23) malformedRuleRegressions: read or refused, no crash or hang (ICU4C's status codes and parse halves not compared)
+intltest	itrbnf.cpp	TestAmbiguousDelimiter	not built	parsing of spelled-out numbers (decision 220)
+intltest	itrbnf.cpp	TestDividedByZero	ported	RuleBasedNumberFormatCallerRuleTests (overnight T23) malformedRuleRegressions: read or refused, no crash or hang (ICU4C's status codes and parse halves not compared)
+intltest	itrbnf.cpp	TestTurkishSpellout	ported	RuleBasedNumberFormatTests (overnight T23); the format half (parsing not built, decision 220)
+intltest	itrbnf.cpp	TestNumeratorSubstitutionOverflow	ported	RuleBasedNumberFormatCallerRuleTests (overnight T23) malformedRuleRegressions: read or refused, no crash or hang (ICU4C's status codes and parse halves not compared)
+intltest	itrbnf.cpp	TestRBNFDisabled	not applicable	by design (decisions 101, 220): ICU4C's object API of RuleBasedNumberFormat (setters, clone, ==, rule set display names, DecimalFormatSymbols, digit settings, the compact style); the formatter is made once with its style
+intltest	itrbnfp.cpp	TestParse	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfp.cpp	TestNullRuleSet	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfp.cpp	Test23407NullDereferenceREAD	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfp.cpp	TestICU23144	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfp.cpp	TestRBNFParseDisabled	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfrt.cpp	TestEnglishSpelloutRT	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfrt.cpp	TestDurationsRT	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfrt.cpp	TestSpanishSpelloutRT	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfrt.cpp	TestFrenchSpelloutRT	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfrt.cpp	TestSwissFrenchSpelloutRT	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfrt.cpp	TestItalianSpelloutRT	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfrt.cpp	TestGermanSpelloutRT	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfrt.cpp	TestSwedishSpelloutRT	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfrt.cpp	TestDutchSpelloutRT	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfrt.cpp	TestJapaneseSpelloutRT	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfrt.cpp	TestRussianSpelloutRT	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfrt.cpp	TestPortugueseSpelloutRT	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
+intltest	itrbnfrt.cpp	TestRBNFDisabled	not built	parsing of spelled-out numbers (decision 220): round trips and lenient parsing
 intltest	itspoof.cpp	testSpoofAPI	ported	PortedTests/SpoofTests.swift
 intltest	itspoof.cpp	testSkeleton	ported	PortedTests/SpoofTests.swift
 intltest	itspoof.cpp	testBidiSkeleton	ported	PortedTests/SpoofTests.swift
@@ -1485,7 +1485,7 @@ intltest	reldatefmttest.cpp	TestFormat	cases	120 cases in reldatefmttest-cases.t
 intltest	reldatefmttest.cpp	TestFormatNumeric	cases	120 cases in reldatefmttest-cases.tsv
 intltest	reldatefmttest.cpp	TestLocales	ported	LibraryTests/RelativeDateTests.swift
 intltest	reldatefmttest.cpp	TestFields	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
-intltest	reldatefmttest.cpp	TestRBNF	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+intltest	reldatefmttest.cpp	TestRBNF	missing	relative dates with spelled-out numbers (RelativeDateTimeFormatter with an RBNF): the spell-out is built (overnight T23); not combined with relative dates
 intltest	reptest.cpp	TestReplaceableClass	not applicable	by design (decision 140): ICU4C's string, UTF and utility API (Swift's String, Character and the standard library have these; icu4s works on String)
 intltest	restsnew.cpp	TestResourceBundles	not applicable	by design (decision 140): ICU4C's resource bundles, data loading and services (icu4s has its own data format and data tool, decision 112)
 intltest	restsnew.cpp	TestConstruction	not applicable	by design (decision 140): ICU4C's resource bundles, data loading and services (icu4s has its own data format and data tool, decision 112)
@@ -2336,7 +2336,7 @@ cintltst	cnmdptst.c	TestCurrencyKeywords	not built	the currency of a region or k
 cintltst	cnmdptst.c	TestRounding5350	ported	PortedTests/NumberFormatTests.swift
 cintltst	cnmdptst.c	TestGetKeywordValuesForLocale	not built	the currency of a region or keyword as API (ucurr_forLocale, keyword values)
 cintltst	cnumtst.c	TestNumberFormat	ported	PortedTests/NumberFormatTests.swift
-cintltst	cnumtst.c	TestSpelloutNumberParse	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+cintltst	cnumtst.c	TestSpelloutNumberParse	not built	parsing of spelled-out numbers (decision 220)
 cintltst	cnumtst.c	TestSignificantDigits	ported	PortedTests/NumberFormatTests.swift
 cintltst	cnumtst.c	TestSigDigRounding	ported	PortedTests/NumberFormatTests.swift
 cintltst	cnumtst.c	TestNumberFormatPadding	ported	PortedTests/NumberFormatTests.swift
@@ -2344,13 +2344,13 @@ cintltst	cnumtst.c	TestInt64Format	missing	strict number parsing is built (decis
 cintltst	cnumtst.c	TestNonExistentCurrency	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
 cintltst	cnumtst.c	TestCurrencyRegression	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 cintltst	cnumtst.c	TestTextAttributeCrash	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cintltst	cnumtst.c	TestRBNFFormat	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-cintltst	cnumtst.c	TestRBNFRounding	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+cintltst	cnumtst.c	TestRBNFFormat	missing	spelled-out numbers through the C API (unum_open UNUM_SPELLOUT): formatting is built (overnight T23); the C API's cases not ported yet
+cintltst	cnumtst.c	TestRBNFRounding	missing	spelled-out numbers through the C API (unum_open UNUM_SPELLOUT): formatting is built (overnight T23); the C API's cases not ported yet
 cintltst	cnumtst.c	TestNBSPInPattern	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 cintltst	cnumtst.c	TestInt64Parse	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 cintltst	cnumtst.c	TestParseZero	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 cintltst	cnumtst.c	TestParseCurrency	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
-cintltst	cnumtst.c	TestCloneWithRBNF	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+cintltst	cnumtst.c	TestCloneWithRBNF	missing	spelled-out numbers through the C API (unum_open UNUM_SPELLOUT): formatting is built (overnight T23); the C API's cases not ported yet
 cintltst	cnumtst.c	TestMaxInt	ported	PortedTests/NumberFormatTests.swift
 cintltst	cnumtst.c	TestNoExponent	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 cintltst	cnumtst.c	TestSignAlwaysShown	ported	PortedTests/NumberFormatTests.swift
@@ -2373,9 +2373,9 @@ cintltst	cnumtst.c	TestSciNotationMaxFracCap	ported	PortedTests/NumberFormatTest
 cintltst	cnumtst.c	TestMinIntMinFracZero	ported	PortedTests/NumberFormatTests.swift
 cintltst	cnumtst.c	Test21479_ExactCurrency	ported	PortedTests/NumberFormatTests.swift
 cintltst	cnumtst.c	Test22088_Ethiopic	ported	PortedTests/NumberFormatTests.swift
-cintltst	cnumtst.c	TestChangingRuleset	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+cintltst	cnumtst.c	TestChangingRuleset	missing	spelled-out numbers through the C API (unum_open UNUM_SPELLOUT): formatting is built (overnight T23); the C API's cases not ported yet
 cintltst	cnumtst.c	TestParseWithEmptyCurr	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
-cintltst	cnumtst.c	TestDuration	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
+cintltst	cnumtst.c	TestDuration	not applicable	RBNF durations (deprecated by ICU4C): decision 208's DurationFormatter
 cintltst	cnumtst.c	TestStrictParse	ported	NumberFormatParseTests, its strict half (overnight T21; the lenient half not applicable, decision 219)
 cintltst	cpluralrulestest.c	TestPluralRules	ported	PortedTests/NumberTests.swift
 cintltst	cpluralrulestest.c	TestOrdinalRules	ported	PortedTests/NumberTests.swift

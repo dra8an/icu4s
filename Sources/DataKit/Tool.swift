@@ -65,7 +65,8 @@ public struct Tool {
 
     static let libraryModules = ["Core", "Locales", "LocaleTransforms", "TimeZoneNames", "UnicodeConverters", "NumberingSystems", "PluralDigits", "LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "SentenceAbbreviations", "Titlecasing", "PersonNames", "PropertyTables", "UnicodePropertyNames", "UnicodePropertySource", "CharacterNameRegistry", "Durations", "TableConverters", "StatefulConverters", "AllConverters", "RegionalPreferences", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeNames", "UnicodeSetsRegex", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
                                  "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters",
-                                 "DateTimeFormats", "CompactNumbers", "Currencies", "NumberSkeletons"]
+                                 "DateTimeFormats", "CompactNumbers", "Currencies", "NumberSkeletons", "SpelledOutNumbers",
+                                 "SpelledOutDecimalNumbers"]
 
     /// Whether a demangled name names something of a module of the library: the module name and a dot, with no
     /// letter, digit or underscore before it (so "MyNumbers." is not "Numbers.").

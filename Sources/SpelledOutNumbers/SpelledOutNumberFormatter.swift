@@ -185,6 +185,15 @@ extension SpelledOutNumberData {
         return nil
     }
 
+    /// A formatter of a style in a locale that the code names (`.de`).
+    @usableFromInline
+    package func formatter(_ style: SpelledOutNumberFormatter.Style, gender: SpelledOutNumberFormatter.Gender?,
+                           grammaticalCase: SpelledOutNumberFormatter.GrammaticalCase?, capitalization: SpelledOutNumberFormatter.Capitalization,
+                           in locale: LocaleIdentifier) -> SpelledOutNumberFormatter? {
+        formatter(style, gender: gender, grammaticalCase: grammaticalCase, capitalization: capitalization,
+                  inLocaleIdentifier: String(cString: locale.identifier))
+    }
+
     /// A formatter of the caller's rules, with the symbols and plural rules of a locale.
     @usableFromInline
     package func formatter(rules text: String, set name: String?, capitalization: SpelledOutNumberFormatter.Capitalization,
@@ -206,6 +215,17 @@ extension SpelledOutNumberData {
 }
 
 extension SpelledOutNumberFormatter {
+    /// A formatter of a style in a locale that the code names (`.de`): the data tool gives the app exactly that locale's
+    /// rules. With a gender and a grammatical case where the locale has them (else the plain form of the style; a
+    /// cardinal without rules of its own is the numbering form). Nil if the locale has no rules of the style.
+    @_alwaysEmitIntoClient
+    public init?(_ style: Style = .cardinal, gender: Gender? = nil, grammaticalCase: GrammaticalCase? = nil,
+                 capitalization: Capitalization = .none, locale: LocaleIdentifier) {
+        guard let made = SpelledOutNumberData.tables.formatter(style, gender: gender, grammaticalCase: grammaticalCase,
+                                                                capitalization: capitalization, in: locale) else { return nil }
+        self = made
+    }
+
     /// A formatter of a style in a locale known at run time ("de-AT"), with a gender and a grammatical case where the
     /// locale has them (else the plain form of the style; a cardinal without rules of its own is the numbering form).
     /// Nil if the locale has no rules of the style (no ordinal numbers in words, say).
