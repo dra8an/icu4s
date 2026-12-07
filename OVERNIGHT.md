@@ -436,6 +436,20 @@ sets they call; a style chosen at run time: all public sets, with a note), the P
 (byte-identical, cuts.json). **Checks.** The spellout comparison as now; sizes of a German and a Russian cardinal app
 before and after; DataKit's tests.
 
+### T26. The numbering-system apps back to their size before T23 (decision 190)
+
+- Status: to do
+- From: T23's decided-alone row (one engine, numbering-system apps +31,132 bytes); queued by the user 2026-12-07 ("queue it")
+- Estimate: about 2–3 h (firmer after the first measurement)
+
+**What.** T23 extended RuleNumbers for spell-out, and the apps that write algorithmic numbering systems (zh-u-nu-hant,
+armn, roman) grew 372,796 -> 403,928 bytes (the engine 54,662 -> 85,256), though they use no spell-out. Measure what of
+the growth only spell-out uses (the plural texts, fraction rule sets and numerators, Inf/NaN rules, the caller-rule
+syntax and its errors, the Double path), move it out of RuleNumbers into SpelledOutNumbers behind hooks (one engine, no
+copied logic), and report what growth is left and why, item by item. **Checks.** `Scripts/verify-icu4c.sh spellout` and
+the numbering-system comparison as committed; the RuleNumbers, spell-out and numbering tests; sizes of the
+numbering-system app and the German spell-out app before and after; the spell-out and numbering benchmarks within noise.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
@@ -482,7 +496,7 @@ with the most weight:
 **For the user to decide:**
 1. T25 (queued by the user 2026-12-07): the spell-out data cut by style, about 3–4 h; a Russian cardinal app would ship 4.2 KB of
    rules instead of 68.6 KB.
-2. T23: the numbering-system apps' +31 KB from the shared engine: keep, or move the spell-out paths behind hooks.
+2. T23: the numbering-system apps' +31 KB from the shared engine: queued by the user 2026-12-07 as T26.
 3. The rest of the decided-alone rows of T17–T24 in `QUESTIONS.md`.
 
 ### The run of 2026-12-02 18:33 to 2026-12-03 09:00 (reviewed with the user on 2026-12-04)
