@@ -9,10 +9,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 ## Now
 
-**Run in progress.** Started 2026-12-06 15:54 (the user's /overnight, no end time: the end is when the queue and the final
-checks are done, about 26–41 h, around 2026-12-08). caffeinate: task bljoo0991 (50 h). Retry job: 2f3e3ce8 (7,37 * * * *).
-Work folder: /tmp/overnight-2026-12-06. Queue order: T19, T17, T18, T20, T21, T22, T23, T24.
-Now: the final checks: swift test (1,334 pass), example apps and 64 overview examples pass; the full verify-icu4c.sh from 23:21, about 50 min, until about 00:15.
+The last run: started 2026-12-06 15:54 (the user's /overnight, no end time), ended 2026-12-07 00:18. Queue order: T19, T17,
+T18, T20, T21, T22, T23, T24.
+Now: No run in progress. (The run of 2026-12-06 15:54 ended 2026-12-07 00:18: the queue T19, T17, T18, T20–T24 done, the final checks passed; the retry job and caffeinate stopped.)
 
 ## Queue
 
@@ -452,7 +451,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 ## Morning summary
 
-**The run from 2026-12-06 15:54** (in progress; kept current during the run; the run log below has the details).
+**The run from 2026-12-06 15:54 to 2026-12-07 00:18** (the queue and the final checks done; the run log below has the details).
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
@@ -466,7 +465,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T19 full comparison with ICU4C | done | 22 components, 50 min: all as committed but by design (keyword identifiers 5,005, usage 5,988; names +145,451 differences on 75 identifiers in ICU's form, decision 214) | |
 
 The final checks (after the queue, 23:16–): the full `swift test`, 1,068 + 233 + 33 tests pass; the example apps and the
-64 overview examples pass; docs coverage 3,134 of 3,134; the full `Scripts/verify-icu4c.sh`: FULLVERIFY.
+64 overview examples pass; docs coverage 3,134 of 3,134; the full `Scripts/verify-icu4c.sh` (23:27–00:16, 25 components with the new spellout): every component's file exactly as committed.
 
 Nothing parked. **Decided alone** (40 rows in `QUESTIONS.md`, "Decided alone during the run", the lines T17–T24); the ones
 with the most weight:
@@ -626,3 +625,4 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 21:15 T22 checks: all tests, docs coverage, 62 overview examples; 2 ICU4C tests ported, the audit updated (ea23a4c). T22 done. T23 started.
 - 22:47 T23 done: the kind numbers/spellout (99 locales), the engine with all of ICU4C's rule syntax, SpelledOutNumberFormatter and the glue SpelledOutDecimalNumbers, the spellout comparison (3,145,340 lines the same), 32 itrbnf tests, fuzzing (3 crashes found in the reader and fixed), speed ▼ 6.4× -> ▼ 1.24–1.34× (a String built by a generic path), sizes, docs, audit, decision 230 (db83e12). T24 started.
 - 23:14 T24 done (099d464 step A, 47f8301 B, 039988e C, 87c6368 D): decision 231. The queue is empty; the final checks start.
+- 00:18 the full verify-icu4c.sh (23:27–00:16): every component as committed. The run ends: the morning summary is current, the retry job cancelled, caffeinate stopped.
