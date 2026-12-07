@@ -295,18 +295,24 @@ extension NumberPattern {
                   dropCurrencySigns: dropCurrencySigns, symbols).text
     }
 
-    /// The prefix or the suffix for a number, with the signs of the locale (patternInfoToStringBuilder and unescape of ICU4C),
-    /// and whether it starts or ends with the currency: the space between a currency and a number depends on it.
-    package func affixText(prefix isPrefix: Bool, _ sign: SignType, approximately: Bool = false, perMilleReplacesPercent: Bool = false,
-                   dropCurrencySigns: Bool = false, _ symbols: NumberAffixSymbols)
-        -> (text: String, startsWithCurrency: Bool, endsWithCurrency: Bool, hasCurrency: Bool, hasPercent: Bool) {
-        // Does "+" take the place of "-"?
+    /// The affix of the subpattern that a sign uses, with "-" before the prefix where the sign goes, and whether "+" takes
+    /// the place of "-" (patternInfoToStringBuilder of ICU4C): the formatter writes it, the parser reads it.
+    package func affixSource(prefix isPrefix: Bool, _ sign: SignType, approximately: Bool) -> (raw: String, plusReplacesMinus: Bool) {
         let plusReplacesMinus = sign == .positiveWithSign && !positive.hasPlusSign
         let useNegative = negative != nil && (sign == .negative || (negative!.hasMinusSign && (plusReplacesMinus || approximately)))
         let part = useNegative ? negative! : positive
         var raw = isPrefix ? part.prefix : part.suffix
         // A pattern with no part for negative numbers: the sign goes before the prefix.
         if isPrefix && !useNegative && (sign == .negative || plusReplacesMinus || approximately) { raw = "-" + raw }
+        return (raw, plusReplacesMinus)
+    }
+
+    /// The prefix or the suffix for a number, with the signs of the locale (patternInfoToStringBuilder and unescape of ICU4C),
+    /// and whether it starts or ends with the currency: the space between a currency and a number depends on it.
+    package func affixText(prefix isPrefix: Bool, _ sign: SignType, approximately: Bool = false, perMilleReplacesPercent: Bool = false,
+                   dropCurrencySigns: Bool = false, _ symbols: NumberAffixSymbols)
+        -> (text: String, startsWithCurrency: Bool, endsWithCurrency: Bool, hasCurrency: Bool, hasPercent: Bool) {
+        let (raw, plusReplacesMinus) = affixSource(prefix: isPrefix, sign, approximately: approximately)
         var signSymbols = symbols.minus
         if approximately {
             signSymbols = symbols.approximately + (plusReplacesMinus ? symbols.plus : sign == .negative ? symbols.minus : "")
