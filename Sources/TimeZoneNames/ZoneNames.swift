@@ -11,7 +11,7 @@ import NumberingSystems
 import DatePatterns
 
 /// The names of zones in one locale.
-struct ZoneNames: Sendable {
+final class ZoneNames: Sendable {
     let table: TableReader
     /// Where the lookups of the locale start.
     let start: Int?
@@ -347,72 +347,45 @@ struct ZoneNames: Sendable {
 final class ZoneNameFormat: ZoneNameWriter {
     static let shared = ZoneNameFormat()
 
-    /// The text of a time zone field. The letter and its count choose the form, as in ICU4C:
-    /// z a name of the zone at that time ("PST", "Pacific Standard Time"); v a name of the zone for the whole year
-    /// ("PT", "Pacific Time"); Z, X and x an offset in digits; O an offset with the words of the locale;
-    /// V the identifier, the city, or the place of the zone ("Los Angeles Time").
+    /// The text of a time zone field with a name, as ICU4C: z a name of the zone at that time ("PST", "Pacific Standard
+    /// Time"); v a name of the zone for the whole year ("PT", "Pacific Time"); O and the long Z an offset with the words of
+    /// the locale; V the short identifier, the identifier, the city, or the place of the zone ("Los Angeles Time").
     /// A form with no name in the data is the offset with the words of the locale.
-    package func text(_ letter: UInt8, _ count: Int, _ context: ZoneContext, locale requestedLocale: String, digits: Digits) -> String {
-        let names = context.zone.map { ZoneNames(table: $0.names, locale: requestedLocale, digits: digits) }
-        func gmt(short: Bool) -> String {
-            if let names { return names.localizedGMT(context.offset, short: short) }
-            // No zone, so no table of names: the format of root. No offset of 24 hours or more, as in ICU4C.
-            let value = abs(context.offset)
-            guard value < 86_400 else { return "" }
-            var text = (context.offset < 0 ? "-" : "+") + digits.text(value / 3600, minimum: short ? 1 : 2)
-            if !short || value % 3600 != 0 { text += ":" + digits.text(value / 60 % 60, minimum: 2) }
-            if value % 60 != 0 { text += ":" + digits.text(value % 60, minimum: 2) }
-            return "GMT" + text
-        }
+    /// DatePatterns calls this only for a context with a zone, and not for the offsets in digits (Z of 1 to 3 and 5
+    /// letters, X, x), which it writes itself.
+    package func text(_ letter: UInt8, _ count: Int, _ context: ZoneContext, zone: TimeZoneRules, locale requestedLocale: String, digits: Digits) -> String {
+        let names = ZoneNames(table: zone.names, locale: requestedLocale, digits: digits)
         /// A name of the zone at that time: 1 long standard, 2 long daylight, 4 short standard, 5 short daylight.
         func specific(long: Bool) -> String? {
-            guard let names, let zone = context.zone else { return nil }
             let type = (long ? 1 : 4) + (context.daylight != 0 ? 1 : 0)
             guard let zoneIndex = names.canonicalIndex(zone.identifier) else { return nil }
             return names.name(ofIndex: zoneIndex, type: type, at: context.seconds)
         }
         switch letter {   // on the byte (S2, 2026-11-24: a Character compares grapheme clusters)
         case UInt8(ascii: "z"):
-            return count < 4 ? specific(long: false) ?? gmt(short: true) : specific(long: true) ?? gmt(short: false)
+            return count < 4 ? specific(long: false) ?? names.localizedGMT(context.offset, short: true)
+                : specific(long: true) ?? names.localizedGMT(context.offset, short: false)
         case UInt8(ascii: "v"):
             guard count == 1 || count == 4 else { return "" }
-            if let names, let zone = context.zone {
-                let canonical = names.canonical(zone.identifier)
-                let offset = (context.offset - context.daylight, context.daylight)
-                if let name = names.generic(zone, canonical: canonical, long: count == 4, at: context.seconds, offset: offset)
-                    ?? names.genericLocation(of: canonical) {
-                    return name
-                }
-            }
-            return gmt(short: count == 1)
+            let canonical = names.canonical(zone.identifier)
+            let offset = (context.offset - context.daylight, context.daylight)
+            return names.generic(zone, canonical: canonical, long: count == 4, at: context.seconds, offset: offset)
+                ?? names.genericLocation(of: canonical) ?? names.localizedGMT(context.offset, short: count == 1)
         case UInt8(ascii: "Z"):
-            if count < 4 { return ZoneOffsets.iso8601(context.offset, extended: false, zulu: false, short: false, seconds: true) }
-            // 5: ISO 8601 extended; 4, and 6 or more (as ICU4C): the long GMT form.
-            if count != 5 { return gmt(short: false) }
-            return ZoneOffsets.iso8601(context.offset, extended: true, zulu: true, short: false, seconds: true)
+            // 4, and 6 or more (as ICU4C): the long GMT form.
+            return names.localizedGMT(context.offset, short: false)
         case UInt8(ascii: "O"):
             // Only 1 and 4 letters: other widths write nothing in ICU4C.
-            return count == 1 || count == 4 ? gmt(short: count == 1) : ""
-        case UInt8(ascii: "X"), UInt8(ascii: "x"):
-            let zulu = letter == UInt8(ascii: "X")
-            switch count {
-            case 1: return ZoneOffsets.iso8601(context.offset, extended: false, zulu: zulu, short: true, seconds: false)
-            case 2: return ZoneOffsets.iso8601(context.offset, extended: false, zulu: zulu, short: false, seconds: false)
-            case 3: return ZoneOffsets.iso8601(context.offset, extended: true, zulu: zulu, short: false, seconds: false)
-            case 4: return ZoneOffsets.iso8601(context.offset, extended: false, zulu: zulu, short: false, seconds: true)
-            case 5: return ZoneOffsets.iso8601(context.offset, extended: true, zulu: zulu, short: false, seconds: true)
-            default: return ""   // 6 letters or more: nothing, as in ICU4C
-            }
+            return count == 1 || count == 4 ? names.localizedGMT(context.offset, short: count == 1) : ""
         case UInt8(ascii: "V"):
             guard count <= 4 else { return "" }   // 5 letters or more: nothing, as in ICU4C
-            guard let names, let zone = context.zone else { return gmt(short: false) }
             // The canonical identifier and its index, searched once (S2, 2026-11-28).
             let canonical = names.canonicalNameAndIndex(zone.identifier)
             switch count {
             case 1: return canonical.index.flatMap { names.text(16, $0) } ?? "unk"
             case 2: return zone.identifier
             case 3: return names.exemplarCity(of: canonical.name, index: canonical.index) ?? names.exemplarCity(of: "Etc/Unknown") ?? "Unknown"
-            default: return names.genericLocation(of: canonical.name, index: canonical.index) ?? gmt(short: false)
+            default: return names.genericLocation(of: canonical.name, index: canonical.index) ?? names.localizedGMT(context.offset, short: false)
             }
         default:
             return ""

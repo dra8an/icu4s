@@ -73,9 +73,10 @@ public struct DateIntervalSkeletonFormatter: Sendable {
         /// The text of two dates by the formatters of the part of a field (the first with the capitalization); nil when
         /// the part has no first formatter. The formatters are used in place, through optional chaining on the array
         /// (S2, 2026-11-24: the pair of large structs was copied out for every interval).
-        func partText(_ field: Int, _ capitalization: DateCapitalization, _ x: (DateFields, ZoneContext), _ y: (DateFields, ZoneContext)) -> String? {
-            guard var out = firsts[field]?.format(x.0, x.1, capitalization: capitalization) else { return nil }
-            if let tail = seconds[field]?.format(y.0, y.1, capitalization: .none) { out += tail }
+        func partText(_ field: Int, _ capitalization: DateCapitalization, _ x: (DateFields, ZoneContext), _ y: (DateFields, ZoneContext),
+                      _ zone: TimeZoneRules?) -> String? {
+            guard var out = firsts[field]?.format(x.0, x.1, zone: zone, capitalization: capitalization) else { return nil }
+            if let tail = seconds[field]?.format(y.0, y.1, zone: zone, capitalization: .none) { out += tail }
             return out
         }
 
@@ -156,19 +157,20 @@ public struct DateIntervalSkeletonFormatter: Sendable {
 
     /// The text of an interval between two points in time in a time zone (seconds from 1 January 1970 UTC).
     public func format(fromSecondsSince1970 from: Double, toSecondsSince1970 to: Double, in zone: TimeZoneRules) -> String {
-        format(base.fields(secondsSince1970: from, in: zone), base.fields(secondsSince1970: to, in: zone))
+        format(base.fields(secondsSince1970: from, in: zone), base.fields(secondsSince1970: to, in: zone), zone: zone)
     }
 
     /// The text of an interval between two local times: seconds from 1 January 1970 at an offset from UTC (the zone
     /// fields of the pattern show the offset).
     package func format(fromSecondsSince1970 from: Double, toSecondsSince1970 to: Double, offsetFromUTC offset: Int) -> String {
         func value(_ seconds: Double) -> (DateFields, ZoneContext) {
-            (base.fields(secondsSince1970: seconds, offsetFromUTC: offset), ZoneContext(zone: nil, seconds: seconds, offset: offset, daylight: 0))
+            (base.fields(secondsSince1970: seconds, offsetFromUTC: offset), ZoneContext(seconds: seconds, offset: offset, daylight: 0))
         }
-        return format(value(from), value(to))
+        return format(value(from), value(to), zone: nil)
     }
 
-    func format(_ a: (DateFields, ZoneContext), _ b: (DateFields, ZoneContext)) -> String {
+    /// `zone`: the zone of both dates, for the names of zone fields (nil: an offset only).
+    func format(_ a: (DateFields, ZoneContext), _ b: (DateFields, ZoneContext), zone: TimeZoneRules?) -> String {
         // The fields from the era down, compared without arrays (S2, 2026-11-24).
         func value(_ f: DateFields, _ field: Int) -> Int {
             switch field {
@@ -185,41 +187,43 @@ public struct DateIntervalSkeletonFormatter: Sendable {
         }
         guard let field = (0..<9).first(where: { value(a.0, $0) != value(b.0, $0) }) else {
             // The same in all fields down to the millisecond: one date.
-            return text(base, true, a)
+            return text(base, true, a, zone)
         }
         let sameDay = field >= DateIntervalSkeletonFormatter.amPm
         let part = parts[field]
         if part.first.isEmpty && part.second.isEmpty {
             if DateIntervalSkeletonFormatter.isFieldUnitIgnored(Array(base.pattern.utf16), field) {
                 // The greatest difference is smaller than the smallest field of the pattern.
-                return text(base, true, a)
+                return text(base, true, a, zone)
             }
-            return fallbackFormat(base, sameDay, a, b)
+            return fallbackFormat(base, sameDay, a, b, zone)
         }
         let (x, y) = part.laterFirst ? (b, a) : (a, b)
-        if let out = made.partText(field, capitalization, x, y) { return out }
-        return fallbackFormat(made.seconds[field]!, sameDay, a, b)
+        if let out = made.partText(field, capitalization, x, y, zone) { return out }
+        return fallbackFormat(made.seconds[field]!, sameDay, a, b, zone)
     }
 
     /// One date with a formatter of a pattern; `capitalize`: with the capitalization of the formatter (else none).
-    private func text(_ formatter: DatePatternFormatter, _ capitalize: Bool, _ value: (DateFields, ZoneContext)) -> String {
-        formatter.format(value.0, value.1, capitalization: capitalize ? capitalization : .none)
+    private func text(_ formatter: DatePatternFormatter, _ capitalize: Bool, _ value: (DateFields, ZoneContext), _ zone: TimeZoneRules?) -> String {
+        formatter.format(value.0, value.1, zone: zone, capitalization: capitalize ? capitalization : .none)
     }
 
     /// fallbackFormatRange: the two dates in the fallback pattern of the locale.
-    private func range(_ formatter: DatePatternFormatter, _ capitalize: Bool, _ a: (DateFields, ZoneContext), _ b: (DateFields, ZoneContext)) -> String {
+    private func range(_ formatter: DatePatternFormatter, _ capitalize: Bool, _ a: (DateFields, ZoneContext), _ b: (DateFields, ZoneContext),
+                       _ zone: TimeZoneRules?) -> String {
         let (t, zeroFirst) = made.fallbackParts
-        return zeroFirst ? t[0] + text(formatter, capitalize, a) + t[1] + text(formatter, false, b) + t[2]
-                         : t[0] + text(formatter, capitalize, b) + t[1] + text(formatter, false, a) + t[2]
+        return zeroFirst ? t[0] + text(formatter, capitalize, a, zone) + t[1] + text(formatter, false, b, zone) + t[2]
+                         : t[0] + text(formatter, capitalize, b, zone) + t[1] + text(formatter, false, a, zone) + t[2]
     }
 
     /// fallbackFormat: on the same day with a date and a time, the date once and the range of the times.
-    private func fallbackFormat(_ formatter: DatePatternFormatter, _ sameDay: Bool, _ a: (DateFields, ZoneContext), _ b: (DateFields, ZoneContext)) -> String {
-        guard sameDay, let date = made.date, let time = made.time, let (t, timeFirst) = made.glueParts else { return range(formatter, true, a, b) }
+    private func fallbackFormat(_ formatter: DatePatternFormatter, _ sameDay: Bool, _ a: (DateFields, ZoneContext), _ b: (DateFields, ZoneContext),
+                                _ zone: TimeZoneRules?) -> String {
+        guard sameDay, let date = made.date, let time = made.time, let (t, timeFirst) = made.glueParts else { return range(formatter, true, a, b, zone) }
         if timeFirst {
-            return t[0] + range(time, true, a, b) + t[1] + text(date, false, a) + t[2]
+            return t[0] + range(time, true, a, b, zone) + t[1] + text(date, false, a, zone) + t[2]
         }
-        return t[0] + text(date, true, a) + t[1] + range(time, false, a, b) + t[2]
+        return t[0] + text(date, true, a, zone) + t[1] + range(time, false, a, b, zone) + t[2]
     }
 
     /// The texts before, between and after the 2 arguments of a pattern of SimpleFormatter, and whether {0} comes first.

@@ -267,14 +267,14 @@ public struct DatePatternFormatter: Sendable {
         let secondsSince1970 = DatePatternFormatter.pinned(given)
         var fields = icu4s_date_fields()
         calendarFunction(secondsSince1970, Int32(offsetFromUTC), &fields)
-        return format(DateFields(fields), ZoneContext(zone: nil, seconds: secondsSince1970, offset: offsetFromUTC, daylight: 0))
+        return format(DateFields(fields), ZoneContext(seconds: secondsSince1970, offset: offsetFromUTC, daylight: 0))
     }
 
     /// The text of a point in time in a time zone: seconds from 1 January 1970 UTC.
     /// A time zone field of the pattern is a name of the zone in the locale, or its offset.
     public func format(secondsSince1970 given: Double, in zone: TimeZoneRules) -> String {
         let (fields, context) = fields(secondsSince1970: given, in: zone)
-        return format(fields, context)
+        return format(fields, context, zone: zone)
     }
 
     /// The fields of a point in time in a time zone, in the calendar of the formatter, and the zone for the zone fields.
@@ -284,7 +284,7 @@ public struct DatePatternFormatter: Sendable {
         let total = offset.standard + offset.daylight
         var fields = icu4s_date_fields()
         calendarFunction(secondsSince1970, Int32(total), &fields)
-        return (DateFields(fields), ZoneContext(zone: zone, seconds: secondsSince1970, offset: total, daylight: offset.daylight))
+        return (DateFields(fields), ZoneContext(seconds: secondsSince1970, offset: total, daylight: offset.daylight))
     }
 
     /// The fields of a point in time at an offset from UTC, in the calendar of the formatter.
@@ -301,18 +301,21 @@ public struct DatePatternFormatter: Sendable {
         return seconds.isNaN ? 0 : min(max(seconds, low), high)
     }
 
-    package func format(_ fields: DateFields, _ zone: ZoneContext) -> String { format(fields, zone, capitalization: capitalization) }
+    /// `zone`: the zone of the date, for the names of its zone fields (nil: an offset only).
+    package func format(_ fields: DateFields, _ context: ZoneContext, zone: TimeZoneRules? = nil) -> String {
+        format(fields, context, zone: zone, capitalization: capitalization)
+    }
 
     /// `format` with another capitalization, without a copy of the formatter to set it (S2, 2026-11-24: the interval
     /// formatter copied this large struct for every date it wrote).
-    package func format(_ fields: DateFields, _ zone: ZoneContext, capitalization: DateCapitalization) -> String {
+    package func format(_ fields: DateFields, _ context: ZoneContext, zone: TimeZoneRules? = nil, capitalization: DateCapitalization) -> String {
         var out = "", first = true
         for item in items {
             switch item {
             case .literal(let text): out += text
             case .field(let letter, let count):
-                var text = DatePatternFormatter.isZoneLetter(letter) ? zoneText(letter, count, zone)
-                    : letter == UInt8(ascii: "g") ? julianDay(count, zone) : self.text(of: letter, count, fields)
+                var text = DatePatternFormatter.isZoneLetter(letter) ? zoneText(letter, count, context, zone)
+                    : letter == UInt8(ascii: "g") ? julianDay(count, context) : self.text(of: letter, count, fields)
                 if first && capitalizes(letter, count, capitalization) { text = DatePatternFormatter.titlecased(text, language: names.requestedLocale) }
                 first = false
                 out += text

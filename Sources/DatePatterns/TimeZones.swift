@@ -10,19 +10,34 @@ extension TimeZoneIdentifier: @unchecked @retroactive Sendable {}
 
 /// A time zone, for example "Europe/Berlin".
 public struct TimeZoneRules: Sendable {
-    /// The identifier that the caller asked for.
-    public let identifier: String
-    /// The identifier of the zone that has the rules, when the identifier is an alias: "Europe/Busingen" has the rules of "Europe/Zurich".
-    public let rulesIdentifier: String
+    /// What a zone is made of, read once: a final class, so that the struct is one reference (the project's copy rule:
+    /// overnight T17 found per-type copy code for the structs that held a zone).
+    final class Storage: Sendable {
+        let identifier: String, rulesIdentifier: String, bytes: Bytes, at: Int, rules: TableReader, names: TableReader
+        init(identifier: String, rulesIdentifier: String, bytes: Bytes, at: Int, rules: TableReader, names: TableReader) {
+            (self.identifier, self.rulesIdentifier, self.bytes, self.at) = (identifier, rulesIdentifier, bytes, at)
+            (self.rules, self.names) = (rules, names)
+        }
+    }
+    let storage: Storage
 
-    let bytes: Bytes
+    init(identifier: String, rulesIdentifier: String, bytes: Bytes, at: Int, rules: TableReader, names: TableReader) {
+        storage = Storage(identifier: identifier, rulesIdentifier: rulesIdentifier, bytes: bytes, at: at, rules: rules, names: names)
+    }
+
+    /// The identifier that the caller asked for.
+    public var identifier: String { storage.identifier }
+    /// The identifier of the zone that has the rules, when the identifier is an alias: "Europe/Busingen" has the rules of "Europe/Zurich".
+    public var rulesIdentifier: String { storage.rulesIdentifier }
+
+    var bytes: Bytes { storage.bytes }
     /// The offset of the zone in the table.
-    let at: Int
+    var at: Int { storage.at }
     /// The table of the rules (the kind zones/rules): the generic name of a zone needs the rules of another zone.
-    package let rules: TableReader
+    package var rules: TableReader { storage.rules }
     /// The table of the names of zones (the kind zones/names), for the product TimeZoneNames (empty in an app that does not
     /// link it: the data tool cuts it).
-    package let names: TableReader
+    package var names: TableReader { storage.names }
 
     /// A zone of the table of rules by its identifier.
     package static func find(_ identifier: String, rules table: TableReader, names namesTable: TableReader) -> TimeZoneRules? {

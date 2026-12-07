@@ -31,8 +31,8 @@ package enum ZoneOffsets {
 /// The names of zones: the product TimeZoneNames implements it (overnight T17), DatePatterns calls it through the hook of
 /// the app's data (an object of Swift, unretained, as UnicodeSets' property evaluator).
 package protocol ZoneNameWriter: AnyObject, Sendable {
-    /// The text of a zone field of a pattern whose context has a zone.
-    func text(_ letter: UInt8, _ count: Int, _ context: ZoneContext, locale: String, digits: Digits) -> String
+    /// The text of a zone field of a pattern, for a date in a zone.
+    func text(_ letter: UInt8, _ count: Int, _ context: ZoneContext, zone: TimeZoneRules, locale: String, digits: Digits) -> String
 }
 
 /// The writer of zone names of the app's data, read once: nil when the app does not link TimeZoneNames.
@@ -41,23 +41,23 @@ package let zoneNameWriter: (any ZoneNameWriter)? = icu4s_zone_names_hook().map 
 } ?? nil
 
 
-/// What a formatter knows of the time zone of a date: the offset, and the zone when the caller gave one.
+/// What a formatter knows of the time of a date: the point in time and its offset. Plain numbers (the project's copy rule:
+/// with the zone in it, it had copy code of its own, overnight T17); the zone, when the caller gave one, is a parameter.
 package struct ZoneContext: Sendable {
-    package let zone: TimeZoneRules?
     package let seconds: Double
     /// The whole offset from UTC, and the part of it that is daylight saving, in seconds.
     package let offset: Int
     package let daylight: Int
 
-    package init(zone: TimeZoneRules?, seconds: Double, offset: Int, daylight: Int) {
-        (self.zone, self.seconds, self.offset, self.daylight) = (zone, seconds, offset, daylight)
+    package init(seconds: Double, offset: Int, daylight: Int) {
+        (self.seconds, self.offset, self.daylight) = (seconds, offset, daylight)
     }
 }
 
 extension DatePatternFormatter {
     /// The text of a time zone field: the offsets in digits here, the names through the product TimeZoneNames (a form
     /// of a name without it: the offset in root's words, as ICU4C writes a zone that has no name).
-    func zoneText(_ letter: UInt8, _ count: Int, _ context: ZoneContext) -> String {
+    func zoneText(_ letter: UInt8, _ count: Int, _ context: ZoneContext, _ zone: TimeZoneRules?) -> String {
         switch letter {
         case UInt8(ascii: "X"), UInt8(ascii: "x"):
             let zulu = letter == UInt8(ascii: "X")
@@ -76,8 +76,8 @@ extension DatePatternFormatter {
         default:
             break
         }
-        if context.zone != nil, let writer = zoneNameWriter {
-            return writer.text(letter, count, context, locale: requestedLocale, digits: digits)
+        if let zone, let writer = zoneNameWriter {
+            return writer.text(letter, count, context, zone: zone, locale: requestedLocale, digits: digits)
         }
         // No names (no zone, or the app does not link TimeZoneNames): the offset in root's words.
         func gmt(short: Bool) -> String {
@@ -96,7 +96,7 @@ extension DatePatternFormatter {
         case UInt8(ascii: "V"):
             guard count <= 4 else { return "" }   // 5 letters or more: nothing, as in ICU4C
             // VV is the zone's identifier, which needs no names.
-            if count == 2, let zone = context.zone { return zone.identifier }
+            if count == 2, let zone { return zone.identifier }
             return gmt(short: false)
         default: return ""
         }

@@ -130,12 +130,12 @@ public struct RelativeDateStyleFormatter: Sendable {
         guard datePattern != nil, let dateFormatter else {
             let formatter = timeFormatter!
             let (fields, zoneContext) = formatter.fields(secondsSince1970: seconds, in: zone)
-            return formatter.format(fields, zoneContext, capitalization: context)
+            return formatter.format(fields, zoneContext, zone: zone, capitalization: context)
         }
         // A date style alone (with a time style, `joined` has the formatters).
         guard relativeDay.isEmpty else { return relativeDay }
         let (fields, zoneContext) = dateFormatter.fields(secondsSince1970: seconds, in: zone)
-        return dateFormatter.format(fields, zoneContext, capitalization: context)
+        return dateFormatter.format(fields, zoneContext, zone: zone, capitalization: context)
     }
 }
 
