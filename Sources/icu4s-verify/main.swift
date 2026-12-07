@@ -33,6 +33,7 @@ import DataKit
 import Plurals
 import DatePatterns
 import Numbers
+import NumberParsing
 import CompactNumbers
 import Currencies
 import NumberSkeletons
@@ -399,6 +400,74 @@ case "number-patterns":
         print(out, terminator: "")
     }
 
+case "numberparse-texts":
+    // icu4s-verify numberparse-texts <seed>     standard input: one locale on each line
+    // The texts of the number parsers' comparison (overnight T21): for each locale, what the decimal and the percent
+    // formatters write of a list of numbers, seeded changes of those texts (most must fail), and fixed texts.
+    // Each line: locale, kind (decimal, percent), the text.
+    var seed = UInt64(arguments[1]) ?? 1
+    func random(_ count: Int) -> Int {
+        seed = seed &* 6364136223846793005 &+ 1442695040888963407
+        return Int((seed >> 33) % UInt64(count))
+    }
+    let values = ["0", "1", "-1", "7", "12", "123", "1234", "-1234", "12345", "123456", "1234567", "-1234567.891", "0.5",
+                  "0.001", "-0.25", "3.14159", "1000000", "100", "9999.99", "0.000123", "12345678901234567890"]
+    let pool = [",", ".", " ", "\u{A0}", "\u{202F}", "'", "\u{2019}", "-", "\u{2212}", "+", "%", "\u{2030}", "E", "e", "0", "1", "5",
+                "9", "\u{661}", "x", "\u{200E}", "\u{61C}", "\u{60C}", "\u{66B}", "\u{66C}", "\u{3001}", "\u{FF0C}", "\u{FF0E}", "\u{221E}"]
+    let fixed = ["NaN", "nan", "NAN", "\u{221E}", "-\u{221E}", "1E5", "1e-5", "1.5E+3", "2E", "2E-", " 1", "1 ", "+1", "0x1", "１２３",
+                 "1,2,3", "12,345,6", "1.234.567", "1 234 567", "1'234", "1\u{2019}234", "١٢٣", "۱۲۳", "-", "%", "1%", "50 %", "1E2%"]
+    while let locale = readLine() {
+        var out = ""
+        for kind in ["decimal", "percent"] {
+            let formatter = smallNumberFormatterValue(kind + " auto", locale: locale)
+            for value in values {
+                let text = formatter.format(DecimalNumber(value)!)
+                out += "\(locale)\t\(kind)\t\(text)\n"
+                var scalars = Array(text.unicodeScalars)
+                for change in 0..<4 {
+                    var changed = scalars
+                    let at = random(changed.count + 1)
+                    switch (change + random(7)) % 7 {
+                    case 0: if at < changed.count { changed.remove(at: at) }
+                    case 1: changed.insert(contentsOf: pool[random(pool.count)].unicodeScalars, at: at)
+                    case 2: if at < changed.count { changed.replaceSubrange(at...at, with: pool[random(pool.count)].unicodeScalars) }
+                    case 3: changed = changed.map { $0 == "." ? "," : $0 == "," ? "." : $0 }
+                    case 4: changed += pool[random(pool.count)].unicodeScalars
+                    case 5: changed.insert(contentsOf: pool[random(pool.count)].unicodeScalars, at: 0)
+                    default: changed = Array(String(String.UnicodeScalarView(changed)).uppercased().unicodeScalars)
+                    }
+                    let made = String(String.UnicodeScalarView(changed))
+                    if !made.isEmpty && !made.contains("\n") && !made.contains("\t") { out += "\(locale)\t\(kind)\t\(made)\n" }
+                }
+                scalars = []
+            }
+            for text in fixed { out += "\(locale)\t\(kind)\t\(text)\n" }
+        }
+        print(out, terminator: "")
+    }
+case "numberparse":
+    // icu4s-verify numberparse     standard input: lines of numberparse-texts
+    // Each line of the output: the line, then "ok <end> <value>" or "fail <end>" (end: ICU4C's parse position, or its
+    // error index), the value as a decimal, NaN, Infinity or -Infinity.
+    var rules: [String: NumberParseRules] = [:]
+    var out = ""
+    while let line = readLine() {
+        let fields = line.split(separator: "\t", maxSplits: 2, omittingEmptySubsequences: false).map(String.init)
+        guard fields.count == 3 else { continue }
+        let key = fields[0] + "\t" + fields[1]
+        let parser = rules[key] ?? {
+            let made = fields[1] == "percent"
+                ? NumberParseRules(writer: LoadedData.full.numberFormat.percentFormatter(inLocaleIdentifier: fields[0]).writer)
+                : NumberParseRules(writer: LoadedData.full.numberFormat.decimalFormatter(inLocaleIdentifier: fields[0]).writer)
+            rules[key] = made
+            return made
+        }()
+        let result = parser.parse(fields[2])
+        let value = result.special ?? result.value?.description ?? "?"
+        out += line + "\t" + (result.success ? "ok \(result.end) \(value)" : "fail \(result.end)") + "\n"
+        if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
+    }
+    print(out, terminator: "")
 case "formatters":
     // icu4s-verify formatters <cases file>     standard input: one locale on each line
     // A case: the formatter ("decimal off", "percent approximate", "currency EUR long", "units meter short"), the

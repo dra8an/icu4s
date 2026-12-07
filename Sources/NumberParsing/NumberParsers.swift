@@ -65,14 +65,19 @@ extension NumberParseRules {
     }
 
     /// ICU4C's parse from a position: whether it succeeded, where it stopped (ICU4C's parse position, or its error
-    /// index when it failed), and the value. For the comparisons and ICU4C's tests.
-    package func parse(_ text: String, from start: Int = 0) -> (success: Bool, end: Int, value: DecimalNumber?, isNaN: Bool, isInfinite: Bool) {
+    /// index when it failed), the value, and "NaN", "Infinity" or "-Infinity" for those. For the comparisons and
+    /// ICU4C's tests.
+    package func parse(_ text: String, from start: Int = 0) -> (success: Bool, end: Int, value: DecimalNumber?, special: String?) {
         let units = Array(text.utf16)
-        guard start < units.count else { return (false, start, nil, false, false) }
+        guard start < units.count else { return (false, start, nil, nil) }
         var parse = NumberParse(units, self)
         let result = parse.parse(from: start)
-        let nan = result.flags & ParsedNumber.nan != 0
-        let infinite = !nan && result.flags & ParsedNumber.infinity != 0
-        return (result.success, result.success ? result.charEnd : result.charEnd, parse.value(result), nan, infinite)
+        var special: String? = nil
+        if result.flags & ParsedNumber.nan != 0 {
+            special = "NaN"
+        } else if result.flags & ParsedNumber.infinity != 0 {
+            special = result.flags & ParsedNumber.negative != 0 ? "-Infinity" : "Infinity"
+        }
+        return (result.success, result.charEnd, parse.value(result), special)
     }
 }

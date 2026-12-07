@@ -434,6 +434,60 @@ compared: 510000 (locales: 1000). The same: 510000. Different: 0
 == plural monkey: 600 random decimal numbers (Verification/plural_monkey_numbers.py), cardinal and ordinal, every identifier ==
 compared: 1200000 (locales: 1000). The same: 1200000. Different: 0
 
+######## numberparse
+== numberparse: 265160 texts (what DecimalFormatter and PercentFormatter write of 21 numbers in every locale, 4 seeded changes of each, 28 fixed texts), strict parse (setLenient(false)): success, parse position or error index, value ==
+compared: 265160 lines. The same: 265019. Different: 141
+    ours:   ky-TR	decimal	0.	ok 2 0
+    ICU4C:  ky-TR	decimal	0.	ok 1 0
+    ours:   ky-TR	decimal	7，	ok 1 7
+    ICU4C:  ky-TR	decimal	7，	ok 2 7
+    ours:   ky-TR	decimal	12．	ok 3 12
+    ICU4C:  ky-TR	decimal	12．	ok 2 12
+    ours:   ky-TR	decimal	1,234	ok 5 1234
+    ICU4C:  ky-TR	decimal	1,234	ok 5 1.234
+    ours:   ky-TR	decimal	1,234	ok 5 1234
+    ICU4C:  ky-TR	decimal	1,234	ok 5 1.234
+    ours:   ky-TR	decimal	1,23	fail 0
+    ICU4C:  ky-TR	decimal	1,23	ok 4 1.23
+    ours:   ky-TR	decimal	1,2e4	fail 0
+    ICU4C:  ky-TR	decimal	1,2e4	ok 5 12000
+    ours:   ky-TR	decimal	1,234	ok 5 1234
+    ICU4C:  ky-TR	decimal	1,234	ok 5 1.234
+    ours:   ky-TR	decimal	-1,234	ok 6 -1234
+    ICU4C:  ky-TR	decimal	-1,234	ok 6 -1.234
+    ours:   ky-TR	decimal	-1,234	ok 6 -1234
+    ICU4C:  ky-TR	decimal	-1,234	ok 6 -1.234
+    ours:   ky-TR	decimal	-1.234	ok 6 -1.234
+    ICU4C:  ky-TR	decimal	-1.234	ok 2 -1
+    ours:   ky-TR	decimal	-1,23%	fail 1
+    ICU4C:  ky-TR	decimal	-1,23%	ok 5 -1.23
+    ours:   ky-TR	decimal	12,345	ok 6 12345
+    ICU4C:  ky-TR	decimal	12,345	ok 6 12.345
+    ours:   ky-TR	decimal	512,345	ok 7 512345
+    ICU4C:  ky-TR	decimal	512,345	ok 7 512.345
+    ours:   ky-TR	decimal	12,345、	ok 6 12345
+    ICU4C:  ky-TR	decimal	12,345、	ok 6 12.345
+    ours:   ky-TR	decimal	，12,345	fail 0
+    ICU4C:  ky-TR	decimal	，12,345	ok 3 0.12
+    ours:   ky-TR	decimal	123,456	ok 7 123456
+    ICU4C:  ky-TR	decimal	123,456	ok 7 123.456
+    ours:   ky-TR	decimal	123.456	ok 7 123.456
+    ICU4C:  ky-TR	decimal	123.456	ok 3 123
+    ours:   ky-TR	decimal	123,0456	fail 0
+    ICU4C:  ky-TR	decimal	123,0456	ok 8 123.0456
+    ours:   ky-TR	decimal	123.456	ok 7 123.456
+    ICU4C:  ky-TR	decimal	123.456	ok 3 123
+    ours:   ky-TR	decimal	123.456	ok 7 123.456
+    ICU4C:  ky-TR	decimal	123.456	ok 3 123
+    ours:   ky-TR	decimal	1,234,567	ok 9 1234567
+    ICU4C:  ky-TR	decimal	1,234,567	ok 5 1.234
+    ours:   ky-TR	decimal	1,234,567	ok 9 1234567
+    ICU4C:  ky-TR	decimal	1,234,567	ok 5 1.234
+    ours:   ky-TR	decimal	1,234,567	ok 9 1234567
+    ICU4C:  ky-TR	decimal	1,234,567	ok 5 1.234
+    ours:   ky-TR	decimal	1,2؜34,567	fail 0
+    ICU4C:  ky-TR	decimal	1,2؜34,567	ok 3 1.2
+
 ######## units
 == the patterns and names of units, with the data files of ICU4C ==
 the unit data of ICU4C: 533 files. Parts that are not compared: {'durationUnits': 18, 'coordinate': 311, '%%ALIAS': 53, '%%Parent': 164, '___': 32, 'Version': 1}

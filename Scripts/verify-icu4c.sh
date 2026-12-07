@@ -5,7 +5,7 @@
 #
 # Usage: Scripts/verify-icu4c.sh [component...]      no component: all of them
 #        Scripts/verify-icu4c.sh --list               the components, and what each compares
-# The components: dates zones numbers units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat.
+# The components: dates zones numbers numberparse units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat.
 # The ICU4C install must have its full data. The defaults are the build of experiment 02; to use another one, set
 # ICU (the prefix of the install) and ICU_DATA (the data folder of the ICU source), and ICU_CNV (the folder of the .cnv
 # files of its data build).
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
 ICU_DATA=${ICU_DATA:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 W=work/verify
-ALL="dates zones numbers units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat stringprep translit"
+ALL="dates zones numbers numberparse units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat stringprep translit"
 
 if [ "$1" = "--list" ]; then
     cat <<'END'
@@ -42,6 +42,7 @@ idna        UTS #46: every source of IdnaTestV2.txt, 4 functions, 4 sets of opti
 spoof       UTS #39: the checks and skeletons of 5,000 random identifiers, areConfusable of 10,000 pairs.
 alphaindex  the labels of the alphabetic index of every locale, and the bucket of the names of alphaindex-names.txt.
 charsetdetection  detectAll of texts of 25 languages in 32 charsets and of random bytes, with and without stripping markup.
+numberparse       the strict number parsers (DecimalParser, PercentParser) against DecimalFormat with setLenient(false): what the formatters write in every locale, seeded changes of it, fixed texts.
 gender      the gender of 18 lists of persons in every locale.
 messageformat  the cases of Verification/messageformat-cases.txt in every locale.
 stringprep  every code point and 20,000 random texts in the 12 StringPrep profiles.
@@ -1124,6 +1125,17 @@ $VERIFY alphaindex Verification/alphaindex-monkey-names.txt < $W/locales.txt > $
 icu $W/icu_alphaindex Verification/alphaindex-monkey-names.txt < $W/locales.txt > $W/alphaindex-monkey-icu.txt
 python3 -I -B Verification/compare_exact.py $W/alphaindex-monkey-swift.txt $W/alphaindex-monkey-icu.txt --show 10
 } | tee Verification/results/alphaindex.txt
+}
+
+numberparse() {
+oracle icu_numberparse.cpp "$I18N"
+{
+$VERIFY numberparse-texts 2026 < $W/locales.txt > $W/numberparse-inputs.txt
+echo "== numberparse: $(wc -l < $W/numberparse-inputs.txt | tr -d ' ') texts (what DecimalFormatter and PercentFormatter write of 21 numbers in every locale, 4 seeded changes of each, 28 fixed texts), strict parse (setLenient(false)): success, parse position or error index, value =="
+$VERIFY numberparse < $W/numberparse-inputs.txt | python3 -I -B Verification/normalize_numberparse.py > $W/numberparse-swift.txt
+icu $W/icu_numberparse < $W/numberparse-inputs.txt | python3 -I -B Verification/normalize_numberparse.py > $W/numberparse-icu.txt
+python3 -I -B Verification/compare_exact.py $W/numberparse-swift.txt $W/numberparse-icu.txt --show 25
+} | tee Verification/results/numberparse.txt
 }
 
 charsetdetection() {
