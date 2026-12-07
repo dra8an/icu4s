@@ -63,7 +63,7 @@ public struct Tool {
     /// The languages with ICU4C's dictionary of Chinese and Japanese (cjdict): entries of the kind segmentation/dictionaries.
     static let cjDictionaryLanguages = ["ja", "zh", "zh-Hant", "yue", "yue-Hans"]
 
-    static let libraryModules = ["Core", "Locales", "LocaleTransforms", "TimeZoneNames", "NumberingSystems", "PluralDigits", "LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "SentenceAbbreviations", "Titlecasing", "PersonNames", "PropertyTables", "UnicodePropertyNames", "UnicodePropertySource", "CharacterNameRegistry", "Durations", "TableConverters", "StatefulConverters", "AllConverters", "RegionalPreferences", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeNames", "UnicodeSetsRegex", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
+    static let libraryModules = ["Core", "Locales", "LocaleTransforms", "TimeZoneNames", "UnicodeConverters", "NumberingSystems", "PluralDigits", "LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "SentenceAbbreviations", "Titlecasing", "PersonNames", "PropertyTables", "UnicodePropertyNames", "UnicodePropertySource", "CharacterNameRegistry", "Durations", "TableConverters", "StatefulConverters", "AllConverters", "RegionalPreferences", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeNames", "UnicodeSetsRegex", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
                                  "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters",
                                  "DateTimeFormats", "CompactNumbers", "Currencies", "NumberSkeletons"]
 
@@ -346,6 +346,7 @@ public struct Tool {
             let unused = (products[target] ?? []).filter { product in
                 product != "RuleNumbers" && product != "LikelySubtags" && product != "SegmentationDictionaries" && product != "SegmentationDictionariesCJ" && product != "StatefulConverters"
                     && product != "TimeZoneNames"   // reached through the data's hook of zone names (overnight T17)
+                    && product != "UnicodeConverters"   // reached through the data's hook (overnight T18), or its constants
                     && listed.contains(product)
                     && !reached.contains(product)
                     && Tool.reexports(module: product, objects: byModule[product] ?? []).isDisjoint(with: named)
@@ -786,6 +787,7 @@ public struct Tool {
         if result.kinds["converters"] != nil {
             var kindKeys = result.kinds["converters"]!.keys ?? [:]
             kindKeys["stateful"] = [links("StatefulConverters") || links("AllConverters") ? "on" : "off"]
+            kindKeys["unicode"] = [links("UnicodeConverters") || links("AllConverters") ? "on" : "off"]
             // The converters with a table that ship (the review of 2026-12-02): those that the configuration lists
             // ({"keys": {"converter": ["windows-1252", ...]}}, "*": all; the manifest keeps them as its key "encoding"), else those that the app's code names with string
             // literals when it opens converters in no other way, else all (with a note).
@@ -808,6 +810,7 @@ public struct Tool {
         if result.kinds["converters"] == nil, result.kinds["converters/names"] != nil {
             var kindKeys = result.kinds["converters/names"]!.keys ?? [:]
             kindKeys["stateful"] = [links("StatefulConverters") || links("AllConverters") ? "on" : "off"]
+            kindKeys["unicode"] = [links("UnicodeConverters") || links("AllConverters") ? "on" : "off"]
             result.kinds["converters/names"]!.keys = kindKeys
         }
         // Targets that share one data target link the same products of engines (the review of 2026-12-02, item 13, B):
@@ -828,6 +831,9 @@ public struct Tool {
             }
             if (result.kinds["converters"] ?? result.kinds["converters/names"])?.keys?["stateful"] == ["on"] {
                 engines.append(("StatefulConverters", ["StatefulConverters", "AllConverters"]))
+            }
+            if (result.kinds["converters"] ?? result.kinds["converters/names"])?.keys?["unicode"] == ["on"] {
+                engines.append(("UnicodeConverters", ["UnicodeConverters", "AllConverters"]))
             }
             if result.kinds["segmentation/dictionaries"] != nil, linksDictionaries, hasLanguage(dictionaryLanguages) {
                 engines.append(("SegmentationDictionaries", ["SegmentationDictionaries"]))
@@ -1213,6 +1219,19 @@ public struct Tool {
             statefulHook += "icu4s_stateful_converter_function icu4s_stateful_converters_hook(void) { return 0; }\n"
         }
         try Tool.write(statefulHook, target + "/stateful_converters.c")
+        // The hook of the forms of Unicode by name (overnight T18): the opener of the product UnicodeConverters when the app
+        // links it (the manifest's key "unicode" of the converters' kinds), else NULL; TableConverters asks it for
+        // "UTF-8", "UTF-16,version=1", ...
+        var unicodeHook = Tool.note + "#include <stdint.h>\n"
+            + "typedef int32_t (*icu4s_unicode_converter_function)(const char *name, void *out);\n"
+        if manifest.kinds["converters"]?.keys?["unicode"] == ["on"] || manifest.kinds["converters/names"]?.keys?["unicode"] == ["on"] {
+            unicodeHook += "// The opener is in the product UnicodeConverters, which the app links.\n"
+                + "extern int32_t icu4s_unicode_converter(const char *name, void *out);\n"
+                + "icu4s_unicode_converter_function icu4s_unicode_converters_hook(void) { return icu4s_unicode_converter; }\n"
+        } else {
+            unicodeHook += "icu4s_unicode_converter_function icu4s_unicode_converters_hook(void) { return 0; }\n"
+        }
+        try Tool.write(unicodeHook, target + "/unicode_converters.c")
         // The hook of the sets of property queries (overnight T13): the evaluator of the product UnicodePropertySource
         // when the app links it (the manifest says so), else NULL; UnicodeSet(pattern:) asks it for a pattern made at run
         // time.

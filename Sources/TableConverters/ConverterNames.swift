@@ -311,7 +311,7 @@ extension Converter {
         } else if canonical == "ISO_2022" {
             guard let converter = tables?.converter(named: "ISO_2022,locale=\(pieces.locale),version=\(pieces.version)") else { return nil }
             self = converter
-        } else if let converter = Converter.algorithmic(named: full) {
+        } else if let converter = Converter.unicodeForm(named: full) {
             self = converter
         } else if StatefulConverterNames.algorithmic.contains(full) {
             guard let converter = Converter.stateful(named: full, tables: tables) else { return nil }

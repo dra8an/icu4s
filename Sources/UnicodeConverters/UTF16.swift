@@ -2,6 +2,9 @@
 // order from a byte order mark. "version=1" and "version=2" are the variants that ICU4C has for Java's charsets
 // "Unicode", "UnicodeBig" and "UnicodeLittle".
 
+import Core
+import Converters
+
 /// The byte order of a converter: fixed, or found in the first bytes of the input.
 enum ByteOrder: Sendable { case big, little, detect }
 

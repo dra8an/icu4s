@@ -85,7 +85,8 @@ print(mapper.lowercase(CommandLine.arguments.last!, locale: "tr"), mapper.upperc
 print(RelativeTimeFormatter(unit: .day, numeric: .auto, locale: CommandLine.arguments.last!).format(-1))
 ''', []),
     # Overnight T11: the 3 apps of the split of the converters (UTF-8 only; windows-1252 by name; ISO-2022-JP by name).
-    "converter-utf8": (["Converters"], '''import Converters
+    "converter-utf8": (["Converters", "UnicodeConverters"], '''import Converters
+import UnicodeConverters
 print(try! Converter.utf8.decode(Array(CommandLine.arguments.last!.utf8)))
 ''', []),
     "converter-1252": (["TableConverters"], '''import TableConverters

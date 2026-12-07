@@ -57,6 +57,7 @@ let package = Package(
         .library(name: "DisplayNames", targets: ["DisplayNames"]),
         .library(name: "LocaleNames", targets: ["LocaleNames"]),
         .library(name: "Converters", targets: ["Converters"]),
+        .library(name: "UnicodeConverters", targets: ["UnicodeConverters"]),
         .library(name: "TableConverters", targets: ["TableConverters"]),
         .library(name: "StatefulConverters", targets: ["StatefulConverters"]),
         .library(name: "AllConverters", targets: ["AllConverters"]),
@@ -174,14 +175,16 @@ let package = Package(
         .target(name: "LocaleNames", dependencies: ["Core", "DisplayNames", "CData"]),
         // Conversion between Unicode and other charsets. A product of its own.
         .target(name: "Converters", dependencies: ["Core", "CData"]),
+        // The forms of Unicode, Latin-1 and ASCII (overnight T18): opened by name through a data hook.
+        .target(name: "UnicodeConverters", dependencies: ["Core", "CData", "Converters"]),
         .target(name: "TableConverters", dependencies: ["Core", "CData", "Converters"]),
         .target(name: "StatefulConverters", dependencies: ["Core", "CData", "Converters", "TableConverters"]),
-        .target(name: "AllConverters", dependencies: ["Converters", "TableConverters", "StatefulConverters"]),
+        .target(name: "AllConverters", dependencies: ["Converters", "UnicodeConverters", "TableConverters", "StatefulConverters"]),
         // Dates as values with Temporal arithmetic (decisions 102, 103): PlainDate, added, until.
         .target(name: "Dates", dependencies: ["CalendarCore", "CalendarSimple", "CalendarComplex"]),
         .target(name: "DateTimeFormats", dependencies: ["Core", "DatePatterns", "CalendarCore"]),
         // The data set format, the cut and the manifest: what the tool and the tests share.
-        .target(name: "DataKit", dependencies: ["Core", "Locales", "UnicodeProperties", "UnicodeSets", "UnicodeNames", "UnicodePropertyNames", "UnicodePropertySource", "TableConverters"]),
+        .target(name: "DataKit", dependencies: ["Core", "Locales", "UnicodeProperties", "UnicodeSets", "UnicodeNames", "UnicodePropertyNames", "UnicodePropertySource", "TableConverters", "UnicodeConverters"]),
         // The tool of an app developer: update, check, emit.
         .executableTarget(name: "icu4s-data", dependencies: ["DataKit"]),
         .plugin(

@@ -14,6 +14,9 @@ public func icu4sStatefulConvertersHook() -> icu4s_stateful_converter_function? 
 @_cdecl("icu4s_unicodeset_properties_hook")
 public func icu4sUnicodeSetPropertiesHook() -> UnsafeRawPointer? { nil }
 
+@_cdecl("icu4s_unicode_converters_hook")
+public func icu4sUnicodeConvertersHook() -> icu4s_unicode_converter_function? { nil }
+
 @_cdecl("icu4s_zone_names_hook")
 public func icu4sZoneNamesHook() -> UnsafeRawPointer? { nil }
 

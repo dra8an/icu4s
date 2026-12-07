@@ -1,5 +1,8 @@
 // UTF-8 and CESU-8 (ICU4C: common/ucnv_u8.cpp), ISO-8859-1 and US-ASCII (common/ucnvlat1.cpp).
 
+import Core
+import Converters
+
 /// UTF-8 to Unicode. CESU-8: a character above U+FFFF is 2 surrogates of 3 bytes each, and 4 bytes are not valid.
 struct UTF8ToUnicode: ToUnicodeMachine {
     var pending: [UInt8] = []

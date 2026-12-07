@@ -2,6 +2,7 @@
 // The layout is described in DataBuild/tables.py. This file writes the same bytes.
 
 import TableConverters
+import UnicodeConverters
 
 public struct FormatError: Error, CustomStringConvertible {
     public let description: String

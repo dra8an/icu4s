@@ -26,6 +26,10 @@ nonisolated(unsafe) private let noLocales = UnsafeMutablePointer<UInt8>.allocate
 @_cdecl("icu4s_unicodeset_properties_hook")
 public func icu4sUnicodeSetPropertiesHook() -> UnsafeRawPointer? { nil }
 
+/// The hook of the forms of Unicode by name (overnight T18), for the tool: none (DataKit links UnicodeConverters itself).
+@_cdecl("icu4s_unicode_converters_hook")
+public func icu4sUnicodeConvertersHook() -> icu4s_unicode_converter_function? { nil }
+
 /// The hook of the names of time zones (overnight T17), for the tool: none.
 @_cdecl("icu4s_zone_names_hook")
 public func icu4sZoneNamesHook() -> UnsafeRawPointer? { nil }
