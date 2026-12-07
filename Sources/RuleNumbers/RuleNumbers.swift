@@ -451,6 +451,13 @@ package final class RuleNumbers: Sendable {
     /// The names of the rule sets, in their order.
     package var setNames: [String] { sets.map(\.name) }
 
+    /// The rule set that ICU4C's RuleBasedNumberFormat formats with by default (initDefaultRuleSet): "%spellout-numbering",
+    /// "%digits-ordinal" or "%duration", else the last public set.
+    package var defaultSet: Int {
+        if let named = sets.firstIndex(where: { ["%spellout-numbering", "%digits-ordinal", "%duration"].contains($0.name) }) { return named }
+        return sets.lastIndex { !$0.name.hasPrefix("%%") } ?? sets.count - 1
+    }
+
     /// A number in a rule set: a whole number below 2^63 by the rules of whole numbers, else as a Double.
     package func text(_ number: Int64, set index: Int) -> String {
         // ICU4C's RuleBasedNumberFormat cannot negate the smallest Int64 and writes it with the locale's decimal format
@@ -695,7 +702,7 @@ package final class RuleNumbers: Sendable {
         if case .pattern(let pattern) = target { return decimal(number, pattern, into: &out) }
         let set = target.setIndex ?? index
         // A whole number takes the rules for whole numbers, at most 2^54 - 1 (util64_fromDouble of ICU4C).
-        if number == number.rounded(.down) { return format(RuleNumbers.whole(number), set: set, depth: depth + 1, into: &out) }
+        if number.isFinite, number == number.rounded(.down) { return format(RuleNumbers.whole(number), set: set, depth: depth + 1, into: &out) }
         format(number, set: set, depth: depth + 1, into: &out)
     }
 
