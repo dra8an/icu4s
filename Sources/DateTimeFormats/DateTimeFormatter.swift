@@ -26,9 +26,9 @@ public struct DateTimeFormatter<FS: FieldSet>: Sendable {
 
     /// The patterns, by the year variant (0 as the locale has it, 1 the full year, 2 with the era) and whether the
     /// minutes are shown (for `.minuteOptional`).
-    let variants: [Variant: DatePatternFormatter]
+    package let variants: [Variant: DatePatternFormatter]
 
-    struct Variant: Hashable {
+    package struct Variant: Hashable {
         var year: Int
         var minuteHidden: Bool
     }
