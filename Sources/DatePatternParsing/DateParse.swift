@@ -40,12 +40,12 @@ package final class DateParseRules: Sendable {
     let digitStrings: [[UInt16]]
     let minus: [UInt16]
     /// Whether the parser can read the pattern: no letter that it does not read, no numbering by rules.
-    let isSupported: Bool
+    package let isSupported: Bool
     /// The first year of the window of a year of 2 digits; nil: such a year is an error (decision 219).
     let twoDigitYearStart: Int?
     /// The largest month and day numbers of the calendar (ICU4C's getMaximum, for its range check).
-    let maxMonth: Int, maxDay: Int
-    /// The era of a pattern with no era field: the era of 2026-01-01 (no clock: ICU4C takes its current era).
+    let maxMonth: Int, maxDay: Int, minYear: Int
+    /// The era of a pattern with no era field (see init).
     let defaultEra: Int
     let isChinese: Bool
     /// The names, by letter and count: each a list of (item, text in UTF-16).
@@ -69,6 +69,7 @@ package final class DateParseRules: Sendable {
             digitStrings = []
         }
         minus = Array(digits.minusSign.utf16)
+        isChinese = calendar == "chinese" || calendar == "dangi"
         let readable = Set("GyuUrMLdDEecQqabBhHKkmsSAzZOXxVv".utf8)
         // Digits by place only: not numbers by rules, nor the systems that the formatter writes by code (roman, hebr,
         // hanidays, jpanyear).
@@ -79,12 +80,16 @@ package final class DateParseRules: Sendable {
         isSupported = supported
         let thirteen = ["hebrew", "coptic", "ethiopic", "ethiopic-amete-alem"].contains(calendar)
         maxMonth = thirteen ? 13 : 12
-        maxDay = ["hebrew", "islamic", "islamic-civil", "islamic-tbla", "islamic-umalqura", "islamic-rgsa", "chinese", "dangi",
-                  "coptic", "ethiopic", "ethiopic-amete-alem"].contains(calendar) ? 30 : 31
-        isChinese = calendar == "chinese" || calendar == "dangi"
+        // ICU4C's getMaximum(DAY_OF_MONTH): 30 in these, 31 in the others (also Islamic: 31, a workaround in its table).
+        maxDay = ["hebrew", "chinese", "dangi", "coptic", "ethiopic", "ethiopic-amete-alem"].contains(calendar) ? 30 : 31
+        // ICU4C's getMinimum(YEAR): -5,000,000 in these, 1 in the others.
+        minYear = ["hebrew", "persian", "indian"].contains(calendar) ? -5_000_000 : 1
+        // The era of a pattern with no era: as ICU4C's Calendar fills it, the current era (Japanese: of 2026-01-01, as
+        // no clock is read; the others have one era from long ago), but the first cycle in the Chinese calendars
+        // (ChineseCalendar::handleGetExtendedYear: internalGet(UCAL_ERA, 1)).
         var fields = icu4s_date_fields()
         state.calendarFunction(1_767_225_600, 0, &fields)    // 2026-01-01
-        defaultEra = Int(fields.era)
+        defaultEra = isChinese ? 1 : Int(fields.era)
         dayPeriodRule = state.dayPeriodRule
         // The names that the pattern's fields read.
         var lists: [Int: [(item: Int, text: [UInt16])]] = [:]
@@ -312,7 +317,8 @@ struct DateParse {
                         abutPass += 1
                         if count == 0 { return -pos - 1 }
                     }
-                    let result = subParse(pos, letter, count, obeyCount: true, allowNegative: false)
+                    var at = pos
+                    let result = subParse(&at, letter, count, obeyCount: true, allowNegative: false)
                     if result < 0 {
                         index = abutStart
                         pos = abutPos
@@ -320,11 +326,14 @@ struct DateParse {
                     }
                     pos = result
                 } else if letter != UInt8(ascii: "l") {
-                    let result = subParse(pos, letter, count, obeyCount: false, allowNegative: true)
-                    if result == -pos - 1 {
+                    // ICU4C's subParse moves the position past the white space before a field, also when it fails.
+                    var at = pos
+                    let result = subParse(&at, letter, count, obeyCount: false, allowNegative: true)
+                    if result == -at - 1 {
                         skipWhiteSpace = true
+                        pos = at
                     } else if result <= 0 {
-                        return -pos - 1
+                        return -at - 1
                     } else {
                         pos = result
                     }
@@ -360,10 +369,9 @@ struct DateParse {
         return t
     }
 
-    /// subParse: one field at `start` (after white space). The end; -start for an error at the start; -given-1 (the
-    /// position before the white space, less 1) for a field that may be missing (an era: ICU4C's -start-1 there).
-    mutating func subParse(_ given: Int, _ letter: UInt8, _ count: Int, obeyCount: Bool, allowNegative: Bool) -> Int {
-        var start = given
+    /// subParse: one field at `start`, which moves past the white space before it (ICU4C's reference). The end; -start
+    /// for an error at the start; -start-1 for a field that may be missing (an era).
+    mutating func subParse(_ start: inout Int, _ letter: UInt8, _ count: Int, obeyCount: Bool, allowNegative: Bool) -> Int {
         while true {
             guard start < text.count else { return -start }
             let c = codePoint(start)
@@ -416,12 +424,13 @@ struct DateParse {
                 fields.era = value
                 return end
             }
-            guard let list = rules.nameLists[key], let found = matchName(start, list) else { return -given - 1 }
+            guard let list = rules.nameLists[key], let found = matchName(start, list) else { return -start - 1 }
             fields.era = found.item
             return found.end
         case UInt8(ascii: "y"):
-            if gotNumber, countDigits(start, end) == 2, end - start == 2 || digitsAreTwo(start, end), !rules.isChinese, count < 3,
-               rules.calendar != "japanese" {
+            // Exactly 2 code points read, both digits (ICU4C: moveIndex32(start, 2) == the end, u_isdigit of both).
+            let twoCodePoints = codePointCount(start, end) == 2 && countDigits(start, end) == 2
+            if gotNumber, twoCodePoints, !rules.isChinese, count < 3, rules.calendar != "japanese" {
                 // A year of 2 digits: in the window the caller gives (decision 219), else an error. As ICU4C: not in the
                 // Chinese calendars, nor in the Japanese one (its haveDefaultCentury is false: era years are small).
                 guard let first = rules.twoDigitYearStart else { return -start }
@@ -538,7 +547,12 @@ struct DateParse {
         return numberEnd
     }
 
-    func digitsAreTwo(_ start: Int, _ end: Int) -> Bool { countDigits(start, end) == 2 }
+    /// The number of code points between two offsets.
+    func codePointCount(_ from: Int, _ to: Int) -> Int {
+        var count = 0, t = from
+        while t < to { t += codePoint(t) > 0xFFFF ? 2 : 1; count += 1 }
+        return count
+    }
 
     /// The numeric leap month pattern (set 47), as prefix and suffix.
     func numericLeap() -> (prefix: [UInt16], suffix: [UInt16])? {

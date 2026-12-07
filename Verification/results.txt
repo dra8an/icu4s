@@ -320,6 +320,60 @@ compared: 31000 (locales: 1000). The same: 30876. Different: 124
     locales with a difference: 4. ku-AM 31, ku-AZ 31, ku-GE 31, ku-TM 31
     by style: ddd | dddd | d 124
 
+######## dateparse
+== dateparse: 385056 texts (what DatePatternFormatter writes of 6 instants with 8 style pairs and 4 patterns, in every locale in the Gregorian calendar and in 20 locales in the other calendars, 3 seeded changes of each), strict parse (setLenient(false), the 4 leniencies off), in UTC, 2-digit years from 1950: success, parse position or error index, milliseconds ==
+compared: 385056 lines. The same: 382902. Different: 2154
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	2024 M01 5, Fri	ok 15 1704412800000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	2024 M01 5, Fri	fail 5
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	2024 M01 5, FRI	ok 15 1704412800000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	2024 M01 5, FRI	fail 5
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	2024 M01 5, FRI	ok 15 1704412800000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	2024 M01 5, FRI	fail 5
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	2024 M07 14, Sun	ok 16 1720915200000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	2024 M07 14, Sun	fail 5
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	2024 M07 14 Sun	fail 11
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	2024 M07 14 Sun	fail 5
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	2024 M07 14, SUN	ok 16 1720915200000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	2024 M07 14, SUN	fail 5
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	024 M07 14, Sun	ok 15 -61393161600000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	024 M07 14, Sun	fail 4
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	1970 M01 1, Thu	ok 15 0
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	1970 M01 1, Thu	fail 5
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	970 M01 1, Thu	ok 14 -31556476800000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	970 M01 1, Thu	fail 4
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	170 M01 1, Thu	ok 14 -56802556800000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	170 M01 1, Thu	fail 4
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	970 M01 1, Thu	ok 14 -31556476800000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	970 M01 1, Thu	fail 4
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	1900 M06 15, Fri	ok 16 -2194732800000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	1900 M06 15, Fri	fail 5
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	1900 M06 15, Fri	ok 16 -2194732800000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	1900 M06 15, Fri	fail 5
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	1900 M06 15,. Fri	fail 11
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	1900 M06 15,. Fri	fail 5
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	1900 M06 15, Fri	ok 16 -2194732800000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	1900 M06 15, Fri	fail 5
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	2006 M04 2, Sun	ok 15 1143936000000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	2006 M04 2, Sun	fail 5
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	2006 M04 .2, Sun	fail 9
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	2006 M04 .2, Sun	fail 5
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	2006 M04 2, S n	fail 12
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	2006 M04 2, S n	fail 5
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	2006 M04 2, Sun‏	ok 15 1143936000000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	2006 M04 2, Sun‏	fail 5
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	2038 M11 23, Tue	ok 16 2174083200000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	2038 M11 23, Tue	fail 5
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	208 M11 23, Tue	ok 15 -55575158400000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	208 M11 23, Tue	fail 4
+    ours:   ku-AM	gregorian	y MMMM d, EEEE	1950	2038 M11 23, Tuex	ok 16 2174083200000
+    ICU4C:  ku-AM	gregorian	y MMMM d, EEEE	1950	2038 M11 23, Tuex	fail 5
+    ours:   ku-AM	gregorian	y MMMM d	1950	2024 M01 5	ok 10 1704412800000
+    ICU4C:  ku-AM	gregorian	y MMMM d	1950	2024 M01 5	fail 5
+    ours:   ku-AM	gregorian	y MMMM d	1950	2024 M01 5	ok 10 1704412800000
+    ICU4C:  ku-AM	gregorian	y MMMM d	1950	2024 M01 5	fail 5
+    ours:   ku-AM	gregorian	y MMMM d	1950	2024 M01 5-	ok 10 1704412800000
+    ICU4C:  ku-AM	gregorian	y MMMM d	1950	2024 M01 5-	fail 5
+
 ######## zones
 == zones/rules: the offset of each zone from UTC, at each hour from 1880 to 2045 ==
 zones: 639. Hours for each zone: 1446384. Changes of the offset that ICU4C finds: 47242

@@ -34,6 +34,7 @@ import Plurals
 import DatePatterns
 import Numbers
 import NumberParsing
+import DatePatternParsing
 import CurrencyParsing
 import CompactNumbers
 import Currencies
@@ -401,6 +402,88 @@ case "number-patterns":
         print(out, terminator: "")
     }
 
+case "dateparse-texts":
+    // icu4s-verify dateparse-texts <seed> <calendar>...     standard input: one locale on each line
+    // The texts of the date parsers' comparison (overnight T22): what the date formatter writes of 6 points in time with
+    // the date styles (with no time, the short and the medium time) and 4 patterns, and 3 seeded changes of each text;
+    // only patterns that the parser reads (no zone names, no numbers by rules or by code). Each line: locale, calendar,
+    // pattern, the first year of the window of 2-digit years (the calendar's year of 1950-01-01), the text.
+    var seed = UInt64(arguments[1]) ?? 1
+    func random(_ count: Int) -> Int {
+        seed = seed &* 6364136223846793005 &+ 1442695040888963407
+        return Int((seed >> 33) % UInt64(count))
+    }
+    let calendars = Array(arguments.dropFirst(2))
+    let moments: [Double] = [1_704_445_623, 1_720_958_400, 0, -2_194_711_200, 1_143_961_200, 2_174_149_845]
+    let pool = [" ", "\u{A0}", "\u{202F}", ",", ".", "/", "-", ":", "0", "1", "9", "x", "A", "a", "\u{661}", "\u{200F}"]
+    while let locale = readLine() {
+        var out = ""
+        for calendar in calendars {
+            var made: [(String, DatePatternFormatter)] = []
+            for (date, time) in [(DateStyle.full, nil), (.long, nil), (.medium, nil), (.short, nil), (.full, .short), (.long, .medium),
+                                 (.medium, .medium), (.short, .short)] as [(DateStyle, DateStyle?)] {
+                if let formatter = data.dateFormat.formatter(date: date, time: time, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale) {
+                    made.append((formatter.pattern, formatter))
+                }
+            }
+            for pattern in ["y-MM-dd HH:mm:ss", "d MMMM y G", "EEEE d MMM y, h:mm a", "MMMMd y HHmmss"] {
+                if let formatter = data.dateFormat.formatter(pattern: pattern, calendarIdentifier: calendar, among: allCalendars, inLocaleIdentifier: locale) {
+                    made.append((pattern, formatter))
+                }
+            }
+            for (pattern, formatter) in made {
+                guard DateParseRules(formatter).isSupported, !pattern.contains("\t") else { continue }
+                let start = formatter.replacingPattern("y").format(secondsSince1970: -631_152_000, offsetFromUTC: 0)
+                let window = Int(start.unicodeScalars.filter { $0.properties.numericType == .decimal }.map { String($0.properties.numericValue.map { Int($0) } ?? 0) }.joined()) ?? 1950
+                for moment in moments {
+                    let text = formatter.format(secondsSince1970: moment, offsetFromUTC: 0)
+                    out += "\(locale)\t\(calendar)\t\(pattern)\t\(window)\t\(text)\n"
+                    for change in 0..<3 {
+                        var scalars = Array(text.unicodeScalars)
+                        let at = random(scalars.count + 1)
+                        switch (change + random(5)) % 5 {
+                        case 0: if at < scalars.count { scalars.remove(at: at) }
+                        case 1: scalars.insert(contentsOf: pool[random(pool.count)].unicodeScalars, at: at)
+                        case 2: if at < scalars.count { scalars.replaceSubrange(at...at, with: pool[random(pool.count)].unicodeScalars) }
+                        case 3: scalars = Array(String(String.UnicodeScalarView(scalars)).uppercased().unicodeScalars)
+                        default: scalars += pool[random(pool.count)].unicodeScalars
+                        }
+                        let made = String(String.UnicodeScalarView(scalars))
+                        if !made.isEmpty && !made.contains("\n") && !made.contains("\t") { out += "\(locale)\t\(calendar)\t\(pattern)\t\(window)\t\(made)\n" }
+                    }
+                }
+            }
+        }
+        print(out, terminator: "")
+    }
+case "dateparse":
+    // icu4s-verify dateparse     standard input: lines of dateparse-texts
+    // Each line of the output: the line, then "ok <end> <milliseconds since 1970>" or "fail <error index>" (a date that
+    // the calendar does not have fails at 0, as ICU4C's non-lenient Calendar).
+    var made: [String: DateParseRules] = [:]
+    var out = ""
+    while let line = readLine() {
+        let f = line.split(separator: "\t", maxSplits: 4, omittingEmptySubsequences: false).map(String.init)
+        guard f.count == 5 else { continue }
+        let key = f[0] + "\t" + f[1] + "\t" + f[2]
+        let rules = made[key] ?? {
+            let formatter = data.dateFormat.formatter(pattern: f[2], calendarIdentifier: f[1], among: allCalendars, inLocaleIdentifier: f[0])!
+            let rules = DateParseRules(formatter, twoDigitYearStart: Int(f[3]))
+            made[key] = rules
+            return rules
+        }()
+        let result = rules.parse(f[4])
+        if !result.success {
+            out += line + "\tfail \(result.end)\n"
+        } else if let day = result.day, let time = result.time {
+            let millis = day * 86_400_000 + time - (result.offset ?? 0) * 1000
+            out += line + "\tok \(result.end) \(millis)\n"
+        } else {
+            out += line + "\tfail 0\n"
+        }
+        if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
+    }
+    print(out, terminator: "")
 case "numberparse-texts":
     // icu4s-verify numberparse-texts <seed>     standard input: one locale on each line
     // The texts of the number parsers' comparison (overnight T21): for each locale, what the decimal and the percent

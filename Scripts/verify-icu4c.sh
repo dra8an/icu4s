@@ -5,7 +5,7 @@
 #
 # Usage: Scripts/verify-icu4c.sh [component...]      no component: all of them
 #        Scripts/verify-icu4c.sh --list               the components, and what each compares
-# The components: dates zones numbers numberparse units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat.
+# The components: dates dateparse zones numbers numberparse units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat.
 # The ICU4C install must have its full data. The defaults are the build of experiment 02; to use another one, set
 # ICU (the prefix of the install) and ICU_DATA (the data folder of the ICU source), and ICU_CNV (the folder of the .cnv
 # files of its data build).
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
 ICU_DATA=${ICU_DATA:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 W=work/verify
-ALL="dates zones numbers numberparse units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat stringprep translit"
+ALL="dates dateparse zones numbers numberparse units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat stringprep translit"
 
 if [ "$1" = "--list" ]; then
     cat <<'END'
@@ -43,6 +43,7 @@ spoof       UTS #39: the checks and skeletons of 5,000 random identifiers, areCo
 alphaindex  the labels of the alphabetic index of every locale, and the bucket of the names of alphaindex-names.txt.
 charsetdetection  detectAll of texts of 25 languages in 32 charsets and of random bytes, with and without stripping markup.
 numberparse       the strict number parsers (DecimalParser, PercentParser) against DecimalFormat with setLenient(false): what the formatters write in every locale, seeded changes of it, fixed texts.
+dateparse         the strict date parser (DatePatternParser) against SimpleDateFormat with setLenient(false) and the 4 leniencies off: what the date formatter writes (styles and 4 patterns, 6 instants) in every locale (Gregorian) and in 20 locales in every calendar, seeded changes of it.
 gender      the gender of 18 lists of persons in every locale.
 messageformat  the cases of Verification/messageformat-cases.txt in every locale.
 stringprep  every code point and 20,000 random texts in the 12 StringPrep profiles.
@@ -1125,6 +1126,19 @@ $VERIFY alphaindex Verification/alphaindex-monkey-names.txt < $W/locales.txt > $
 icu $W/icu_alphaindex Verification/alphaindex-monkey-names.txt < $W/locales.txt > $W/alphaindex-monkey-icu.txt
 python3 -I -B Verification/compare_exact.py $W/alphaindex-monkey-swift.txt $W/alphaindex-monkey-icu.txt --show 10
 } | tee Verification/results/alphaindex.txt
+}
+
+dateparse() {
+oracle icu_dateparse.cpp "$I18N"
+{
+printf 'en\nde\nfr\nes\nit\npt\nru\nuk\npl\ntr\nar\nfa\nhe\nhi\nth\nzh\nzh-Hant\nja\nko\nvi\n' > $W/dateparse-locales.txt
+$VERIFY dateparse-texts 2026 gregorian < $W/locales.txt > $W/dateparse-inputs.txt
+$VERIFY dateparse-texts 2027 $OTHER_CALENDARS < $W/dateparse-locales.txt >> $W/dateparse-inputs.txt
+echo "== dateparse: $(wc -l < $W/dateparse-inputs.txt | tr -d ' ') texts (what DatePatternFormatter writes of 6 instants with 8 style pairs and 4 patterns, in every locale in the Gregorian calendar and in 20 locales in the other calendars, 3 seeded changes of each), strict parse (setLenient(false), the 4 leniencies off), in UTC, 2-digit years from 1950: success, parse position or error index, milliseconds =="
+$VERIFY dateparse < $W/dateparse-inputs.txt > $W/dateparse-swift.txt
+icu $W/icu_dateparse < $W/dateparse-inputs.txt > $W/dateparse-icu.txt
+python3 -I -B Verification/compare_exact.py $W/dateparse-swift.txt $W/dateparse-icu.txt --show 25
+} | tee Verification/results/dateparse.txt
 }
 
 numberparse() {

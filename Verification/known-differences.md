@@ -299,6 +299,25 @@ write in every locale, seeded changes of them, fixed texts), parsed by `DecimalP
 Not read by design (decision 228): NaN and the infinities, which ICU4C reads and `DecimalNumber` does not have (the
 parsers give nil; the comparison compares the internal result, which reads them as ICU4C).
 
+## Date parsing (overnight T22, decision 229)
+
+`Scripts/verify-icu4c.sh dateparse`: 385,056 texts (what DatePatternFormatter writes of 6 instants with 8 style pairs and
+4 patterns, in every locale in the Gregorian calendar and in 20 locales in the 17 other calendars, and 3 seeded changes
+of each), parsed by `DatePatternParser` and by ICU4C's SimpleDateFormat with `setLenient(false)` and the 4 leniencies
+off (`setLenient` turns off only 2: the oracle also turns off partial literals and multiple name widths), in UTC, with
+the window of 2-digit years from 1950-01-01 (none in the Japanese calendar, as ICU4C). 382,902 the same (success, parse
+position or error index, milliseconds). The 2,154 others:
+
+| Texts | Why |
+|---:|---|
+| 1,220 | ky-TR, ku-AM, ku-AZ, ku-GE, ku-TM, sr-RO, sr-TR: their names and patterns differ already in formatting (decisions 93, 202; Number formatting). |
+| 821 | ICU4C bug: a Chinese or Dangi date with the related year and the cyclic year name ("2023(gui-mao)") is read in the first 60-year cycle: ICU4C cannot read back what it writes. Not copied. `Docs/ICU4C-bugs/calendars/Chinese-related-year-and-cyclic-name-parse-to-the-first-cycle.md` |
+| 113 | ICU4C bug: a Hebrew numeric month after the year calls `get()` during the parse, and a weekday after it then decides the date ("AM5784年4月24日金曜日" is read as 2023-09-15). Not copied. `Docs/ICU4C-bugs/calendars/Hebrew-numeric-month-parse-calls-get-and-the-weekday-wins.md` |
+
+Not read by design (decision 229): patterns with zone names (z, zzzz, v, V and the long GMT of the locale: offsets only),
+week fields (Y, w, W, F, g), and numbers by rules or by code (hebr, hanidays, roman, jpanyear); the parser gives nil
+for them, and the comparison leaves them out.
+
 ## 3. Not yet done
 
 | What | Why |

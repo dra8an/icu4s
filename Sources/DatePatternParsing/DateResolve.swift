@@ -15,8 +15,10 @@ extension DateParse {
     }
 
     /// The first day in [low, high] whose key is at least `target` (keys grow with the days); nil if none.
-    func firstDay(atLeast target: Int, _ key: (icu4s_date_fields) -> Int, low: Int = -12_000_000, high: Int = 12_000_000) -> Int? {
-        var low = low, high = high
+    func firstDay(atLeast target: Int, _ key: (icu4s_date_fields) -> Int) -> Int? {
+        // About ±800,000 years (±68,000 in the Chinese calendars, whose months the arithmetic keeps only so far).
+        var high = rules.isChinese ? 25_000_000 : 300_000_000
+        var low = -high
         guard key(calendarFields(high)) >= target else { return nil }
         while low < high {
             let middle = low + (high - low) / 2
@@ -32,11 +34,15 @@ extension DateParse {
         var key: (icu4s_date_fields) -> Int
         var target: Int
         let era = fields.era != unset ? fields.era : rules.defaultEra
+        // A Chinese era (cycle) as a number is 1 at least (ICU4C's minimum of ERA there).
+        if rules.isChinese && fields.era != unset && fields.era < 1 { return nil }
         if fields.relatedYear != unset {
             (key, target) = ({ Int($0.relatedYear) }, fields.relatedYear)
         } else if fields.extendedYear != unset {
             (key, target) = ({ Int($0.extendedYear) }, fields.extendedYear)
         } else if fields.year != unset {
+            // The year of an era in ICU4C's range of YEAR (non-lenient Calendar).
+            guard fields.year >= rules.minYear, !rules.isChinese || fields.year <= 60 else { return nil }
             // The extended year of the era's year: eras grow with the days; in an era its years grow or shrink (BC).
             guard let inEra = firstDay(atLeast: era, { Int($0.era) }) else { return nil }
             let first = calendarFields(inEra)
@@ -48,14 +54,14 @@ extension DateParse {
             return nil
         }
         guard let yearStart = firstDay(atLeast: target, key), key(calendarFields(yearStart)) == target else { return nil }
-        // The year of an era is the era's (the given one or the default); a year that the related or the extended year
-        // fixes only has to be the text's year in its era (a Chinese year's name in its cycle).
+        // A year of an era is the era's first year plus the year, as ICU4C's Calendar: the day need not be in the era
+        // (year 1 of Reiwa in January is 2019-01, before the era began). A year that the related or the extended year
+        // fixes has to be the text's year in its era too (a Chinese year's name in its cycle).
         let yearOfEra = fields.relatedYear == unset && fields.extendedYear == unset
         func matches(_ f: icu4s_date_fields) -> Bool {
             guard key(f) == target else { return false }
-            if fields.year != unset && Int(f.year) != fields.year { return false }
-            if yearOfEra && fields.year != unset && Int(f.era) != era { return false }
-            if fields.era != unset && Int(f.era) != fields.era { return false }
+            if !yearOfEra && fields.year != unset && Int(f.year) != fields.year { return false }
+            if !yearOfEra && fields.era != unset && Int(f.era) != fields.era { return false }
             return true
         }
         if fields.dayOfYear != unset && fields.monthNumber == unset && fields.monthName == unset {
@@ -80,7 +86,7 @@ extension DateParse {
                     && (fields.dayOfYear == unset || Int(g.dayOfYear) == fields.dayOfYear) {
                     return candidate
                 }
-                if !yearOfEra || fields.era == unset && fields.year == unset || Int(f.era) == era { return nil }
+                return nil
             }
             // The next month's first day.
             var next = monthStart + 27
