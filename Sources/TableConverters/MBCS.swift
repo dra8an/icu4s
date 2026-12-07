@@ -615,6 +615,9 @@ package struct MBCSToUnicode: ToUnicodeMachine {
     /// Bytes to read again before the next input.
     package var replay: [UInt8] = []
     package var leavesStaleOffset: Bool { table.countStates == 1 && table.unicodeMask & MBCS.hasSupplementary == 0 }
+    /// ucnv_toUCountPending: a partial match of the extension table, else the bytes to read again, else a partial
+    /// character.
+    package var pendingCount: Int { !preToU.isEmpty ? preToU.count : !replay.isEmpty ? replay.count : pending.count }
 
     package init(_ table: MBCSTable, gb18030: Bool) {
         (self.table, self.gb18030) = (table, gb18030)
@@ -898,6 +901,11 @@ package struct MBCSFromUnicode: FromUnicodeMachine {
     package var preFromU: [UInt16] = [], preFromUFirstCP: Int = -1
     package var replay: [UInt16] = []
     package var useSubChar1 = false
+    /// ucnv_fromUCountPending: a partial match of the extension table (its first code point and the units after it),
+    /// else the units to read again, else a lead surrogate.
+    package var pendingCount: Int {
+        preFromUFirstCP >= 0 ? (preFromUFirstCP > 0xFFFF ? 2 : 1) + preFromU.count : !replay.isEmpty ? replay.count : pending > 0 ? 1 : 0
+    }
 
     package init(_ table: MBCSTable, gb18030: Bool, useFallback: Bool) {
         (self.table, self.gb18030, self.useFallback) = (table, gb18030, useFallback)

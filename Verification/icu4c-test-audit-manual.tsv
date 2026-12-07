@@ -721,8 +721,8 @@ ccapitst.c	TestConvertSafeCloneCallback	not applicable	C-only converter API: the
 ccapitst.c	TestJ932	covered	ConverterAPITests (its bug1-bug3 parts)
 ccapitst.c	TestDefaultConverterError	not applicable	C-only converter API: the cache, the default converter of the process, safeClone into caller memory, null and bad arguments
 ccapitst.c	TestDefaultConverterSet	not applicable	C-only converter API: the cache, the default converter of the process, safeClone into caller memory, null and bad arguments
-ccapitst.c	TestToUCountPending	waiting	decision 62: the pending counts of a converter
-ccapitst.c	TestFromUCountPending	waiting	decision 62: the pending counts of a converter
+ccapitst.c	TestToUCountPending	ported	ConverterStreamingTests (overnight T24, decision 222): the m:n half; the half that stops on a full output buffer is not applicable (the API has no output limit)
+ccapitst.c	TestFromUCountPending	ported	ConverterStreamingTests (overnight T24, decision 222): the m:n half; the half that stops on a full output buffer is not applicable (the API has no output limit)
 ccapitst.c	TestDefaultName	not applicable	C-only converter API: the cache, the default converter of the process, safeClone into caller memory, null and bad arguments
 ccapitst.c	InvalidArguments	not applicable	C-only converter API: the cache, the default converter of the process, safeClone into caller memory, null and bad arguments
 ccurrtst.c	currTest	not built	collation of currency symbols (collation is not in icu4s)

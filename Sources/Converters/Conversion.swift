@@ -119,10 +119,13 @@ package protocol ToUnicodeMachine: Sendable {
     /// True for a machine that, as ICU4C's single-byte code for the BMP (ucnv_MBCSSingleToBMPWithOffsets), writes
     /// one offset too many when a call stops at an illegal byte before it wrote anything. See `convert`.
     var leavesStaleOffset: Bool { get }
+    /// ucnv_toUCountPending: the bytes held for the next piece of input.
+    var pendingCount: Int { get }
 }
 
 extension ToUnicodeMachine {
     package var leavesStaleOffset: Bool { false }
+    package var pendingCount: Int { pending.count }
 }
 
 /// One charset in the direction from Unicode.
@@ -136,9 +139,12 @@ package protocol FromUnicodeMachine: Sendable {
     /// True for a machine that, as ICU4C's single-byte code for the BMP (ucnv_MBCSSingleFromBMPWithOffsets), writes
     /// one offset too many when a call stops at a surrogate alone before it wrote anything. See `convert`.
     var leavesStaleOffset: Bool { get }
+    /// ucnv_fromUCountPending: the UTF-16 code units held for the next piece of input.
+    var pendingCount: Int { get }
 }
 
 extension FromUnicodeMachine {
+    package var pendingCount: Int { pending > 0 ? 1 : 0 }
     package mutating func writeSubstitute(subChar: [UInt8], subChar1: UInt8, invalid: [UInt16], offset: Int, out: inout BytesOutput) -> Bool { false }
     package var leavesStaleOffset: Bool { false }
 }

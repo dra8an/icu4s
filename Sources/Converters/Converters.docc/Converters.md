@@ -17,7 +17,18 @@ import UnicodeConverters
 
 print(try Converter.utf8.decode([0x47, 0x72, 0xC3, 0xBC, 0xC3, 0x9F, 0x65]))   // Grüße
 print(try Converter.latin1.encode("Grüße"))   // [71, 114, 252, 223, 101]
+
+// Settings give a new converter; text in pieces goes through a decoder or an encoder.
+let strict = Converter.utf8.with(toUnicode: .stop)
+let decoder = strict.decoder()
+print(try decoder.decode([0x47, 0x72, 0xC3]))   // Gr
+print(try decoder.decode([0xBC, 0xC3, 0x9F, 0x65]) + decoder.finish())   // üße
 ```
+
+A converter does not change: `with(toUnicode:fromUnicode:substitute:substituteText:useFallback:)` gives one with other
+settings, which shares the tables. `decoder()` and `encoder()` convert text that comes in pieces (a file read in
+blocks, a network response): a character whose bytes go on in the next piece waits for it, and `finish()` ends the
+input.
 
 ### Data
 

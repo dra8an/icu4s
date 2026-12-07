@@ -2174,8 +2174,8 @@ cintltst	ccapitst.c	TestConvertExFromUTF8_C5F0	ported	PortedTests/ConverterAPITe
 cintltst	ccapitst.c	TestConvertAlgorithmic	ported	PortedTests/ConverterAPITests.swift
 cintltst	ccapitst.c	TestDefaultConverterError	not applicable	C-only converter API: the cache, the default converter of the process, safeClone into caller memory, null and bad arguments
 cintltst	ccapitst.c	TestDefaultConverterSet	not applicable	C-only converter API: the cache, the default converter of the process, safeClone into caller memory, null and bad arguments
-cintltst	ccapitst.c	TestToUCountPending	waiting	decision 62: the pending counts of a converter
-cintltst	ccapitst.c	TestFromUCountPending	waiting	decision 62: the pending counts of a converter
+cintltst	ccapitst.c	TestToUCountPending	ported	ConverterStreamingTests (overnight T24, decision 222): the m:n half; the half that stops on a full output buffer is not applicable (the API has no output limit)
+cintltst	ccapitst.c	TestFromUCountPending	ported	ConverterStreamingTests (overnight T24, decision 222): the m:n half; the half that stops on a full output buffer is not applicable (the API has no output limit)
 cintltst	ccapitst.c	TestDefaultName	not applicable	C-only converter API: the cache, the default converter of the process, safeClone into caller memory, null and bad arguments
 cintltst	ccapitst.c	TestCompareNames	ported	PortedTests/ConverterAPITests.swift
 cintltst	ccapitst.c	TestSubstString	ported	PortedTests/ConverterAPITests.swift
