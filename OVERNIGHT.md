@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 **Run in progress.** Started 2026-12-06 15:54 (the user's /overnight, no end time: the end is when the queue and the final
 checks are done, about 26–41 h, around 2026-12-08). caffeinate: task bljoo0991 (50 h). Retry job: 2f3e3ce8 (7,37 * * * *).
 Work folder: /tmp/overnight-2026-12-06. Queue order: T19, T17, T18, T20, T21, T22, T23, T24.
-Now: T22 (the date parsers), from 20:33.
+Now: T22 (the date parsers), from 20:33, expected end 01:33–04:33.
 
 ## Queue
 
@@ -347,7 +347,7 @@ explained. Sizes of a parsing app and of the formatting apps (`Scripts/app-size.
 
 ### T22. The date parsers: DateTimeParser and DatePatternParser (question 27, option C)
 
-- Status: to do
+- Status: running (since 20:33, expected end 01:33–04:33)
 - From: the user, 2026-12-06 (decisions 218, 219)
 - Estimate: about 5–8 h (after T20 and T21)
 - Where it stopped: —
