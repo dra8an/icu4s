@@ -197,11 +197,14 @@ package final class RuleNumbers: Sendable {
         let rules: [Rule]
         let negative: Rule?, improperFraction: Rule?, properFraction: Rule?, master: Rule?
         let infinity: Rule?, notANumber: Rule?
+        /// The bases of `rules`, in their order, for the search of a number's rule.
+        let bases: [Int64]
 
         /// The fraction rules for a decimal point ("." or ","): of that point, else of the other (NFRuleSet keeps the
         /// rule of the symbols' decimal point).
         init(_ draft: RuleSetDraft, comma: Bool, isFraction: Bool) {
             (name, rules, self.isFraction) = (draft.name, draft.rules.map(Rule.init), isFraction)
+            bases = draft.rules.map(\.base)
             negative = draft.negative.map(Rule.init)
             improperFraction = ((comma ? draft.commaImproper : nil) ?? draft.improperFraction ?? draft.commaImproper).map(Rule.init)
             properFraction = ((comma ? draft.commaProper : nil) ?? draft.properFraction ?? draft.commaProper).map(Rule.init)
@@ -538,6 +541,7 @@ package final class RuleNumbers: Sendable {
             return RuleNumbers.string(out)
         }
         var out: [Unicode.Scalar] = []
+        out.reserveCapacity(64)
         var budget = RuleNumbers.stepLimit
         format(number, set: index, depth: 0, budget: &budget, into: &out)
         return RuleNumbers.string(out)
@@ -676,11 +680,13 @@ package final class RuleNumbers: Sendable {
         // A set with no rules for whole numbers: its "x.0" rule.
         if set.rules.isEmpty { return set.master }
         let number = given < 0 ? -given : given
-        var low = 0, high = set.rules.count
+        // The search runs over the bases, a plain array (T23: through the rules' references it was 18% of the time).
+        let bases = set.bases
+        var low = 0, high = bases.count
         while low < high {
             let middle = (low + high) / 2
-            if set.rules[middle].base == number { return set.rules[middle] }
-            if set.rules[middle].base > number { high = middle } else { low = middle + 1 }
+            if bases[middle] == number { return set.rules[middle] }
+            if bases[middle] > number { high = middle } else { low = middle + 1 }
         }
         guard high > 0 else { return nil }
         let rule = set.rules[high - 1]
