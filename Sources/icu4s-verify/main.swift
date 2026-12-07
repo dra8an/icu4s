@@ -486,6 +486,16 @@ case "dateparse":
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
     }
     print(out, terminator: "")
+case "rules-probe":
+    // icu4s-verify rules-probe     standard input: rule texts, one on each line; each is read and formats a few numbers
+    // (the reader's and the engine's guard against malformed rules, overnight T23).
+    while let text = readLine() {
+        guard let rules = RuleNumbers(text) else { print("not read"); continue }
+        for set in rules.setNames.indices {
+            for number in [0, 1, -1, 13, 100, 12345] { print(rules.text(Int64(number), set: set)) }
+            for number in [0.5, -2.25, Double.infinity, Double.nan, 1e30] { print(rules.text(number, set: set)) }
+        }
+    }
 case "spellout":
     // icu4s-verify spellout <numbers file>     standard input: one locale on each line
     // Every public rule set of the locale's spell-out and ordinal rules (overnight T23) on the numbers of the file (an
