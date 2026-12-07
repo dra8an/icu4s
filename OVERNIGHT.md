@@ -465,6 +465,27 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T17 zone names as a product | done | date apps without zone names −20.3 to −20.8 KB; with TimeZoneNames +2.3 KB and short names ▲ 1.39–1.47× faster (one-slot cache), long names and locations ▲ 1.11–1.14×; no copy code | a1dfa80, 2977d4c, 01abfe9 |
 | T19 full comparison with ICU4C | done | 22 components, 50 min: all as committed but by design (keyword identifiers 5,005, usage 5,988; names +145,451 differences on 75 identifiers in ICU's form, decision 214) | |
 
+The final checks (after the queue, 23:16–): the full `swift test`, 1,068 + 233 + 33 tests pass; the example apps and the
+64 overview examples pass; docs coverage 3,134 of 3,134; the full `Scripts/verify-icu4c.sh`: FULLVERIFY.
+
+Nothing parked. **Decided alone** (40 rows in `QUESTIONS.md`, "Decided alone during the run", the lines T17–T24); the ones
+with the most weight:
+- T23: one rule engine for spell-out and the numbering systems, so the apps that write algorithmic numbering systems
+  (zh-u-nu-hant, armn, roman) grow +31 KB (the alternative, hooks for the plural and fraction-set paths, is estimated −8 KB).
+- T23: all of a locale's spell-out sets ship (ru 69 KB, de 8.4 KB); the cut by style is proposed as T25 (a style keeps
+  6–65% of a locale's rules).
+- T23: `DecimalNumber` input in a glue product, SpelledOutDecimalNumbers (−84.5 KB for a spell-out app without it).
+- T24: `Converter.availableNames()`, `Converter.standards()`, `converter.ccsid()` are functions, not properties (a public
+  property brings its data reading into every executable that links the module).
+- T24: a converter name made at run time ships every table unless `icu-data.json` lists the converters (the one
+  `Converter(named:)`); the offsets stay in the machines.
+
+**For the user to decide:**
+1. T25 (proposed, not queued): the spell-out data cut by style, about 3–4 h; a Russian cardinal app would ship 4.2 KB of
+   rules instead of 68.6 KB.
+2. T23: the numbering-system apps' +31 KB from the shared engine: keep, or move the spell-out paths behind hooks.
+3. The rest of the decided-alone rows of T17–T24 in `QUESTIONS.md`.
+
 ### The run of 2026-12-02 18:33 to 2026-12-03 09:00 (reviewed with the user on 2026-12-04)
 
 | Task | Status | Numbers | Commit |
