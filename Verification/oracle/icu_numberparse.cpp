@@ -10,6 +10,7 @@
 #include <memory>
 #include <string>
 
+#include "unicode/curramt.h"
 #include "unicode/decimfmt.h"
 #include "unicode/numfmt.h"
 #include "unicode/parsepos.h"
@@ -33,7 +34,11 @@ int main() {
             for (char &c : name) { if (c == '-') { c = '_'; } }
             Locale icuLocale = Locale::createFromName(name.c_str());
             NumberFormat *format = kind == "percent" ? NumberFormat::createPercentInstance(icuLocale, status)
-                                                     : NumberFormat::createInstance(icuLocale, status);
+                                 : kind.rfind("currency ", 0) == 0 ? NumberFormat::createCurrencyInstance(icuLocale, status)
+                                                                  : NumberFormat::createInstance(icuLocale, status);
+            if (format != nullptr && kind.rfind("currency ", 0) == 0) {
+                format->setCurrency(UnicodeString::fromUTF8(kind.substr(9)).getTerminatedBuffer(), status);
+            }
             if (format != nullptr) { format->setLenient(false); }
             found = made.emplace(key, std::unique_ptr<NumberFormat>(format)).first;
         }
@@ -42,7 +47,19 @@ int main() {
         UnicodeString input = UnicodeString::fromUTF8(text);
         Formattable result;
         ParsePosition position(0);
-        if (format != nullptr) { format->parse(input, result, position); }
+        std::string currency;
+        if (format != nullptr && kind.rfind("currency ", 0) == 0) {
+            // parseCurrency: the amount and the currency.
+            std::unique_ptr<CurrencyAmount> amount(format->parseCurrency(input, position));
+            if (amount) {
+                result = amount->getNumber();
+                std::string code;
+                UnicodeString(amount->getISOCurrency()).toUTF8String(code);
+                currency = " " + code;
+            }
+        } else if (format != nullptr) {
+            format->parse(input, result, position);
+        }
         if (format == nullptr || position.getIndex() == 0) {
             out += "fail " + std::to_string(position.getErrorIndex()) + "\n";
             continue;
@@ -61,7 +78,7 @@ int main() {
             // Its decimal of an infinity has no sign ("Infinity" for -∞): the double's.
             if (value == "Infinity" && result.getType() == Formattable::kDouble && result.getDouble() < 0) { value = "-Infinity"; }
         }
-        out += "ok " + std::to_string(position.getIndex()) + " " + value + "\n";
+        out += "ok " + std::to_string(position.getIndex()) + " " + value + currency + "\n";
         if (out.size() > 65536) { fputs(out.c_str(), stdout); out.clear(); }
     }
     fputs(out.c_str(), stdout);

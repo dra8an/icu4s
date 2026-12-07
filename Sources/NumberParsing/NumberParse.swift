@@ -454,7 +454,55 @@ struct NumberParse {
 
     // MARK: - Currencies (step 3 of T21)
 
-    func currencySmokeTest() -> Bool { false }
+    /// CombinedCurrencyMatcher::smokeTest: always.
+    func currencySmokeTest() -> Bool { rules.currency != nil }
 
-    mutating func matchCurrency(_ result: inout ParsedNumber) {}
+    /// CombinedCurrencyMatcher::match: the space after a number, the currency, the space before a number.
+    mutating func matchCurrency(_ result: inout ParsedNumber) {
+        guard let names = rules.currency, result.currency < 0 else { return }
+        let initial = at
+        if result.seenNumber && commonPrefixLength(names.insert) == names.insert.count { at += names.insert.count }
+        matchCurrencyName(names, &result)
+        guard result.currency >= 0 else {
+            at = initial
+            return
+        }
+        if !result.seenNumber && commonPrefixLength(names.insert) == names.insert.count { at += names.insert.count }
+    }
+
+    /// CombinedCurrencyMatcher::matchCurrency: the formatter's symbol (case sensitive), its ISO code, then the
+    /// currencies of the data (uprv_parseCurrency: the names in capitals, the symbols as they are).
+    mutating func matchCurrencyName(_ names: CurrencyParseNames, _ result: inout ParsedNumber) {
+        if !names.symbol.isEmpty {
+            var overlap = 0
+            while overlap < min(length, names.symbol.count) && text[at + overlap] == names.symbol[overlap] { overlap += 1 }
+            if overlap == names.symbol.count {
+                at += overlap
+                result.currency = 0
+                result.charEnd = at
+                return
+            }
+        }
+        if !names.isoCode.isEmpty && commonPrefixLength(names.isoCode) == names.isoCode.count {
+            at += names.isoCode.count
+            result.currency = 0
+            result.charEnd = at
+            return
+        }
+        let input = Array(text[at..<min(end, at + 100)])
+        let upper = Array(String(decoding: input, as: UTF16.self).uppercased().utf16.prefix(100))
+        let textLength = min(100, upper.count)
+        let (nameLength, nameIndex) = CurrencyParseNames.search(names.names, upper, textLength)
+        let (symbolLength, symbolIndex) = CurrencyParseNames.search(names.symbols, input, textLength)
+        var found = -1, consumed = 0
+        if nameLength >= symbolLength && nameIndex != -1 {
+            (found, consumed) = (names.names[nameIndex].code, nameLength)
+        } else if symbolLength >= nameLength && symbolIndex != -1 {
+            (found, consumed) = (names.symbols[symbolIndex].code, symbolLength)
+        }
+        guard found >= 0, consumed > 0 else { return }
+        at = min(end, at + consumed)
+        result.currency = found
+        result.charEnd = at
+    }
 }

@@ -280,6 +280,25 @@ only "true", as UTS #35 and ICU4X (loctest.cpp TestToLanguageTagOmitTrue). And R
 "zh-yue", "en-GB-oed"), which ICU4C reads and canonicalizes ("nan", "yue", "en-GB-oxendict"), are not UTS #35 locale
 identifiers: `Locale` rejects them, as ICU4X (loctest.cpp TestBug20900, 4 of its 8 cases).
 
+## Number parsing (overnight T21, decision 228)
+
+`Scripts/verify-icu4c.sh numberparse`: 448,101 texts (what DecimalFormatter, PercentFormatter and CurrencyFormatter
+write in every locale, seeded changes of them, fixed texts), parsed by `DecimalParser`, `PercentParser`,
+`CurrencyParser` and by ICU4C's DecimalFormat with `setLenient(false)` (`parse`, `parseCurrency`). 442,169 the same
+(success, parse position or error index, value, currency). The 5,932 others, each explained:
+
+| Texts | Why |
+|---:|---|
+| 3,168 | ICU4C bug: the currency names that its parser reads fall back by truncation, not CLDR's parents, so it does not read what its own formatter writes (en-GG cannot read "US$5"; nn, zh-HK, az-Cyrl, en-001's and en-150's children). Not copied. `Docs/ICU4C-bugs/numbers/Currency-names-fall-back-by-truncation.md` |
+| 1,990 | ICU4C bug: a one-character currency that ends the text after the currency spacing ("5 €") is not read: a `\|\|` short-circuits the match. Not copied. `Docs/ICU4C-bugs/numbers/Currency-after-spacing-at-the-end-not-read.md` |
+| 382 | ku-AM, ku-AZ, ku-GE, ku-TM: their number symbols differ already in formatting (Number formatting, above). |
+| 264 | ky-TR: its number symbols (decisions 93, 202). |
+| 122 | ICU4C's DecimalFormat (the oracle) disagrees with its own NumberFormatter, which icu4s's formatter and parser follow: en-150's currency pattern ("1,234.50 €" against "€1,234.50"), and kea-CV and pt-CV, where `setCurrency(EUR)` keeps the Cape Verde escudo's "$" separator ("1 234$50 €"). |
+| 6 | Ties: a symbol of 2 currencies ("₹" is INR's, and equivalent to PKR's "Rs" in ur); ICU4C's `qsort` is not stable, icu4s takes the first currency in code order. |
+
+Not read by design (decision 228): NaN and the infinities, which ICU4C reads and `DecimalNumber` does not have (the
+parsers give nil; the comparison compares the internal result, which reads them as ICU4C).
+
 ## 3. Not yet done
 
 | What | Why |

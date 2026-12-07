@@ -7,7 +7,7 @@ for line in sys.stdin:
     line = line.rstrip("\n")
     head, _, result = line.rpartition("\t")
     parts = result.split(" ")
-    if parts[0] == "ok" and len(parts) == 3 and parts[2] not in ("NaN", "Infinity", "-Infinity", "?"):
+    if parts[0] == "ok" and len(parts) in (3, 4) and parts[2] not in ("NaN", "Infinity", "-Infinity", "?"):
         number = decimal.Decimal(parts[2])
         if number.is_infinite():
             text = "-Infinity" if number.is_signed() else "Infinity"

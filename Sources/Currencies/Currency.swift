@@ -10,31 +10,31 @@ import NumberingSystems
 
 extension CurrencyFormat: @unchecked @retroactive Sendable {}
 
-/// What a locale has for one currency.
-struct CurrencyData: CurrencyFacts {
+/// What a locale has for one currency (package: the currency parser reads the currencies of the data).
+package struct CurrencyData: CurrencyFacts {
     /// The 3 letters of the currency.
-    let code: String
+    package let code: String
     /// The symbol, the narrow symbol, the formal symbol, the variant symbol. nil where the locale has none.
-    let symbols: [String?]
-    let displayName: String?
+    package let symbols: [String?]
+    package let displayName: String?
     /// The name with a number, for each plural form.
-    let pluralNames: [String?]
+    package let pluralNames: [String?]
     /// The pattern that joins a number and a name, for each plural form.
-    let unitPatterns: [String?]
-    let ownPattern: String?
-    let ownDecimal: String?
-    let ownGroup: String?
+    package let unitPatterns: [String?]
+    package let ownPattern: String?
+    package let ownDecimal: String?
+    package let ownGroup: String?
     /// The digits after the decimal point, and what the last digit is rounded to (0 or 1: no such rule); then the same for cash.
-    let digits: [Int]
+    package let digits: [Int]
 
     /// The number of a currency in a key: 1 + its 3 letters as a number in base 26. 0 for a text that is not 3 letters.
-    static func number(_ code: String) -> Int {
+    package static func number(_ code: String) -> Int {
         let bytes = Array(code.utf8)
         guard bytes.count == 3, bytes.allSatisfy({ $0 >= 65 && $0 <= 90 }) else { return 0 }
         return 1 + (Int(bytes[0]) - 65) * 676 + (Int(bytes[1]) - 65) * 26 + (Int(bytes[2]) - 65)
     }
 
-    init(table: TableReader, start: Int?, code given: String) {
+    package init(table: TableReader, start: Int?, code given: String) {
         code = given.uppercased()
         let number = CurrencyData.number(code)
         func text(_ currency: Int, _ set: Int, _ item: Int = 0) -> String? {
@@ -55,7 +55,7 @@ struct CurrencyData: CurrencyFacts {
     }
 
     /// The text for the currency sign of a pattern. A locale with no symbol of a kind has the plain symbol; with none, the 3 letters.
-    func symbol(_ width: CurrencyWidth) -> String {
+    package func symbol(_ width: CurrencyWidth) -> String {
         switch width {
         case .narrow: return symbols[1] ?? symbols[0] ?? code
         case .formal: return symbols[2] ?? symbols[0] ?? code
@@ -66,22 +66,22 @@ struct CurrencyData: CurrencyFacts {
     }
 
     /// The name for a plural form: of the form, or else of "other", or else the name with no number, or else the 3 letters.
-    func name(_ category: PluralCategory) -> String {
+    package func name(_ category: PluralCategory) -> String {
         pluralNames[category.formIndex] ?? pluralNames[5] ?? displayName ?? code
     }
 
     /// The pattern of the name with a number for each plural form: the locale's pattern for a number and a name ("{0} {1}")
     /// with the name of the form.
-    var namePatterns: [String?] {
+    package var namePatterns: [String?] {
         PluralCategory.allCases.map { form in unitPattern(form).map { $0.replacing("{1}", with: name(form)) } }
     }
 
-    func unitPattern(_ category: PluralCategory) -> String? {
+    package func unitPattern(_ category: PluralCategory) -> String? {
         unitPatterns[category.formIndex] ?? unitPatterns[5]
     }
 
     /// The precision of the currency: its digits, or an increment (the Swiss franc in cash: 0.05).
-    func precision(cash: Bool) -> NumberPrecision {
+    package func precision(cash: Bool) -> NumberPrecision {
         let places = digits[cash ? 2 : 0], rounding = digits[cash ? 3 : 1]
         guard rounding >= 2 else { return .fraction(min: places, max: places) }
         // As ICU4C: the increment as a number, 5 / 100 = 0.05, and then its digits. (So 50 / 100 is 0.5, with one digit.)
@@ -170,7 +170,7 @@ public struct CurrencyFormatter: Sendable {
     }
 
     package let writer: NumberWriter
-    let currency: CurrencyData
+    package let currency: CurrencyData
     let width: Width
     let pluralRules: CompiledPluralRules?
     package let pluralRanges: String

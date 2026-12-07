@@ -64,12 +64,27 @@ extension NumberParseRules {
         return parse.value(result)
     }
 
+    /// The value and the currency of the whole text; nil if the parse fails or stops before the end.
+    package func parseWholeCurrency(_ text: String) -> (DecimalNumber, String)? {
+        let units = Array(text.utf16)
+        var parse = NumberParse(units, self)
+        let result = parse.parse()
+        guard result.charEnd == units.count, let value = parse.value(result), let names = currency, result.currency >= 0 else { return nil }
+        return (value, names.codes[result.currency])
+    }
+
+    /// The currency's code of a parse (for the comparisons): the code of `currencyIndex`.
+    package func currencyCode(_ index: Int) -> String? {
+        guard let names = currency, index >= 0, index < names.codes.count else { return nil }
+        return names.codes[index]
+    }
+
     /// ICU4C's parse from a position: whether it succeeded, where it stopped (ICU4C's parse position, or its error
     /// index when it failed), the value, and "NaN", "Infinity" or "-Infinity" for those. For the comparisons and
     /// ICU4C's tests.
-    package func parse(_ text: String, from start: Int = 0) -> (success: Bool, end: Int, value: DecimalNumber?, special: String?) {
+    package func parse(_ text: String, from start: Int = 0) -> (success: Bool, end: Int, value: DecimalNumber?, special: String?, currency: String?) {
         let units = Array(text.utf16)
-        guard start < units.count else { return (false, start, nil, nil) }
+        guard start < units.count else { return (false, start, nil, nil, nil) }
         var parse = NumberParse(units, self)
         let result = parse.parse(from: start)
         var special: String? = nil
@@ -78,6 +93,6 @@ extension NumberParseRules {
         } else if result.flags & ParsedNumber.infinity != 0 {
             special = result.flags & ParsedNumber.negative != 0 ? "-Infinity" : "Infinity"
         }
-        return (result.success, result.charEnd, parse.value(result), special)
+        return (result.success, result.charEnd, parse.value(result), special, currencyCode(result.currency))
     }
 }

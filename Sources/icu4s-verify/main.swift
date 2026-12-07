@@ -34,6 +34,7 @@ import Plurals
 import DatePatterns
 import Numbers
 import NumberParsing
+import CurrencyParsing
 import CompactNumbers
 import Currencies
 import NumberSkeletons
@@ -443,6 +444,33 @@ case "numberparse-texts":
             }
             for text in fixed { out += "\(locale)\t\(kind)\t\(text)\n" }
         }
+        // Currencies: what the currency formatter writes (with 3 changes each), and texts with other currencies.
+        for code in ["EUR", "USD", "JPY"] {
+            let kind = "currency " + code
+            let formatter = smallNumberFormatterValue("currency \(code) short", locale: locale)
+            for value in ["0", "1", "-1", "1234.5", "-1234567.891", "0.5", "1000000", "12345678901234567890"] {
+                let text = formatter.format(DecimalNumber(value)!)
+                out += "\(locale)\t\(kind)\t\(text)\n"
+                for change in 0..<3 {
+                    var changed = Array(text.unicodeScalars)
+                    let at = random(changed.count + 1)
+                    switch (change + random(5)) % 5 {
+                    case 0: if at < changed.count { changed.remove(at: at) }
+                    case 1: changed.insert(contentsOf: pool[random(pool.count)].unicodeScalars, at: at)
+                    case 2: changed = Array(String(String.UnicodeScalarView(changed)).uppercased().unicodeScalars)
+                    case 3: changed = Array(String(String.UnicodeScalarView(changed)).lowercased().unicodeScalars)
+                    default: if at < changed.count { changed.replaceSubrange(at...at, with: pool[random(pool.count)].unicodeScalars) }
+                    }
+                    let made = String(String.UnicodeScalarView(changed))
+                    if !made.isEmpty { out += "\(locale)\t\(kind)\t\(made)\n" }
+                }
+            }
+            for text in ["EUR 5", "5 EUR", "eur 5", "US$5", "$5", "$ 5", "5 $", "5 US dollars", "5 euros", "\u{20AC}5", "5\u{A0}\u{20AC}",
+                         "\u{A5}5", "\u{FFE5}5", "JP\u{A5}5", "CHF 5", "5 CHF", "Rs 5", "\u{20B9}5", "\u{FF04}5", "5", "\u{20AC}", "XYZ 5",
+                         "GBP5", "\u{A3}5", "5.00 USD", "USD5.00", "-\u{20AC}5", "\u{20AC}-5", "(\u{20AC}5)"] {
+                out += "\(locale)\t\(kind)\t\(text)\n"
+            }
+        }
         print(out, terminator: "")
     }
 case "numberparse":
@@ -456,6 +484,13 @@ case "numberparse":
         guard fields.count == 3 else { continue }
         let key = fields[0] + "\t" + fields[1]
         let parser = rules[key] ?? {
+            if fields[1].hasPrefix("currency ") {
+                let code = String(fields[1].dropFirst(9))
+                let formatter = LoadedData.full.currencyFormat.currencyFormatter(currencyCode: code, inLocaleIdentifier: fields[0])
+                let made = CurrencyParser(formatter, tables: LoadedData.full.currencyFormat, locale: fields[0]).rules
+                rules[key] = made
+                return made
+            }
             let made = fields[1] == "percent"
                 ? NumberParseRules(writer: LoadedData.full.numberFormat.percentFormatter(inLocaleIdentifier: fields[0]).writer)
                 : NumberParseRules(writer: LoadedData.full.numberFormat.decimalFormatter(inLocaleIdentifier: fields[0]).writer)
@@ -464,7 +499,8 @@ case "numberparse":
         }()
         let result = parser.parse(fields[2])
         let value = result.special ?? result.value?.description ?? "?"
-        out += line + "\t" + (result.success ? "ok \(result.end) \(value)" : "fail \(result.end)") + "\n"
+        let currency = result.currency.map { " " + $0 } ?? ""
+        out += line + "\t" + (result.success ? "ok \(result.end) \(value)\(currency)" : "fail \(result.end)") + "\n"
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
     }
     print(out, terminator: "")
