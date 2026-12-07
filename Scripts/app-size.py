@@ -145,6 +145,22 @@ var total = 0
 for _ in 0..<Int(CommandLine.arguments[2])! { for zone in zones { for m in moments { total &+= formatter.format(secondsSince1970: m, in: zone).utf8.count } } }
 print(total)
 ''', []),
+    # Overnight T17: the same apps with the names of zones (the product TimeZoneNames); without it a zone is its offset.
+    "date-zone-names": (["DatePatterns", "TimeZoneNames"], '''import DatePatterns
+import TimeZoneNames
+let formatter = DatePatternFormatter(pattern: "d. MMMM y, HH:mm z", calendar: .gregorian, locale: "de")
+print(formatter.format(secondsSince1970: Double(CommandLine.arguments.last!) ?? 1_700_000_000, in: TimeZoneRules(identifier: "Europe/Berlin")!))
+''', []),
+    "zone-loop-names": (["DatePatterns", "TimeZoneNames"], '''import DatePatterns
+import TimeZoneNames
+let zones = ["Europe/Berlin", "America/New_York", "America/Los_Angeles", "Asia/Kolkata", "Australia/Sydney", "America/Sao_Paulo",
+             "Africa/Cairo", "America/Indiana/Knox"].map { TimeZoneRules(identifier: $0)! }
+let formatter = DatePatternFormatter(pattern: CommandLine.arguments[1], calendar: .gregorian, locale: "de")
+let moments: [Double] = (0..<125).map { 631_152_000 + Double($0) * 1_580_123.0 }
+var total = 0
+for _ in 0..<Int(CommandLine.arguments[2])! { for zone in zones { for m in moments { total &+= formatter.format(secondsSince1970: m, in: zone).utf8.count } } }
+print(total)
+''', []),
     "sortkey-loop": (["Collation"], '''import Collation
 let collator = CommandLine.arguments[1] == "ja" ? Collator(locale: .ja) : Collator(locale: .zh)
 let lines = CommandLine.arguments[2].split(separator: "|").map(String.init)

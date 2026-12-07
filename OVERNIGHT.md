@@ -249,7 +249,7 @@ pinned tests (`keywordsAgainstICU4C`: 448 cases).
 - Status: running (since 16:48, expected end 20:00–22:00)
 - From: the review of 2026-12-04, item 1 (the user: "A, add it to overnight"); T12's measurement
 - Estimate: about 3–5 h
-- Where it stopped: —
+- Where it stopped: step 1 done (a1dfa80): the module and product TimeZoneNames (ZoneNames, the name forms z, v, O, Z4, V/VVV/VVVV), DatePatterns keeps the ISO 8601 offsets, root's GMT and VV, and calls the names through icu4s_zone_names_hook; the data tool writes the hook, empties zones/names without the product, notes it; all tests pass (1,032 + 214 + 33). Now: the sizes before and after (16:55, ~15 min), then the comparisons dates/intervals/relative/messageformat, then the cache in the product.
 
 **The names of zones out of DatePatterns.** Every date app carries 34.7 KB of zone code today, also one whose patterns
 show no zone (DatePatterns' public `format(secondsSince1970:in:)` reaches it; decision 175). Move the names of zones
@@ -550,3 +550,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 15:54 T19 started.
 - 16:44 T19 comparison done (22 components, 15:54–16:44; dates 1,731 s, numbers 294, converters 254, names 161, translit 138, units 128, zones 91): all as committed but dates (keyword identifiers 5,006 -> 5,005, as expected), numbers (usage 5,993 -> 5,988, as expected) and names (709,271 differences: icu4s-verify's localenames passed ICU4C's items in ICU's form to the library).
 - 16:48 icu4s-verify localenames reads the items through LocaleForm.bcp47 (as the golden test); names again: 312,202 = 166,751 as committed + 145,451 on 75 identifiers that exist only in ICU's form (x_private, i_klingon, en@a=b;c, en_US.UTF-8, ...; the golden test's 715 in its sample). T19 done.
+- 16:48 T17 started.
+- 16:52 T17 step 1: TimeZoneNames built, all tests pass; a1dfa80. 16:55 sizes before/after started.
