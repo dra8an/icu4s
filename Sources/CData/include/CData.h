@@ -73,6 +73,7 @@ extern const uint8_t icu4s_segmentation_dictionaries_v1[];   // segmentation/dic
 extern const uint8_t icu4s_segmentation_sentence_abbreviations_v1[];   // segmentation/sentence/abbreviations
 extern const uint8_t icu4s_names_person_v1[];   // names/person
 extern const uint8_t icu4s_locales_transforms_v1[];   // locales/transforms
+extern const uint8_t icu4s_numbers_spellout_v1[];   // numbers/spellout
 extern const uint8_t icu4s_properties_Alpha_v1[];   // properties/Alpha
 extern const uint8_t icu4s_properties_AHex_v1[];   // properties/AHex
 extern const uint8_t icu4s_properties_Bidi_C_v1[];   // properties/Bidi_C
@@ -307,6 +308,13 @@ static inline icu4s_charset_detection_data icu4s_charset_detection_data_table(vo
 typedef struct ICU4S_NAME("GenderData") icu4s_gender_data { /** The table of the kind gender. */ const uint8_t * _Nonnull table; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_gender_data;
 /// The app's data for the gender of a list of persons.
 static inline icu4s_gender_data icu4s_gender_data_table(void) ICU4S_NAME("getter:GenderData.table()") { icu4s_gender_data value = { icu4s_gender_v1, icu4s_locales_v1 }; return value; }
+
+// Spelled-out numbers: the rules of ICU's rule-based number format: numbers/spellout, plurals, numbers.
+/// The app's data for spelled-out numbers: the rules of ICU's rule-based number format (the kinds numbers/spellout, plurals, numbers). The data tool writes the tables into the app; the functions of this
+/// type read them.
+typedef struct ICU4S_NAME("SpelledOutNumberData") icu4s_spelled_out_number_data { /** The table of the kind numbers/spellout. */ const uint8_t * _Nonnull rules; /** The table of the kind plurals. */ const uint8_t * _Nonnull plurals; /** The table of the kind numbers. */ const uint8_t * _Nonnull numbers; /** The list of the locales of the data, which every table shares. */ const uint8_t * _Nonnull locales; } icu4s_spelled_out_number_data;
+/// The app's data for spelled-out numbers: the rules of ICU's rule-based number format.
+static inline icu4s_spelled_out_number_data icu4s_spelled_out_number_data_tables(void) ICU4S_NAME("getter:SpelledOutNumberData.tables()") { icu4s_spelled_out_number_data value = { icu4s_numbers_spellout_v1, icu4s_plurals_v1, icu4s_numbers_v1, icu4s_locales_v1 }; return value; }
 
 // The likely subtags and aliases of locales (maximize, minimize, canonicalize): locales/transforms.
 /// The app's data for the likely subtags and aliases of locales (maximize, minimize, canonicalize) (the kind locales/transforms). The data tool writes the tables into the app; the functions of this

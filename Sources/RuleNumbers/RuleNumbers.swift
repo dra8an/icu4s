@@ -78,11 +78,11 @@ enum PreparedRuleNumbers {
 /// The rules of a numbering system, read once (made by `PreparedRuleNumbers`, kept for the process): a final class
 /// with only constants, as the project's rule for read-only state (S2, 2026-11-28: as a struct, each engine, rule set and
 /// rule that was read was copied, with its arrays retained).
-final class RuleNumbers: Sendable {
+package final class RuleNumbers: Sendable {
     /// The symbols of the locale for a decimal pattern of a rule: the decimal and group separators, the minus sign.
-    final class Symbols: Sendable {
+    package final class Symbols: Sendable {
         let decimal: String, group: String, minus: String
-        init(decimal: String = ".", group: String = ",", minus: String = "-") {
+        package init(decimal: String = ".", group: String = ",", minus: String = "-") {
             (self.decimal, self.group, self.minus) = (decimal, group, minus)
         }
     }
@@ -118,9 +118,21 @@ final class RuleNumbers: Sendable {
         var ruleBefore: Int?
         /// ">>" and ">>>" in a fraction rule: the digits one by one; ">>" with a space between them.
         var byDigits = false, spaces = true
+        /// "<%name<<" in a fraction rule set (NumeratorSubstitution's withZeros): the zeros after the decimal point
+        /// before the numerator are written as words too.
+        var withZeros = false
     }
 
-    enum RuleKind: Sendable { case normal, negative, improperFraction, properFraction, master }
+    enum RuleKind: Sendable { case normal, negative, improperFraction, properFraction, master, infinity, notANumber }
+
+    /// A plural text of a rule ("$(cardinal,one{tysiąc}few{tysiące}other{tysięcy})$"): where it is in the rule's text
+    /// (the scalars from `start` to `end`, "$(" to ")$"), the kind of plural rules, and the text of each form
+    /// (NFRule's rulePatternFormat, a PluralFormat).
+    struct Plural: Sendable {
+        var start: Int, end: Int
+        var ordinal: Bool
+        var forms: [(keyword: String, text: [Unicode.Scalar])]
+    }
 
     /// A rule while the rules are read.
     struct RuleDraft {
@@ -130,6 +142,9 @@ final class RuleNumbers: Sendable {
         var exponent = 0
         var text: [Unicode.Scalar] = []
         var substitutions: [Substitution] = []
+        var plural: Plural?
+        /// A fraction rule with "," as its decimal point ("x,x"): for the locales with a decimal comma.
+        var comma = false
 
         var divisor: Int64 { RuleNumbers.power(radix, exponent) }
     }
@@ -139,6 +154,9 @@ final class RuleNumbers: Sendable {
         var name: String
         var rules: [RuleDraft] = []
         var negative: RuleDraft?, improperFraction: RuleDraft?, properFraction: RuleDraft?, master: RuleDraft?
+        var infinity: RuleDraft?, notANumber: RuleDraft?
+        /// The fraction rules with "," ("x,x", "0,x", "x,0"), used when the decimal separator is ",".
+        var commaImproper: RuleDraft?, commaProper: RuleDraft?, commaMaster: RuleDraft?
     }
 
     /// A rule, read.
@@ -146,10 +164,11 @@ final class RuleNumbers: Sendable {
         let kind: RuleKind, base: Int64, radix: Int64, exponent: Int, divisor: Int64
         let text: [Unicode.Scalar]
         let substitutions: [Substitution]
+        let plural: Plural?
 
         init(_ draft: RuleDraft) {
             (kind, base, radix, exponent, divisor) = (draft.kind, draft.base, draft.radix, draft.exponent, draft.divisor)
-            (text, substitutions) = (draft.text, draft.substitutions)
+            (text, substitutions, plural) = (draft.text, draft.substitutions, draft.plural)
         }
 
         /// NFRule::shouldRollBack: an exact multiple of the divisor takes the rule before, when this rule's base is not one.
@@ -164,21 +183,34 @@ final class RuleNumbers: Sendable {
         let name: String
         let rules: [Rule]
         let negative: Rule?, improperFraction: Rule?, properFraction: Rule?, master: Rule?
+        let infinity: Rule?, notANumber: Rule?
 
-        init(_ draft: RuleSetDraft) {
+        /// The fraction rules for a decimal point ("." or ","): of that point, else of the other (NFRuleSet keeps the
+        /// rule of the symbols' decimal point).
+        init(_ draft: RuleSetDraft, comma: Bool) {
             (name, rules) = (draft.name, draft.rules.map(Rule.init))
-            (negative, improperFraction) = (draft.negative.map(Rule.init), draft.improperFraction.map(Rule.init))
-            (properFraction, master) = (draft.properFraction.map(Rule.init), draft.master.map(Rule.init))
+            negative = draft.negative.map(Rule.init)
+            improperFraction = ((comma ? draft.commaImproper : nil) ?? draft.improperFraction ?? draft.commaImproper).map(Rule.init)
+            properFraction = ((comma ? draft.commaProper : nil) ?? draft.properFraction ?? draft.commaProper).map(Rule.init)
+            master = ((comma ? draft.commaMaster : nil) ?? draft.master ?? draft.commaMaster).map(Rule.init)
+            (infinity, notANumber) = (draft.infinity.map(Rule.init), draft.notANumber.map(Rule.init))
         }
     }
 
     let sets: [RuleSet]
     let symbols: Symbols
+    /// The rule sets that a fraction substitution names (">%%spellout-fraction>"): fraction rule sets, whose rule is
+    /// the one whose base fits the fraction best and whose "<<" is the numerator (NFRuleSet::makeIntoFractionRuleSet).
+    let fractionSets: Set<Int>
+    /// The plural keyword of a number for the plural texts of the rules ("one", "few", "other"), cardinal or ordinal,
+    /// from the locale's plural rules; nil: "other" (the numbering systems have no plural texts).
+    let pluralKeyword: (@Sendable (_ ordinal: Bool, _ value: Int) -> String)?
 
     /// The rules of a system: rule sets "%name:" each with its rules ("10: ժ[>>];"). The first set is the one that
     /// formats. nil for a text that cannot be read.
-    init?(_ text: String, symbols: Symbols = Symbols()) {
+    package init?(_ text: String, symbols: Symbols = Symbols(), pluralKeyword: (@Sendable (Bool, Int) -> String)? = nil) {
         self.symbols = symbols
+        self.pluralKeyword = pluralKeyword
         // The rule sets, and the text of their rules.
         var bodies: [(String, String)] = []
         var rest = Substring(text)
@@ -206,11 +238,24 @@ final class RuleNumbers: Sendable {
         for (name, body) in bodies {
             var set = RuleSetDraft(name: name)
             for description in body.split(separator: ";", omittingEmptySubsequences: true) {
-                guard RuleNumbers.add(String(description), to: &set, names: names) else { return nil }
+                guard RuleNumbers.add(String(description), to: &set, names: names) else {
+                    RuleNumbers.lastFailure.withLock { $0 = name + " | " + String(description) }
+                    return nil
+                }
             }
             drafts.append(set)
         }
-        sets = drafts.map(RuleSet.init)
+        let comma = symbols.decimal == ","
+        sets = drafts.map { RuleSet($0, comma: comma) }
+        var fractions = Set<Int>()
+        for set in sets {
+            for rule in set.rules + [set.improperFraction, set.properFraction, set.master].compactMap({ $0 }) {
+                for substitution in rule.substitutions where substitution.kind == .fraction && !substitution.byDigits {
+                    if case .set(let index) = substitution.target { fractions.insert(index) }
+                }
+            }
+        }
+        fractionSets = fractions
     }
 
     // MARK: Reading the rules
@@ -249,6 +294,11 @@ final class RuleNumbers: Sendable {
         case "x.x": rule.kind = .improperFraction
         case "0.x": rule.kind = .properFraction
         case "x.0": rule.kind = .master
+        case "x,x": (rule.kind, rule.comma) = (.improperFraction, true)
+        case "0,x": (rule.kind, rule.comma) = (.properFraction, true)
+        case "x,0": (rule.kind, rule.comma) = (.master, true)
+        case "Inf": rule.kind = .infinity
+        case "NaN": rule.kind = .notANumber
         default:
             let parts = head.split(separator: "/")
             guard let base = Int64(parts[0]) else { return false }
@@ -258,8 +308,10 @@ final class RuleNumbers: Sendable {
         }
         let predecessor = set.rules.isEmpty ? nil : set.rules.count - 1
         if let open = scalars.firstIndex(of: "["), let close = scalars[open...].firstIndex(of: "]"), rule.kind != .negative, rule.kind != .properFraction {
-            let without = Array(scalars[..<open]) + Array(scalars[(close + 1)...])
-            let with = Array(scalars[..<open]) + Array(scalars[(open + 1)..<close]) + Array(scalars[(close + 1)...])
+            // "[a|b]": a in the rule with the text, b in the rule of the exact multiple (NFRule::makeRules, orElseOp).
+            let bar = scalars[open..<close].firstIndex(of: "|")
+            let without = Array(scalars[..<open]) + (bar.map { Array(scalars[($0 + 1)..<close]) } ?? []) + Array(scalars[(close + 1)...])
+            let with = Array(scalars[..<open]) + Array(scalars[(open + 1)..<(bar ?? close)]) + Array(scalars[(close + 1)...])
             if rule.kind == .normal, rule.divisor != 0, rule.base % rule.divisor == 0 {
                 var exact = rule
                 guard extract(without, into: &exact, names: names, predecessor: predecessor) else { return false }
@@ -273,9 +325,11 @@ final class RuleNumbers: Sendable {
         switch rule.kind {
         case .normal: set.rules.append(rule)
         case .negative: set.negative = rule
-        case .improperFraction: set.improperFraction = rule
-        case .properFraction: set.properFraction = rule
-        case .master: set.master = rule
+        case .improperFraction: if rule.comma { set.commaImproper = rule } else { set.improperFraction = rule }
+        case .properFraction: if rule.comma { set.commaProper = rule } else { set.properFraction = rule }
+        case .master: if rule.comma { set.commaMaster = rule } else { set.master = rule }
+        case .infinity: set.infinity = rule
+        case .notANumber: set.notANumber = rule
         }
         return true
     }
@@ -305,7 +359,9 @@ final class RuleNumbers: Sendable {
                 if mark == "<", end + 1 < text.count, text[end + 1] == "<" { end += 1 }
             }
             let token = String(String.UnicodeScalarView(text[start...end]))
-            let inner = String(token.dropFirst().dropLast())
+            // "<%name<<" (NFRule's special case; NumeratorSubstitution's fixdesc takes one "<" away).
+            let numeratorWithZeros = mark == "<" && token.count > 3 && token.hasSuffix("<<") && token.dropFirst().first == "%"
+            let inner = String(numeratorWithZeros ? token.dropFirst().dropLast(2) : token.dropFirst().dropLast())
             var target = Target.own
             if inner.hasPrefix("%") {
                 guard let index = names.firstIndex(of: inner) else { return false }
@@ -314,6 +370,7 @@ final class RuleNumbers: Sendable {
                 target = .pattern(DecimalPattern(inner))
             }
             var substitution = Substitution(kind: .same, position: start, target: target)
+            substitution.withZeros = numeratorWithZeros
             switch (mark, rule.kind) {
             case ("<", .negative): return false
             case ("<", .improperFraction), ("<", .properFraction), ("<", .master): substitution.kind = .integral
@@ -334,10 +391,55 @@ final class RuleNumbers: Sendable {
         }
         rule.text = text
         rule.substitutions.sort { $0.position < $1.position }
+        // A plural text, "$(cardinal,one{...}other{...})$" (NFRule::extractSubstitutions, then createPluralFormat).
+        if let start = (0..<max(0, text.count - 1)).first(where: { text[$0] == "$" && text[$0 + 1] == "(" }) {
+            guard let end = (start + 2..<max(start + 2, text.count - 1)).first(where: { text[$0] == ")" && text[$0 + 1] == "$" }),
+                  let comma = text[(start + 2)..<end].firstIndex(of: ",") else { return false }
+            let type = String(String.UnicodeScalarView(text[(start + 2)..<comma]))
+            guard type.hasPrefix("cardinal") || type.hasPrefix("ordinal") else { return false }
+            var forms: [(keyword: String, text: [Unicode.Scalar])] = []
+            var at = comma + 1
+            while at < end {
+                while at < end && text[at] == " " { at += 1 }
+                guard at < end else { break }
+                guard let open = text[at..<end].firstIndex(of: "{") else { return false }
+                // The text of a form, with its braces nested ("{...}").
+                var depth = 0, close = open
+                for i in open..<end {
+                    if text[i] == "{" { depth += 1 } else if text[i] == "}" { depth -= 1; if depth == 0 { close = i; break } }
+                }
+                guard depth == 0, close > open else { return false }
+                let keyword = String(String.UnicodeScalarView(text[at..<open].filter { $0 != " " }))
+                forms.append((keyword, Array(text[(open + 1)..<close])))
+                at = close + 1
+            }
+            guard forms.contains(where: { $0.keyword == "other" }) else { return false }
+            rule.plural = Plural(start: start, end: end + 2, ordinal: type.hasPrefix("ordinal"), forms: forms)
+        }
         return true
     }
 
     // MARK: Formatting
+
+    /// The rule that the last reading could not read (for the tests while the reader grows).
+    static let lastFailure = Mutex<String>("")
+
+    /// The index of a rule set by its name ("%spellout-cardinal"); nil if the rules have none.
+    package func setIndex(named name: String) -> Int? { sets.firstIndex { $0.name == name } }
+
+    /// The names of the rule sets, in their order.
+    package var setNames: [String] { sets.map(\.name) }
+
+    /// A number in a rule set: a whole number below 2^63 by the rules of whole numbers, else as a Double.
+    package func text(_ number: Int64, set index: Int) -> String {
+        var out: [Unicode.Scalar] = []
+        format(number, set: index, depth: 0, into: &out)
+        return String(String.UnicodeScalarView(out))
+    }
+
+    package func text(_ number: Double, set index: Int) -> String {
+        String(String.UnicodeScalarView(scalars(number, set: index)))
+    }
 
     /// A whole number in the first rule set.
     func format(_ number: Int64) -> String {
@@ -352,11 +454,10 @@ final class RuleNumbers: Sendable {
     }
 
     /// The text of a number as Unicode scalars (what `format` writes).
-    func scalars(_ number: Double) -> [Unicode.Scalar] {
-        guard number.isFinite else { return Array((number.isNaN ? "NaN" : (number < 0 ? symbols.minus : "") + "∞").unicodeScalars) }
+    func scalars(_ number: Double, set index: Int = 0) -> [Unicode.Scalar] {
         var out: [Unicode.Scalar] = []
         out.reserveCapacity(32)
-        format(number, set: 0, depth: 0, into: &out)
+        format(number, set: index, depth: 0, into: &out)
         return out
     }
 
@@ -373,8 +474,18 @@ final class RuleNumbers: Sendable {
     func format(_ number: Double, set index: Int, depth: Int, into out: inout [Unicode.Scalar]) {
         let set = sets[index]
         guard depth < 64 else { out.append(contentsOf: String(number).unicodeScalars); return }
-        // NFRuleSet::findDoubleRule.
+        if fractionSets.contains(index), let rule = fractionRule(number, set) { return apply(rule, set: index, double: number, depth: depth, into: &out) }
+        // NFRuleSet::findDoubleRule: NaN, a negative number, an infinity (the rule of the set, else the symbol).
+        if number.isNaN {
+            if let rule = set.notANumber { return apply(rule, set: index, double: number, depth: depth, into: &out) }
+            return out.append(contentsOf: "NaN".unicodeScalars)
+        }
         if number < 0, let negative = set.negative { return apply(negative, set: index, double: number, depth: depth, into: &out) }
+        if number.isInfinite {
+            if let rule = set.infinity { return apply(rule, set: index, double: number, depth: depth, into: &out) }
+            if number < 0 { out.append(contentsOf: symbols.minus.unicodeScalars) }
+            return out.append("∞")
+        }
         if number != number.rounded(.down) {
             if number < 1, let proper = set.properFraction { return apply(proper, set: index, double: number, depth: depth, into: &out) }
             if let improper = set.improperFraction { return apply(improper, set: index, double: number, depth: depth, into: &out) }
@@ -384,6 +495,34 @@ final class RuleNumbers: Sendable {
         // number itself.
         guard let rule = normalRule(RuleNumbers.whole(number + 0.5), set) else { return }
         apply(rule, set: index, double: number, depth: depth, into: &out)
+    }
+
+    /// NFRuleSet::findFractionRuleSetRule: the rule whose base makes the fraction closest to a whole number (by their
+    /// least common multiple); of 2 rules with the same base, the second for a numerator other than 1.
+    func fractionRule(_ number: Double, _ set: RuleSet) -> Rule? {
+        guard let first = set.rules.first else { return nil }
+        func gcd(_ a: Int64, _ b: Int64) -> Int64 { b == 0 ? a : gcd(b, a % b) }
+        var lcm = first.base
+        for rule in set.rules.dropFirst() where rule.base > 0 {
+            let divisor = gcd(lcm, rule.base)
+            lcm = divisor == 0 ? lcm : (lcm / divisor).multipliedReportingOverflow(by: rule.base).partialValue
+        }
+        guard lcm > 0 else { return nil }
+        let numerator = RuleNumbers.whole(number * Double(lcm) + 0.5)
+        var difference = Int64.max, winner = 0
+        for (i, rule) in set.rules.enumerated() {
+            var temp = numerator.multipliedReportingOverflow(by: rule.base).partialValue % lcm
+            if lcm - temp < temp { temp = lcm - temp }
+            if temp < difference {
+                (difference, winner) = (temp, i)
+                if difference == 0 { break }
+            }
+        }
+        if winner + 1 < set.rules.count, set.rules[winner + 1].base == set.rules[winner].base {
+            let n = Double(set.rules[winner].base) * number
+            if n < 0.5 || n >= 2 { winner += 1 }
+        }
+        return set.rules[winner]
     }
 
     /// NFRuleSet::findNormalRule: the rule with the largest base that is not above the number.
@@ -406,7 +545,8 @@ final class RuleNumbers: Sendable {
 
     /// NFRule::doFormat for a whole number.
     func apply(_ rule: Rule, set index: Int, int number: Int64, depth: Int, into out: inout [Unicode.Scalar]) {
-        assemble(rule, into: &out) { substitution, out in
+        let pluralValue = rule.plural == nil ? 0 : Int(truncatingIfNeeded: Int32(truncatingIfNeeded: number / RuleNumbers.power(rule.radix, rule.exponent)))
+        assemble(rule, pluralValue: pluralValue, into: &out) { substitution, out in
             switch substitution.kind {
             case .multiplier: self.write(number / substitution.divisor, substitution.target, set: index, depth: depth, into: &out)
             case .modulus:
@@ -422,8 +562,30 @@ final class RuleNumbers: Sendable {
 
     /// NFRule::doFormat for a number that may have a fraction.
     func apply(_ rule: Rule, set index: Int, double number: Double, depth: Int, into out: inout [Unicode.Scalar]) {
-        assemble(rule, into: &out) { substitution, out in
+        var pluralValue = 0
+        if rule.plural != nil {
+            let power = Double(RuleNumbers.power(rule.radix, rule.exponent))
+            let value = 0 <= number && number < 1 ? (number * power).rounded() : number / power
+            pluralValue = value.isFinite && abs(value) < 2_147_483_648 ? Int(value) : 0
+        }
+        assemble(rule, pluralValue: pluralValue, into: &out) { substitution, out in
             switch substitution.kind {
+            case .multiplier where self.fractionSets.contains(index):
+                // NumeratorSubstitution: the fraction times the rule's base, with its zeros first for "<<".
+                let value = number * Double(rule.base)
+                let whole = RuleNumbers.whole(value)
+                let target = substitution.target.setIndex ?? 0
+                if substitution.withZeros {
+                    var n = whole
+                    while true {
+                        n = n.multipliedReportingOverflow(by: 10).partialValue
+                        guard n < rule.base else { break }
+                        self.format(Int64(0), set: target, depth: depth + 1, into: &out)
+                        out.append(" ")
+                    }
+                }
+                if value == Double(whole) { return self.format(whole, set: target, depth: depth + 1, into: &out) }
+                self.format(value, set: target, depth: depth + 1, into: &out)
             case .multiplier:
                 let divisor = Double(substitution.divisor)
                 let value = substitution.target.isPattern ? number / divisor : (number / divisor).rounded(.down)
@@ -449,16 +611,33 @@ final class RuleNumbers: Sendable {
         }
     }
 
-    /// The text of a rule with the text of each substitution at its place.
-    func assemble(_ rule: Rule, into out: inout [Unicode.Scalar],
+    /// The text of a rule with the text of each substitution at its place, and its plural text in the form of
+    /// `pluralValue` (NFRule::doFormat: a substitution after the plural text moves with it).
+    func assemble(_ rule: Rule, pluralValue: Int = 0, into out: inout [Unicode.Scalar],
                   _ value: (Substitution, inout [Unicode.Scalar]) -> Void) {
+        guard let plural = rule.plural else {
+            var from = 0
+            for substitution in rule.substitutions {
+                out.append(contentsOf: rule.text[from..<substitution.position])
+                value(substitution, &out)
+                from = substitution.position
+            }
+            out.append(contentsOf: rule.text[from...])
+            return
+        }
+        let keyword = pluralKeyword?(plural.ordinal, pluralValue) ?? "other"
+        let form = plural.forms.first(where: { $0.keyword == "=" + String(pluralValue) })?.text
+            ?? plural.forms.first(where: { $0.keyword == keyword })?.text ?? plural.forms.first(where: { $0.keyword == "other" })!.text
+        let text = Array(rule.text[..<plural.start]) + form + Array(rule.text[plural.end...])
+        let shift = form.count - (plural.end - plural.start)
         var from = 0
         for substitution in rule.substitutions {
-            out.append(contentsOf: rule.text[from..<substitution.position])
+            let position = substitution.position > plural.start ? substitution.position + shift : substitution.position
+            out.append(contentsOf: text[from..<position])
             value(substitution, &out)
-            from = substitution.position
+            from = position
         }
-        out.append(contentsOf: rule.text[from...])
+        out.append(contentsOf: text[from...])
     }
 
     func write(_ number: Int64, _ target: Target, set index: Int, depth: Int, into out: inout [Unicode.Scalar]) {

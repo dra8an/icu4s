@@ -226,6 +226,10 @@ public final class LoadedData: @unchecked Sendable {
         LocaleDisplayNames(languages: UnsafePointer(tables["names/languages"]!), scripts: UnsafePointer(tables["names/scripts"]!),
                               regions: UnsafePointer(tables["names/regions"]!), names: UnsafePointer(tables["names/locales"]!), locales: UnsafePointer(list))
     }
+    public var spelledOutNumberData: SpelledOutNumberData {
+        SpelledOutNumberData(rules: UnsafePointer(tables["numbers/spellout"]!), plurals: UnsafePointer(tables["plurals"]!),
+                             numbers: UnsafePointer(tables["numbers"]!), locales: UnsafePointer(list))
+    }
     public var numberFormat: NumberFormat {
         NumberFormat(numbers: UnsafePointer(tables["numbers"]!), locales: UnsafePointer(list))
     }

@@ -50,6 +50,7 @@ from kind_spoof import Spoof  # noqa: E402
 from kind_alphaindex import AlphaIndex, AlphaIndexEnglish  # noqa: E402
 from kind_charsetdetection import CharsetDetection  # noqa: E402
 from kind_gender import Gender  # noqa: E402
+from kind_spellout import Spellout  # noqa: E402
 from kind_locales import Locales  # noqa: E402
 import kind_stringprep  # noqa: E402
 from kind_transliteration import Transliteration  # noqa: E402
@@ -115,6 +116,7 @@ SYMBOLS = {
     "collation/implicithan": "icu4s_collation_implicithan_v1",
     "charsetdetection": "icu4s_charsetdetection_v1",
     "gender": "icu4s_gender_v1",
+    "numbers/spellout": "icu4s_numbers_spellout_v1",
     "stringprep/rfc3491": "icu4s_stringprep_rfc3491_v1",
     "stringprep/rfc3530cs": "icu4s_stringprep_rfc3530cs_v1",
     "stringprep/rfc3530csci": "icu4s_stringprep_rfc3530csci_v1",
@@ -161,6 +163,8 @@ VALUES = [
      [("bidi", "bidi"), ("generalCategory", "properties/gc")]),
     ("CharsetDetectionData", "icu4s_charset_detection_data", "table", "Charset detection", [("table", "charsetdetection")]),
     ("GenderData", "icu4s_gender_data", "table", "The gender of a list of persons", [("table", "gender")]),
+    ("SpelledOutNumberData", "icu4s_spelled_out_number_data", "tables", "Spelled-out numbers: the rules of ICU's rule-based number format",
+     [("rules", "numbers/spellout"), ("plurals", "plurals"), ("numbers", "numbers")]),
     ("LocaleTransformData", "icu4s_locale_transform_data", "table", "The likely subtags and aliases of locales (maximize, minimize, canonicalize)",
      [("table", "locales/transforms")]),
     ("UnicodeSetPatterns", "icu4s_unicodeset_patterns", "table", "The sets of the literal patterns of an app (decision 144)", [("table", "unicodeset/patterns")]),
@@ -249,7 +253,8 @@ def pack(args):
     numbers = Numbers(args.cldr)
     kinds = [Regions(), DateNames(args.cldr), numbers, DatePatterns(), rules, ZoneNames(args.cldr, rules), Plurals(args.cldr), Compact(),
              Currencies(args.cldr, numbers), Units(args.cldr), UnitConversion(args.cldr), Languages(args.cldr), Scripts(), LocaleNames(args.cldr),
-             Converters(args.mappings), ConverterNames(args.mappings), RelativeDates(args.cldr), DateIntervals(), RegionPreferences(args.cldr), Lists()]
+             Converters(args.mappings), ConverterNames(args.mappings), RelativeDates(args.cldr), DateIntervals(), RegionPreferences(args.cldr), Lists(),
+             Spellout(args.cldr)]
     normalization = Normalization(os.path.join(args.unidata, "norm2"))
     kinds += [normalization, NormalizationCompat(normalization)]
     segmentation = Segmentation(os.path.join(os.path.dirname(args.unidata), "brkitr"), args.brk)
