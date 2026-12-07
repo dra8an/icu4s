@@ -1,0 +1,7 @@
+# Scripts/app-size.py at 60db210+
+# case	stripped	over reference	content	content over reference	data bytes	property kinds (bytes)
+reference	95600	+0	40241	+0	5986	0 kinds, 0 bytes
+datepattern-format	336016	+240416	260627	+220386	17138	0 kinds, 0 bytes
+datepattern-parse	373632	+278032	307675	+267434	17138	0 kinds, 0 bytes
+datetime-format	563440	+467840	466411	+426170	17138	0 kinds, 0 bytes
+datetime-parse	619312	+523712	517881	+477640	17138	0 kinds, 0 bytes

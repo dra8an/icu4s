@@ -6,7 +6,8 @@
 import os, re, sys
 D76 = "not applicable", "by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests"
 PARSE = "waiting", "parsing (not planned yet; your decision)"
-# Number parsing is built (decisions 219, 228; overnight T21): what is left of its tests is porting work.
+# Number and date parsing are built (decisions 219, 228, 229; overnight T21, T22): what is left of their tests is porting work.
+DATEPARSE = "missing", "strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219)"
 NUMPARSE = "missing", "strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219)"
 R = {}
 R["caltest.cpp"] = [
@@ -76,7 +77,7 @@ R["dtfmttst.cpp"] = [
  (r"TestFieldPosition|Test20741_ABFields", *FPOS),
  (r"Test22023_UTCWithMinusZero", "missing", "formats -1e-9 ms with 'h a' in UTC (checks only that it works): portable"),
  (r"TestEquals|TestHost|TestHostClone|TestHebrewClone|TestDateFormatSymbolsClone|TestAdoptCalendarLeak|TestInvalidStyles", *NA_OBJ),
- (r".*", *PARSE),
+ (r".*", *DATEPARSE),
 ]
 R["numrgts.cpp"] = [
  (r"Test4059870|Test4095713|Test4092561|Test4052223|Test4106662|Test4114639|Test4108738|Test4145457|Test4162198|Test4162852|Test4167494|Test4170798|Test4216742|TestJ691|Test8199|Test9109|Test9780", *NUMPARSE),
@@ -142,14 +143,14 @@ TZOBJ = "not built", "time zone objects with rules of their own (SimpleTimeZone,
 TZIDS = "not built", "the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)"
 R["incaltst.cpp"] = [
  (r"TestTypes", "missing", "the calendar of a locale (with ca and the region): portable in part with the preferred-calendar function (decision 83); the th_TH_TRADITIONAL cases are old forms"),
- (r"TestJapanese3860", *PARSE),
+ (r"TestJapanese3860", *DATEPARSE),
  (r".*", *D76),
 ]
 R["dtfmrgts.cpp"] = [
  (r"Test4100302", "not applicable", "Java serialization"),
  (r"Test4071441", *NA_OBJ),
  (r"TestT10858", "not built", "a TimeZoneFormat object with a GMT pattern set by code"),
- (r".*", *PARSE),
+ (r".*", *DATEPARSE),
 ]
 R["tztest.cpp"] = [
  (r"TestGenericAPI|TestRuleAPI|TestDSTSavings|TestAlternateRules|TestFebruary|TestCustomParse|TestGMTMinus24ICU22526", *TZOBJ),
@@ -193,7 +194,7 @@ R["cdattst.c"] = [
  (r"TestOverrideNumberFormat", "not built", "a number format object per field set by code (udat_setNumberFormatForField)"),
  (r"TestFormatForFields", *FPOS),
  (r"TestMapDateToCalFields|TestRelativeCrash|TestLocaleNameCrash|TestInvalidStyles", *NA_C),
- (r".*", *PARSE),
+ (r".*", *DATEPARSE),
 ]
 R["ccapitst.c"] = [
  (r"TestJ932", "covered", "ConverterAPITests (its bug1-bug3 parts)"),
@@ -209,9 +210,9 @@ R["numbertest_range.cpp"] = [
 R["tzfmttst.cpp"] = [
  (r"TestFormatTZDBNames|TestFormatTZDBNamesAllZoneCoverage|Test22614GetMetaZoneNamesNotCrash", "not built", "the TZDB abbreviations (TimeZoneNames::createTZDBInstance)"),
  (r"TestAdoptDefaultThreadSafe", "not applicable", "the default time zone of the process"),
- (r".*", *PARSE),
+ (r".*", *DATEPARSE),
 ]
-R["cdtrgtst.c"] = [(r".*", *PARSE)]
+R["cdtrgtst.c"] = [(r".*", *DATEPARSE)]
 R["nccbtst.c"] = [
  (r"TestCallBackFailure", *NA_C),
  (r".*", "cases", "CallbackTests: the cases of the functions it calls (Tests/Golden/c-callback-cases.tsv)"),
@@ -265,7 +266,7 @@ R["reldatefmttest.cpp"] = [
 ]
 R["cdtdptst.c"] = [
  (r"TestBooleanAttributes", *NA_C),
- (r".*", *PARSE),
+ (r".*", *DATEPARSE),
 ]
 R["numbertest_skeletons.cpp"] = [
  (r"defaultTokens|perUnitToSkeleton", *SKEL),
@@ -273,8 +274,8 @@ R["numbertest_skeletons.cpp"] = [
 ]
 
 R["compactdecimalformattest.cpp"] = [(r"TestFieldPosition", *FPOS), (r".*", *EMPTY)]
-R["dtfmtrtts.cpp"] = [(r".*", *PARSE)]
-R["miscdtfm.cpp"] = [(r"test4099975", "not built", "date symbols set by code (DateFormatSymbols setters)"), (r".*", *PARSE)]
+R["dtfmtrtts.cpp"] = [(r".*", *DATEPARSE)]
+R["miscdtfm.cpp"] = [(r"test4099975", "not built", "date symbols set by code (DateFormatSymbols setters)"), (r".*", *DATEPARSE)]
 R["numbertest_patternstring.cpp"] = [(r".*", *TOPAT)]
 R["numfmtdatadriventest.cpp"] = [
  (r"TestDataDrivenICU4C", "covered", "NumberDataDrivenTests runs the formatting cases of numberformattestspecification.txt (381); its parse cases wait for parsing"),

@@ -307,70 +307,70 @@ intltest	displayoptions_test.cpp	testDisplayOptionsEachElement	not applicable	th
 intltest	displayoptions_test.cpp	testDisplayOptionsUpdating	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	displayoptions_test.cpp	testDisplayOptionsGetIdentifier	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	displayoptions_test.cpp	testDisplayOptionsFromIdentifier	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-intltest	dtfmrgts.cpp	Test4029195	waiting	parsing (not planned yet; your decision)
+intltest	dtfmrgts.cpp	Test4029195	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmrgts.cpp	Test4052408	ported	PortedTests/DateFormatRegressionTests.swift
-intltest	dtfmrgts.cpp	Test4056591	waiting	parsing (not planned yet; your decision)
-intltest	dtfmrgts.cpp	Test4059917	waiting	parsing (not planned yet; your decision)
-intltest	dtfmrgts.cpp	Test4060212	waiting	parsing (not planned yet; your decision)
-intltest	dtfmrgts.cpp	Test4061287	waiting	parsing (not planned yet; your decision)
+intltest	dtfmrgts.cpp	Test4056591	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmrgts.cpp	Test4059917	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmrgts.cpp	Test4060212	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmrgts.cpp	Test4061287	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmrgts.cpp	Test4065240	ported	PortedTests/DateFormatRegressionTests.swift
 intltest	dtfmrgts.cpp	Test4071441	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-intltest	dtfmrgts.cpp	Test4073003	waiting	parsing (not planned yet; your decision)
-intltest	dtfmrgts.cpp	Test4089106	waiting	parsing (not planned yet; your decision)
+intltest	dtfmrgts.cpp	Test4073003	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmrgts.cpp	Test4089106	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmrgts.cpp	Test4100302	not applicable	Java serialization
 intltest	dtfmrgts.cpp	Test4101483	ported	PortedTests/DateFormatRegressionTests.swift
 intltest	dtfmrgts.cpp	Test4103340	ported	PortedTests/DateFormatRegressionTests.swift
-intltest	dtfmrgts.cpp	Test4103341	waiting	parsing (not planned yet; your decision)
-intltest	dtfmrgts.cpp	Test4104136	waiting	parsing (not planned yet; your decision)
-intltest	dtfmrgts.cpp	Test4104522	waiting	parsing (not planned yet; your decision)
-intltest	dtfmrgts.cpp	Test4106807	waiting	parsing (not planned yet; your decision)
-intltest	dtfmrgts.cpp	Test4108407	waiting	parsing (not planned yet; your decision)
-intltest	dtfmrgts.cpp	Test4134203	waiting	parsing (not planned yet; your decision)
+intltest	dtfmrgts.cpp	Test4103341	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmrgts.cpp	Test4104136	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmrgts.cpp	Test4104522	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmrgts.cpp	Test4106807	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmrgts.cpp	Test4108407	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmrgts.cpp	Test4134203	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmrgts.cpp	Test4151631	ported	PortedTests/DateFormatRegressionTests.swift
-intltest	dtfmrgts.cpp	Test4151706	waiting	parsing (not planned yet; your decision)
-intltest	dtfmrgts.cpp	Test4162071	waiting	parsing (not planned yet; your decision)
-intltest	dtfmrgts.cpp	Test4182066	waiting	parsing (not planned yet; your decision)
-intltest	dtfmrgts.cpp	Test4210209	waiting	parsing (not planned yet; your decision)
+intltest	dtfmrgts.cpp	Test4151706	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmrgts.cpp	Test4162071	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmrgts.cpp	Test4182066	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmrgts.cpp	Test4210209	ported	DateFormatParseTests (overnight T22)
 intltest	dtfmrgts.cpp	Test714	ported	PortedTests/DateFormatRegressionTests.swift
 intltest	dtfmrgts.cpp	Test1684	ported	PortedTests/DateFormatRegressionTests.swift
 intltest	dtfmrgts.cpp	Test5554	ported	PortedTests/DateFormatRegressionTests.swift
 intltest	dtfmrgts.cpp	Test9237	ported	PortedTests/DateFormatRegressionTests.swift
-intltest	dtfmrgts.cpp	TestParsing	waiting	parsing (not planned yet; your decision)
+intltest	dtfmrgts.cpp	TestParsing	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmrgts.cpp	Test12902_yWithGregoCalInThaiLoc	ported	PortedTests/DateFormatRegressionTests.swift
-intltest	dtfmrgts.cpp	TestT10334	waiting	parsing (not planned yet; your decision)
-intltest	dtfmrgts.cpp	TestT10619	waiting	parsing (not planned yet; your decision)
-intltest	dtfmrgts.cpp	TestT10855	waiting	parsing (not planned yet; your decision)
+intltest	dtfmrgts.cpp	TestT10334	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmrgts.cpp	TestT10619	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmrgts.cpp	TestT10855	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmrgts.cpp	TestT10858	not built	a TimeZoneFormat object with a GMT pattern set by code
-intltest	dtfmrgts.cpp	TestT10906	waiting	parsing (not planned yet; your decision)
+intltest	dtfmrgts.cpp	TestT10906	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmrgts.cpp	TestT13380	ported	PortedTests/DateFormatRegressionTests.swift
-intltest	dtfmtrtts.cpp	TestDateFormatRoundTrip	waiting	parsing (not planned yet; your decision)
-intltest	dtfmtrtts.cpp	TestCentury	waiting	parsing (not planned yet; your decision)
+intltest	dtfmtrtts.cpp	TestDateFormatRoundTrip	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmtrtts.cpp	TestCentury	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmttst.cpp	TestPatterns	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestEquals	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-intltest	dtfmttst.cpp	TestTwoDigitYearDSTParse	waiting	parsing (not planned yet; your decision)
+intltest	dtfmttst.cpp	TestTwoDigitYearDSTParse	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmttst.cpp	TestFieldPosition	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
-intltest	dtfmttst.cpp	TestPartialParse994	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestRunTogetherPattern985	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestRunTogetherPattern917	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestCzechMonths459	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestLetterDPattern212	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestDayOfYearPattern195	waiting	parsing (not planned yet; your decision)
+intltest	dtfmttst.cpp	TestPartialParse994	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestRunTogetherPattern985	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestRunTogetherPattern917	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestCzechMonths459	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestLetterDPattern212	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestDayOfYearPattern195	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmttst.cpp	TestQuotePattern161	ported	PortedTests/DateFormatTests.swift
-intltest	dtfmttst.cpp	TestBadInput135	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestBadInput135a	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestTwoDigitYear	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestDateFormatZone061	waiting	parsing (not planned yet; your decision)
+intltest	dtfmttst.cpp	TestBadInput135	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestBadInput135a	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestTwoDigitYear	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestDateFormatZone061	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmttst.cpp	TestDateFormatZone146	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestLocaleDateFormat	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestFormattingLocaleTimeSeparator	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestWallyWedel	ported	PortedTests/DateFormatTests.swift
-intltest	dtfmttst.cpp	TestDateFormatCalendar	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestSpaceParsing	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestExactCountFormat	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestWhiteSpaceParsing	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestInvalidPattern	waiting	parsing (not planned yet; your decision)
+intltest	dtfmttst.cpp	TestDateFormatCalendar	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestSpaceParsing	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestExactCountFormat	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestWhiteSpaceParsing	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestInvalidPattern	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmttst.cpp	TestGeneral	ported	PortedTests/DateFormatTests.swift
-intltest	dtfmttst.cpp	TestGreekMay	waiting	parsing (not planned yet; your decision)
+intltest	dtfmttst.cpp	TestGreekMay	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmttst.cpp	TestGenericTime	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestGenericTimeZoneOrder	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestHost	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
@@ -380,7 +380,7 @@ intltest	dtfmttst.cpp	TestShortDays	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestStandAloneDays	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestStandAloneMonths	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestQuarters	ported	PortedTests/DateFormatTests.swift
-intltest	dtfmttst.cpp	TestZTimeZoneParsing	waiting	parsing (not planned yet; your decision)
+intltest	dtfmttst.cpp	TestZTimeZoneParsing	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmttst.cpp	TestRelative	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestRelativeClone	covered	named in PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestHostClone	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
@@ -388,24 +388,24 @@ intltest	dtfmttst.cpp	TestHebrewClone	not applicable	the C++ object API of ICU4C
 intltest	dtfmttst.cpp	TestDateFormatSymbolsClone	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	dtfmttst.cpp	TestTimeZoneDisplayName	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestTimeZoneInLocale	not applicable	the zone from the locale's tz keyword: in icu4s the zone is an argument (decision 71)
-intltest	dtfmttst.cpp	TestRoundtripWithCalendar	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	Test6338	waiting	parsing (not planned yet; your decision)
+intltest	dtfmttst.cpp	TestRoundtripWithCalendar	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	Test6338	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmttst.cpp	Test6726	ported	PortedTests/DateFormatTests.swift
-intltest	dtfmttst.cpp	TestGMTParsing	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	Test6880	waiting	parsing (not planned yet; your decision)
+intltest	dtfmttst.cpp	TestGMTParsing	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	Test6880	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmttst.cpp	TestISOEra	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestFormalChineseDate	ported	PortedTests/DateFormatTests.swift
-intltest	dtfmttst.cpp	TestNumberAsStringParsing	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestStandAloneGMTParse	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestParsePosition	waiting	parsing (not planned yet; your decision)
+intltest	dtfmttst.cpp	TestNumberAsStringParsing	ported	DateFormatParseTests, its strict rows (overnight T22; the lenient rows and the one that reads MMMMM through other widths not applicable, decision 219)
+intltest	dtfmttst.cpp	TestStandAloneGMTParse	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestParsePosition	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmttst.cpp	TestMonthPatterns	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestContext	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestNonGregoFmtParse	ported	PortedTests/DataDrivenFormatTests.swift
 intltest	dtfmttst.cpp	TestFormatsWithNumberSystems	ported	PortedTests/DateFormatTests.swift
-intltest	dtfmttst.cpp	TestDotAndAtLeniency	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestDateFormatLeniency	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestParseMultiPatternMatch	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestParseLeniencyAPIs	waiting	parsing (not planned yet; your decision)
+intltest	dtfmttst.cpp	TestDotAndAtLeniency	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestDateFormatLeniency	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestParseMultiPatternMatch	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestParseLeniencyAPIs	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmttst.cpp	TestNumberFormatOverride	not built	a number format object per field set by code (adoptNumberFormat); icu4s has the numbering-system form of it
 intltest	dtfmttst.cpp	TestCreateInstanceForSkeleton	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestCreateInstanceForSkeletonDefault	covered	named in PortedTests/DateFormatTests.swift
@@ -418,15 +418,15 @@ intltest	dtfmttst.cpp	TestAmPmMidnightNoon	ported	PortedTests/DateFormatTests.sw
 intltest	dtfmttst.cpp	TestFlexibleDayPeriod	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestDayPeriodWithLocales	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestMinuteSecondFieldsInOddPlaces	ported	PortedTests/DateFormatTests.swift
-intltest	dtfmttst.cpp	TestDayPeriodParsing	waiting	parsing (not planned yet; your decision)
-intltest	dtfmttst.cpp	TestParseRegression13744	waiting	parsing (not planned yet; your decision)
+intltest	dtfmttst.cpp	TestDayPeriodParsing	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	dtfmttst.cpp	TestParseRegression13744	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmttst.cpp	TestAdoptCalendarLeak	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	dtfmttst.cpp	Test20741_ABFields	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
 intltest	dtfmttst.cpp	Test22023_UTCWithMinusZero	ported	PortedTests/CalendarDataDrivenTests.swift
-intltest	dtfmttst.cpp	TestNumericFieldStrictParse	waiting	parsing (not planned yet; your decision)
+intltest	dtfmttst.cpp	TestNumericFieldStrictParse	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmttst.cpp	TestHourCycle	ported	PortedTests/DateFormatTests.swift
 intltest	dtfmttst.cpp	TestHCInLocale	ported	PortedTests/DateFormatTests.swift
-intltest	dtfmttst.cpp	TestBogusLocale	waiting	parsing (not planned yet; your decision)
+intltest	dtfmttst.cpp	TestBogusLocale	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	dtfmttst.cpp	TestLongLocale	covered	DateFormatTests (testBogusLocaleAndLongLocale, testDFSCreateForLocale)
 intltest	dtfmttst.cpp	TestChineseCalendar23043	known difference	ICU4C's error beyond the Chinese year 70024 (known-differences.md)
 intltest	dtfmttst.cpp	TestAmPmLengths23114	ported	PortedTests/DateFormatTests.swift
@@ -495,7 +495,7 @@ intltest	incaltst.cpp	TestBug21046IslamicUmalqura	not applicable	by design (deci
 intltest	incaltst.cpp	TestJapanese	covered	named in PortedTests/CalendarDataDrivenTests.swift
 intltest	incaltst.cpp	TestBuddhistFormat	ported	PortedTests/CalendarDataDrivenTests.swift
 intltest	incaltst.cpp	TestJapaneseFormat	ported	PortedTests/CalendarDataDrivenTests.swift
-intltest	incaltst.cpp	TestJapanese3860	waiting	parsing (not planned yet; your decision)
+intltest	incaltst.cpp	TestJapanese3860	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	incaltst.cpp	TestForceGannenNumbering	ported	PortedTests/CalendarDataDrivenTests.swift
 intltest	incaltst.cpp	TestPersian	ported	PortedTests/CalendarDataDrivenTests.swift
 intltest	incaltst.cpp	TestPersianJulianDayToYMD	ported	PortedTests/CalendarDataDrivenTests.swift
@@ -895,7 +895,7 @@ intltest	messageformat2test.cpp	dataDrivenTests	not built	MessageFormat 2 (decis
 intltest	messageformat2test.cpp	testOverrideFunctions	not built	MessageFormat 2 (decision 139)
 intltest	messageformat2test.cpp	testComposeInternalFunctions	not built	MessageFormat 2 (decision 139)
 intltest	messageformat2test.cpp	testCrasherOnSelect	not built	MessageFormat 2 (decision 139)
-intltest	miscdtfm.cpp	test4097450	waiting	parsing (not planned yet; your decision)
+intltest	miscdtfm.cpp	test4097450	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	miscdtfm.cpp	test4099975	not built	date symbols set by code (DateFormatSymbols setters)
 intltest	miscdtfm.cpp	test4117335	ported	PortedTests/DateFormatTests.swift
 intltest	msfmrgts.cpp	Test4074764	ported	PortedTests/MessageFormatTests.swift
@@ -1778,16 +1778,16 @@ intltest	tufmtts.cpp	testGreekWithFallback	ported	PortedTests/NumberTests.swift
 intltest	tufmtts.cpp	testGreekWithSanitization	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 intltest	tufmtts.cpp	test10219Plurals	ported	PortedTests/NumberTests.swift
 intltest	tufmtts.cpp	TestBritishShortHourFallback	ported	PortedTests/NumberTests.swift
-intltest	tzfmttst.cpp	TestTimeZoneRoundTrip	waiting	parsing (not planned yet; your decision)
-intltest	tzfmttst.cpp	TestTimeRoundTrip	waiting	parsing (not planned yet; your decision)
-intltest	tzfmttst.cpp	TestParse	waiting	parsing (not planned yet; your decision)
+intltest	tzfmttst.cpp	TestTimeZoneRoundTrip	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	tzfmttst.cpp	TestTimeRoundTrip	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	tzfmttst.cpp	TestParse	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	tzfmttst.cpp	TestISOFormat	ported	PortedTests/TimeZoneFormatTests.swift
 intltest	tzfmttst.cpp	TestFormat	ported	PortedTests/TimeZoneFormatTests.swift
 intltest	tzfmttst.cpp	TestFormatTZDBNames	not built	the TZDB abbreviations (TimeZoneNames::createTZDBInstance)
 intltest	tzfmttst.cpp	TestFormatCustomZone	ported	PortedTests/TimeZoneFormatTests.swift
 intltest	tzfmttst.cpp	TestFormatTZDBNamesAllZoneCoverage	not built	the TZDB abbreviations (TimeZoneNames::createTZDBInstance)
 intltest	tzfmttst.cpp	TestAdoptDefaultThreadSafe	not applicable	the default time zone of the process
-intltest	tzfmttst.cpp	TestCentralTime	waiting	parsing (not planned yet; your decision)
+intltest	tzfmttst.cpp	TestCentralTime	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 intltest	tzfmttst.cpp	TestBogusLocale	ported	PortedTests/TimeZoneFormatTests.swift
 intltest	tzfmttst.cpp	Test22614GetMetaZoneNamesNotCrash	not built	the TZDB abbreviations (TimeZoneNames::createTZDBInstance)
 intltest	tzfmttst.cpp	Test22615NonASCIIID	ported	PortedTests/TimeZoneFormatTests.swift
@@ -2190,38 +2190,38 @@ cintltst	cdateintervalformattest.c	TestFormatCalendarToResult	ported	PortedTests
 cintltst	cdattst.c	TestDateFormat	ported	PortedTests/DateFormatCTests.swift
 cintltst	cdattst.c	TestRelativeDateFormat	ported	LibraryTests/RelativeDateTests.swift
 cintltst	cdattst.c	TestSymbols	ported	PortedTests/DateFormatCTests.swift
-cintltst	cdattst.c	TestDateFormatCalendar	waiting	parsing (not planned yet; your decision)
+cintltst	cdattst.c	TestDateFormatCalendar	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 cintltst	cdattst.c	TestExtremeDates	ported	PortedTests/DateFormatCTests.swift
 cintltst	cdattst.c	TestAllLocales	ported	PortedTests/DateFormatCTests.swift
 cintltst	cdattst.c	TestRelativeCrash	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cintltst	cdattst.c	TestContext	ported	PortedTests/DateFormatCTests.swift
-cintltst	cdattst.c	TestCalendarDateParse	waiting	parsing (not planned yet; your decision)
+cintltst	cdattst.c	TestCalendarDateParse	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 cintltst	cdattst.c	TestOverrideNumberFormat	not built	a number format object per field set by code (udat_setNumberFormatForField)
-cintltst	cdattst.c	TestParseErrorReturnValue	waiting	parsing (not planned yet; your decision)
+cintltst	cdattst.c	TestParseErrorReturnValue	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 cintltst	cdattst.c	TestFormatForFields	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
 cintltst	cdattst.c	TestForceGannenNumbering	ported	PortedTests/DateFormatCTests.swift
 cintltst	cdattst.c	TestMapDateToCalFields	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cintltst	cdattst.c	TestNarrowQuarters	ported	PortedTests/DateFormatCTests.swift
-cintltst	cdattst.c	TestExtraneousCharacters	waiting	parsing (not planned yet; your decision)
-cintltst	cdattst.c	TestParseTooStrict	waiting	parsing (not planned yet; your decision)
+cintltst	cdattst.c	TestExtraneousCharacters	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+cintltst	cdattst.c	TestParseTooStrict	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 cintltst	cdattst.c	TestHourCycle	ported	PortedTests/DateFormatCTests.swift
 cintltst	cdattst.c	TestLocaleNameCrash	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cintltst	cdattst.c	TestInvalidStyles	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cintltst	cdattst.c	TestDayNames	ported	PortedTests/DateFormatCTests.swift
 cintltst	cdattst.c	TestBadErasMakesBadMonthNamesBug	ported	PortedTests/DateFormatCTests.swift
-cintltst	cdtdptst.c	TestTwoDigitYearDSTParse	waiting	parsing (not planned yet; your decision)
-cintltst	cdtdptst.c	TestPartialParse994	waiting	parsing (not planned yet; your decision)
-cintltst	cdtdptst.c	TestRunTogetherPattern985	waiting	parsing (not planned yet; your decision)
+cintltst	cdtdptst.c	TestTwoDigitYearDSTParse	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+cintltst	cdtdptst.c	TestPartialParse994	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+cintltst	cdtdptst.c	TestRunTogetherPattern985	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 cintltst	cdtdptst.c	TestCzechMonths459	ported	PortedTests/DateFormatCTests.swift
 cintltst	cdtdptst.c	TestQuotePattern161	ported	PortedTests/DateFormatCTests.swift
 cintltst	cdtdptst.c	TestBooleanAttributes	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cintltst	cdtrgtst.c	Test4029195	waiting	parsing (not planned yet; your decision)
-cintltst	cdtrgtst.c	Test4056591	waiting	parsing (not planned yet; your decision)
-cintltst	cdtrgtst.c	Test4059917	waiting	parsing (not planned yet; your decision)
-cintltst	cdtrgtst.c	Test4060212	waiting	parsing (not planned yet; your decision)
-cintltst	cdtrgtst.c	Test4061287	waiting	parsing (not planned yet; your decision)
-cintltst	cdtrgtst.c	Test4073003	waiting	parsing (not planned yet; your decision)
-cintltst	cdtrgtst.c	Test4162071	waiting	parsing (not planned yet; your decision)
+cintltst	cdtrgtst.c	Test4029195	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+cintltst	cdtrgtst.c	Test4056591	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+cintltst	cdtrgtst.c	Test4059917	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+cintltst	cdtrgtst.c	Test4060212	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+cintltst	cdtrgtst.c	Test4061287	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+cintltst	cdtrgtst.c	Test4073003	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+cintltst	cdtrgtst.c	Test4162071	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
 cintltst	cdtrgtst.c	Test714	ported	PortedTests/DateFormatCTests.swift
 cintltst	cdtrgtst.c	Test_GEec	ported	PortedTests/DateFormatCTests.swift
 cintltst	cgendtst.c	TestGenderInfo	not built	GenderInfo (the gender of a list of persons): not one of the components
