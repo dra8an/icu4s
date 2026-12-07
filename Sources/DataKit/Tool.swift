@@ -345,6 +345,7 @@ public struct Tool {
             // system written by rules; that depends on the data that this update writes, not on the code.
             let unused = (products[target] ?? []).filter { product in
                 product != "RuleNumbers" && product != "LikelySubtags" && product != "SegmentationDictionaries" && product != "SegmentationDictionariesCJ" && product != "StatefulConverters"
+                    && product != "TimeZoneNames"   // reached through the data's hook of zone names (overnight T17)
                     && listed.contains(product)
                     && !reached.contains(product)
                     && Tool.reexports(module: product, objects: byModule[product] ?? []).isDisjoint(with: named)

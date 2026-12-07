@@ -441,6 +441,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
+| T17 zone names as a product | running (the last comparisons) | date apps without zone names −20.3 to −20.8 KB; with TimeZoneNames +2.3 KB and short names ▲ 1.39–1.47× faster (one-slot cache), long names and locations ▲ 1.11–1.14×; no copy code | a1dfa80, 2977d4c, 01abfe9 |
 | T19 full comparison with ICU4C | done | 22 components, 50 min: all as committed but by design (keyword identifiers 5,005, usage 5,988; names +145,451 differences on 75 identifiers in ICU's form, decision 214) | |
 
 ### The run of 2026-12-02 18:33 to 2026-12-03 09:00 (reviewed with the user on 2026-12-04)
@@ -553,3 +554,6 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 16:48 T17 started.
 - 16:52 T17 step 1: TimeZoneNames built, all tests pass; a1dfa80. 16:55 sizes before/after started.
 - 16:59 T17 sizes (content, clean builds of 6fbf5e5 and a1dfa80): date-plain 281,170 -> 261,678 (−19,492), date-zone without the product 309,334 -> 289,538 (−19,796, data −317), zone-loop −19,796, interval −19,652; with TimeZoneNames +4,962 (date-zone-names 314,296): too much, the writer has the old method's ISO and no-names branches (dead, duplicated): to remove with the copy-code fix after the comparisons (dates, messageformat, 16:58–~17:30).
+- 17:27 T17 comparisons after the move (dates, messageformat): as committed.
+- 17:34 T17 step 2 (2977d4c): the writer without its dead ISO and no-names branches; ZoneNames a final class, TimeZoneRules one reference, ZoneContext plain numbers (the zone a parameter): no copy code; date apps without names −20.3 to −20.8 KB, with the product +1.0 KB. All tests pass.
+- 17:46 T17 step 3 (01abfe9): the cache in TimeZoneNames, one slot (a 4-entry LRU cost 3,111 bytes for the same speed): short names ▲ 1.39–1.47×, long and locations ▲ 1.11–1.14×, +1,297 bytes only with the product (decision 190 passed). All tests pass. 17:49 the comparisons again (zones, messageformat, dates; until about 18:22).

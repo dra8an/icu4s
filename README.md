@@ -24,6 +24,10 @@ formatter.format(secondsSince1970: 1_704_445_623, in: berlin)
 // Freitag, 5. Januar 2024 um 10:07:03 Mitteleuropäische Normalzeit
 ```
 
+The name of the zone comes from the product `TimeZoneNames`, which the app lists in its `Package.swift` (nothing to
+import: the formatters use it when it is there). Without it, a zone is written as its offset ("GMT+01:00") and the app
+ships no names of zones: about 20 KB less code in a date app (overnight T17).
+
 If your app already has another module named `Core` (from another package, or one of its own), Swift reports
 `multiple similar targets 'Core'`. Give one of them another name in your `Package.swift`, for example:
 `.product(name: "Core", package: "icu4s", moduleAliases: ["Core": "ICUCore"])`, and `import ICUCore` in your code.

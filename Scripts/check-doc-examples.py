@@ -67,7 +67,7 @@ def main():
     hooked = set()
     for code, _, _ in examples.values():
         for imported in re.findall(r"^import (\w+)$", code, re.M):
-            if imported in ("LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "StatefulConverters", "UnicodePropertySource"):
+            if imported in ("LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "StatefulConverters", "UnicodePropertySource", "TimeZoneNames"):
                 hooked.add(imported)
             if imported == "AllConverters":
                 hooked.add("StatefulConverters")
