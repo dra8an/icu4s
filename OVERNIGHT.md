@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 **Run in progress.** Started 2026-12-06 15:54 (the user's /overnight, no end time: the end is when the queue and the final
 checks are done, about 26–41 h, around 2026-12-08). caffeinate: task bljoo0991 (50 h). Retry job: 2f3e3ce8 (7,37 * * * *).
 Work folder: /tmp/overnight-2026-12-06. Queue order: T19, T17, T18, T20, T21, T22, T23, T24.
-Now: T17 (the names of zones in a product of their own), from 16:48, expected end 20:00–22:00.
+Now: T18 (the forms of Unicode out of the Converters core), from 18:42, expected end 21:42–23:42.
 
 ## Queue
 
@@ -246,10 +246,10 @@ pinned tests (`keywordsAgainstICU4C`: 448 cases).
 
 ### T17. The names of zones in a product of their own, behind a data hook (T12, option A)
 
-- Status: running (since 16:48, expected end 20:00–22:00)
+- Status: done (18:42): TimeZoneNames (decision 225): date apps without zone names −20.3 to −20.8 KB of code; with the product +2.3 KB and short names ▲ 1.39–1.47× (the one-slot cache), long and locations ▲ 1.11–1.14×; no copy code; dates, zones, messageformat as committed; 55 overview examples and every example app pass
 - From: the review of 2026-12-04, item 1 (the user: "A, add it to overnight"); T12's measurement
 - Estimate: about 3–5 h
-- Where it stopped: step 1 done (a1dfa80): the module and product TimeZoneNames (ZoneNames, the name forms z, v, O, Z4, V/VVV/VVVV), DatePatterns keeps the ISO 8601 offsets, root's GMT and VV, and calls the names through icu4s_zone_names_hook; the data tool writes the hook, empties zones/names without the product, notes it; all tests pass (1,032 + 214 + 33). Now: the sizes before and after (16:55, ~15 min), then the comparisons dates/intervals/relative/messageformat, then the cache in the product.
+- Where it stopped: —
 
 **The names of zones out of DatePatterns.** Every date app carries 34.7 KB of zone code today, also one whose patterns
 show no zone (DatePatterns' public `format(secondsSince1970:in:)` reaches it; decision 175). Move the names of zones
@@ -273,7 +273,7 @@ for the user.
 
 ### T18. The forms of Unicode out of the Converters core, opened by name through a data hook (item 11, option C)
 
-- Status: to do
+- Status: running (since 18:42, expected end 21:42–23:42)
 - From: the review of 2026-12-04, item 3 (item 11 of 12-02; the user: "C, add it to overnight")
 - Estimate: about 3–5 h
 - Where it stopped: —
@@ -441,7 +441,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
-| T17 zone names as a product | running (the last comparisons) | date apps without zone names −20.3 to −20.8 KB; with TimeZoneNames +2.3 KB and short names ▲ 1.39–1.47× faster (one-slot cache), long names and locations ▲ 1.11–1.14×; no copy code | a1dfa80, 2977d4c, 01abfe9 |
+| T17 zone names as a product | done | date apps without zone names −20.3 to −20.8 KB; with TimeZoneNames +2.3 KB and short names ▲ 1.39–1.47× faster (one-slot cache), long names and locations ▲ 1.11–1.14×; no copy code | a1dfa80, 2977d4c, 01abfe9 |
 | T19 full comparison with ICU4C | done | 22 components, 50 min: all as committed but by design (keyword identifiers 5,005, usage 5,988; names +145,451 differences on 75 identifiers in ICU's form, decision 214) | |
 
 ### The run of 2026-12-02 18:33 to 2026-12-03 09:00 (reviewed with the user on 2026-12-04)
@@ -557,3 +557,6 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 17:27 T17 comparisons after the move (dates, messageformat): as committed.
 - 17:34 T17 step 2 (2977d4c): the writer without its dead ISO and no-names branches; ZoneNames a final class, TimeZoneRules one reference, ZoneContext plain numbers (the zone a parameter): no copy code; date apps without names −20.3 to −20.8 KB, with the product +1.0 KB. All tests pass.
 - 17:46 T17 step 3 (01abfe9): the cache in TimeZoneNames, one slot (a 4-entry LRU cost 3,111 bytes for the same speed): short names ▲ 1.39–1.47×, long and locations ▲ 1.11–1.14×, +1,297 bytes only with the product (decision 190 passed). All tests pass. 17:49 the comparisons again (zones, messageformat, dates; until about 18:22).
+- 18:19 T17 comparisons with the cache (zones, messageformat, dates): as committed.
+- 18:22 T17 checks: build, DataKit tests (33), docs coverage (0 without a comment), the 55 overview examples (one fixed: the TimeZoneNames page passed .de to a String). check-example.sh failed: its sed edits of the demo app's dependency line no longer matched (the line got TimeZoneNames): the demo app's line kept on one line, the edits match from .product(name: "Core"; then the two-apps case stopped with item 13 B's message as designed (SecondApp shares the data target): SecondApp lists TimeZoneNames too.
+- 18:42 check-example.sh passes (only the apps' sizes change). T17 done. T18 started.

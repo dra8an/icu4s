@@ -92,7 +92,7 @@ tool work/HebrewApp update | grep -E '^  [+~]|in total'
 echo "-- without the product: the function of the calendar is missing"
 build_fails work/HebrewApp
 echo "-- with the product in the dependencies of the app"
-sed -i '' 's|dependencies: \[.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), .product(name: "Calendars", package: "icu4s"), "DemoAppICUData"]|' work/HebrewApp/Package.swift
+sed -i '' 's|.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), "DemoAppICUData"\]|.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), .product(name: "Calendars", package: "icu4s"), "DemoAppICUData"]|' work/HebrewApp/Package.swift
 build work/HebrewApp
 work/HebrewApp/.build/release/DemoApp | tail -1
 echo "the app: $(stat -f%z work/HebrewApp/.build/release/DemoApp) bytes"
@@ -126,7 +126,7 @@ echo "the app: $(stat -f%z work/ZoneApp/.build/release/DemoApp) bytes"
 echo
 echo "== 9. An app that writes amounts of money =="
 copy_app MoneyApp
-sed -i '' 's|dependencies: \[.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), .product(name: "Currencies", package: "icu4s"), .product(name: "NumberSkeletons", package: "icu4s"), "DemoAppICUData"]|' work/MoneyApp/Package.swift
+sed -i '' 's|.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), "DemoAppICUData"\]|.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), .product(name: "Currencies", package: "icu4s"), .product(name: "NumberSkeletons", package: "icu4s"), "DemoAppICUData"]|' work/MoneyApp/Package.swift
 sed -i '' 's|^import Core$|import Core\nimport Numbers\nimport Currencies\nimport NumberSkeletons|' work/MoneyApp/Sources/DemoApp/main.swift
 cat >> work/MoneyApp/Sources/DemoApp/main.swift <<'SWIFT'
 print("de money: " + NumberOptionsFormatter(currency: .eur, locale: .de).format(1234.5))
@@ -150,7 +150,7 @@ work/MoneyApp/.build/release/DemoApp CHF | tail -1
 echo
 echo "== 10. An app that writes numbers with a unit of measure =="
 copy_app UnitApp
-sed -i '' 's|dependencies: \[.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), .product(name: "Units", package: "icu4s"), .product(name: "NumberSkeletons", package: "icu4s"), "DemoAppICUData"]|' work/UnitApp/Package.swift
+sed -i '' 's|.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), "DemoAppICUData"\]|.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), .product(name: "Units", package: "icu4s"), .product(name: "NumberSkeletons", package: "icu4s"), "DemoAppICUData"]|' work/UnitApp/Package.swift
 sed -i '' 's|^import Core$|import Core\nimport Numbers\nimport Units\nimport NumberSkeletons|' work/UnitApp/Sources/DemoApp/main.swift
 cat >> work/UnitApp/Sources/DemoApp/main.swift <<'SWIFT'
 var long = NumberOptions()
@@ -176,7 +176,7 @@ work/UnitApp/.build/release/DemoApp mile | tail -1
 echo
 echo "== 11. An app that shows the names of languages and of locales =="
 copy_app NamesApp
-sed -i '' 's|dependencies: \[.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), .product(name: "DisplayNames", package: "icu4s"), "DemoAppICUData"]|' work/NamesApp/Package.swift
+sed -i '' 's|.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), "DemoAppICUData"\]|.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), .product(name: "DisplayNames", package: "icu4s"), "DemoAppICUData"]|' work/NamesApp/Package.swift
 sed -i '' 's|^import Core$|import Core\nimport DisplayNames|' work/NamesApp/Sources/DemoApp/main.swift
 cat >> work/NamesApp/Sources/DemoApp/main.swift <<'SWIFT'
 print("de languages: " + ["en", "fr", "ja"].map { CodeNames(languages: DisplayNameOptions(), locale: .de)[$0] ?? "?" }.joined(separator: ", "))
@@ -198,7 +198,7 @@ echo "the app: $(stat -f%z work/NamesApp/.build/release/DemoApp) bytes"
 echo
 echo "== 12. An app of the new building blocks (decisions 108, 109, 112): one form of each call, values at run time =="
 copy_app FieldSetApp
-sed -i '' 's|dependencies: \[.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), "DemoAppICUData"\]|dependencies: [.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), .product(name: "Dates", package: "icu4s"), .product(name: "DateTimeFormats", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), .product(name: "Currencies", package: "icu4s"), .product(name: "Units", package: "icu4s"), "DemoAppICUData"]|' work/FieldSetApp/Package.swift
+sed -i '' 's|.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), "DemoAppICUData"\]|.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), .product(name: "Dates", package: "icu4s"), .product(name: "DateTimeFormats", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), .product(name: "Currencies", package: "icu4s"), .product(name: "Units", package: "icu4s"), "DemoAppICUData"]|' work/FieldSetApp/Package.swift
 sed -i '' 's|^import Core$|import Core\nimport Dates\nimport DateTimeFormats\nimport Numbers\nimport Currencies\nimport Units|' work/FieldSetApp/Sources/DemoApp/main.swift
 cat >> work/FieldSetApp/Sources/DemoApp/main.swift <<'SWIFT'
 // The locale, the currency, the unit and the zone of the last 4 arguments, at run time; else the same values as literals.
@@ -242,7 +242,7 @@ import Numbers
 import Currencies
 print(CurrencyFormatter(currency: .jpy, locale: .ja).format(DecimalNumber(1500)))
 SWIFT
-perl -i -pe 's|^(\s+)\.target\(name: "DemoAppICUData"|$1.executableTarget(name: "SecondApp", dependencies: [.product(name: "Core", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), .product(name: "Currencies", package: "icu4s"), "DemoAppICUData"]),\n$1.target(name: "DemoAppICUData"|' work/TwoAppsApp/Package.swift
+perl -i -pe 's|^(\s+)\.target\(name: "DemoAppICUData"|$1.executableTarget(name: "SecondApp", dependencies: [.product(name: "Core", package: "icu4s"), .product(name: "Numbers", package: "icu4s"), .product(name: "Currencies", package: "icu4s"), .product(name: "TimeZoneNames", package: "icu4s"), "DemoAppICUData"]),\n$1.target(name: "DemoAppICUData"|' work/TwoAppsApp/Package.swift
 tool work/TwoAppsApp update | grep -E '^  \+ currency|^icu-data:' | cut -c1-120
 (cd work/TwoAppsApp && swift build 2>&1 | plain | grep -E 'error|Undefined' | head -3; exit "${PIPESTATUS[0]}") || { echo "FAILED: the build of work/TwoAppsApp"; FAILURES+=("the build of work/TwoAppsApp failed"); }
 echo "the second app says: $(work/TwoAppsApp/.build/debug/SecondApp)"

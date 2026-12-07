@@ -12,8 +12,7 @@ let package = Package(
         .executableTarget(
             name: "DemoApp",
             // TimeZoneNames: the names of zones ("Mitteleuropäische Normalzeit"); without it a zone is its offset.
-            dependencies: [.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"),
-                           .product(name: "TimeZoneNames", package: "icu4s"), "DemoAppICUData"],
+            dependencies: [.product(name: "TimeZoneNames", package: "icu4s"), .product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), "DemoAppICUData"],
             resources: [.process("Resources")]
         ),
         // The data of this app. The update command of the data tool writes its files.

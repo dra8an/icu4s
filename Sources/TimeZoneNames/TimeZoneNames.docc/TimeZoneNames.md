@@ -15,7 +15,7 @@ import Core
 import DatePatterns
 import TimeZoneNames
 
-let formatter = DatePatternFormatter(pattern: "HH:mm zzzz", calendar: .gregorian, locale: .de)
+let formatter = DatePatternFormatter(pattern: "HH:mm zzzz", calendar: .gregorian, locale: "de")
 print(formatter.format(secondsSince1970: 1_704_445_623, in: TimeZoneRules(.europe_berlin)))   // 10:07 Mitteleuropäische Normalzeit
 ```
 

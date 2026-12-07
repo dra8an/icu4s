@@ -25,6 +25,7 @@ CharsetDetection	71	71 (100%)	6
 Genders	16	16 (100%)	4
 Locales	22	22 (100%)	3
 LocaleTransforms	6	6 (100%)	2
+TimeZoneNames	2	2 (100%)	2
 MessageFormats	19	19 (100%)	5
 StringPrep	22	22 (100%)	4
 Transliteration	17	17 (100%)	4
@@ -55,7 +56,7 @@ StatefulConverters	106	106 (100%)	8
 AllConverters	130	130 (100%)	10
 Dates	350	350 (100%)	104
 DateTimeFormats	109	109 (100%)	31
-all	3041	3041 (100%)	560
+all	3043	3043 (100%)	562
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted
 # and 604 members that a standard protocol defines (==, hash(into:), ...) or initializers that Swift makes for the
 # C types of the data (init(table:locales:)), not counted: no comment is written for them
