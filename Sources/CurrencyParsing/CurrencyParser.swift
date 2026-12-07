@@ -16,9 +16,16 @@ public struct CurrencyParser: Sendable {
 
     @usableFromInline
     package init(_ formatter: CurrencyFormatter, tables: CurrencyFormat, locale: String) {
+        let own = formatter.currency
+        rules = NumberParseRules(writer: formatter.writer,
+                                 currency: CurrencyParser.names(code: own.code, symbol: own.symbol(.short), tables: tables, locale: locale))
+    }
+
+    /// The currencies that a parser of `code` reads in a locale: the currency by `symbol` and its code, and the
+    /// currencies of the locale and its parents (ICU4C: the Currencies and CurrencyPlurals tables on the way).
+    package static func names(code: String, symbol: String, tables: CurrencyFormat, locale: String) -> CurrencyParseNames {
         let table = TableReader(table: tables.currencies, locales: tables.locales, kind: 9, name: "currencies")
         let start = LocaleStart(table: table, kind: "currencies", identifier: locale).start
-        // The currencies of the locale and its parents (ICU4C: the Currencies and CurrencyPlurals tables on the way).
         var numbers = Set<Int>()
         var level = start
         while let at = level {
@@ -38,9 +45,7 @@ public struct CurrencyParser: Sendable {
             let name = data.displayName ?? (data.symbols[0] != nil ? data.code : nil)
             return (data.code, inTable ? data.symbols[0] ?? data.code : nil, name, data.pluralNames.compactMap { $0 })
         }
-        let own = formatter.currency
-        let names = CurrencyParseNames(code: own.code, symbol: own.symbol(.short), currencies: currencies)
-        rules = NumberParseRules(writer: formatter.writer, currency: names)
+        return CurrencyParseNames(code: code, symbol: symbol, currencies: currencies)
     }
 
     /// The amount and the currency (its ISO code) of the whole text, or nil if the text is not an amount of the

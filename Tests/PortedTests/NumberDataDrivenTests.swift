@@ -11,6 +11,8 @@ import Testing
 @testable import Currencies
 @testable import NumberSkeletons
 import TestSupport
+@testable import NumberParsing
+@testable import CurrencyParsing
 
 @Suite struct NumberDataDrivenTests {
     struct Outcome {
@@ -56,11 +58,13 @@ import TestSupport
     static let plain = full.numberFormat.formatter(NumberOptions(skeleton: "precision-unlimited group-off")!, inLocaleIdentifier: "en")
 
     /// One case. nil: passed. Else why it is not done ("-" before the reason), or what is wrong.
-    static func run(_ tuple: [String: String]) -> String? {
+    /// The formatter of a case (newDecimalFormat and adjustDecimalFormat of ICU4C), and its currency; or why there is
+    /// none: a text that starts with "-" is a case that is not done, another a problem; nil with the output "fail".
+    static func formatter(_ tuple: [String: String]) -> (formatter: NumberOptionsFormatter?, currency: String?, reason: String?) {
         let locale = (tuple["locale"] ?? "en").replacing("_", with: "-")
-        if locale.contains("@") { return "-a locale with keywords" }
+        if locale.contains("@") { return (nil, nil, "-a locale with keywords") }
         guard var properties = DecimalFormatProperties(pattern: tuple["pattern"] ?? "0") else {
-            return tuple["output"] == "fail" ? nil : "the pattern is not taken"
+            return (nil, nil, tuple["output"] == "fail" ? nil : "the pattern is not taken")
         }
         func number(_ name: String) -> Int? { tuple[name].flatMap { Int($0) } }
         if let value = number("minIntegerDigits") { properties.setMinimumIntegerDigits(value) }
@@ -80,7 +84,7 @@ import TestSupport
         if let value = number("grouping") { properties.groupingSize = value }
         if let value = number("grouping2") { properties.secondaryGroupingSize = value }
         if let name = tuple["roundingMode"] {
-            guard let mode = roundingModes[name] else { return "-the rounding mode \"\(name)\"" }
+            guard let mode = roundingModes[name] else { return (nil, nil, "-the rounding mode \"\(name)\"") }
             properties.roundingMode = mode
         }
         if let usage = tuple["currencyUsage"] { properties.currencyCash = usage == "cash" }
@@ -93,19 +97,22 @@ import TestSupport
         if let value = tuple["negativePrefix"] { properties.negativePrefix = value }
         if let value = tuple["negativeSuffix"] { properties.negativeSuffix = value }
         if let value = number("signAlwaysShown") { properties.signAlwaysShown = value != 0 }
-        if tuple["localizedPattern"] != nil { return "-a pattern with the symbols of the locale" }
+        if tuple["localizedPattern"] != nil { return (nil, nil, "-a pattern with the symbols of the locale") }
         var options = NumberOptions()
         options.decimalFormat = properties
         // "test select": the plural form of the number as the pattern rounds it.
         options.selectsPluralForms = tuple["plural"] != nil
         // The currency: the one that is set. A pattern with a currency sign and no currency has the currency of the region of the locale.
         let formatter: NumberOptionsFormatter
+        var currency: String? = nil
         if let code = tuple["currency"] {
+            currency = code
             formatter = full.currencyFormat.resolve(code, options, locale)
         } else {
             let hasSign = [properties.positivePrefixPattern, properties.positiveSuffixPattern, properties.negativePrefixPattern, properties.negativeSuffixPattern]
                 .contains { $0?.contains("\u{A4}") ?? false }
             if hasSign || properties.currencyCash != nil, let code = full.currencyFormat.localCurrencyCode(inLocaleIdentifier: locale) {
+                currency = code
                 formatter = full.currencyFormat.resolve(code, options, locale)
             } else if options.selectsPluralForms {
                 // A table set with the plural rules (the notation is not compact, so its compact table is not read).
@@ -114,6 +121,12 @@ import TestSupport
                 formatter = full.numberFormat.resolve(options, locale)
             }
         }
+        return (formatter, currency, nil)
+    }
+
+    static func run(_ tuple: [String: String]) -> String? {
+        let made = formatter(tuple)
+        guard let formatter = made.formatter else { return made.reason }
         let special: [String: Double] = ["NaN": .nan, "Inf": .infinity, "-Inf": -.infinity]
         if var plural = tuple["plural"] {
             guard let value = special[tuple["format"]!] ?? Double(tuple["format"]!) else { return "the number is not taken" }
@@ -221,5 +234,66 @@ import TestSupport
             run += 1
         }
         #expect(run == 1486 && inexact == 4)
+    }
+}
+
+/// The parse cases of numberformattestspecification.txt in strict mode (overnight T21, decision 228): ICU4C's
+/// numfmtdatadriventest.cpp, isParsePass and isParseCurrencyPass, for the cases with "lenient 0" (its harness parses
+/// leniently unless a case says otherwise: those cases are not applicable by design, decision 219). As there, a parse
+/// passes when it reads something (the parse position is not 0), whatever follows.
+@Suite struct NumberDataDrivenParseTests {
+    @Test func strictParsing() throws {
+        let path = LoadedData.checkout + "/Tests/Golden/numberformattestspecification.txt"
+        let lines = try String(contentsOfFile: path, encoding: .utf8).split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
+        var state = 0, name = "", fields: [String: String] = [:], columns: [String] = []
+        var passed = 0, lenient = 0, leftOutByICU4C = 0, notDone = 0, wrong: [String] = []
+        for (index, line) in lines.enumerated() {
+            if line.allSatisfy({ $0 == " " || $0 == "\t" }) { if state == 2 { state = 0 }; continue }
+            if line.hasPrefix("//") { continue }
+            if state == 0 {
+                if line.hasPrefix("test ") { (name, fields) = (line, [:]) }
+                else if line.hasPrefix("set ") {
+                    let parts = line.split(separator: " ", maxSplits: 2, omittingEmptySubsequences: false).map(String.init)
+                    if parts.count == 3 { fields[parts[1]] = NumberDataDrivenTests.unescape(parts[2]) }
+                } else if line.hasPrefix("begin") { state = 1 }
+                continue
+            }
+            if state == 1 { columns = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init); state = 2; continue }
+            guard columns.contains("parse") else { continue }
+            var tuple = fields
+            let values = line.split(separator: "\t", maxSplits: columns.count - 1, omittingEmptySubsequences: false).map(String.init)
+            for (column, title) in columns.enumerated() where column < values.count { tuple[title] = NumberDataDrivenTests.unescape(values[column]) }
+            guard tuple["lenient"] == "0" else { lenient += 1; continue }
+            if (tuple["breaks"] ?? "").uppercased().contains("C") { leftOutByICU4C += 1; continue }
+            // The plus sign of signAlwaysShown is no setting of the parsers (their formatters' sign display is not read).
+            if tuple["signAlwaysShown"] != nil { notDone += 1; continue }
+            let made = NumberDataDrivenTests.formatter(tuple)
+            guard let formatter = made.formatter else { wrong.append("line \(index + 1): no formatter (\(made.reason ?? ""))"); continue }
+            let locale = (tuple["locale"] ?? "en").replacing("_", with: "-")
+            var names: CurrencyParseNames? = nil
+            if tuple["outputCurrency"] != nil, let code = made.currency {
+                let symbol = full.currencyFormat.texts(ofCurrency: code, inLocaleIdentifier: locale)[0]
+                names = CurrencyParser.names(code: code, symbol: symbol, tables: full.currencyFormat, locale: locale)
+            }
+            let rules = NumberParseRules(writer: formatter.writer, currency: names)
+            let result = rules.parse(tuple["parse"]!)
+            let expected = tuple["output"]!
+            let problem: String?
+            if !result.success || result.end == 0 {
+                problem = expected == "fail" ? nil : "failed at \(result.end)"
+            } else if expected == "fail" {
+                problem = "read \(result.value?.description ?? result.special ?? "?"), expected to fail"
+            } else if ["NaN", "Inf", "-Inf"].contains(expected) {
+                problem = result.special == ["NaN": "NaN", "Inf": "Infinity", "-Inf": "-Infinity"][expected] ? nil : "got \(result.special ?? "?")"
+            } else {
+                let want = DecimalNumber(expected == "-0.0" ? "-0" : expected).map { $0.trimmedStart().trimmedEnd().description }
+                var got = result.value?.description
+                if let currency = tuple["outputCurrency"], result.currency != currency { got = (got ?? "") + " " + (result.currency ?? "no currency") }
+                problem = got == want ? nil : "got \(got ?? "nothing"), expected \(expected)"
+            }
+            if let problem { wrong.append("line \(index + 1) [\(name)] \(line.replacing("\t", with: " | ")): \(problem)") } else { passed += 1 }
+        }
+        #expect(wrong.isEmpty, "\(wrong.joined(separator: "\n"))")
+        #expect(passed == 89 && leftOutByICU4C == 4 && notDone == 5 && lenient == 428, "\(passed) \(leftOutByICU4C) \(notDone) \(lenient)")
     }
 }
