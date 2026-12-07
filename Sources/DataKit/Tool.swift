@@ -63,7 +63,7 @@ public struct Tool {
     /// The languages with ICU4C's dictionary of Chinese and Japanese (cjdict): entries of the kind segmentation/dictionaries.
     static let cjDictionaryLanguages = ["ja", "zh", "zh-Hant", "yue", "yue-Hans"]
 
-    static let libraryModules = ["Core", "Locales", "LocaleTransforms", "NumberingSystems", "PluralDigits", "LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "SentenceAbbreviations", "Titlecasing", "PersonNames", "PropertyTables", "UnicodePropertyNames", "UnicodePropertySource", "CharacterNameRegistry", "Durations", "TableConverters", "StatefulConverters", "AllConverters", "RegionalPreferences", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeNames", "UnicodeSetsRegex", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
+    static let libraryModules = ["Core", "Locales", "LocaleTransforms", "TimeZoneNames", "NumberingSystems", "PluralDigits", "LikelySubtags", "SegmentationDictionaries", "SegmentationDictionariesCJ", "SentenceAbbreviations", "Titlecasing", "PersonNames", "PropertyTables", "UnicodePropertyNames", "UnicodePropertySource", "CharacterNameRegistry", "Durations", "TableConverters", "StatefulConverters", "AllConverters", "RegionalPreferences", "DatePatterns", "Plurals", "Lists", "Normalization", "Segmentation", "CaseMapping", "Collation", "CollationSearch", "Bidi", "UnicodeNames", "UnicodeSetsRegex", "UnicodeProperties", "UnicodeSets", "IDNA", "Spoof", "SpoofBidi", "AlphabeticIndexes", "CharsetDetection", "Genders", "MessageFormats", "StringPrep", "Transliteration", "Calendars", "Numbers", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits",
                                  "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters",
                                  "DateTimeFormats", "CompactNumbers", "Currencies", "NumberSkeletons"]
 
@@ -756,6 +756,14 @@ public struct Tool {
             result.kinds[Registry.patternKind]!.keys = keys
         }
 
+        // The names of time zones (overnight T17): only for an app that links the product TimeZoneNames, whose writer the hook
+        // of the data names; another app writes a zone as its offset ("GMT+01:00"), and its table of names is empty.
+        let linksZoneNames = links("TimeZoneNames")
+        if result.kinds["zones/names"] != nil, !linksZoneNames {
+            result.kinds["zones/names"]!.locales = [:]
+            notes.append("the app formats dates with time zones: their names (\"Central European Time\", \"PT\", \"Berlin\") need the "
+                + "product TimeZoneNames; without it a zone is written as its offset (\"GMT+01:00\")")
+        }
         // The dictionaries of words (overnight T6): only for an app that links their products, whose engines the hook of
         // the data then names; another app breaks those scripts by the rules alone, and links no engine it does not have.
         // The products: from `swift package describe`, or (the plugin) the modules of the object files of the build.
@@ -813,6 +821,9 @@ public struct Tool {
             var engines: [(engine: String, products: [String])] = []
             if result.kinds[Registry.patternKind]?.keys?["evaluator"] == ["on"] {
                 engines.append(("UnicodePropertySource", ["UnicodePropertySource", "Transliteration"]))
+            }
+            if result.kinds["zones/names"] != nil, linksZoneNames {
+                engines.append(("TimeZoneNames", ["TimeZoneNames"]))
             }
             if (result.kinds["converters"] ?? result.kinds["converters/names"])?.keys?["stateful"] == ["on"] {
                 engines.append(("StatefulConverters", ["StatefulConverters", "AllConverters"]))
@@ -1213,6 +1224,17 @@ public struct Tool {
             evaluatorHook += "const void *icu4s_unicodeset_properties_hook(void) { return 0; }\n"
         }
         try Tool.write(evaluatorHook, target + "/unicodeset_properties.c")
+        // The hook of the names of time zones (overnight T17): the writer of the product TimeZoneNames when the app links
+        // it (the table of names then has the app's locales), else NULL.
+        var zoneNamesHook = Tool.note
+        if let names = manifest.kinds["zones/names"], names.locales.map({ !$0.isEmpty }) ?? true {
+            zoneNamesHook += "// The writer is in the product TimeZoneNames, which the app links.\n"
+                + "extern const void *icu4s_zone_names(void);\n"
+                + "const void *icu4s_zone_names_hook(void) { return icu4s_zone_names(); }\n"
+        } else {
+            zoneNamesHook += "const void *icu4s_zone_names_hook(void) { return 0; }\n"
+        }
+        try Tool.write(zoneNamesHook, target + "/zone_names.c")
         // The hook of the properties (decision 144): the property tables of the data, for PropertySource.shipped.
         try Tool.write(Tool.propertyHook(smaller.tables.keys.filter { Registry.propertyKindSet.contains($0) }), target + "/property_source.c")
         report.append("\(Tool.padded("in total", 14)) \(Tool.right(Tool.grouped(total), 9)) bytes")

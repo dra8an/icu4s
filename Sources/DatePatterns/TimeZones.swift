@@ -19,12 +19,13 @@ public struct TimeZoneRules: Sendable {
     /// The offset of the zone in the table.
     let at: Int
     /// The table of the rules (the kind zones/rules): the generic name of a zone needs the rules of another zone.
-    let rules: TableReader
-    /// The table of the names of zones (the kind zones/names), for a formatter.
-    let names: TableReader
+    package let rules: TableReader
+    /// The table of the names of zones (the kind zones/names), for the product TimeZoneNames (empty in an app that does not
+    /// link it: the data tool cuts it).
+    package let names: TableReader
 
     /// A zone of the table of rules by its identifier.
-    static func find(_ identifier: String, rules table: TableReader, names namesTable: TableReader) -> TimeZoneRules? {
+    package static func find(_ identifier: String, rules table: TableReader, names namesTable: TableReader) -> TimeZoneRules? {
         guard table.section != 0, let root = table.locales.locale("und".utf8) else { return nil }
         let names = StringList(bytes: table.bytes, at: table.section)
         guard var index = names.index(of: identifier) else { return nil }
@@ -98,7 +99,7 @@ public struct TimeZoneRules: Sendable {
     /// The offset from UTC at a time of the clock of the zone, in seconds from 1970 as if the clock showed UTC.
     /// As ICU4C does it (getOffset with a local time): a time that the clock never shows is taken with the
     /// offset before the change, a time that the clock shows twice with the offset after the change.
-    func offset(atLocalSeconds wall: Int) -> (standard: Int, daylight: Int) {
+    package func offset(atLocalSeconds wall: Int) -> (standard: Int, daylight: Int) {
         if hasFinalRule {
             let year = signed32(finalRule + 4)
             if wall >= GregorianCalendar.daysFromCivil(year, 1, 1) * 86_400 {
@@ -123,7 +124,7 @@ public struct TimeZoneRules: Sendable {
     /// The last change of the offset at or before a time, not more than `days` days before it:
     /// the time of the change, and the daylight saving before it. nil when the offset did not change.
     /// The search is by days: 2 changes in one day count as one.
-    func previousChange(atOrBefore time: Int, days: Int) -> (time: Int, daylightBefore: Int)? {
+    package func previousChange(atOrBefore time: Int, days: Int) -> (time: Int, daylightBefore: Int)? {
         // No change possible in the days searched: no search (S2, 2026-11-25: a zone without daylight saving looked up
         // its offset on each of the days).
         guard mayChange(after: time - days * 86_400, upTo: time) else { return nil }
@@ -144,7 +145,7 @@ public struct TimeZoneRules: Sendable {
 
     /// The first change of the offset after a time, not more than `days` days after it:
     /// the time of the change, and the daylight saving after it.
-    func nextChange(after time: Int, days: Int) -> (time: Int, daylightAfter: Int)? {
+    package func nextChange(after time: Int, days: Int) -> (time: Int, daylightAfter: Int)? {
         guard mayChange(after: time, upTo: time + days * 86_400) else { return nil }
         var earlier = time, earlierOffset = offset(atSecondsSince1970: Double(time))
         let step = dayStep(from: time)

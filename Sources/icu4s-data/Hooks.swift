@@ -26,6 +26,10 @@ nonisolated(unsafe) private let noLocales = UnsafeMutablePointer<UInt8>.allocate
 @_cdecl("icu4s_unicodeset_properties_hook")
 public func icu4sUnicodeSetPropertiesHook() -> UnsafeRawPointer? { nil }
 
+/// The hook of the names of time zones (overnight T17), for the tool: none.
+@_cdecl("icu4s_zone_names_hook")
+public func icu4sZoneNamesHook() -> UnsafeRawPointer? { nil }
+
 /// The hook of the shipped properties, for the tool: none, with an empty list of locales.
 @_cdecl("icu4s_property_source_hook")
 public func icu4sPropertySourceHook() -> icu4s_property_list { icu4s_property_list(count: 0, tables: nil, locales: noLocales) }

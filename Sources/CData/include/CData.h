@@ -1388,6 +1388,12 @@ extern icu4s_stateful_converter_function _Nullable icu4s_stateful_converters_hoo
 extern const void * _Nonnull icu4s_unicodeset_properties(void);
 extern const void * _Nullable icu4s_unicodeset_properties_hook(void);
 
+// The names of time zones in date patterns (overnight T17, 2026-12-06): the product TimeZoneNames' writer, an object
+// of Swift (Unmanaged, unretained). The data of an app defines the hook: it returns `icu4s_zone_names()` when the app
+// links the product, else NULL (a zone is then written as its offset).
+extern const void * _Nonnull icu4s_zone_names(void);
+extern const void * _Nullable icu4s_zone_names_hook(void);
+
 // The Unicode properties that the data of an app has (decision 144). The data of an app defines the hook: it lists
 // the property tables of the data by their kind codes, so that PropertySource.shipped (the properties of patterns
 // and transliteration) links only those. The data tool chooses them.

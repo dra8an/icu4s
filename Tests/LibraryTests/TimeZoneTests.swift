@@ -110,8 +110,8 @@ import TestSupport
         #expect(try text("ZZZZZ | XXX | XXXXX | O", "en", "Europe/Berlin", seconds(1880, 1, 1)) == "+00:53:28 | +00:53 | +00:53:28 | GMT+0:53:28")
         // The digits of the locale.
         #expect(try text("OOOO", "ar-EG", "Africa/Cairo", winter) == "غرينتش+٠٢:٠٠")
-        #expect(ZoneNames.iso8601(-45, extended: true, zulu: true, short: false, seconds: false) == "Z")
-        #expect(ZoneNames.iso8601(-45, extended: true, zulu: true, short: false, seconds: true) == "-00:00:45")
+        #expect(ZoneOffsets.iso8601(-45, extended: true, zulu: true, short: false, seconds: false) == "Z")
+        #expect(ZoneOffsets.iso8601(-45, extended: true, zulu: true, short: false, seconds: true) == "-00:00:45")
     }
 
     @Test func identifiersAndCities() throws {
