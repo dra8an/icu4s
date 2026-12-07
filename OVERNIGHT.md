@@ -323,7 +323,7 @@ the values' own ISO form. `///` comments; DECISIONS.md under 219.
 - Status: running (since 19:41, expected end 23:41–01:41)
 - From: the user, 2026-12-06 (decisions 218, 219)
 - Estimate: about 4–6 h
-- Where it stopped: —
+- Where it stopped: steps 1–2 done (DecimalParser, PercentParser, the comparison); next CurrencyParser, then ICU4C's tests, sizes, speed.
 
 **What.** A port of ICU4C's number parser in its **strict** mode (numparse_*.cpp, `NumberParserImpl`, `PARSE_MODE_STRICT` as
 `setLenient(false)` gives it) on icu4s's number data: `DecimalParser` (grouping, signs, exponents, the digits of the
@@ -571,3 +571,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 19:18 T18 checks: docs coverage (the extended module's page added), the 56 overview examples (the script links UnicodeConverters as a hook product), the example apps pass. T18 done. T20 started.
 - 19:30 T20 step 1 (df44cc6): DateParsing and ZonedDateParsing, ICU4X's ixdtf cases pass. The round trip found swift-foundation's Gregorian day numbers a day late before 4717 BCE (truncating division); fixed in icu4s's copy, bug file written; all tests pass.
 - 19:38 T20 sizes: apps without the readers +4 bytes; with them +11,050 (plain date) and +12,149 (zoned), after an internal record of plain numbers saved 3,525. Docs coverage complete, 58 overview examples pass. T20 done. T21 started.
+- 19:53 T21 step 1 (f194567): NumberParsing, ICU4C's strict greedy parser on the formatters' writers (DecimalParser, PercentParser); the sign choice shared with the formatter; all tests pass.
+- 19:57 T21 step 2 (c40fc73): component numberparse against DecimalFormat setLenient(false): 265,019 of 265,160 texts the same; the 141 others in ky-TR (decisions 93, 202). Next: CurrencyParser, ICU4C's parse tests, sizes, speed.
