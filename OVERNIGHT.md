@@ -397,7 +397,7 @@ rewritten), DECISIONS.md under 220.
 
 ### T24. The converters' API (question 26, decisions 221–224)
 
-- Status: to do
+- Status: running (since 22:47, expected end about 02:30)
 - From: the user, 2026-12-06 (decisions 221–224)
 - Estimate: about 3–5 h (after T18, which splits the Unicode forms out of the core and removes the copy code)
 - Where it stopped: —
