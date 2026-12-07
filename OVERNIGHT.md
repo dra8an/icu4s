@@ -350,7 +350,7 @@ explained. Sizes of a parsing app and of the formatting apps (`Scripts/app-size.
 - Status: running (since 20:33, expected end 01:33–04:33)
 - From: the user, 2026-12-06 (decisions 218, 219)
 - Estimate: about 5–8 h (after T20 and T21)
-- Where it stopped: —
+- Where it stopped: steps 1–2 done (DatePatternParser, the comparison); next DateTimeParser (field sets), sizes, speed, ICU4C's tests, docs.
 
 **What.** A port of ICU4C's `SimpleDateFormat::parse` and `subParse` in its **strict** mode (`setLenient(false)` and the 4
 `UDAT_PARSE_*` leniencies off), on icu4s's date data: `DatePatternParser` (an explicit pattern and a locale, as
@@ -579,3 +579,5 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 20:21 T21 step 5: sizes: a decimal parser app was +61 KB; the currency search moved to CurrencyParsing behind a protocol: +40 KB; Currencies back as it was (a currency formatting app had grown 576 B).
 - 20:25 T21 step 6: speed: ▼ 5.5× slower at first; the matchers' list once, digits without Unicode properties, the value without a text, switches, an early end of the currency search: ▼ 1.0–1.44×. A crash at the end of a text found by the comparison and fixed before the commit.
 - 20:33 T21 checks: all tests, 60 overview examples, docs coverage; the audit: 5 ported, 68 strict tests "missing" (portable). T21 done. T22 started.
+- 20:47 T22 step 1 (64e00a3): DatePatternParser (module DatePatternParsing): ICU4C's strict SimpleDateFormat parse; the day by the formatter's own calendar function (a search); ParsingCore shared with the number parsers; round trips in 11 calendars and 8 locales.
+- 20:54 T22 step 2 (3cd4ede): comparison dateparse (new): 382,902 of 385,056 texts as ICU4C (the oracle with all 4 leniencies off: setLenient turns off only 2); the 2,154 others: locale data already different (1,220), two ICU4C bugs written up (Chinese r(U) read into the first cycle, 821; Hebrew numeric month + weekday, 113). Next: DateTimeParser, sizes, speed, tests.
