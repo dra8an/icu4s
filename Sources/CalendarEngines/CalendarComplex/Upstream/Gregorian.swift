@@ -117,7 +117,10 @@ final class _CalendarGregorian: Sendable {
         guard !pg.overflow else {
             throw .overflow(nil, nil, nil)
         }
-        let e = (pg.partialValue + q) / r + day - 1 - j
+        // Floor division (icu4s, 2026-12-06; Docs/Swift-Foundation-bugs/main/Gregorian-before-4717-BCE-a-day-late-2026-12-06.md):
+        // before 4717 BCE `g` is negative, and "/" rounds toward zero, a day late in 3 of 4 years. ICU4C floors here.
+        let numerator = pg.partialValue + q
+        let e = (numerator >= 0 ? numerator / r : -((-numerator + r - 1) / r)) + day - 1 - j
         let J = e + (s * f + t) / u
         let julianDayNumber: Int
         if useJulianReference {

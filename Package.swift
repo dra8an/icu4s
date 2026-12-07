@@ -62,6 +62,8 @@ let package = Package(
         .library(name: "StatefulConverters", targets: ["StatefulConverters"]),
         .library(name: "AllConverters", targets: ["AllConverters"]),
         .library(name: "Dates", targets: ["Dates"]),
+        .library(name: "DateParsing", targets: ["DateParsing"]),
+        .library(name: "ZonedDateParsing", targets: ["ZonedDateParsing"]),
         .library(name: "DateTimeFormats", targets: ["DateTimeFormats"]),
         .executable(name: "icu4s-data", targets: ["icu4s-data"]),
         .plugin(name: "DataCommand", targets: ["DataCommand"]),
@@ -182,6 +184,10 @@ let package = Package(
         .target(name: "AllConverters", dependencies: ["Converters", "UnicodeConverters", "TableConverters", "StatefulConverters"]),
         // Dates as values with Temporal arithmetic (decisions 102, 103): PlainDate, added, until.
         .target(name: "Dates", dependencies: ["CalendarCore", "CalendarSimple", "CalendarComplex"]),
+        // The machine forms of the date values, ISO 8601 and RFC 9557 (overnight T20, decision 227): modules of their own,
+        // so that apps that do not read them carry none of their code; the zoned one apart, for DateTimeFormats.
+        .target(name: "DateParsing", dependencies: ["CalendarCore", "CalendarSimple"]),
+        .target(name: "ZonedDateParsing", dependencies: ["CalendarCore", "CData", "DatePatterns", "DateParsing", "DateTimeFormats"]),
         .target(name: "DateTimeFormats", dependencies: ["Core", "DatePatterns", "CalendarCore"]),
         // The data set format, the cut and the manifest: what the tool and the tests share.
         .target(name: "DataKit", dependencies: ["Core", "Locales", "UnicodeProperties", "UnicodeSets", "UnicodeNames", "UnicodePropertyNames", "UnicodePropertySource", "TableConverters", "UnicodeConverters"]),
@@ -200,7 +206,7 @@ let package = Package(
         // Prints what the library gives, in the form of the ICU4C programs of Verification/oracle.
         .executableTarget(name: "icu4s-verify", dependencies: ["AllConverters", "Core", "SentenceAbbreviations", "Durations", "UnicodeSetsRegex", "UnicodeNames", "CollationSearch", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "TestSupport", "Plurals", "NumberingSystems", "UnicodePropertyNames", "UnicodePropertySource"]),
         .testTarget(name: "DataKitTests", dependencies: ["DataKit", "UnicodePropertyNames", "UnicodePropertySource"]),
-        .testTarget(name: "LibraryTests", dependencies: ["TimeZoneNames", "Locales", "LocaleTransforms", "SegmentationDictionariesCJ", "AllConverters", "Core", "NumberingSystems", "PluralDigits", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport", "Plurals", "UnicodePropertyNames", "UnicodePropertySource"]),
+        .testTarget(name: "LibraryTests", dependencies: ["DateParsing", "ZonedDateParsing", "TimeZoneNames", "Locales", "LocaleTransforms", "SegmentationDictionariesCJ", "AllConverters", "Core", "NumberingSystems", "PluralDigits", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport", "Plurals", "UnicodePropertyNames", "UnicodePropertySource"]),
         .testTarget(name: "PortedTests", dependencies: ["TimeZoneNames", "Locales", "LocaleTransforms", "AllConverters", "NumberingSystems", "SentenceAbbreviations", "PersonNames", "Durations", "Core", "UnicodeSetsRegex", "UnicodeNames", "Transliteration", "StringPrep", "MessageFormats", "Genders", "CharsetDetection", "AlphabeticIndexes", "Spoof", "SpoofBidi", "IDNA", "UnicodeSets", "UnicodeProperties", "Bidi", "CollationSearch", "Collation", "CaseMapping", "Segmentation", "Normalization", "Lists", "DatePatterns", "Dates", "DateTimeFormats", "Numbers", "CompactNumbers", "Currencies", "NumberSkeletons", "NumberRanges", "RuleNumbers", "Units", "MeasureUnits", "RelativeDates", "RelativeDateStyles", "DateIntervals", "DisplayNames", "LocaleNames", "Converters", "DataKit", "TestSupport", "UnicodePropertyNames", "UnicodePropertySource"]),
     ]
 )
