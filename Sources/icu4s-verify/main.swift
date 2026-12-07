@@ -34,6 +34,8 @@ import Plurals
 import DatePatterns
 import Numbers
 import NumberParsing
+import SpelledOutNumbers
+import RuleNumbers
 import DatePatternParsing
 import CurrencyParsing
 import CompactNumbers
@@ -484,6 +486,25 @@ case "dateparse":
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
     }
     print(out, terminator: "")
+case "spellout":
+    // icu4s-verify spellout <numbers file>     standard input: one locale on each line
+    // Every public rule set of the locale's spell-out and ordinal rules (overnight T23) on the numbers of the file (an
+    // integer by the rules of whole numbers, else as a Double). Each line: locale, rule set, number, the text.
+    let numbers = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    var out = ""
+    while let locale = readLine() {
+        for ordinal in [false, true] {
+            guard let rules = data.spelledOutNumberData.rules(ordinalDigits: ordinal, locale: locale) else { continue }
+            for (index, name) in rules.setNames.enumerated() where !name.hasPrefix("%%") {
+                for number in numbers {
+                    let text = Int64(number).map { rules.text($0, set: index) } ?? rules.text(Double(number)!, set: index)
+                    out += "\(locale)\t\(name)\t\(number)\t\(text)\n"
+                }
+            }
+        }
+        print(out, terminator: "")
+        out = ""
+    }
 case "numberparse-texts":
     // icu4s-verify numberparse-texts <seed>     standard input: one locale on each line
     // The texts of the number parsers' comparison (overnight T21): for each locale, what the decimal and the percent

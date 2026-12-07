@@ -5,7 +5,7 @@
 #
 # Usage: Scripts/verify-icu4c.sh [component...]      no component: all of them
 #        Scripts/verify-icu4c.sh --list               the components, and what each compares
-# The components: dates dateparse zones numbers numberparse units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat.
+# The components: dates dateparse zones numbers numberparse spellout units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat.
 # The ICU4C install must have its full data. The defaults are the build of experiment 02; to use another one, set
 # ICU (the prefix of the install) and ICU_DATA (the data folder of the ICU source), and ICU_CNV (the folder of the .cnv
 # files of its data build).
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
 ICU_DATA=${ICU_DATA:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 W=work/verify
-ALL="dates dateparse zones numbers numberparse units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat stringprep translit"
+ALL="dates dateparse zones numbers numberparse spellout units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat stringprep translit"
 
 if [ "$1" = "--list" ]; then
     cat <<'END'
@@ -42,6 +42,7 @@ idna        UTS #46: every source of IdnaTestV2.txt, 4 functions, 4 sets of opti
 spoof       UTS #39: the checks and skeletons of 5,000 random identifiers, areConfusable of 10,000 pairs.
 alphaindex  the labels of the alphabetic index of every locale, and the bucket of the names of alphaindex-names.txt.
 charsetdetection  detectAll of texts of 25 languages in 32 charsets and of random bytes, with and without stripping markup.
+spellout          spelled-out numbers (SpelledOutNumberFormatter, RuleNumbers): every public rule set of the spell-out and ordinal rules of every locale against RuleBasedNumberFormat, on 335 numbers.
 numberparse       the strict number parsers (DecimalParser, PercentParser) against DecimalFormat with setLenient(false): what the formatters write in every locale, seeded changes of it, fixed texts.
 dateparse         the strict date parser (DatePatternParser) against SimpleDateFormat with setLenient(false) and the 4 leniencies off: what the date formatter writes (styles and 4 patterns, 6 instants) in every locale (Gregorian) and in 20 locales in every calendar, seeded changes of it.
 gender      the gender of 18 lists of persons in every locale.
@@ -1150,6 +1151,18 @@ $VERIFY numberparse < $W/numberparse-inputs.txt | python3 -I -B Verification/nor
 icu $W/icu_numberparse < $W/numberparse-inputs.txt | python3 -I -B Verification/normalize_numberparse.py > $W/numberparse-icu.txt
 python3 -I -B Verification/compare_exact.py $W/numberparse-swift.txt $W/numberparse-icu.txt --show 25
 } | tee Verification/results/numberparse.txt
+}
+
+spellout() {
+oracle icu_spellout.cpp "$I18N"
+{
+echo "== spellout: every public rule set of URBNF_SPELLOUT and URBNF_ORDINAL in $(wc -l < $W/locales.txt | tr -d ' ') locales, on the $(wc -l < Verification/spellout-numbers.txt | tr -d ' ') numbers of Verification/spellout-numbers.txt (int64 or double); ICU4C's default locale root =="
+$VERIFY spellout Verification/spellout-numbers.txt < $W/locales.txt > $W/spellout-swift-all.txt
+icu $W/icu_spellout Verification/spellout-numbers.txt < $W/locales.txt > $W/spellout-icu-all.txt
+python3 -I -B Verification/spellout_known.py $W/spellout-swift-all.txt $W/spellout-swift.txt
+python3 -I -B Verification/spellout_known.py $W/spellout-icu-all.txt $W/spellout-icu.txt
+python3 -I -B Verification/compare_exact.py $W/spellout-swift.txt $W/spellout-icu.txt --show 25
+} | tee Verification/results/spellout.txt
 }
 
 charsetdetection() {

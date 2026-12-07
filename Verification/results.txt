@@ -542,6 +542,12 @@ compared: 448101 lines. The same: 442169. Different: 5932
     ours:   am	currency JPY	5 €	fail 3
     ICU4C:  am	currency JPY	5 €	fail 1
 
+######## spellout
+== spellout: every public rule set of URBNF_SPELLOUT and URBNF_ORDINAL in 1000 locales, on the 335 numbers of Verification/spellout-numbers.txt (int64 or double); ICU4C's default locale root ==
+spellout-swift-all.txt: 65196 lines of known differences left out (Verification/spellout_known.py)
+spellout-icu-all.txt: 65531 lines of known differences left out (Verification/spellout_known.py)
+compared: 3089834 lines. The same: 3089834. Different: 0
+
 ######## units
 == the patterns and names of units, with the data files of ICU4C ==
 the unit data of ICU4C: 533 files. Parts that are not compared: {'durationUnits': 18, 'coordinate': 311, '%%ALIAS': 53, '%%Parent': 164, '___': 32, 'Version': 1}

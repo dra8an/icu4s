@@ -108,9 +108,14 @@ extension SpelledOutNumberData {
         guard let text = table.find(from: place.start, key: ordinalDigits ? 1 : 0).map({ table.string($0.reference) }) else { return nil }
         let numbers = NumbersTable(table: TableReader(table: self.numbers, locales: self.locales, kind: 3, name: "numbers"))
         let start = LocaleStart(table: numbers.table, kind: "numbers", identifier: locale).start
-        let symbols = RuleNumbers.Symbols(decimal: numbers.symbol(0, system: "latn", from: start) ?? ".",
-                                          group: numbers.symbol(1, system: "latn", from: start) ?? ",",
-                                          minus: numbers.symbol(5, system: "latn", from: start) ?? "-")
+        // The symbols and digits of the locale's default numbering system (ICU4C's DecimalFormatSymbols of the locale);
+        // a system without digits of its own (written by rules) takes those of "latn".
+        let digits = numbers.defaultDigits(from: start)
+        let system = digits.digits == nil ? "latn" : digits.system
+        let symbols = RuleNumbers.Symbols(decimal: numbers.symbol(0, system: system, from: start) ?? ".",
+                                          group: numbers.symbol(1, system: system, from: start) ?? ",",
+                                          minus: numbers.symbol(5, system: system, from: start) ?? "-",
+                                          digits: (digits.digits ?? []).compactMap { $0.unicodeScalars.first })
         let plurals = TableReader(table: self.plurals, locales: self.locales, kind: 7, name: "plurals")
         let pluralStart = LocaleStart(table: plurals, kind: "plurals", identifier: locale).start
         let cardinal = CompiledPluralRules(plurals.find(from: pluralStart, key: 0).map { plurals.string($0.reference) } ?? "")
