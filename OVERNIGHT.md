@@ -370,10 +370,11 @@ fail. Sizes, speed against ICU4C, overview pages, `///` comments, the audit (han
 
 ### T23. Spelled-out numbers: SpelledOutNumberFormatter (question 27, decision 220)
 
-- Status: to do
+- Status: running (since 21:16, expected end about 02:00)
 - From: the user, 2026-12-06 ("B, formatting only for now", "add custom rules, take all suggestions, add to overnight")
 - Estimate: about 4–7 h
-- Where it stopped: —
+- Where it stopped: steps 1–3 committed (dc5997d data, engine, formatter; 05b1998 the comparison, 3,089,834 lines the
+  same; 6a424cf 17 ported itrbnf tests). Next: sizes, the caller's rules, speed, docs, records.
 
 **What.** Decision 220, its six points. Extend RuleNumbers' engine (no second engine) with what spell-out needs that the
 numbering systems did not: the plural substitution `$(cardinal,...)$` / `$(ordinal,...)$` (on Plurals), the rest of ICU4C's

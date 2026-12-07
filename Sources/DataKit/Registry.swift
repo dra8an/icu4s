@@ -331,7 +331,6 @@ public enum Registry {
         "collation/implicithan": (false, []),
         "charsetdetection": (false, []),
         "gender": (true, []),
-        "numbers/spellout": (true, []),
         "stringprep/rfc3491": (false, []),
         "stringprep/rfc3530cs": (false, []),
         "stringprep/rfc3530csci": (false, []),

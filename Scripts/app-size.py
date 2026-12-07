@@ -168,6 +168,13 @@ import Currencies
 import CurrencyParsing
 print(CurrencyParser(currency: "EUR", locale: "de").parse(CommandLine.arguments.last!) as Any)
 ''', []),
+    # Overnight T23: spelled-out numbers (SpelledOutNumbers), on the engine of RuleNumbers.
+    "spellout": (["SpelledOutNumbers"], '''import SpelledOutNumbers
+print(SpelledOutNumberFormatter(.cardinal, locale: "de")!.format(Int(CommandLine.arguments.last!) ?? 1234))
+''', []),
+    "spellout-ordinal": (["SpelledOutNumbers"], '''import SpelledOutNumbers
+print(SpelledOutNumberFormatter(.ordinal, gender: .feminine, locale: "es")!.format(Int(CommandLine.arguments.last!) ?? 21))
+''', []),
     # Overnight T20: the date values without and with their machine forms (DateParsing, ZonedDateParsing).
     "plaindate": (["Dates"], '''import Dates
 let date = try! PlainDate(year: .extended(Int32(CommandLine.arguments.count) + 2023), month: .new(1), day: 5, calendar: Gregorian())
