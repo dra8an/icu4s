@@ -64,7 +64,7 @@ private func spell(_ style: SpelledOutNumberFormatter.Style, _ locale: String, g
         do {
             _ = try full.spelledOutNumberData.formatter(rules: "%a: 0: zero; 10: <%nowhere<;", set: nil, capitalization: .none, inLocaleIdentifier: "en")
         } catch {
-            #expect(error.rule == "%a:  10: <%nowhere<")
+            #expect(error.rule == "%a: 10: <%nowhere<")
         }
         #expect(throws: SpelledOutNumberFormatter.RuleError.self) {
             try full.spelledOutNumberData.formatter(rules: "%a: 0: zero;", set: "%b", capitalization: .none, inLocaleIdentifier: "en")
