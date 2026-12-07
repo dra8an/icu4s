@@ -1,4 +1,4 @@
-== spellout: every public rule set of URBNF_SPELLOUT and URBNF_ORDINAL in 1000 locales, on the 335 numbers of Verification/spellout-numbers.txt (int64 or double); ICU4C's default locale root ==
-spellout-swift-all.txt: 65196 lines of known differences left out (Verification/spellout_known.py)
-spellout-icu-all.txt: 65531 lines of known differences left out (Verification/spellout_known.py)
-compared: 3089834 lines. The same: 3089834. Different: 0
+== spellout: every public rule set of URBNF_SPELLOUT and URBNF_ORDINAL in 1000 locales, on the 341 numbers of Verification/spellout-numbers.txt (int64 or double); ICU4C's default locale root ==
+spellout-swift-all.txt: 66198 lines of known differences left out (Verification/spellout_known.py)
+spellout-icu-all.txt: 66539 lines of known differences left out (Verification/spellout_known.py)
+compared: 3145340 lines. The same: 3145340. Different: 0

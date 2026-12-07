@@ -105,10 +105,9 @@ public struct SpelledOutNumberFormatter: Sendable {
     public func format(_ value: Int) -> String { capitalized(state.rules.text(Int64(value), set: state.set)) }
 
     /// The text of a number that may have a fraction, NaN or an infinity, as the rules write it ("one point five").
-    public func format(_ value: Double) -> String {
-        if value == value.rounded(.down), abs(value) < 9_223_372_036_854_775_807 { return format(Int(value)) }
-        return capitalized(state.rules.text(value, set: state.set))
-    }
+    /// As ICU4C, a Double takes the rules' path for Doubles even when it is whole (a rule's decimal pattern then shows
+    /// its fraction: "1.234 million").
+    public func format(_ value: Double) -> String { capitalized(state.rules.text(value, set: state.set)) }
 
     /// The text with its first letter in title case if the formatter's capitalization asks for it.
     package func capitalized(_ text: String) -> String {

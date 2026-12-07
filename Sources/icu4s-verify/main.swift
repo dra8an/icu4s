@@ -486,6 +486,13 @@ case "dateparse":
         if out.utf8.count > 1 << 16 { print(out, terminator: ""); out = "" }
     }
     print(out, terminator: "")
+case "spellout-time":
+    // icu4s-verify spellout-time <locale> <rounds>: the numbering style on 0..<10000 for profiling (overnight T23).
+    let formatter = data.spelledOutNumberData.formatter(.numbering, gender: nil, grammaticalCase: nil, capitalization: .none,
+                                                         inLocaleIdentifier: arguments[1])!
+    var total = 0
+    for _ in 0..<Int(arguments[2])! { for n in 0..<10_000 { total &+= formatter.format(n * 7919 % 1_000_000).utf8.count } }
+    print(total)
 case "rules-probe":
     // icu4s-verify rules-probe     standard input: rule texts, one on each line; each is read and formats a few numbers
     // (the reader's and the engine's guard against malformed rules, overnight T23).

@@ -9,6 +9,7 @@ import NumberParsing
 import CurrencyParsing
 import CompactNumbers
 import NumberSkeletons
+import SpelledOutNumbers
 import Plurals
 import DatePatterns
 import DatePatternParsing
@@ -20,6 +21,20 @@ let benchNumbers: [String] = (0..<2_000).map { i in
     let fraction = cents.magnitude % 100
     if fraction != 0 { text += fraction % 10 == 0 ? "." + String(fraction / 10) : (fraction < 10 ? ".0" : ".") + String(fraction) }
     return (cents < 0 ? "-" : "") + text
+}
+
+/// Spelled-out numbers (overnight T23): the whole parts of the benchmark's numbers (below 10^15) with the numbering
+/// style, ICU4C's default rule set of URBNF_SPELLOUT.
+func spelloutRows() {
+    let values = benchNumbers.map { Int(Double($0)!.truncatingRemainder(dividingBy: 1e15)) }
+    for locale in ["en", "de", "ru", "ar", "hi", "ja"] {
+        let spellout = SpelledOutNumberFormatter(.numbering, locale: locale)!
+        measure("number.spellout.\(locale)", items: values.count) {
+            var hash = OutputHash()
+            for value in values { hash.add(spellout.format(value)) }
+            return hash.value
+        }
+    }
 }
 
 func numberRows() {

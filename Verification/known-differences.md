@@ -318,6 +318,26 @@ Not read by design (decision 229): patterns with zone names (z, zzzz, v, V and t
 week fields (Y, w, W, F, g), and numbers by rules or by code (hebr, hanidays, roman, jpanyear); the parser gives nil
 for them, and the comparison leaves them out.
 
+## Spelled-out numbers (overnight T23, decision 230)
+
+`Scripts/verify-icu4c.sh spellout`: every public rule set of the spell-out and ordinal rules (URBNF_SPELLOUT,
+URBNF_ORDINAL) of the 1000 locales of `work/verify/locales.txt` on the 335 numbers of `Verification/spellout-numbers.txt`
+(0–200, round and large numbers, negatives, fractions, the ends of Int64, 100 seeded random numbers), against
+RuleBasedNumberFormat with root as ICU4C's default locale: 3,089,834 lines the same, none different. The lines left out
+as known (`Verification/spellout_known.py`):
+
+| Lines | Why |
+|---:|---|
+| about 400 | The smallest Int64, -9223372036854775808: ICU4C's RuleBasedNumberFormat cannot negate it and writes it with the locale's decimal format (groups of 2 in hi, bn, ...). icu4s's `RuleNumbers` writes it with "#,##0" in the locale's digits; `SpelledOutNumberFormatter.format(_: DecimalNumber)` (SpelledOutDecimalNumbers) writes numbers beyond Int64 with the locale's decimal format, as ICU4C. |
+| about 65,000 | Locales whose rules ICU4C's rbnf tree finds otherwise than CLDR's inheritance: sr-ME, sr-RO, sr-TR (icu4s: sr-Latn by the likely subtags, as ICU4C's main data; ICU4C's rbnf: sr), mo and tl (icu4s: the aliases ro and fil; ICU4C: root), ky-TR (icu4s: root; ICU4C: ky), no-NO-NY (icu4s: nn; ICU4C: no), zh-HK and zh-Hant-HK (an alias to yue in ICU4C's own rbnf data, not in CLDR). |
+
+Also: a locale without rules of its own falls back to root (CLDR); ICU4C falls back to the process's default locale
+(`ures_open`), English on most machines, unless the default is set (the oracle sets root). Polish numbers whose fraction's
+numerator rounds to 0 (1.000000000001) hang ICU4C (an endless loop, `Docs/ICU4C-bugs/numbers/
+Spellout-numerator-of-zero-loops-forever.md`); icu4s writes no leading zeros for a numerator of 0 ("jeden przecinek
+zero"). Not built (decision 220): parsing of spelled-out numbers, lenient parsing (`%%lenient-parse` is dropped from the
+data), durations (`%duration`, decision 208).
+
 ## 3. Not yet done
 
 | What | Why |

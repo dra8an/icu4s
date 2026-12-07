@@ -7,6 +7,8 @@ import Testing
 @testable import RuleNumbers
 @testable import SpelledOutNumbers
 @testable import Plurals
+@testable import SpelledOutDecimalNumbers
+import Numbers
 import TestSupport
 
 /// Each case: the locale, the rule set ("" for ICU4C's default set), whether the
@@ -463,6 +465,195 @@ private func rules(_ text: String, _ locale: String, decimal: String = ".") -> R
         let comma = rules(text, "en", decimal: ",")
         for (number, expected) in [(1.1, "one comma one"), (1.23, "one comma two three"), (0.4, "xcomma four")] {
             #expect(comma.text(number, set: 0) == expected)
+        }
+    }
+}
+
+/// The data of ICU4C's tests that build their formatter from rule text (taken out of itrbnf.cpp as they are).
+private enum CallerRuleData {
+    static let omission = (rules: "%cardinal:\n-x: minus >>;\nx.x: << point >>;\nInf: infinite;\nNaN: not a number;\nzero; one; two; three; four; five; six; seven; eight; nine;\nten; eleven; twelve; thirteen; fourteen; fifteen; sixteen; seventeen; eighteen; nineteen;\n20: twenty[->>];\n30: thirty[->>];\n40: forty[->>];\n50: fifty[->>];\n60: sixty[->>];\n70: seventy[->>];\n80: eighty[->>];\n90: ninety[->>];\n100: << hundred[ >>];\n1000: << thousand[ >>];\n1000000: << million[ >>];\n1000000000: << billion[ >>];\n1000000000000: << trillion[ >>];\n1000000000000000: =#,##0=;\n%ordinal:\n-x: minus >>;\nx.x: =#,##0.#=;\nInf: infinitieth;\nzeroth; first; second; third; fourth; fifth; sixth; seventh; eighth; ninth;\ntenth; eleventh; twelfth;\n13: =%cardinal=th;\n20: twent[y->>|ieth];\n30: thirt[y->>|ieth];\n40: fort[y->>|ieth];\n50: fift[y->>|ieth];\n60: sixt[y->>|ieth];\n70: sevent[y->>|ieth];\n80: eight[y->>|ieth];\n90: ninet[y->>|ieth];\n100: <%cardinal< [$(cardinal,one{hundred}other{hundreds})$ >>|$(cardinal,one{hundredth}other{hundredths})$];\n1000: <%cardinal< [$(cardinal,one{thousand}other{thousands})$ >>|$(cardinal,one{thousandth}other{thousandths})$];\n1000000: <%cardinal< [$(cardinal,one{million}other{millions})$ >>|$(cardinal,one{millionth}other{millionths})$];\n1000000000: <%cardinal< [$(cardinal,one{billion}other{billions})$ >>|$(cardinal,one{billionth}other{billionths})$];\n1000000000000: <%cardinal< [$(cardinal,one{trillion}other{trillions})$ >>|$(cardinal,one{trillionth}other{trillionths})$];\n1000000000000000: =#,##0=$(ordinal,one{st}two{nd}few{rd}other{th})$;", locale: "en", cases: [
+        ("20", "twentieth"),
+        ("21", "twenty-first"),
+        ("29", "twenty-ninth"),
+        ("30", "thirtieth"),
+        ("31", "thirty-first"),
+        ("39", "thirty-ninth"),
+        ("100", "one hundredth"),
+        ("101", "one hundred first"),
+        ("200", "two hundredths"),
+        ("201", "two hundreds first"),
+        ("300", "three hundredths"),
+        ("301", "three hundreds first"),
+        ("1000", "one thousandth"),
+        ("1001", "one thousand first"),
+        ("1100", "one thousand one hundredth"),
+        ("1101", "one thousand one hundred first"),
+        ("1200", "one thousand two hundredths"),
+        ("1201", "one thousand two hundreds first"),
+        ("2000", "two thousandths"),
+        ("2001", "two thousands first"),
+        ("2100", "two thousands one hundredth"),
+        ("2101", "two thousands one hundred first"),
+        ("8000", "eight thousandths"),
+        ("8001", "eight thousands first"),
+        ("888000", "eight hundred eighty-eight thousandths"),
+        ("888001", "eight hundred eighty-eight thousands first"),
+        ("888100", "eight hundred eighty-eight thousands one hundredth"),
+        ("999101", "nine hundred ninety-nine thousands one hundred first"),
+        ("999200", "nine hundred ninety-nine thousands two hundredths"),
+        ("999201", "nine hundred ninety-nine thousands two hundreds first"),
+    ])
+    static let multiplePlurals = (rules: "%spellout-cardinal-feminine-genitive:0: zero;1: ono;2: two;1000: << $(cardinal,one{thousand}few{thousanF}other{thousanO})$[ >>];%spellout-cardinal-feminine:x.x: [<< $(cardinal,one{singleton}other{plurality})$ ]>%%fractions>;0: zero;1: one;2: two;1000: << $(cardinal,one{thousand}few{thousanF}other{thousanO})$[ >>];%%fractions:10: <%spellout-cardinal-feminine< $(cardinal,one{oneth}other{tenth})$;100: <%spellout-cardinal-feminine< $(cardinal,one{1hundredth}other{hundredth})$;", locale: "ru", cases: [
+        ("0", "zero"),
+        ("1", "one"),
+        ("2", "two"),
+        ("0.1", "one oneth"),
+        ("0.2", "two tenth"),
+        ("1.1", "one singleton one oneth"),
+        ("1.2", "one singleton two tenth"),
+        ("2.1", "two plurality one oneth"),
+        ("2.2", "two plurality two tenth"),
+        ("0.01", "one 1hundredth"),
+        ("0.02", "two hundredth"),
+    ])
+    static let fractional = (rules: "%main:\n\u{200E}\u{200E}\u{200E}\u{200E}x.0:\u{200E}<#,##0<[ >%%frac>];\n\u{200E}\u{200E}\u{200E}\u{200E}0.x:\u{200E}>%%frac>;\n%%frac:\n\u{200E}\u{200E}\u{200E}\u{200E}2:\u{200E}1/2;\n\u{200E}\u{200E}\u{200E}\u{200E}3:\u{200E}<0</3;\n\u{200E}\u{200E}\u{200E}\u{200E}4:\u{200E}<0</4;\n\u{200E}\u{200E}\u{200E}\u{200E}5:\u{200E}<0</5;\n\u{200E}\u{200E}\u{200E}\u{200E}6:\u{200E}<0</6;\n\u{200E}\u{200E}\u{200E}\u{200E}7:\u{200E}<0</7;\n\u{200E}\u{200E}\u{200E}\u{200E}8:\u{200E}<0</8;\n\u{200E}\u{200E}\u{200E}\u{200E}9:\u{200E}<0</9;\n\u{200E}\u{200E}\u{200E}10:\u{200E}<0</10;\n", locale: "en", cases: [
+        ("0", "0"),
+        (".1", "1/10"),
+        (".11", "1/9"),
+        (".125", "1/8"),
+        (".1428", "1/7"),
+        (".1667", "1/6"),
+        (".2", "1/5"),
+        (".25", "1/4"),
+        (".333", "1/3"),
+        (".5", "1/2"),
+        ("1.1", "1 1/10"),
+        ("2.11", "2 1/9"),
+        ("3.125", "3 1/8"),
+        ("4.1428", "4 1/7"),
+        ("5.1667", "5 1/6"),
+        ("6.2", "6 1/5"),
+        ("7.25", "7 1/4"),
+        ("8.333", "8 1/3"),
+        ("9.5", "9 1/2"),
+        (".2222", "2/9"),
+        (".4444", "4/9"),
+        (".5555", "5/9"),
+        ("1.2856", "1 2/7"),
+    ])
+    static let largeNumbers = (rules: "", locale: "en", cases: [
+        ("-9007199254740991", "minus nine quadrillion seven trillion one hundred ninety-nine billion two hundred fifty-four million seven hundred forty thousand nine hundred ninety-one"),
+        ("9007199254740991", "nine quadrillion seven trillion one hundred ninety-nine billion two hundred fifty-four million seven hundred forty thousand nine hundred ninety-one"),
+        ("-9007199254740992", "minus nine quadrillion seven trillion one hundred ninety-nine billion two hundred fifty-four million seven hundred forty thousand nine hundred ninety-two"),
+        ("9007199254740992", "nine quadrillion seven trillion one hundred ninety-nine billion two hundred fifty-four million seven hundred forty thousand nine hundred ninety-two"),
+        ("9999999999999998", "nine quadrillion nine hundred ninety-nine trillion nine hundred ninety-nine billion nine hundred ninety-nine million nine hundred ninety-nine thousand nine hundred ninety-eight"),
+        ("9999999999999999", "nine quadrillion nine hundred ninety-nine trillion nine hundred ninety-nine billion nine hundred ninety-nine million nine hundred ninety-nine thousand nine hundred ninety-nine"),
+        ("999999999999999999", "nine hundred ninety-nine quadrillion nine hundred ninety-nine trillion nine hundred ninety-nine billion nine hundred ninety-nine million nine hundred ninety-nine thousand nine hundred ninety-nine"),
+        ("1000000000000000000", "1,000,000,000,000,000,000"),
+        ("-9223372036854775809", "-9,223,372,036,854,775,809"),
+        ("-9223372036854775808", "-9,223,372,036,854,775,808"),
+        ("-9223372036854775807", "minus 9,223,372,036,854,775,807"),
+        ("-9223372036854775806", "minus 9,223,372,036,854,775,806"),
+        ("9223372036854774111", "9,223,372,036,854,774,111"),
+        ("9223372036854774999", "9,223,372,036,854,774,999"),
+        ("9223372036854775000", "9,223,372,036,854,775,000"),
+        ("9223372036854775806", "9,223,372,036,854,775,806"),
+        ("9223372036854775807", "9,223,372,036,854,775,807"),
+        ("9223372036854775808", "9,223,372,036,854,775,808"),
+    ])
+}
+
+/// A formatter of rule text as ICU4C's RuleBasedNumberFormat(rules, locale): the locale's symbols and plural rules,
+/// ICU4C's default set.
+private func callerRules(_ rules: String, _ locale: String) throws -> SpelledOutNumberFormatter {
+    try full.spelledOutNumberData.formatter(rules: rules, set: nil, capitalization: .none, inLocaleIdentifier: locale)
+}
+
+/// A number of a test as doTest reads it ("1,000", ".25"): an Int when it is whole, else a Double.
+private func written(_ formatter: SpelledOutNumberFormatter, _ number: String) -> String {
+    let plain = number.filter { $0 != "," }
+    if let whole = Int(plain) { return formatter.format(whole) }
+    return formatter.format(Double(plain)!)
+}
+
+@Suite struct RuleBasedNumberFormatCallerRuleTests {
+    /// itrbnf.cpp testOmissionReplacementWithPluralRules: rules without bases, "[a|b]" with plural texts.
+    @Test func testOmissionReplacementWithPluralRules() throws {
+        let formatter = try callerRules(CallerRuleData.omission.rules, "en")
+        let ordinal = try full.spelledOutNumberData.formatter(rules: CallerRuleData.omission.rules, set: "%ordinal", capitalization: .none, inLocaleIdentifier: "en")
+        _ = formatter
+        for (number, text) in CallerRuleData.omission.cases {
+            #expect(written(ordinal, number) == text, "\(number)")
+        }
+    }
+
+    /// itrbnf.cpp TestMultiplePluralRules: plural texts in 2 sets and in a fraction set (the format half).
+    @Test func TestMultiplePluralRules() throws {
+        let rules = CallerRuleData.multiplePlurals.rules
+        #expect(written(try callerRules(rules, "ru"), "1000") == "one thousand")
+        let genitive = try full.spelledOutNumberData.formatter(rules: rules, set: "%spellout-cardinal-feminine-genitive", capitalization: .none, inLocaleIdentifier: "ru")
+        #expect(written(genitive, "1000") == "ono thousand")
+        let feminine = try full.spelledOutNumberData.formatter(rules: rules, set: "%spellout-cardinal-feminine", capitalization: .none, inLocaleIdentifier: "ru")
+        #expect(written(feminine, "1000") == "one thousand")
+        let formatter = try callerRules(rules, "ru")
+        for (number, text) in CallerRuleData.multiplePlurals.cases {
+            #expect(written(formatter, number) == text, "\(number)")
+        }
+    }
+
+    /// itrbnf.cpp TestFractionalRuleSet: a fraction rule set ("1/3"), the rules indented with U+200E (pattern white space).
+    @Test func TestFractionalRuleSet() throws {
+        let formatter = try callerRules(CallerRuleData.fractional.rules, "en")
+        for (number, text) in CallerRuleData.fractional.cases {
+            #expect(written(formatter, number) == text, "\(number)")
+        }
+    }
+
+    /// itrbnf.cpp TestMultiplierSubstitution: a multiplier into a decimal pattern of a Double.
+    @Test func TestMultiplierSubstitution() throws {
+        let formatter = try callerRules("=#,##0=;1,000,000: <##0.###< million;", "en")
+        #expect(formatter.format(1_234_000.0) == "1.234 million")
+    }
+
+    /// itrbnf.cpp TestLargeNumbers: en's spell-out near and beyond 64 bits (DecimalNumber, as ICU4C's decimal quantity).
+    @Test func TestLargeNumbers() throws {
+        let formatter = try #require(full.spelledOutNumberData.formatter(.numbering, gender: nil, grammaticalCase: nil, capitalization: .none, inLocaleIdentifier: "en"))
+        for (number, text) in CallerRuleData.largeNumbers.cases {
+            #expect(formatter.format(DecimalNumber(number)!) == text, "\(number)")
+        }
+    }
+
+    /// itrbnf.cpp TestHebrewFraction: he's spell-out of 123.45 and 123.0045 (the format half).
+    @Test func TestHebrewFraction() throws {
+        let formatter = try #require(full.spelledOutNumberData.formatter(.numbering, gender: nil, grammaticalCase: nil, capitalization: .none, inLocaleIdentifier: "he-IL"))
+        let text1 = "\u{05DE}\u{05D0}\u{05D4} \u{05E2}\u{05E9}\u{05E8}\u{05D9}\u{05DD} \u{05D5}\u{05E9}\u{05DC}\u{05D5}\u{05E9} \u{05E0}\u{05E7}\u{05D5}\u{05D3}\u{05D4} \u{05D0}\u{05E8}\u{05D1}\u{05E2} \u{05D7}\u{05DE}\u{05E9}"
+        let text2 = "\u{05DE}\u{05D0}\u{05D4} \u{05E2}\u{05E9}\u{05E8}\u{05D9}\u{05DD} \u{05D5}\u{05E9}\u{05DC}\u{05D5}\u{05E9} \u{05E0}\u{05E7}\u{05D5}\u{05D3}\u{05D4} \u{05D0}\u{05E4}\u{05E1} \u{05D0}\u{05E4}\u{05E1} \u{05D0}\u{05E8}\u{05D1}\u{05E2} \u{05D7}\u{05DE}\u{05E9}"
+        #expect(formatter.format(123.45).unicodeScalars.elementsEqual(text1.unicodeScalars), "\(formatter.format(123.45))")
+        #expect(formatter.format(123.0045).unicodeScalars.elementsEqual(text2.unicodeScalars), "\(formatter.format(123.0045))")
+    }
+
+    /// itrbnf.cpp's regressions of malformed rules (TestInfiniteRecursion, TestNullDereferenceWRITE23149,
+    /// TestNullDereferenceREAD23184, TestUnparseableConflictingSubstitutions, TestDividedByZero,
+    /// TestNumeratorSubstitutionOverflow, TestParseRuleDescriptorOverflow23002, TestMemoryLeak22899): each is read or
+    /// refused, and formats without a crash or a hang. ICU4C's own status codes are not compared (their parse halves
+    /// are not built, decision 220).
+    @Test func malformedRuleRegressions() {
+        let texts = [">>", "<<", "<<<", ">>>", "%foo: x=%foo=", "%one: x>%two>; %two: y>%one>;", "x00:><>",
+                     "x00:>%>>;%:;<0<<", "x00:>%>>;%;<0<<", "<<\u{2727}<<" + String(repeating: "\u{2727}", count: 31),
+                     "7060920374060940374/4:[]",
+                     "> \u{0}\u{0}\u{0}\u{0}\u{0}\u{0}\u{0}\u{0}\u{0}\u{0}\u{0}\u{0}\u{0}\u{0}\u{0}\u{0}\u{0}\u{0}\u{1}a;x0x:>%a>a;%a:a;>;\u{2}4<;<<<a\u{89};\u{10}a\u{0}\u{300}<<<\u{3}>;\u{0};\u{1F}az>;a;>;\u{2}4<;<<<Ya",
+                     "0110110/300113001103000113001103000110i/3013033:", "0,31,01,30,01,0,01,01,30,01,30,31,01,30,01,30,30,00,01,0:"]
+        let clock = ContinuousClock()
+        for text in texts {
+            guard let formatter = try? callerRules(text, "en") else { continue }
+            let start = clock.now
+            for number in [5, 0, -1, 1234] { _ = formatter.format(number) }
+            _ = formatter.format(2.5)
+            #expect(clock.now - start < .seconds(2), "\(text)")
+        }
+        // TestNullDereferenceREAD23184 and TestParseRuleDescriptorOverflow23002: errors in ICU4C, errors here.
+        for text in ["x00:>%>>;%:;<0<<", "0110110/300113001103000113001103000110i/3013033:"] {
+            #expect(throws: SpelledOutNumberFormatter.RuleError.self, "\(text)") { try callerRules(text, "en") }
         }
     }
 }

@@ -55,6 +55,7 @@
 #include <unicode/usearch.h>
 #include <unicode/utf8.h>
 #include <ctime>
+#include <unicode/rbnf.h>
 #include <unicode/usprep.h>
 #include <unicode/utf8.h>
 #include <algorithm>
@@ -328,6 +329,27 @@ static std::vector<std::string> benchNumbers() {
         out.push_back((cents < 0 ? "-" : "") + text);
     }
     return out;
+}
+
+// Spelled-out numbers (overnight T23): the whole parts of the benchmark's numbers (below 10^15), URBNF_SPELLOUT's default
+// rule set (%spellout-numbering).
+static void spelloutRows() {
+    auto values = benchNumbers();
+    for (const char *name : {"en", "de", "ru", "ar", "hi", "ja"}) {
+        UErrorCode status = U_ZERO_ERROR;
+        RuleBasedNumberFormat format(URBNF_SPELLOUT, Locale(name), status);
+        std::vector<int64_t> numbers;
+        for (auto &value : values) { numbers.push_back(static_cast<int64_t>(fmod(atof(value.c_str()), 1e15))); }
+        row(std::string("number.spellout.") + name, (int)numbers.size(), [&] {
+            Hash hash;
+            for (int64_t number : numbers) { UnicodeString text; format.format(number, text); hash.add(text); }
+            return hash.value;
+        }, [&] {
+            uint64_t sum = 0;
+            for (int64_t number : numbers) { UnicodeString text; format.format(number, text); sum += text.length(); }
+            return sum;
+        });
+    }
 }
 
 static void numberRows() {
@@ -1127,6 +1149,7 @@ int main(int argc, char **argv) {
     segmentationRows(folder);
     caseRows(folder);
     numberRows();
+    spelloutRows();
     dateRows();
     zoneNameRows();
     bidiRows(folder);
