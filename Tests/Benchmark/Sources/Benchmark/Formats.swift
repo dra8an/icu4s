@@ -11,6 +11,7 @@ import CompactNumbers
 import NumberSkeletons
 import Plurals
 import DatePatterns
+import DatePatternParsing
 
 /// 2,000 numbers from -50,000,000.00 to +50,000,000, with 0 to 2 digits after the point.
 let benchNumbers: [String] = (0..<2_000).map { i in
@@ -109,6 +110,15 @@ func dateRows() {
         measure("date.pattern.long-short.\(locale)", items: benchMoments.count) {
             var hash = OutputHash()
             for moment in benchMoments { hash.add(formatter.format(secondsSince1970: moment, in: berlin)) }
+            return hash.value
+        }
+        // The date parser (overnight T22): the long date with the medium time, in UTC, read back; the hash of the seconds.
+        let parseFormatter = DatePatternFormatter(date: .long, time: .medium, calendar: .gregorian, locale: locale)
+        let parser = DatePatternParser(date: .long, time: .medium, calendar: .gregorian, locale: locale)
+        let parseTexts = benchMoments.map { parseFormatter.format(secondsSince1970: $0, offsetFromUTC: 0) }
+        measure("date.parse.long-medium.\(locale)", items: parseTexts.count) {
+            var hash = OutputHash()
+            for text in parseTexts { hash.add(parser.parse(text).map { String(Int64($0)) } ?? "fail") }
             return hash.value
         }
         measure("date.create.long-short.\(locale)", items: 1) {

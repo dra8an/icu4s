@@ -421,6 +421,26 @@ static void dateRows() {
             for (UDate moment : moments) { UnicodeString out; sum += formatter->format(moment, out).length(); }
             return sum;
         });
+        // The date parser (overnight T22): SimpleDateFormat strict (setLenient(false), the 4 leniencies off), in UTC.
+        {
+            std::unique_ptr<DateFormat> parser(DateFormat::createDateTimeInstance(DateFormat::kLong, DateFormat::kMedium, locale));
+            parser->setTimeZone(*TimeZone::getGMT());
+            parser->setLenient(false);
+            UErrorCode e = U_ZERO_ERROR;
+            parser->setBooleanAttribute(UDAT_PARSE_PARTIAL_LITERAL_MATCH, false, e);
+            parser->setBooleanAttribute(UDAT_PARSE_MULTIPLE_PATTERNS_FOR_MATCH, false, e);
+            std::vector<UnicodeString> texts;
+            for (UDate moment : moments) { UnicodeString out; texts.push_back(parser->format(moment, out)); }
+            row(std::string("date.parse.long-medium.") + name, (int)texts.size(), [&] {
+                Hash hash;
+                for (auto &text : texts) {
+                    ParsePosition position(0);
+                    UDate date = parser->parse(text, position);
+                    hash.add(position.getIndex() == text.length() ? std::to_string((long long)llround(date / 1000)) : std::string("fail"));
+                }
+                return hash.value;
+            }, nullptr);
+        }
         row(std::string("date.create.long-short.") + name, 1, [&] {
             Hash hash;
             std::unique_ptr<DateFormat> made(DateFormat::createDateTimeInstance(DateFormat::kLong, DateFormat::kShort, locale));

@@ -129,6 +129,24 @@ print(total)
 ''', []),
     # Overnight T12 (2026-12-02): a date app that shows no zone (its pattern has none; no TimeZoneRules), and one that
     # shows the short name of a zone: what the zone code costs an app without zones.
+    # Overnight T22: the date formatters without and with their parsers (DatePatternParsing, DateTimeParsing).
+    "datepattern-format": (["DatePatterns"], '''import DatePatterns
+print(DatePatternFormatter(date: .medium, time: .medium, calendar: .gregorian, locale: "de").format(secondsSince1970: Double(CommandLine.arguments.last!) ?? 1_700_000_000))
+''', []),
+    "datepattern-parse": (["DatePatterns", "DatePatternParsing"], '''import DatePatterns
+import DatePatternParsing
+print(DatePatternParser(date: .medium, time: .medium, calendar: .gregorian, locale: "de").parse(CommandLine.arguments.last!) as Any)
+''', []),
+    "datetime-format": (["Dates", "DateTimeFormats"], '''import Dates
+import DateTimeFormats
+let date = try! PlainDate(year: .extended(Int32(CommandLine.arguments.count) + 2023), month: .new(1), day: 5, calendar: Gregorian())
+print(DateTimeFormatter(.yearMonthDay(.long), locale: "de").format(date))
+''', []),
+    "datetime-parse": (["Dates", "DateTimeFormats", "DateTimeParsing"], '''import Dates
+import DateTimeFormats
+import DateTimeParsing
+print(DateTimeParser(.yearMonthDay(.long), locale: "de").parse(CommandLine.arguments.last!, calendar: Gregorian()) as Any)
+''', []),
     # Overnight T21: the number formatters without and with their parsers (NumberParsing, CurrencyParsing).
     "decimal-format": (["Numbers"], '''import Numbers
 print(DecimalFormatter(locale: "de").format(DecimalNumber(CommandLine.arguments.last!) ?? DecimalNumber(1234)))

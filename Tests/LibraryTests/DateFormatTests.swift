@@ -72,6 +72,17 @@ func seconds(_ year: Int, _ month: Int, _ day: Int, _ hour: Int = 0, _ minute: I
     }
 }
 
+// The library's PatternItem has no Equatable (overnight T22: a package type keeps its derived == in every date app).
+extension PatternItem: Equatable {
+    public static func == (a: PatternItem, b: PatternItem) -> Bool {
+        switch (a, b) {
+        case let (.literal(x), .literal(y)): return x == y
+        case let (.field(x, m), .field(y, n)): return x == y && m == n
+        default: return false
+        }
+    }
+}
+
 @Suite struct DatePatternTests {
     @Test func parts() {
         #expect(DatePattern.parse("EEEE, d. MMMM y") == [.field(69, 4), .literal(", "), .field(100, 1), .literal(". "), .field(77, 4), .literal(" "), .field(121, 1)])

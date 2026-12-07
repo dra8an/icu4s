@@ -35,12 +35,12 @@ public enum DateCapitalization: Sendable {
 }
 
 /// One part of a date pattern: text as it is, or a field (a letter and how many times it is written).
-package enum PatternItem: Sendable, Equatable {
+package enum PatternItem: Sendable {
     case literal(String)
     case field(UInt8, Int)
 }
 
-package enum DatePattern {
+enum DatePattern {
     /// Whether a pattern has the year character 年 outside quotes (ICU4C's fHasHanYearChar).
     static func hasHanYearCharacter(_ pattern: String) -> Bool {
         var quoted = false
@@ -51,7 +51,7 @@ package enum DatePattern {
     }
 
     /// The parts of a pattern. Letters are fields. Text between single quotes is literal; 2 single quotes are one.
-    package static func parse(_ pattern: String) -> [PatternItem] {
+    static func parse(_ pattern: String) -> [PatternItem] {
         var items: [PatternItem] = []
         var literal = ""
         var quoted = false
@@ -86,7 +86,7 @@ package enum DatePattern {
     /// A date-time pattern from its glue pattern: {1} is the date, {0} is the time.
     /// The rules are those of the simple formatter of ICU: a single quote before a brace starts
     /// quoted text, 2 single quotes are one, and any other single quote stays as it is.
-    package static func combine(glue: String, date: String, time: String) -> String {
+    static func combine(glue: String, date: String, time: String) -> String {
         var out = ""
         let scalars = Array(glue.unicodeScalars)
         var index = 0, quoted = false
@@ -857,7 +857,7 @@ package final class DatePatternState: @unchecked Sendable {
     let calendar: String
     let requestedLocale: String
     let isComplete: Bool
-    package let unsupportedFields: [Character]
+    let unsupportedFields: [Character]
     package let items: [PatternItem]
     package let names: CalendarNames
     package let digits: Digits
