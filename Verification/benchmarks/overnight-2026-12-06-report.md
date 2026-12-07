@@ -84,3 +84,37 @@ raw-value enums (their conformances, witness tables and metadata, which an app k
 numbers, −3,525 bytes. Of the 11,050 bytes left, the reader's own functions are about 6.5 KB; the rest is the class of
 the result, its strings and the code of the standard library they use.
 
+## T21: the number parsers
+
+Sizes (content in bytes; before: 29a97d9; `Scripts/app-size.py`):
+
+| App | Before | After |
+|---|---:|---:|
+| decimal-format (DecimalFormatter in de) | 154,159 | 154,183 |
+| decimal-parse (DecimalParser in de) | — | 195,483 (first try 215,396; with the currency search moved out 194,200; with the speed work 195,483) |
+| percent-parse | — | 195,483 |
+| currency-format (CurrencyFormatter, EUR in de) | 203,828 | 203,852 (first try 204,404: CurrencyData made package, undone) |
+| currency-parse (CurrencyParser) | — | 275,690 |
+
+Speed (ns per text, best of 7; the texts that the formatters write of 2,000 numbers, read back; all outputs as ICU4C's):
+
+| Row | First | Final | ICU4C | |
+|---|---:|---:|---:|---|
+| decimal.en | 1,736.8 | 367.4 | 316.3 | ▼ 1.16× |
+| decimal.de | 1,723.9 | 374.6 | 312.8 | ▼ 1.20× |
+| decimal.ar | 1,796.8 | 429.0 | 324.9 | ▼ 1.32× |
+| decimal.hi | 1,743.3 | 393.9 | 328.3 | ▼ 1.20× |
+| decimal.ja | 1,715.6 | 385.2 | 314.9 | ▼ 1.22× |
+| percent.en | 1,794.5 | 419.5 | 362.4 | ▼ 1.16× |
+| percent.de | 1,884.1 | 503.3 | 374.6 | ▼ 1.34× |
+| percent.ar | 1,939.6 | 559.6 | 387.7 | ▼ 1.44× |
+| currency.en (CHF) | 1,842.9 (EUR) | 444.2 | 446.2 | ▲ 1.00× |
+| currency.de (CHF) | 2,455.6 (EUR) | 577.7 | 539.2 | ▼ 1.07× |
+| currency.ar (CHF) | 2,549.0 (EUR) | 669.7 | 557.2 | ▼ 1.20× |
+| currency.hi (CHF) | 1,865.8 (EUR) | 460.1 | 459.8 | ▲ 1.00× |
+| currency.ja (CHF) | 1,883.9 (EUR) | 454.4 | 445.3 | ▼ 1.02× |
+
+Comparison (`Scripts/verify-icu4c.sh numberparse`): 448,101 texts, 442,169 the same; the others in
+`Verification/known-differences.md`, Number parsing. Two ICU4C bugs found (Docs/ICU4C-bugs/numbers/): the currency
+spacing's `||` skips the currency at the end of the text; the currency names fall back by truncation.
+

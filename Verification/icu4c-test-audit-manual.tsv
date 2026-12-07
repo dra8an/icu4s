@@ -386,7 +386,7 @@ measfmttest.cpp	TestMeasureEquality	not applicable	the C++ object API of ICU4C (
 measfmttest.cpp	TestMeasureUnitMove	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 miscdtfm.cpp	test4097450	waiting	parsing (not planned yet; your decision)
 miscdtfm.cpp	test4099975	not built	date symbols set by code (DateFormatSymbols setters)
-nmfmtrt.cpp	start	waiting	parsing (not planned yet; your decision)
+nmfmtrt.cpp	start	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numbertest_affixutils.cpp	testEscape	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
 numbertest_affixutils.cpp	testUnescape	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
 numbertest_affixutils.cpp	testContainsReplaceType	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
@@ -417,12 +417,12 @@ numbertest_modifiers.cpp	testConstantAffixModifier	not applicable	internal class
 numbertest_modifiers.cpp	testConstantMultiFieldModifier	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
 numbertest_modifiers.cpp	testSimpleModifier	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
 numbertest_modifiers.cpp	testCurrencySpacingEnabledModifier	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
-numbertest_parse.cpp	testBasic	waiting	parsing (not planned yet; your decision)
-numbertest_parse.cpp	testSeriesMatcher	waiting	parsing (not planned yet; your decision)
-numbertest_parse.cpp	testCombinedCurrencyMatcher	waiting	parsing (not planned yet; your decision)
-numbertest_parse.cpp	testAffixPatternMatcher	waiting	parsing (not planned yet; your decision)
-numbertest_parse.cpp	test20360_BidiOverflow	waiting	parsing (not planned yet; your decision)
-numbertest_parse.cpp	testInfiniteRecursion	waiting	parsing (not planned yet; your decision)
+numbertest_parse.cpp	testBasic	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numbertest_parse.cpp	testSeriesMatcher	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numbertest_parse.cpp	testCombinedCurrencyMatcher	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numbertest_parse.cpp	testAffixPatternMatcher	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numbertest_parse.cpp	test20360_BidiOverflow	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numbertest_parse.cpp	testInfiniteRecursion	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numbertest_patternmodifier.cpp	testBasic	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
 numbertest_patternmodifier.cpp	testPatternWithNoPlaceholder	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
 numbertest_patternmodifier.cpp	testMutableEqualsImmutable	not applicable	internal classes of ICU4C's formatter (affixes, modifiers, double conversion); their effect is in the texts compared with ICU4C
@@ -447,16 +447,16 @@ numbertest_skeletons.cpp	defaultTokens	not built	writing a skeleton back (its no
 numbertest_skeletons.cpp	perUnitToSkeleton	not built	writing a skeleton back (its normal form, toSkeleton)
 numfmtdatadriventest.cpp	TestNumberFormatTestTuple	not applicable	a helper of ICU4C's test framework (NumberFormatTestTuple)
 numfmtdatadriventest.cpp	TestDataDrivenICU4C	covered	NumberDataDrivenTests runs the formatting cases of numberformattestspecification.txt (381); its parse cases wait for parsing
-numfmtst.cpp	TestParse	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestParse	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numfmtst.cpp	TestScientific	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
 numfmtst.cpp	TestSurrogateSupport	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
 numfmtst.cpp	TestAPI	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-numfmtst.cpp	TestWhiteSpaceParsing	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestWhiteSpaceParsing	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numfmtst.cpp	TestComplexCurrency	not applicable	the body is empty or commented out in ICU4C
 numfmtst.cpp	TestRegCurrency	not applicable	registering currencies at run time (ucurr_register)
 numfmtst.cpp	TestSymbolsWithBadLocale	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
 numfmtst.cpp	TestAdoptDecimalFormatSymbols	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
-numfmtst.cpp	TestCases	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestCases	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numfmtst.cpp	TestCurrencyAmount	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numfmtst.cpp	TestCurrencyUnit	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numfmtst.cpp	TestCoverage	not applicable	the body is empty or commented out in ICU4C
@@ -466,26 +466,26 @@ numfmtst.cpp	TestHostClone	not applicable	the C++ object API of ICU4C (clone, eq
 numfmtst.cpp	TestCurrencyFormat	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
 numfmtst.cpp	TestSpaceParsing	not applicable	the body is empty or commented out in ICU4C
 numfmtst.cpp	TestMultiCurrencySign	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
-numfmtst.cpp	TestCurrencyFormatForMixParsing	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	TestMismatchedCurrencyFormatFail	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	TestDecimalFormatCurrencyParse	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	TestCurrencyParsing	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	TestParseCurrencyInUCurr	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestCurrencyFormatForMixParsing	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numfmtst.cpp	TestMismatchedCurrencyFormatFail	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numfmtst.cpp	TestDecimalFormatCurrencyParse	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numfmtst.cpp	TestCurrencyParsing	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numfmtst.cpp	TestParseCurrencyInUCurr	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numfmtst.cpp	TestFormatAttributes	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
 numfmtst.cpp	TestFieldPositionIterator	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
-numfmtst.cpp	TestDecimalFormatParse7E	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	TestExponentParse	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	TestLenientParse	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestDecimalFormatParse7E	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numfmtst.cpp	TestExponentParse	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numfmtst.cpp	TestLenientParse	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numfmtst.cpp	TestAvailableNumberingSystems	not built	the list of numbering systems (NumberingSystem::getAvailableNames)
 numfmtst.cpp	Test9087	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
 numfmtst.cpp	TestFormattableSize	not applicable	the body is empty or commented out in ICU4C
 numfmtst.cpp	TestUFormattable	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-numfmtst.cpp	TestCompatibleCurrencies	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestCompatibleCurrencies	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numfmtst.cpp	TestBug9936	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
-numfmtst.cpp	TestParseNegativeWithFaLocale	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	TestParseNegativeWithAlternateMinusSign	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestParseNegativeWithFaLocale	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numfmtst.cpp	TestParseNegativeWithAlternateMinusSign	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numfmtst.cpp	TestCustomCurrencySignAndSeparator	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
-numfmtst.cpp	TestParseSignsAndMarks	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestParseSignsAndMarks	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numfmtst.cpp	Test10468ApplyPattern	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
 numfmtst.cpp	TestEquality	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numfmtst.cpp	TestDoubleLimit11439	not applicable	the body is empty or commented out in ICU4C
@@ -495,88 +495,88 @@ numfmtst.cpp	TestBenchmark	not applicable	the C++ object API of ICU4C (clone, eq
 numfmtst.cpp	TestCtorApplyPatternDifference	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
 numfmtst.cpp	TestFractionalDigitsForCurrency	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
 numfmtst.cpp	Test11868	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
-numfmtst.cpp	Test11739_ParseLongCurrency	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	Test13737_ParseScientificStrict	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test11739_ParseLongCurrency	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numfmtst.cpp	Test13737_ParseScientificStrict	ported	NumberFormatParseTests (overnight T21)
 numfmtst.cpp	Test11376_getAndSetPositivePrefix	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
 numfmtst.cpp	Test11475_signRecognition	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
 numfmtst.cpp	Test11640_getAffixes	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
 numfmtst.cpp	Test11649_toPatternWithMultiCurrency	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
 numfmtst.cpp	Test13327_numberingSystemBufferOverflow	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-numfmtst.cpp	Test13391_chakmaParsing	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	Test11735_ExceptionIssue	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	TestParsePercentRegression	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test13391_chakmaParsing	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numfmtst.cpp	Test11735_ExceptionIssue	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numfmtst.cpp	TestParsePercentRegression	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numfmtst.cpp	Test11646_Equality	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-numfmtst.cpp	TestParseNaN	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestParseNaN	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numfmtst.cpp	TestFormatFailIfMoreThanMaxDigits	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
-numfmtst.cpp	TestParseCaseSensitive	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	TestParseNoExponent	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	TestParseCaseSensitive	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numfmtst.cpp	TestParseNoExponent	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numfmtst.cpp	Test11897_LocalizedPatternSeparator	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
 numfmtst.cpp	Test11839	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
 numfmtst.cpp	Test10354	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
 numfmtst.cpp	Test11645_ApplyPatternEquality	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numfmtst.cpp	Test12567	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numfmtst.cpp	Test11626_CustomizeCurrencyPluralInfo	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-numfmtst.cpp	Test20073_StrictPercentParseErrorIndex	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test20073_StrictPercentParseErrorIndex	ported	NumberFormatParseTests (overnight T21)
 numfmtst.cpp	Test13056_GroupingSize	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
 numfmtst.cpp	Test11648_ExpDecFormatMalPattern	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
 numfmtst.cpp	Test11649_DecFmtCurrencies	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
-numfmtst.cpp	Test13148_ParseGroupingSeparators	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	Test12753_PatternDecimalPoint	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	Test22303_PatternDecimalPoint_InfNaN	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test13148_ParseGroupingSeparators	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numfmtst.cpp	Test12753_PatternDecimalPoint	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numfmtst.cpp	Test22303_PatternDecimalPoint_InfNaN	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numfmtst.cpp	Test11640_TripleCurrencySymbol	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
 numfmtst.cpp	Test13763_FieldPositionIteratorOffset	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
-numfmtst.cpp	Test13804_EmptyStringsWhenParsing	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	Test20037_ScientificIntegerOverflow	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	Test13840_ParseLongStringCrash	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test13804_EmptyStringsWhenParsing	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numfmtst.cpp	Test20037_ScientificIntegerOverflow	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numfmtst.cpp	Test13840_ParseLongStringCrash	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numfmtst.cpp	Test20348_CurrencyPrefixOverride	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
 numfmtst.cpp	Test20956_MonetarySymbolGetters	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
 numfmtst.cpp	Test13735_GroupingSizeGetter	waiting	decision 43: the getters and setters of DecimalFormat are in the library but not public
-numfmtst.cpp	Test13734_StrictFlexibleWhitespace	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test13734_StrictFlexibleWhitespace	ported	NumberFormatParseTests (overnight T21)
 numfmtst.cpp	Test20961_CurrencyPluralPattern	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
 numfmtst.cpp	Test21134_ToNumberFormatter	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-numfmtst.cpp	Test13733_StrictAndLenient	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	Test21232_ParseTimeout	waiting	parsing (not planned yet; your decision)
-numfmtst.cpp	TestParseCurrencyLongLocale	waiting	parsing (not planned yet; your decision)
+numfmtst.cpp	Test13733_StrictAndLenient	ported	NumberFormatParseTests, its strict half (overnight T21; the lenient half not applicable, decision 219)
+numfmtst.cpp	Test21232_ParseTimeout	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numfmtst.cpp	TestParseCurrencyLongLocale	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numrgts.cpp	Test4075713	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numrgts.cpp	Test4074620	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numrgts.cpp	Test4087245	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
 numrgts.cpp	Test4088503	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
 numrgts.cpp	Test4066646	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-numrgts.cpp	Test4059870	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4059870	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numrgts.cpp	Test4083018	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numrgts.cpp	Test4069754	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
 numrgts.cpp	Test4087251	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
 numrgts.cpp	Test4090504	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
-numrgts.cpp	Test4095713	waiting	parsing (not planned yet; your decision)
-numrgts.cpp	Test4092561	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4095713	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numrgts.cpp	Test4092561	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numrgts.cpp	Test4092480	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
 numrgts.cpp	Test4087244	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
 numrgts.cpp	Test4093610	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
 numrgts.cpp	Test4098741	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
 numrgts.cpp	Test4099404	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
 numrgts.cpp	Test4101481	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
-numrgts.cpp	Test4052223	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4052223	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numrgts.cpp	Test4061302	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numrgts.cpp	Test4062486	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
-numrgts.cpp	Test4108738	waiting	parsing (not planned yet; your decision)
-numrgts.cpp	Test4106662	waiting	parsing (not planned yet; your decision)
-numrgts.cpp	Test4114639	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4108738	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numrgts.cpp	Test4106662	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numrgts.cpp	Test4114639	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numrgts.cpp	Test4106664	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
 numrgts.cpp	Test4110936	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numrgts.cpp	Test4122840	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
-numrgts.cpp	Test4145457	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4145457	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numrgts.cpp	Test4147295	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
-numrgts.cpp	Test4162198	waiting	parsing (not planned yet; your decision)
-numrgts.cpp	Test4162852	waiting	parsing (not planned yet; your decision)
-numrgts.cpp	Test4167494	waiting	parsing (not planned yet; your decision)
-numrgts.cpp	Test4170798	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4162198	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numrgts.cpp	Test4162852	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numrgts.cpp	Test4167494	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numrgts.cpp	Test4170798	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numrgts.cpp	Test4176114	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
 numrgts.cpp	Test4212072	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
-numrgts.cpp	Test4216742	waiting	parsing (not planned yet; your decision)
-numrgts.cpp	TestJ691	waiting	parsing (not planned yet; your decision)
-numrgts.cpp	Test8199	waiting	parsing (not planned yet; your decision)
-numrgts.cpp	Test9109	waiting	parsing (not planned yet; your decision)
-numrgts.cpp	Test9780	waiting	parsing (not planned yet; your decision)
+numrgts.cpp	Test4216742	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numrgts.cpp	TestJ691	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numrgts.cpp	Test8199	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numrgts.cpp	Test9109	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+numrgts.cpp	Test9780	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 numrgts.cpp	Test9677	not applicable	the C++ object API of ICU4C (clone, equality, hash, move, registration, iterators)
 numrgts.cpp	Test10361	not applicable	no expected text: the test only logs, or checks that nothing crashes in C++
 pluralmaptest.cpp	TestToCategory	not applicable	PluralMap, an internal class of ICU4C
@@ -754,38 +754,38 @@ cnmdptst.c	TestDoubleAttribute	waiting	decision 43: the getters and setters of D
 cnmdptst.c	TestCurrencyKeywords	not built	the currency of a region or keyword as API (ucurr_forLocale, keyword values)
 cnmdptst.c	TestGetKeywordValuesForLocale	not built	the currency of a region or keyword as API (ucurr_forLocale, keyword values)
 cnumtst.c	TestSpelloutNumberParse	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-cnumtst.c	TestInt64Format	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestInt64Format	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 cnumtst.c	TestNonExistentCurrency	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
-cnumtst.c	TestCurrencyRegression	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestCurrencyRegression	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 cnumtst.c	TestTextAttributeCrash	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
 cnumtst.c	TestRBNFFormat	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
 cnumtst.c	TestRBNFRounding	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-cnumtst.c	TestNBSPInPattern	waiting	parsing (not planned yet; your decision)
-cnumtst.c	TestInt64Parse	waiting	parsing (not planned yet; your decision)
-cnumtst.c	TestParseZero	waiting	parsing (not planned yet; your decision)
-cnumtst.c	TestParseCurrency	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestNBSPInPattern	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+cnumtst.c	TestInt64Parse	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+cnumtst.c	TestParseZero	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+cnumtst.c	TestParseCurrency	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 cnumtst.c	TestCloneWithRBNF	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-cnumtst.c	TestNoExponent	waiting	parsing (not planned yet; your decision)
-cnumtst.c	TestParseCaseSensitive	waiting	parsing (not planned yet; your decision)
-cnumtst.c	TestUFormattable	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestNoExponent	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+cnumtst.c	TestParseCaseSensitive	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
+cnumtst.c	TestUFormattable	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 cnumtst.c	TestUNumberingSystem	not built	NumberingSystem as an object (radix, description, algorithmic or not): icu4s has the systems as data
-cnumtst.c	TestContext	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestContext	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 cnumtst.c	TestCurrFmtNegSameAsPositive	not built	symbols that the code sets (DecimalFormatSymbols setters, custom symbols): icu4s takes symbols only from the data
-cnumtst.c	TestParseCurrPatternWithDecStyle	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestParseCurrPatternWithDecStyle	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 cnumtst.c	TestFormatForFields	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
 cnumtst.c	Test12052_NullPointer	not applicable	C-only behaviour: buffer sizes and termination, C warnings and error codes, the process's default locale, the data directory
-cnumtst.c	TestParseCases	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestParseCases	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 cnumtst.c	TestIgnorePadding	not built	writing a pattern back (toPattern, applyLocalizedPattern): icu4s reads patterns, it does not write them
 cnumtst.c	TestChangingRuleset	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-cnumtst.c	TestParseWithEmptyCurr	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestParseWithEmptyCurr	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 cnumtst.c	TestDuration	waiting	spelled-out numbers (RuleBasedNumberFormat spellout, ordinals, durations): your decision
-cnumtst.c	TestStrictParse	waiting	parsing (not planned yet; your decision)
+cnumtst.c	TestStrictParse	ported	NumberFormatParseTests, its strict half (overnight T21; the lenient half not applicable, decision 219)
 crelativedateformattest.c	TestNumericField	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
 crelativedateformattest.c	TestFields	not built	field positions (FieldPosition, FieldPositionIterator): icu4s gives the text only
 currtest.c	TestEnumList	not built	the list of currency codes (ucurr_openISOCurrencies)
 currtest.c	TestEnumListReset	not built	the list of currency codes (ucurr_openISOCurrencies)
 currtest.c	TestEnumListCount	not built	the list of currency codes (ucurr_openISOCurrencies)
-currtest.c	TestPrefixSuffix	waiting	parsing (not planned yet; your decision)
+currtest.c	TestPrefixSuffix	missing	strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219); not ported yet (T21 ported 5)
 currtest.c	TestNumericCode	not built	the numeric codes of ISO 4217: not in the data
 nccbtst.c	TestSkipCallBack	cases	CallbackTests: the cases of the functions it calls (Tests/Golden/c-callback-cases.tsv)
 nccbtst.c	TestStopCallBack	cases	CallbackTests: the cases of the functions it calls (Tests/Golden/c-callback-cases.tsv)
@@ -1404,8 +1404,8 @@ regcoll.cpp	TestICU23280IntOverFlow	not built	Builds a collator from a rule with
 regcoll.cpp	TestICU23467	not built	Builds a collator from long closure rules and checks only that it does not hang; collators from rules are not built (decision 129) (read 2026-11-23)
 regcoll.cpp	TestICU21992	ported	Tests/PortedTests/CollationRegressionTests.swift (overnight D9, decision 174); TestICU21992 found ICU-21992 in the fast Latin path, fixed
 selfmts.cpp	selectFormatAPITest	not applicable	It tests a standalone SelectFormat's copy constructor, clone, operator==, class IDs, applyPattern and toPattern, and its format overloads for a keyword and a Formattable, object APIs by design (decision 101) (read 2026-11-23)
-static_unisets_test.cpp	testSetCoverage	waiting	It checks that number parsing's lenient sets (static_unicode_sets: commas, periods, signs, percent, infinity) contain each locale's DecimalFormatSymbols, which belongs to number parsing, waiting for the user's decision on parsing (question 27). (read 2026-11-23)
-static_unisets_test.cpp	testNonEmpty	waiting	It checks that every one of number parsing's lenient sets (static_unicode_sets) is non-empty, which belongs to number parsing, waiting for the user's decision on parsing (question 27). (read 2026-11-23)
+static_unisets_test.cpp	testSetCoverage	not applicable	by design (decision 219): it checks that the lenient sets of number parsing cover the symbols of every locale; the strict parsers (decision 228) use the strict sets and the locale's own separators, compared with ICU4C in every locale (Scripts/verify-icu4c.sh numberparse)
+static_unisets_test.cpp	testNonEmpty	not applicable	by design (decision 219): it checks that the lenient sets are not empty; the strict parsers' sets are written out in NumberParsing (ParseSet) from root's data of ICU4C 80
 strcase.cpp	TestLongUpper	not applicable	It checks that u_strToUpper of a string of over 1G code units whose result overflows int32_t returns U_INDEX_OUTOFBOUNDS_ERROR, ICU4C's buffer and error-code handling (decision 101) (read 2026-11-23)
 strcase.cpp	TestMalformedUTF8	not applicable	It checks that ucasemap_utf8To* copy a malformed UTF-8 byte unchanged, ICU4C's UTF-8 buffer API (decision 101; a Swift String cannot hold malformed UTF-8) (read 2026-11-23)
 strcase.cpp	TestBufferOverflow	not applicable	It checks the preflight length and U_BUFFER_OVERFLOW_ERROR of ucasemap_toTitle and ucasemap_utf8ToTitle, buffer preflighting (decision 101) (read 2026-11-23)

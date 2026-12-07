@@ -57,9 +57,11 @@ StatefulConverters	94	94 (100%)	8
 AllConverters	130	130 (100%)	10
 Dates	350	350 (100%)	104
 DateParsing	8	8 (100%)	2
+NumberParsing	9	9 (100%)	3
+CurrencyParsing	5	5 (100%)	2
 ZonedDateParsing	4	4 (100%)	2
 DateTimeFormats	109	109 (100%)	31
-all	3034	3034 (100%)	568
+all	3048	3048 (100%)	573
 # and 4196 generated identifier constants (LocaleIdentifier.de, CurrencyIdentifier.eur, ...), not counted
 # and 604 members that a standard protocol defines (==, hash(into:), ...) or initializers that Swift makes for the
 # C types of the data (init(table:locales:)), not counted: no comment is written for them

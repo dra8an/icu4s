@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 **Run in progress.** Started 2026-12-06 15:54 (the user's /overnight, no end time: the end is when the queue and the final
 checks are done, about 26–41 h, around 2026-12-08). caffeinate: task bljoo0991 (50 h). Retry job: 2f3e3ce8 (7,37 * * * *).
 Work folder: /tmp/overnight-2026-12-06. Queue order: T19, T17, T18, T20, T21, T22, T23, T24.
-Now: T21 (the number parsers), from 19:41, expected end 23:41–01:41.
+Now: T22 (the date parsers), from 20:33.
 
 ## Queue
 
@@ -320,10 +320,10 @@ the values' own ISO form. `///` comments; DECISIONS.md under 219.
 
 ### T21. The number parsers: DecimalParser, PercentParser, CurrencyParser (question 27, option B)
 
-- Status: running (since 19:41, expected end 23:41–01:41)
+- Status: done (20:33): NumberParsing and CurrencyParsing (decision 228); 442,169 of 448,101 texts as ICU4C, the rest explained; ▼ 1.0–1.44× ICU4C's time; +41/+72 KB only in parsing apps; 68 portable strict tests left (missing)
 - From: the user, 2026-12-06 (decisions 218, 219)
 - Estimate: about 4–6 h
-- Where it stopped: steps 1–2 done (DecimalParser, PercentParser, the comparison); next CurrencyParser, then ICU4C's tests, sizes, speed.
+- Where it stopped: —
 
 **What.** A port of ICU4C's number parser in its **strict** mode (numparse_*.cpp, `NumberParserImpl`, `PARSE_MODE_STRICT` as
 `setLenient(false)` gives it) on icu4s's number data: `DecimalParser` (grouping, signs, exponents, the digits of the
@@ -441,6 +441,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
+| T21 number parsers | done | DecimalParser, PercentParser (+41,300 B in a decimal app), CurrencyParser (+71,838 B); formatting apps +24 B; 442,169 of 448,101 texts as ICU4C (the rest explained, 2 ICU4C bugs written up); speed ▼ 1.0–1.44× (en decimal 367 ns, ICU4C 316); 89 strict spec cases + 5 tests ported, 68 strict tests left | f194567 … b1fc81e, this commit |
 | T20 ISO 8601 / RFC 9557 into the date values | done | DateParsing (+11,050 B in a plain-date app that reads them), ZonedDateParsing (+12,149 B); apps without them +4 B; ICU4X ixdtf cases pass; found and fixed a swift-foundation Gregorian bug before 4717 BCE | df44cc6, this commit |
 | T18 Unicode forms out of the Converters core | done | a windows-1252 or ISO-2022-JP app −30.5 to −30.8 KB of code, a UTF-8 app −6.2 KB; converters and charsetdetection as committed; speed within noise | 7b165db, 3bd4eaa |
 | T17 zone names as a product | done | date apps without zone names −20.3 to −20.8 KB; with TimeZoneNames +2.3 KB and short names ▲ 1.39–1.47× faster (one-slot cache), long names and locations ▲ 1.11–1.14×; no copy code | a1dfa80, 2977d4c, 01abfe9 |
@@ -573,3 +574,8 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 19:38 T20 sizes: apps without the readers +4 bytes; with them +11,050 (plain date) and +12,149 (zoned), after an internal record of plain numbers saved 3,525. Docs coverage complete, 58 overview examples pass. T20 done. T21 started.
 - 19:53 T21 step 1 (f194567): NumberParsing, ICU4C's strict greedy parser on the formatters' writers (DecimalParser, PercentParser); the sign choice shared with the formatter; all tests pass.
 - 19:57 T21 step 2 (c40fc73): component numberparse against DecimalFormat setLenient(false): 265,019 of 265,160 texts the same; the 141 others in ky-TR (decisions 93, 202). Next: CurrencyParser, ICU4C's parse tests, sizes, speed.
+- 20:09 T21 step 3 (08cefb7): CurrencyParser; numberparse with currencies 442,169 of 448,101; the 5,932 others explained: two ICU4C bugs found and written up (currency names fall back by truncation; a one-character currency after the spacing at the end is skipped by a `||`), DecimalFormat against NumberFormatter, ky-TR, ku-*.
+- 20:13 T21 step 4: the 89 strict parse cases of numberformattestspecification.txt pass; 5 strict tests ported (Test13737, Test20073, Test13734, Test13733, TestStrictParse).
+- 20:21 T21 step 5: sizes: a decimal parser app was +61 KB; the currency search moved to CurrencyParsing behind a protocol: +40 KB; Currencies back as it was (a currency formatting app had grown 576 B).
+- 20:25 T21 step 6: speed: ▼ 5.5× slower at first; the matchers' list once, digits without Unicode properties, the value without a text, switches, an early end of the currency search: ▼ 1.0–1.44×. A crash at the end of a text found by the comparison and fixed before the commit.
+- 20:33 T21 checks: all tests, 60 overview examples, docs coverage; the audit: 5 ported, 68 strict tests "missing" (portable). T21 done. T22 started.

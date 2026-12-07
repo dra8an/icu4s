@@ -6,6 +6,8 @@
 import os, re, sys
 D76 = "not applicable", "by design (decision 102): ICU4C's mutable Calendar object (set fields, add, roll, limits, lenient fields); PlainDate is a value with ICU4X's arithmetic (added, until), tested with ICU4X's tests"
 PARSE = "waiting", "parsing (not planned yet; your decision)"
+# Number parsing is built (decisions 219, 228; overnight T21): what is left of its tests is porting work.
+NUMPARSE = "missing", "strict number parsing is built (decision 228): its strict parts are portable, its lenient parts not applicable (decision 219)"
 R = {}
 R["caltest.cpp"] = [
  (r"TestBasicConversion\w+", "cases", "CalendarBasicConversionTests.TestBasicConversion: the 23 fields of each calendar (Tests/Golden/caltest-basic-conversion.tsv)"),
@@ -52,7 +54,7 @@ R["numfmtst.cpp"] = [
  (r"TestComplexCurrency|TestDigitList|TestCoverage|TestSpaceParsing|TestFormattableSize|TestDoubleLimit11439", *EMPTY),
  (r"Test20961_CurrencyPluralPattern", *TOPAT),
  (r"Test20186_SpacesAroundSemicolon|Test13777_ParseLongNameNonCurrencyMode|TestCurrencyFractionDigits|Test11035_FormatCurrencyAmount|Test13731_DefaultCurrency|Test13850_EmptyStringCurrency|TestFormatFastpaths", "missing", "its format part is portable (expect2 also parses back; the parse part waits for parsing)"),
- (r"TestParse|TestWhiteSpaceParsing|TestCurrencyFormatForMixParsing|TestMismatchedCurrencyFormatFail|TestDecimalFormatCurrencyParse|TestCurrencyParsing|TestParseCurrencyInUCurr|TestDecimalFormatParse7E|TestExponentParse|TestLenientParse|TestCompatibleCurrencies|TestParseNegativeWithFaLocale|TestParseNegativeWithAlternateMinusSign|TestParseSignsAndMarks|Test11739_ParseLongCurrency|Test13737_ParseScientificStrict|Test13391_chakmaParsing|Test11735_ExceptionIssue|TestParsePercentRegression|TestParseNaN|TestParseCaseSensitive|TestParseNoExponent|Test20073_StrictPercentParseErrorIndex|Test13148_ParseGroupingSeparators|Test12753_PatternDecimalPoint|Test22303_PatternDecimalPoint_InfNaN|Test13804_EmptyStringsWhenParsing|Test20037_ScientificIntegerOverflow|Test13840_ParseLongStringCrash|Test13734_StrictFlexibleWhitespace|Test13733_StrictAndLenient|Test21232_ParseTimeout|TestParseCurrencyLongLocale|TestCases", *PARSE),
+ (r"TestParse|TestWhiteSpaceParsing|TestCurrencyFormatForMixParsing|TestMismatchedCurrencyFormatFail|TestDecimalFormatCurrencyParse|TestCurrencyParsing|TestParseCurrencyInUCurr|TestDecimalFormatParse7E|TestExponentParse|TestLenientParse|TestCompatibleCurrencies|TestParseNegativeWithFaLocale|TestParseNegativeWithAlternateMinusSign|TestParseSignsAndMarks|Test11739_ParseLongCurrency|Test13737_ParseScientificStrict|Test13391_chakmaParsing|Test11735_ExceptionIssue|TestParsePercentRegression|TestParseNaN|TestParseCaseSensitive|TestParseNoExponent|Test20073_StrictPercentParseErrorIndex|Test13148_ParseGroupingSeparators|Test12753_PatternDecimalPoint|Test22303_PatternDecimalPoint_InfNaN|Test13804_EmptyStringsWhenParsing|Test20037_ScientificIntegerOverflow|Test13840_ParseLongStringCrash|Test13734_StrictFlexibleWhitespace|Test13733_StrictAndLenient|Test21232_ParseTimeout|TestParseCurrencyLongLocale|TestCases", *NUMPARSE),
  (r"TestScientific|TestSurrogateSupport|TestSymbolsWithBadLocale|TestAdoptDecimalFormatSymbols|TestLocalizedPatternSymbolCoverage|TestMultiCurrencySign|TestCustomCurrencySignAndSeparator|Test11897_LocalizedPatternSeparator|Test11839|Test10354|Test9087|Test20956_MonetarySymbolGetters", *SYMS),
  (r"TestFormatAttributes|TestFieldPositionIterator|Test11868|Test11475_signRecognition|Test13763_FieldPositionIteratorOffset", *FPOS),
  (r"TestToPatternScientific11648|Test11649_toPatternWithMultiCurrency|Test11648_ExpDecFormatMalPattern|Test11649_DecFmtCurrencies|Test20348_CurrencyPrefixOverride", *TOPAT),
@@ -77,7 +79,7 @@ R["dtfmttst.cpp"] = [
  (r".*", *PARSE),
 ]
 R["numrgts.cpp"] = [
- (r"Test4059870|Test4095713|Test4092561|Test4052223|Test4106662|Test4114639|Test4108738|Test4145457|Test4162198|Test4162852|Test4167494|Test4170798|Test4216742|TestJ691|Test8199|Test9109|Test9780", *PARSE),
+ (r"Test4059870|Test4095713|Test4092561|Test4052223|Test4106662|Test4114639|Test4108738|Test4145457|Test4162198|Test4162852|Test4167494|Test4170798|Test4216742|TestJ691|Test8199|Test9109|Test9780", *NUMPARSE),
  (r"Test4092480|Test4069754|Test4087251|Test4093610|Test4099404|Test4176114|Test4147295", *TOPAT),
  (r"Test4087245|Test4122840|Test4212072|Test4087244", *SYMS),
  (r"Test4062486", *FPOS),
@@ -116,7 +118,7 @@ R["pluralmaptest.cpp"] = [(r".*", "not applicable", "PluralMap, an internal clas
 R["displayoptions_test.cpp"] = [(r".*", *NA_OBJ)]
 R["ucsdetst.c"] = [(r".*", "not built", "charset detection (a separate ICU component)")]
 R["scientificnumberformattertest.cpp"] = [(r".*", "waiting", "decision 97: ScientificNumberFormatter")]
-R["numbertest_parse.cpp"] = [(r".*", *PARSE)]
+R["numbertest_parse.cpp"] = [(r".*", *NUMPARSE)]
 R["cgendtst.c"] = [(r".*", "not built", "GenderInfo (the gender of a list of persons): not one of the components")]
 R["ccurrtst.c"] = [(r".*", "not built", "collation of currency symbols (collation is not in icu4s)")]
 
@@ -133,7 +135,7 @@ R["cnumtst.c"] = [
  (r"TestUNumberingSystem", "not built", "NumberingSystem as an object (radix, description, algorithmic or not): icu4s has the systems as data"),
  (r"TestTextAttributeCrash|Test12052_NullPointer", *NA_C),
  (r"TestIgnorePadding", *TOPAT),
- (r".*", *PARSE),
+ (r".*", *NUMPARSE),
 ]
 
 TZOBJ = "not built", "time zone objects with rules of their own (SimpleTimeZone, setStartRule, custom zones): icu4s has zones only from the data"
@@ -248,7 +250,7 @@ R["tsdtfmsy.cpp"] = [
 R["currtest.c"] = [
  (r"TestEnumList\w*", "not built", "the list of currency codes (ucurr_openISOCurrencies)"),
  (r"TestNumericCode", "not built", "the numeric codes of ISO 4217: not in the data"),
- (r".*", *PARSE),
+ (r".*", *NUMPARSE),
 ]
 R["unumberformattertst.c"] = [
  (r"TestSimpleNumberFormatter\w+", *SNF),
@@ -295,7 +297,7 @@ R["plurults.cpp"].insert(0, (r"testFixedDecimal", "not applicable", "ICU4C's Fix
 R["numfmtst.cpp"].insert(0, (r"TestAPI", *NA_OBJ))
 R["numfmtst.cpp"].insert(0, (r"TestDecimal", "missing", "mostly Formattable (not applicable); its last part formats decimal strings with a pattern: portable"))
 # Rows that the script matched by a mention in a sentence that says the test is not there.
-R["nmfmtrt.cpp"] = [(r".*", *PARSE)]
+R["nmfmtrt.cpp"] = [(r".*", *NUMPARSE)]
 FORCE = {
  ("ucnvseltst.c", "TestUPropsVector"): ("not applicable", "UPropsVectors, an internal structure of ICU4C"),
  ("unumberformattertst.c", "TestFormattedValue"): FPOS,
