@@ -22,7 +22,7 @@ import IDNA
 import Spoof
 import UnicodeSets
 import CharsetDetection
-import Converters
+import TableConverters
 import AlphabeticIndexes
 
 let now = ZonedDateTime(secondsSince1970: 1_763_904_800, zone: "Europe/Berlin", calendar: Gregorian())

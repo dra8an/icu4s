@@ -6,7 +6,6 @@
 @_exported import Collation
 @_exported import CollationSearch
 @_exported import CompactNumbers
-@_exported import Converters
 @_exported import Core
 @_exported import Currencies
 @_exported import DateTimeFormats
@@ -21,6 +20,7 @@
 @_exported import RelativeDates
 @_exported import Segmentation
 @_exported import Spoof
+@_exported import TableConverters
 @_exported import Transliteration
 @_exported import UnicodeSets
 @_exported import Units

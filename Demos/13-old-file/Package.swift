@@ -2,7 +2,7 @@
 // An old file: charset detection and converters (Demos/build.py writes this file; decision 180).
 import PackageDescription
 
-let icu4s: [Target.Dependency] = [.product(name: "Core", package: "icu4s"), .product(name: "CharsetDetection", package: "icu4s"), .product(name: "Converters", package: "icu4s")]
+let icu4s: [Target.Dependency] = [.product(name: "Core", package: "icu4s"), .product(name: "CharsetDetection", package: "icu4s"), .product(name: "TableConverters", package: "icu4s")]
 
 let package = Package(
     name: "13-old-file",

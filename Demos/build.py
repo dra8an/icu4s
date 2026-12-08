@@ -173,18 +173,22 @@ let locales = LocaleNamesFormatter(locale: .de)
 for identifier in ["zh-Hant-TW", "en-GB", "pt-BR"] { print(identifier, locales.localeDisplayName(identifier) ?? "?") }
 """, ["CodeNames(languages: DisplayNameOptions(), locale:)", "CodeNames.name(for:)", "LocaleNamesFormatter(locale:)", "LocaleNamesFormatter.localeDisplayName"])
 
-demo("13-old-file", "An old file: charset detection and converters", ["CharsetDetection", "Converters"], """
+demo("13-old-file", "An old file: charset detection and converters", ["CharsetDetection", "TableConverters"], """
 import Core
 import CharsetDetection
-import Converters
+import TableConverters
 
 let bytes: [UInt8] = Array("Grüße aus Köln, schöne Äpfel und Bären. Ça va? Où est la gare?".unicodeScalars.map { UInt8(truncatingIfNeeded: $0.value) })
 let match = CharsetDetector().detect(bytes)!
 print(match.name, match.language?.code ?? "", match.confidence)
 let converter = Converter(named: match.name)!
 print(try! converter.decode(bytes))
-""", ["CharsetDetector().detect", "CharsetMatch.charset/.language", "Converter(named:names:tables:)", "Converter.decode"],
-     config={"locales": []})
+""", ["CharsetDetector().detect", "CharsetMatch.charset/.language", "Converter(named:)", "Converter.decode"],
+     # The name is known only at run time: the converters listed are the 8-bit charsets of Europe that the detector
+     # reports (else every table ships, about 5 MB; question 52).
+     config={"locales": [], "keys": {"converter": ["ISO-8859-1", "ISO-8859-2", "ISO-8859-5", "ISO-8859-7", "ISO-8859-9",
+                                                   "windows-1250", "windows-1251", "windows-1252", "windows-1253",
+                                                   "windows-1254", "KOI8-R"]}})
 
 demo("14-properties", "Unicode properties and sets", ["UnicodeProperties", "UnicodeSets"], """
 import UnicodeProperties
@@ -264,7 +268,7 @@ print(DateTimeFormatter(DateFieldSet.yearMonthDay(.long), calendar: .hebrew, loc
 
 demo("M5-nearly-everything", "M5: nearly every module", ["DateTimeFormats", "DisplayNames", "LocaleNames", "Collation", "CollationSearch",
      "Numbers", "Currencies", "CompactNumbers", "Units", "RelativeDates", "Lists", "MessageFormats", "Normalization", "Segmentation",
-     "CaseMapping", "Bidi", "Transliteration", "IDNA", "Spoof", "UnicodeSets", "CharsetDetection", "Converters", "AlphabeticIndexes"], """
+     "CaseMapping", "Bidi", "Transliteration", "IDNA", "Spoof", "UnicodeSets", "CharsetDetection", "TableConverters", "AlphabeticIndexes"], """
 import Core
 import DateTimeFormats
 import DisplayNames
@@ -287,7 +291,7 @@ import IDNA
 import Spoof
 import UnicodeSets
 import CharsetDetection
-import Converters
+import TableConverters
 import AlphabeticIndexes
 
 let now = ZonedDateTime(secondsSince1970: 1_763_904_800, zone: "Europe/Berlin", calendar: Gregorian())
