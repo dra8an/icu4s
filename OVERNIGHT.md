@@ -9,10 +9,9 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 ## Now
 
-The run: started 2026-12-07 17:03 (the user's /overnight, no end time; planned end about 07:00 when the queue and the
-final checks are done). Queue order: T25, T26, T27, T28. caffeinate: task bgbfw1jwj (until 09:03). Retry job: 6be0c6b3
+The last run: started 2026-12-07 17:03 (the user's /overnight, no end time), ended 19:30 (planned about 07:00; the queue took 1 h 15 min of its 10–13 h estimate). Queue order: T25, T26, T27, T28. caffeinate: task bgbfw1jwj (until 09:03). Retry job: 6be0c6b3
 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-07/.
-Now: the queue is done (T25–T28). Final checks: swift test passed (1,069 + 236 + 34); the full verify-icu4c.sh 18:20–19:09, every component as committed (27); now docs coverage, the overview examples and the example apps (from 19:10, until about 19:30); then the morning summary and the end of the run.
+Now: No run in progress. (The run of 2026-12-07 17:03 ended 19:30: the queue T25–T28 done, the final checks passed; the retry job and caffeinate stopped.)
 
 ## Queue
 
@@ -507,7 +506,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 ## Morning summary
 
-**The run from 2026-12-07 17:03** (in progress; kept current).
+**The run from 2026-12-07 17:03 to 19:30** (the queue T25–T28 and the final checks done; the run log below has the details).
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
@@ -516,7 +515,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T27 ICU4C's add against Temporal's | done | new component calendararithmetic: 40,000 adds and differences in 16 calendars, 39,850 the same as ICU4C, 150 different by design in 3 kinds (day constrained once 11, month counted at a month's end 19, leap months of Chinese/Korean/Hebrew 120), none new in 6 other seeds (240,000 cases); in known-differences.md; incaltst TestJapanese3860 ported (strict part) | 70dafeda, dc4679ce |
 | T28 an ICU4X oracle | done | Verification/oracle-icu4x + component icu4x (18 s): arithmetic 40,000 the same as ICU4X; Chinese/Korean days 1645–2100 the same from 1921 (63,334 before: ICU4X's published tables, known); DecimalNumber 50,000 random the same after 2 fixes it found (multiplyPow10 moves the shown zeros, a rounding to 0 keeps them; numbers comparison with ICU4C unchanged); field-set patterns in every locale: 54.5% same pattern, 36.3% same skeleton, 9.2% data (widths, hour cycles, era width) and no rule difference; far Chinese/Korean extrema still trap (decision 107), none in years −5000..10000 | 48107fc5 |
 
-| Final checks | running | swift test: 1,069 + 236 + 34 tests pass; the full verify-icu4c.sh (27 components with the 2 new ones), docs coverage, the examples | |
+| Final checks | done | swift test: 1,069 + 236 + 34 tests pass; the full verify-icu4c.sh (18:20–19:09): all 27 components as committed, with the 2 new ones (calendararithmetic, icu4x); docs coverage 3,134 of 3,134; 64 overview examples; the example apps as committed after removing T28's pattern accessor (+400 bytes in apps with field sets, found by them) | 2094db7c |
 
 Nothing parked. **Decided alone** (rows T25–T28 in `QUESTIONS.md`, "Decided alone during the run"); those with the most
 weight:
@@ -690,3 +689,4 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 18:19 swift test: 1,069 + 236 + 34 tests pass. The full verify-icu4c.sh starts.
 - 19:09 the full verify-icu4c.sh (18:20–19:09): all 27 components as committed (with calendararithmetic and icu4x). Docs coverage and the examples start.
 - 19:29 docs coverage 3,134 of 3,134 (64 modules), 64 overview examples pass; the example apps found +400 bytes in the field-set app (T28's accessor DateTimeFormatter.pattern(secondsSince1970:) for the ICU4X comparison): the accessor removed, its pattern made in TestSupport (the same 101,000 patterns), the example apps again as committed (2,148,520 bytes).
+- 19:30 the run ends: the queue and the final checks done, the morning summary current, the retry job cancelled, caffeinate stopped.
