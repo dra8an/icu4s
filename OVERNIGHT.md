@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run: started 2026-12-07 17:03 (the user's /overnight, no end time; planned end about 07:00 when the queue and the
 final checks are done). Queue order: T25, T26, T27, T28. caffeinate: task bgbfw1jwj (until 09:03). Retry job: 6be0c6b3
 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-07/.
-Now: the queue is done (T25–T28). The final checks: swift test (from 18:18), then the full verify-icu4c.sh, docs coverage, the examples; then the morning summary.
+Now: the queue is done (T25–T28). Final checks: swift test passed (1,069 + 236 + 34, 18:19); the full verify-icu4c.sh from 18:20 (~50 min, until about 19:10); then docs coverage, the examples, the morning summary.
 
 ## Queue
 
@@ -516,7 +516,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T27 ICU4C's add against Temporal's | done | new component calendararithmetic: 40,000 adds and differences in 16 calendars, 39,850 the same as ICU4C, 150 different by design in 3 kinds (day constrained once 11, month counted at a month's end 19, leap months of Chinese/Korean/Hebrew 120), none new in 6 other seeds (240,000 cases); in known-differences.md; incaltst TestJapanese3860 ported (strict part) | 70dafeda, dc4679ce |
 | T28 an ICU4X oracle | done | Verification/oracle-icu4x + component icu4x (18 s): arithmetic 40,000 the same as ICU4X; Chinese/Korean days 1645–2100 the same from 1921 (63,334 before: ICU4X's published tables, known); DecimalNumber 50,000 random the same after 2 fixes it found (multiplyPow10 moves the shown zeros, a rounding to 0 keeps them; numbers comparison with ICU4C unchanged); field-set patterns in every locale: 54.5% same pattern, 36.3% same skeleton, 9.2% data (widths, hour cycles, era width) and no rule difference; far Chinese/Korean extrema still trap (decision 107), none in years −5000..10000 | 48107fc5 |
 
-| Final checks | running | swift test, the full verify-icu4c.sh (27 components with the 2 new ones), docs coverage, the examples | |
+| Final checks | running | swift test: 1,069 + 236 + 34 tests pass; the full verify-icu4c.sh (27 components with the 2 new ones), docs coverage, the examples | |
 
 Nothing parked. **Decided alone** (rows T25–T28 in `QUESTIONS.md`, "Decided alone during the run"); those with the most
 weight:
@@ -687,3 +687,4 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 17:47 T26 done (decision 233): numbering-system app −10,761 bytes (393,167), spell-out apps +707; a first try without @inline(never) (−2,377 / +9,091) and an error enum (+751 / +2,375) measured and not kept; numbers and spellout comparisons as committed; speed rows twice. T27 started.
 - 17:58 T27 done (decision 234): calendararithmetic 39,850 of 40,000 the same, 150 of 3 kinds by design; TestJapanese3860 ported. Noted for the summary: icu4c-tests.md's status table is older than the audit (it predates T19–T24). T28 started.
 - 18:17 T28 done (decision 235): the ICU4X oracle; DecimalNumber fixed twice (found by it); field sets 90.8% same; numbers comparison as committed after the fixes. The queue is empty; the final checks start.
+- 18:19 swift test: 1,069 + 236 + 34 tests pass. The full verify-icu4c.sh starts.
