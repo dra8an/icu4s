@@ -466,6 +466,31 @@ bugs). (2) incaltst.cpp TestJapanese3860: port its strict parsing parts on the d
 not applicable (decisions 102, 219); the audit row updated. **Checks.** The new comparison's counts in the report;
 the ported test passes; the calendar and parsing tests; `Scripts/verify-icu4c.sh` for the components touched.
 
+### T28. An ICU4X oracle for the three areas where ICU4X is the bar (question 31)
+
+- Status: to do
+- From: question 31 (PROGRESS A4); option A queued by the user 2026-12-07 ("yes, queue it as T28")
+- Estimate: about 3–4 h
+
+**What.** A small Rust crate in `Verification/oracle-icu4x/` (its own Cargo.toml; the ICU4X crates by path from
+`~/Projects/dra8an/icu4x`, 2.4.0, which stays read only: no build output, no Cargo.lock written there). `CARGO_HOME`
+and `--target-dir` under `work/` (ignored), so nothing is written to `~/.cargo`; the first build reads public crates
+from crates.io. A script builds it (as the ICU4C oracle's). Three comparisons, each a component of
+`Scripts/verify-icu4c.sh`, with `icu4s-verify` writing the same lines, the differences counted and each kind explained
+in `known-differences.md`:
+1. **arithmetic** (decision 102): seeded random dates and durations in all 17 calendars, `added` (constrain and reject)
+   and `until` (each largest unit), with ICU4X's ranges; plus `check_ecma_extrema` for the Chinese and Korean
+   calendars (open since A3, `icu4c-tests.md`).
+2. **decimal** (decision 109): seeded random numbers through rounding at a position with each mode and increment,
+   padding, trimming, the max position and the sign display, against fixed_decimal.
+3. **field sets** (decision 108): the skeleton/pattern that ICU4X's DateTimeFormatter picks for each field set, length,
+   alignment, year style and time precision in each locale, against the rules written again in `icu_field_sets.cpp`;
+   if ICU4X's CLDR data makes the patterns differ, compare the skeleton ICU4X resolves (not the text) and say how much
+   of the comparison is usable. If ICU4X agrees with the hand-written rules, say so; if it doesn't, the difference
+   decides which side is fixed (ICU4X is the bar for the rules, ICU4C for the patterns and texts).
+**Checks.** Each comparison's counts in the run's report; `Verification/icu4c-tests.md`'s ICU4X section updated
+(extrema); the oracle's build reproducible from a clean `work/`.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
