@@ -14,13 +14,29 @@ public func fieldSetFormatter(_ spec: String, calendar: String, locale: String) 
 }
 
 /// The pattern that a field set's formatter uses for an instant (a local time; nil for a field set with a zone), for
-/// `icu4s-verify fieldset-patterns` (the comparison with ICU4X, overnight T28).
+/// `icu4s-verify fieldset-patterns` (the comparison with ICU4X, overnight T28). Made here, with the formatter's own
+/// choice of the variant (`yearVariant`, `ambiguity`) and the pattern of its request: no code of the library only for
+/// this (an accessor in DateTimeFormats was 400 bytes in every app with field sets).
 public func fieldSetPattern(_ spec: String, calendar: String, locale: String, at instant: Double) -> String? {
-    fieldSetFormat(spec, calendar: calendar, locale: locale)?.pattern?(instant)
+    fieldSetFormat(spec, calendar: calendar, locale: locale)?.pattern?(instant) ?? nil
+}
+
+/// The pattern of a field set for an instant: its variant as DateTimeFormatter chooses it (the minutes shown).
+func variantPattern<FS: FieldSet>(_ set: FS, calendar: String, locale: String, at instant: Double) -> String? {
+    let data = LoadedData.full.dateFormat
+    guard let identifier = allCalendars.first(where: { String(cString: $0.identifier) == calendar }) else { return nil }
+    let spec = set.spec
+    var year = 0
+    if spec.request.year, let base = spec.variants.first.flatMap({ data.formatter(fieldSet: $0.request, calendar: identifier, locale: locale) }) {
+        let fields = base.fields(secondsSince1970: instant, offsetFromUTC: 0)
+        year = DateTimeFormatter<FS>.yearVariant(spec.yearStyle, DateTimeFormatter<FS>.ambiguity(calendar: calendar, fields))
+    }
+    guard let variant = spec.variants.first(where: { $0.year == year && !$0.minuteHidden }) else { return nil }
+    return data.formatter(fieldSet: variant.request, calendar: identifier, locale: locale)?.pattern
 }
 
 /// The formatting function of a field set and the pattern it uses for an instant (nil for one with a zone).
-func fieldSetFormat(_ spec: String, calendar: String, locale: String) -> (format: (Double) -> String, pattern: ((Double) -> String)?)? {
+func fieldSetFormat(_ spec: String, calendar: String, locale: String) -> (format: (Double) -> String, pattern: ((Double) -> String?)?)? {
     let words = spec.split(separator: " ").map(String.init)
     let kind = words[0]
     let length: FieldSetLength = words[1] == "long" ? .long : words[1] == "short" ? .short : .medium
@@ -53,7 +69,7 @@ func fieldSetFormat(_ spec: String, calendar: String, locale: String) -> (format
         let time = try! PlainTime(hour: second / 3600, minute: second / 60 % 60, second: second % 60, nanosecond: Int(((seconds - whole) * 1e9).rounded()))
         return PlainDateTime(date: date, time: time)
     }
-    func zoned(_ set: ZonedFieldSet) -> ((Double) -> String, ((Double) -> String)?)? {
+    func zoned(_ set: ZonedFieldSet) -> ((Double) -> String, ((Double) -> String?)?)? {
         guard let formatter = made(set), let (_, timeZone) = zone else { return nil }
         return ({ formatter.format(ZonedDateTime(secondsSince1970: $0, zone: timeZone, calendar: Gregorian())) }, nil)
     }
@@ -62,7 +78,7 @@ func fieldSetFormat(_ spec: String, calendar: String, locale: String) -> (format
         let set = TimeFieldSet.time(precision!, alignment: alignment)
         if let zone { return zoned(set.withZone(zone.0)) }
         guard let formatter = made(set) else { return nil }
-        return ({ formatter.format(local($0).time) }, formatter.pattern(secondsSince1970:))
+        return ({ formatter.format(local($0).time) }, { variantPattern(set, calendar: calendar, locale: locale, at: $0) })
     }
     let dateKind = kind.hasSuffix("t") ? String(kind.dropLast()) : kind
     let date: DateFieldSet? = switch dateKind {
@@ -79,11 +95,11 @@ func fieldSetFormat(_ spec: String, calendar: String, locale: String) -> (format
         let set = date.withTime(precision)
         if let zone { return zoned(set.withZone(zone.0)) }
         guard let formatter = made(set) else { return nil }
-        return ({ formatter.format(local($0)) }, formatter.pattern(secondsSince1970:))
+        return ({ formatter.format(local($0)) }, { variantPattern(set, calendar: calendar, locale: locale, at: $0) })
     }
     if let date {
         guard let formatter = made(date) else { return nil }
-        return ({ formatter.format(local($0).date) }, formatter.pattern(secondsSince1970:))
+        return ({ formatter.format(local($0).date) }, { variantPattern(date, calendar: calendar, locale: locale, at: $0) })
     }
     let period: CalendarPeriodFieldSet = switch dateKind {
     case "y": .year(length, alignment: alignment, yearStyle: yearStyle)
@@ -91,7 +107,7 @@ func fieldSetFormat(_ spec: String, calendar: String, locale: String) -> (format
     default: .yearMonth(length, alignment: alignment, yearStyle: yearStyle)
     }
     guard let formatter = made(period) else { return nil }
-    return ({ formatter.format(local($0).date) }, formatter.pattern(secondsSince1970:))
+    return ({ formatter.format(local($0).date) }, { variantPattern(period, calendar: calendar, locale: locale, at: $0) })
 }
 
 /// The same for a range of 2 instants ("a b"), with DateRangeFormatter.

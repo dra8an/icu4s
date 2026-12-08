@@ -689,3 +689,4 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 18:17 T28 done (decision 235): the ICU4X oracle; DecimalNumber fixed twice (found by it); field sets 90.8% same; numbers comparison as committed after the fixes. The queue is empty; the final checks start.
 - 18:19 swift test: 1,069 + 236 + 34 tests pass. The full verify-icu4c.sh starts.
 - 19:09 the full verify-icu4c.sh (18:20–19:09): all 27 components as committed (with calendararithmetic and icu4x). Docs coverage and the examples start.
+- 19:29 docs coverage 3,134 of 3,134 (64 modules), 64 overview examples pass; the example apps found +400 bytes in the field-set app (T28's accessor DateTimeFormatter.pattern(secondsSince1970:) for the ICU4X comparison): the accessor removed, its pattern made in TestSupport (the same 101,000 patterns), the example apps again as committed (2,148,520 bytes).
