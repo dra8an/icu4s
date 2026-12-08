@@ -390,7 +390,7 @@ ICU4X 2.4.0, `components/calendar`. The tests are in `Tests/PortedTests/DateArit
 | `src/tests/extended_year.rs` | **ported** (`ICU4XConstructorTests.extended_year`) |
 | `src/tests/constructor_roundtrip.rs` | **ported in part**: from the extended year and from the era year (tests 1, 4, 5). Not there: a month as text or as an ordinal, which PlainDate does not take |
 | `src/tests/exhaustive.rs` | `check_from_fields` **ported** with every 211th year (ICU4X runs it only by hand); `check_round_trip` (every day of ICU4X's range) is covered by sampling in `PlainDateFieldsRoundTripTests` |
-| `src/tests/extrema.rs` | **ported in part**: `check_ecma_extrema` (not the Chinese and Korean calendars: open for the user), `check_generous_duration`. Not applicable: the checks of the exact border of ICU4X's own range (icu4s's range is its own) |
+| `src/tests/extrema.rs` | **ported in part**: `check_ecma_extrema` (not the Chinese and Korean calendars: checked with the ICU4X oracle on 2026-12-07, overnight T28: icu4s traps on single days far from the present, the `assert` of decision 107, at the ends of ECMAScript's range and as near as 10,000,000 days inside them, about the year 248,000; none in the years −5000 to 10000, 782,664 days sampled; there ICU4X approximates the years, so the days differ too), `check_generous_duration`. Not applicable: the checks of the exact border of ICU4X's own range (icu4s's range is its own) |
 | `src/tests/month.rs` | not applicable: month codes as text ("M05L") |
 | `src/tests/not_enough_fields.rs` | not applicable: dates from partial fields or ordinal months |
 | `tests/reference_year.rs` | not applicable: month-day values (Temporal's PlainMonthDay) |
@@ -403,4 +403,12 @@ ICU4X 2.4.0, `components/calendar`. The tests are in `Tests/PortedTests/DateArit
 | `utils/fixed_decimal/src/decimal.rs`, `signed_decimal.rs`: `test_pad`, `test_set_max_position`, `test_rounding`, `test_rounding_increment` | **ported** (`DecimalNumberTests.icu4xCases`, 429 cases taken out by `Verification/icu4x_decimal_cases.py`); the cases at the limits of `i16` positions are not applicable (a position of DecimalNumber is an `Int`) |
 | the same files: `test_from_str`, `test_sign_display`, `test_float` | **ported** (`DecimalNumberTests`: the cases of the text and of the signs as written; the doubles with each precision) |
 | `components/datetime/src/options/mod.rs`: the examples of Length, Alignment, YearStyle, TimePrecision, SubsecondDigits | **ported** (`DateTimeFormatterTests`); YearStyle's NoEra is not in the library |
+
+### The ICU4X oracle (overnight T28, decision 235)
+
+`Scripts/verify-icu4c.sh icu4x` runs ICU4X 2.4.0 itself (`Verification/oracle-icu4x`, built by
+`Scripts/build-icu4x-oracle.sh` into `work/`) where ICU4X is the bar: date arithmetic on the 40,000 cases of the
+calendararithmetic component (all the same), every day of the Chinese and Korean calendars of 1645–2100 (the same from
+1921; before, ICU4X's tables, known), 50,000 random numbers through DecimalNumber's operations (all the same, after 2
+fixes), and the patterns of the field sets in every locale (91% the same skeleton; the rest the data of each side).
 

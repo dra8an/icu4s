@@ -1,0 +1,18 @@
+# The ICU4X oracle of icu4s (overnight T28, question 31): ICU4X 2.4.0 on the inputs of the comparisons where ICU4X is
+# the bar (decisions 102, 108, 109). The crates by path from the clone of ICU4X, which stays read only: the build's
+# output and Cargo's files go to work/ (Scripts/build-icu4x-oracle.sh).
+[package]
+name = "icu4x-oracle"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+icu_calendar = { path = "../../../icu4x/components/calendar", features = ["compiled_data"] }
+fixed_decimal = { path = "../../../icu4x/utils/fixed_decimal" }
+icu_datetime = { path = "../../../icu4x/components/datetime", features = ["compiled_data"] }
+icu_time = { path = "../../../icu4x/components/time", features = ["compiled_data"] }
+icu_locale_core = { path = "../../../icu4x/components/locale_core" }
+writeable = { path = "../../../icu4x/utils/writeable" }
+
+[workspace]

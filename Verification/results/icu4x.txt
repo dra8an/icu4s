@@ -1,0 +1,36 @@
+== icu4x: ICU4X 2.4.0 (the clone ~/Projects/dra8an/icu4x, Verification/oracle-icu4x) where it is the bar ==
+-- date arithmetic (decision 102): added and until on 40000 cases in 16 calendars (Verification/calendar_arithmetic_cases.py)
+compared: 40000 lines. The same: 40000. Different: 0
+-- the days of the Chinese and Korean calendars, 1645-2100 (Verification/icu4x_days_known.py)
+compared: 333100 days. The same: 269766. Known (before 1921): 63334. New: 0
+-- DecimalNumber (decision 109): 50000 random numbers through the operations of ICU4X's tests (Verification/icu4x_decimal_random.py)
+compared: 50000 lines. The same: 50000. Different: 0
+-- the field sets (decision 108): the pattern of each field set without a zone, every locale, Gregorian (Verification/fieldset_icu4x_compare.py)
+compared: 87912 patterns (13088 with a zone or not made, left out). same pattern: 47899 (54.5%). same skeleton: 31916 (36.3%). same fields: 5767 (6.6%). other fields: 2330 (2.7%)
+  d      same pattern 4985  same skeleton 10
+  de     same pattern 937  same skeleton 2058  same fields 2
+  dt     same pattern 1962  same skeleton 690  same fields 99  other fields 246
+  e      same pattern 2831  same skeleton 152  same fields 14
+  et     same skeleton 1834  same fields 929  other fields 234
+  m      same pattern 2867  same skeleton 128  same fields 2
+  md     same pattern 4041  same skeleton 645  same fields 309
+  mde    same pattern 878  same skeleton 2002  same fields 117
+  mdet   same pattern 621  same skeleton 1937  same fields 193  other fields 246
+  t      same pattern 7758  same skeleton 1253  same fields 159  other fields 820
+  y      same pattern 5821  same skeleton 3071  same fields 99
+  ym     same pattern 4448  same skeleton 3861  same fields 668  other fields 14
+  ymd    same pattern 5641  same skeleton 4130  same fields 1208  other fields 10
+  ymde   same pattern 1104  same skeleton 6920  same fields 953  other fields 14
+  ymdet  same pattern 386  same skeleton 1969  same fields 394  other fields 248
+  ymdt   same pattern 3619  same skeleton 1256  same fields 621  other fields 498
+  not the same skeleton, by what differs:
+    numeric widths of M, d, y    3794  e.g. agq [md short auto auto - -]: icu4s d/M | ICU4X MM-dd
+    hour cycle or day period     3542  e.g. af [et long auto auto minute -]: icu4s EEEE HH:mm | ICU4X EEEE H:m
+    era width                     292  e.g. am [ymd short auto withEra - -]: icu4s dd/MM/y GGGGG | ICU4X dd/MM/y GGG
+    minute width                  288  e.g. ak [et long auto auto minute -]: icu4s EEEE h:mm a | ICU4X EEEE h:m a
+    other (G,M,d)                  96  e.g. ar [ymd short auto withEra - -]: icu4s dd-MM-y GGGGG | ICU4X d-M-y GGG
+    other (Y)                      40  e.g. de [ymde long auto withEra - -]: icu4s d MMMM Y G, EEEE | ICU4X d MMMM 'Y' GGG, EEEE
+    other (E)                      22  e.g. ie [ymde medium auto auto - -]: icu4s EEE d MMM y | ICU4X EEEE d MMM y
+    other (G,d)                    10  e.g. be [ymd short auto withEra - -]: icu4s dd.MM.y GGGGG | ICU4X d.MM.y GGG
+    other (G,M)                     7  e.g. sh [ymd medium auto withEra - -]: icu4s d.M.y. GGGGG | ICU4X GGG y MMM d
+    other (M,y)                     6  e.g. ki [ymde long auto auto - -]: icu4s EEEE, d MMMM y | ICU4X d-MM'-YYYY' EEEE

@@ -52,6 +52,13 @@ public struct DateTimeFormatter<FS: FieldSet>: Sendable {
     /// The text of an instant at an offset from UTC (a local time: its seconds since 1970 at the offset 0), or in a zone of
     /// the data.
     func text(_ instant: Double, offset: Int, zone: TimeZoneRules?, minute: UInt8) -> String {
+        let formatter = variants[variant(instant, offset: offset, zone: zone, minute: minute)]!
+        if let zone { return formatter.format(secondsSince1970: instant, in: zone) }
+        return formatter.format(secondsSince1970: instant, offsetFromUTC: offset)
+    }
+
+    /// The variant of the patterns for an instant: the year as its style and ambiguity want, the minutes hidden.
+    func variant(_ instant: Double, offset: Int, zone: TimeZoneRules?, minute: UInt8) -> Variant {
         let spec = fieldSet.spec
         let base = variants[Variant(year: 0, minuteHidden: false)]!
         var variant = Variant(year: 0, minuteHidden: false)
@@ -63,9 +70,14 @@ public struct DateTimeFormatter<FS: FieldSet>: Sendable {
             // Only with a 12-hour clock: "3 PM", but "15:00".
             if variants[Variant(year: 0, minuteHidden: true)]!.hasTwelveHourField { variant.minuteHidden = true }
         }
-        let formatter = variants[variant]!
-        if let zone { return formatter.format(secondsSince1970: instant, in: zone) }
-        return formatter.format(secondsSince1970: instant, offsetFromUTC: offset)
+        return variant
+    }
+
+    /// The pattern that the formatter uses for a local time (seconds since 1970 at the offset 0) without a zone (for the
+    /// comparison with ICU4X's DateTimeFormatter, overnight T28).
+    package func pattern(secondsSince1970 instant: Double) -> String {
+        let minute = UInt8(Int((instant / 60).rounded(.down)) % 60 < 0 ? 0 : Int((instant / 60).rounded(.down)) % 60)
+        return variants[variant(instant, offset: 0, zone: nil, minute: minute)]!.pattern
     }
 
     /// ICU4X's resolve_date_variant: the year style and the ambiguity of the year give the variant.

@@ -147,6 +147,7 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
         // .unnecessary marks the quantity inexact where it would round, for the formatter, which then writes no text;
         // a number keeps no such mark (the code review of 2026-11-29: it stuck, and no formatter wrote the number).
         let before = mode == .unnecessary ? quantity : nil
+        let upper = shownMagnitudes.upperBound
         switch increment {
         case .multiplesOf1: quantity.round(toMagnitude: position, mode)
         case .multiplesOf5: quantity.round(toMagnitude: position, mode, nickel: true)
@@ -158,8 +159,11 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
             return false
         }
         quantity.minFraction = Swift.max(0, -position)
-        // As ICU4X: the number shows the digits up to the position (-99.999 rounded up at 4 is "-0000").
+        // As ICU4X: the number shows the digits up to the position (-99.999 rounded up at 4 is "-0000"), and the zeros up
+        // to where it showed digits before (ICU4X keeps its upper magnitude: 574.6 rounded to 0 at 2 in steps of 25 is
+        // "000"; found by the ICU4X oracle, overnight T28). Only a result of 0 has fewer digits than before.
         quantity.minInteger = Swift.max(quantity.minInteger, position)
+        if quantity.isZeroish && upper >= 1 { quantity.minInteger = Swift.max(quantity.minInteger, upper + 1) }
         return true
     }
 
@@ -176,9 +180,17 @@ public struct DecimalNumber: Sendable, Hashable, CustomStringConvertible, Lossle
     /// Multiplies the number by a power of 10: 4235970 by -3 is "4235.970". The shown zeros move with the digits.
     public mutating func multiplyPow10(_ delta: Int) {
         let lower = Swift.min(-quantity.minFraction, 0)
+        // ICU4X's upper magnitude: the shown zeros before the number move with it, the 0 before the point of a number
+        // below 1 too (0.5 × 10² is "050", as ICU4X; found by the ICU4X oracle, overnight T28).
+        let upper = Swift.max(quantity.minInteger - 1, 0)
+        let shifted = delta > 0 ? upper + delta : Swift.max(0, upper + delta)
         quantity.adjustMagnitude(delta)
         quantity.minFraction = Swift.max(0, -(lower + delta))
-        if quantity.minInteger > 0 { quantity.minInteger = Swift.max(0, quantity.minInteger + delta) }
+        if shifted > 0 {
+            quantity.minInteger = shifted + 1
+        } else if quantity.minInteger > 0 {
+            quantity.minInteger = Swift.max(0, quantity.minInteger + delta)
+        }
     }
 
     /// A copy with `multiplyPow10(_:)` applied.

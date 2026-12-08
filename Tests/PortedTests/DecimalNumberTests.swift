@@ -10,54 +10,6 @@ import Currencies
 import NumberSkeletons
 import TestSupport
 
-private func roundingMode(_ name: Substring) -> RoundingMode {
-    switch name {
-    case "Ceil": return .ceiling
-    case "Floor": return .floor
-    case "Expand": return .up
-    case "Trunc": return .down
-    case "HalfExpand": return .halfUp
-    case "HalfTrunc": return .halfDown
-    case "HalfEven": return .halfEven
-    case "HalfCeil": return .halfCeiling
-    case "HalfFloor": return .halfFloor
-    default: fatalError("rounding mode \(name)")
-    }
-}
-
-private func increment(_ name: Substring) -> DecimalNumber.RoundingIncrement {
-    switch name {
-    case "MultiplesOf1": return .multiplesOf1
-    case "MultiplesOf2": return .multiplesOf2
-    case "MultiplesOf5": return .multiplesOf5
-    case "MultiplesOf25": return .multiplesOf25
-    default: fatalError("increment \(name)")
-    }
-}
-
-/// One operation of a case on a number: "round_with_mode -1 HalfCeil".
-private func apply(_ operation: Substring, to number: inout DecimalNumber) {
-    let parts = operation.split(separator: " ")
-    let position = parts.count > 1 ? Int(parts[1])! : 0
-    switch parts[0] {
-    case "ceil": number.round(at: position, mode: .ceiling)
-    case "floor": number.round(at: position, mode: .floor)
-    case "expand": number.round(at: position, mode: .up)
-    case "trunc": number.round(at: position, mode: .down)
-    case "round": number.round(at: position)
-    case "round_with_mode": number.round(at: position, mode: roundingMode(parts[2]))
-    case "round_with_mode_and_increment": number.round(at: position, mode: roundingMode(parts[2]), increment: increment(parts[3]))
-    case "multiply_pow10": number.multiplyPow10(position)
-    case "pad_start": number.padStart(position)
-    case "pad_end": number.padEnd(position)
-    case "set_max_position": number.setMaxPosition(position)
-    case "trim_start": number.trimStart()
-    case "trim_end": number.trimEnd()
-    case "trim_end_if_integer": number.trimEndIfInteger()
-    default: fatalError("operation \(operation)")
-    }
-}
-
 @Suite struct DecimalNumberTests {
     /// test_pad, test_set_max_position, test_rounding and test_rounding_increment of decimal.rs and signed_decimal.rs.
     @Test func icu4xCases() {
@@ -69,7 +21,7 @@ private func apply(_ operation: Substring, to number: inout DecimalNumber) {
                 failures.append("\(line): not a number")
                 continue
             }
-            for operation in fields[1].split(separator: "|") { apply(operation, to: &number) }
+            for operation in fields[1].split(separator: "|") { DecimalCases.apply(operation, to: &number) }
             if number.description != fields[2] { failures.append("\(line) → \(number)") }
         }
         #expect(cases.count == 429)

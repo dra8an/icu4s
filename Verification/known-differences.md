@@ -170,6 +170,22 @@ them and prints any other as new; 6 other seeds, 240,000 cases: none new).
   months, ICU4C counts 2 years where Temporal counts 1 year 12 months (5760-M05L-17 to 5758-M06-14: −2 years −3 days,
   and −1 year −12 months −3 days).
 
+## Against ICU4X itself (overnight T28, decision 235)
+
+`Scripts/verify-icu4c.sh icu4x` compares icu4s with ICU4X 2.4.0 where ICU4X is the bar.
+
+- **The Chinese and Korean days before 1921** (63,334 of the 333,100 days of 1645–2100): icu4s has ICU's days, computed
+  for every year (decision 105: the day of a date matches ICU); ICU4X has published tables from 1900 (the Qing years,
+  `qing_data.rs`) and 1912 (`china_data.rs`, `korea_data.rs`) and another computation before. From 1921 all the same.
+- **The patterns of the field sets** (decision 108): icu4s gives ICU4C's pattern generator the skeleton of ICU4X's rules
+  and takes ICU4C's patterns, so the patterns are the data of each side: of the 87,912 patterns without a zone in every
+  locale (Gregorian, 2025-01-05 14:07), 54.5% the same, 36.3% the same skeleton (the same fields and widths in another
+  order or with other literal text), 9.2% other: the numeric widths of short patterns (3,794: "d/M" and "MM-dd"),
+  hour cycles and day periods (3,542: "h a" and "HH"), the width of the era with `withEra` (about 400: ICU4C's generator
+  keeps the locale's "GGGGG", ICU4X's data generation sets the abbreviated "GGG" for every length), the minutes of
+  ICU4X's "EEEE H:m" (288), and patterns with the week year "Y" that ICU4C's data gives (de, gd, ki, ksh, pt, sc: 40).
+  None differs in the skeleton that the rules of the field set give.
+
 ## The building blocks of decisions 108 and 109
 
 Each is compared with ICU4C in every identifier (`Scripts/verify-icu4c.sh numbers` and `dates`); the differences are the ones above, and no new one:

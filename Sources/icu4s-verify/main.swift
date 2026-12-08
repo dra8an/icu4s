@@ -144,6 +144,18 @@ case "zones":
         }
         print(out, terminator: "")
     }
+case "decimal":
+    // icu4s-verify decimal     standard input: "<number>\t<operations>" (the operations of ICU4X's decimal tests, "|"
+    // between them: Verification/icu4x_decimal_random.py); each line with a tab and the number's text after them, or
+    // "error" for a number that DecimalNumber does not read (overnight T28: the comparison with ICU4X's Decimal).
+    var out = ""
+    while let line = readLine() {
+        let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
+        guard var number = DecimalNumber(String(fields[0])) else { out += line + "\terror\n"; continue }
+        if fields.count > 1 { for operation in fields[1].split(separator: "|") { DecimalCases.apply(operation, to: &number) } }
+        out += line + "\t" + number.description + "\n"
+    }
+    print(out, terminator: "")
 case "calendar-arithmetic":
     // icu4s-verify calendar-arithmetic     standard input: the cases of Verification/calendar_arithmetic_cases.py
     // PlainDate's arithmetic (Temporal's rules, decision 102) on the cases of ICU4C's Calendar::add and fieldDifference
@@ -1511,6 +1523,20 @@ case "fieldsets":
             for instant in instants {
                 out += "\(locale)\t\(calendar)\t\(set)\t\(instant)\t\(format?(Double(instant)!) ?? "ERROR")\n"
             }
+        }
+        print(out, terminator: "")
+    }
+case "fieldset-patterns":
+    // icu4s-verify fieldset-patterns <field sets file> <calendar>     standard input: one locale on each line
+    // The pattern of each field set of decision 108 without a zone for 2025-01-05 14:07:09.25 (overnight T28: the
+    // comparison with ICU4X's DateTimeFormatter, which the oracle asks for the same instant). Each line: locale, calendar, field set, the pattern ("ZONE" for a field set with a zone).
+    let sets = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
+    let calendar = arguments[2]
+    while let locale = readLine() {
+        var out = ""
+        for set in sets {
+            let pattern = set.hasSuffix(" -") ? fieldSetPattern(set, calendar: calendar, locale: locale, at: 1_736_086_029.25) ?? "ERROR" : "ZONE"
+            out += "\(locale)\t\(calendar)\t\(set)\t\(pattern)\n"
         }
         print(out, terminator: "")
     }

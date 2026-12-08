@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run: started 2026-12-07 17:03 (the user's /overnight, no end time; planned end about 07:00 when the queue and the
 final checks are done). Queue order: T25, T26, T27, T28. caffeinate: task bgbfw1jwj (until 09:03). Retry job: 6be0c6b3
 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-07/.
-Now: T28 running since 17:59 (expected end about 21:30). Steps done in the tree (uncommitted): the Rust oracle (Verification/oracle-icu4x, Scripts/build-icu4x-oracle.sh), arithmetic 40,000 the same as ICU4X, decimal: 2 fixes of DecimalNumber (multiply_pow10 moves the upper magnitude; a rounding to 0 keeps it) -> 150,000 random cases the same. Now: verify-icu4c.sh numbers (from 18:03, ~5 min) for the DecimalNumber fixes; then the field sets.
+Now: the queue is done (T25–T28). The final checks: swift test (from 18:18), then the full verify-icu4c.sh, docs coverage, the examples; then the morning summary.
 
 ## Queue
 
@@ -469,7 +469,7 @@ the ported test passes; the calendar and parsing tests; `Scripts/verify-icu4c.sh
 
 ### T28. An ICU4X oracle for the three areas where ICU4X is the bar (question 31)
 
-- Status: running (since 17:59, expected end about 21:30)
+- Status: done (18:17): decision 235; component icu4x: arithmetic 40,000 the same; Chinese/Korean days 1645–2100 the same from 1921 (before: ICU4X's tables, known); DecimalNumber 50,000 the same after 2 fixes (multiplyPow10, rounding to 0); field sets 90.8% the same pattern or skeleton, the rest data; zone field sets and the far extrema not compared (QUESTIONS T28 rows)
 - From: question 31 (PROGRESS A4); option A queued by the user 2026-12-07 ("yes, queue it as T28")
 - Estimate: about 3–4 h
 
@@ -514,7 +514,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T25 spell-out data cut by style | done | the data tool ships only the rule sets of the styles the code names (and those they call); German cardinal app: data 15,268 -> 9,135 bytes; Russian: 77,564 -> 13,998 (content 273,307 -> 209,739); code unchanged; every style, gender and case of CLDR in every locale writes 47 numbers as with all the rules; spellout comparison 3,145,340 lines the same | 90e82ea9 |
 | T26 numbering-system apps back to their size | done | the spell-out-only parts of RuleNumbers (plural texts, fraction rule sets, String entry points) moved to SpelledOutNumbers: numbering-system app 403,928 -> 393,167 bytes (−10,761; the remaining +20 KB listed by function, decision 233); spell-out apps +707; numbering rows ▼ 1.55–1.60× ICU4C (before 1.50–1.54×), spell-out within noise; numbers and spellout comparisons as committed | b7477d3a |
 | T27 ICU4C's add against Temporal's | done | new component calendararithmetic: 40,000 adds and differences in 16 calendars, 39,850 the same as ICU4C, 150 different by design in 3 kinds (day constrained once 11, month counted at a month's end 19, leap months of Chinese/Korean/Hebrew 120), none new in 6 other seeds (240,000 cases); in known-differences.md; incaltst TestJapanese3860 ported (strict part) | 70dafeda, dc4679ce |
-| T28 an ICU4X oracle | running | | |
+| T28 an ICU4X oracle | done | Verification/oracle-icu4x + component icu4x (18 s): arithmetic 40,000 the same as ICU4X; Chinese/Korean days 1645–2100 the same from 1921 (63,334 before: ICU4X's published tables, known); DecimalNumber 50,000 random the same after 2 fixes it found (multiplyPow10 moves the shown zeros, a rounding to 0 keeps them; numbers comparison with ICU4C unchanged); field-set patterns in every locale: 54.5% same pattern, 36.3% same skeleton, 9.2% data (widths, hour cycles, era width) and no rule difference; far Chinese/Korean extrema still trap (decision 107), none in years −5000..10000 | (this commit) |
 
 ### The run of 2026-12-06 15:54 to 2026-12-07 00:18 (reviewed with the user on 2026-12-07)
 
@@ -657,3 +657,4 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 17:23 T25 done (90e82ea9, records): decision 232; ru cardinal data 77,564 -> 13,998 bytes, de 15,268 -> 9,135; spellout comparison the same; DataKit and spell-out tests pass. T26 started.
 - 17:47 T26 done (decision 233): numbering-system app −10,761 bytes (393,167), spell-out apps +707; a first try without @inline(never) (−2,377 / +9,091) and an error enum (+751 / +2,375) measured and not kept; numbers and spellout comparisons as committed; speed rows twice. T27 started.
 - 17:58 T27 done (decision 234): calendararithmetic 39,850 of 40,000 the same, 150 of 3 kinds by design; TestJapanese3860 ported. Noted for the summary: icu4c-tests.md's status table is older than the audit (it predates T19–T24). T28 started.
+- 18:17 T28 done (decision 235): the ICU4X oracle; DecimalNumber fixed twice (found by it); field sets 90.8% same; numbers comparison as committed after the fixes. The queue is empty; the final checks start.

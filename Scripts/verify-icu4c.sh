@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
 ICU_DATA=${ICU_DATA:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 W=work/verify
-ALL="dates dateparse calendararithmetic zones numbers numberparse spellout units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat stringprep translit"
+ALL="dates dateparse calendararithmetic icu4x zones numbers numberparse spellout units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat stringprep translit"
 
 if [ "$1" = "--list" ]; then
     cat <<'END'
@@ -43,6 +43,7 @@ spoof       UTS #39: the checks and skeletons of 5,000 random identifiers, areCo
 alphaindex  the labels of the alphabetic index of every locale, and the bucket of the names of alphaindex-names.txt.
 charsetdetection  detectAll of texts of 25 languages in 32 charsets and of random bytes, with and without stripping markup.
 calendararithmetic  PlainDate's added and until (Temporal's rules, decision 102) against Calendar::add and fieldDifference: 40,000 seeded cases in 16 calendars; the differences by design counted by kind.
+icu4x       against ICU4X 2.4.0 where it is the bar (decisions 102, 108, 109): date arithmetic, the Chinese and Korean days, DecimalNumber, the field sets' patterns (Verification/oracle-icu4x).
 spellout          spelled-out numbers (SpelledOutNumberFormatter, RuleNumbers): every public rule set of the spell-out and ordinal rules of every locale against RuleBasedNumberFormat, on 335 numbers.
 numberparse       the strict number parsers (DecimalParser, PercentParser) against DecimalFormat with setLenient(false): what the formatters write in every locale, seeded changes of it, fixed texts.
 dateparse         the strict date parser (DatePatternParser) against SimpleDateFormat with setLenient(false) and the 4 leniencies off: what the date formatter writes (styles and 4 patterns, 6 instants) in every locale (Gregorian) and in 20 locales in every calendar, seeded changes of it.
@@ -1163,6 +1164,33 @@ $VERIFY calendar-arithmetic < $W/calendar-arithmetic-cases.txt > $W/calendar-ari
 icu $W/icu_calendar_arithmetic < $W/calendar-arithmetic-cases.txt > $W/calendar-arithmetic-icu.txt
 python3 -I -B Verification/calendar_arithmetic_known.py $W/calendar-arithmetic-swift.txt $W/calendar-arithmetic-icu.txt $VERIFY_BIN --show 20
 } | tee Verification/results/calendararithmetic.txt
+}
+
+icu4x() {
+local ORACLE
+ORACLE=$(bash Scripts/build-icu4x-oracle.sh) || { echo "the ICU4X oracle does not build (Scripts/build-icu4x-oracle.sh)"; return 0; }
+{
+echo "== icu4x: ICU4X 2.4.0 (the clone ~/Projects/dra8an/icu4x, Verification/oracle-icu4x) where it is the bar =="
+python3 -I -B Verification/calendar_arithmetic_cases.py ${MONKEY_SEED:-20261207} > $W/icu4x-arithmetic-cases.txt
+echo "-- date arithmetic (decision 102): added and until on $(wc -l < $W/icu4x-arithmetic-cases.txt | tr -d ' ') cases in 16 calendars (Verification/calendar_arithmetic_cases.py)"
+$VERIFY calendar-arithmetic < $W/icu4x-arithmetic-cases.txt > $W/icu4x-arithmetic-swift.txt
+$ORACLE arithmetic < $W/icu4x-arithmetic-cases.txt > $W/icu4x-arithmetic-icu4x.txt
+python3 -I -B Verification/compare_exact.py $W/icu4x-arithmetic-swift.txt $W/icu4x-arithmetic-icu4x.txt --show 10
+python3 -I -B Verification/icu4x_days_known.py --cases > $W/icu4x-days-cases.txt
+echo "-- the days of the Chinese and Korean calendars, 1645-2100 (Verification/icu4x_days_known.py)"
+$VERIFY calendar-arithmetic < $W/icu4x-days-cases.txt > $W/icu4x-days-swift.txt
+$ORACLE arithmetic < $W/icu4x-days-cases.txt > $W/icu4x-days-icu4x.txt
+python3 -I -B Verification/icu4x_days_known.py $W/icu4x-days-swift.txt $W/icu4x-days-icu4x.txt
+python3 -I -B Verification/icu4x_decimal_random.py ${MONKEY_SEED:-20261207} 50000 > $W/icu4x-decimal-cases.txt
+echo "-- DecimalNumber (decision 109): $(wc -l < $W/icu4x-decimal-cases.txt | tr -d ' ') random numbers through the operations of ICU4X's tests (Verification/icu4x_decimal_random.py)"
+$VERIFY decimal < $W/icu4x-decimal-cases.txt > $W/icu4x-decimal-swift.txt
+$ORACLE decimal < $W/icu4x-decimal-cases.txt > $W/icu4x-decimal-icu4x.txt
+python3 -I -B Verification/compare_exact.py $W/icu4x-decimal-swift.txt $W/icu4x-decimal-icu4x.txt --show 10
+echo "-- the field sets (decision 108): the pattern of each field set without a zone, every locale, Gregorian (Verification/fieldset_icu4x_compare.py)"
+$VERIFY fieldset-patterns Verification/fieldset-cases.txt gregorian < $W/locales.txt > $W/icu4x-fieldsets-swift.txt
+$ORACLE fieldsets Verification/fieldset-cases.txt gregorian < $W/locales.txt > $W/icu4x-fieldsets-icu4x.txt
+python3 -I -B Verification/fieldset_icu4x_compare.py $W/icu4x-fieldsets-swift.txt $W/icu4x-fieldsets-icu4x.txt --show 0
+} | tee Verification/results/icu4x.txt
 }
 
 spellout() {
