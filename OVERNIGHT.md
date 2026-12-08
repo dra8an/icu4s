@@ -450,6 +450,22 @@ copied logic), and report what growth is left and why, item by item. **Checks.**
 the numbering-system comparison as committed; the RuleNumbers, spell-out and numbering tests; sizes of the
 numbering-system app and the German spell-out app before and after; the spell-out and numbering benchmarks within noise.
 
+### T27. Calendar arithmetic: the differences from ICU4C's add, and incaltst's TestJapanese3860
+
+- Status: to do
+- From: question 29, closed 2026-12-07 (decision 102; PROGRESS D3); queued by the user 2026-12-07 ("queue T27")
+- Estimate: about 1.5–2.5 h
+
+**What.** (1) PROGRESS D3: measure where ICU4C's Calendar::add (field by field) and `PlainDate.added` (Temporal: years,
+then months with the day constrained, then weeks and days, in one operation) give other dates, and where ICU4C's
+fieldDifference and `until` give other durations: single-field adds against one duration, the end of a month, leap
+months (Hebrew, Chinese, Dangi), leap days, the Japanese eras, negative durations. An oracle program on ICU4C
+(`Verification/oracle/`) against icu4s on generated cases in each calendar; each kind of difference explained with an
+example in `known-differences.md` (a section "Calendar arithmetic"; these are differences by design, decision 102, not
+bugs). (2) incaltst.cpp TestJapanese3860: port its strict parsing parts on the date parsers of T22, its lenient parts
+not applicable (decisions 102, 219); the audit row updated. **Checks.** The new comparison's counts in the report;
+the ported test passes; the calendar and parsing tests; `Scripts/verify-icu4c.sh` for the components touched.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
