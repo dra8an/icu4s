@@ -65,7 +65,7 @@ Checked: `verify-icu4c.sh numbers spellout` as committed.
 |---|---:|---:|---|
 | date arithmetic (decision 102) | 40,000 | 40,000 | – |
 | Chinese and Korean days, 1645–2100 | 333,100 | 269,766 | 63,334 before 1921, known |
-| DecimalNumber (decision 109), random | 50,000 | 50,000 | after 2 fixes (13 and 6 of 2,000 before) |
+| DecimalNumber (decision 109), random | 50,000 | 50,000 | after 2 fixes (6 of 2,000 different before the first, 13 of 50,000 before the second) |
 | field sets' patterns, every locale, Gregorian | 87,912 | 47,899 same pattern + 31,916 same skeleton | 8,097 data (widths, hour cycles, era width) |
 
 The Chinese and Korean extrema: icu4s traps on single days far out (decision 107), at both ends of ECMAScript's range
