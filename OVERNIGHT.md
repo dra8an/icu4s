@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run: started 2026-12-07 17:03 (the user's /overnight, no end time; planned end about 07:00 when the queue and the
 final checks are done). Queue order: T25, T26, T27, T28. caffeinate: task bgbfw1jwj (until 09:03). Retry job: 6be0c6b3
 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-07/.
-Now: the queue is done (T25–T28). Final checks: swift test passed (1,069 + 236 + 34, 18:19); the full verify-icu4c.sh from 18:20 (~50 min, until about 19:10); then docs coverage, the examples, the morning summary.
+Now: the queue is done (T25–T28). Final checks: swift test passed (1,069 + 236 + 34); the full verify-icu4c.sh 18:20–19:09, every component as committed (27); now docs coverage, the overview examples and the example apps (from 19:10, until about 19:30); then the morning summary and the end of the run.
 
 ## Queue
 
@@ -688,3 +688,4 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 - 17:58 T27 done (decision 234): calendararithmetic 39,850 of 40,000 the same, 150 of 3 kinds by design; TestJapanese3860 ported. Noted for the summary: icu4c-tests.md's status table is older than the audit (it predates T19–T24). T28 started.
 - 18:17 T28 done (decision 235): the ICU4X oracle; DecimalNumber fixed twice (found by it); field sets 90.8% same; numbers comparison as committed after the fixes. The queue is empty; the final checks start.
 - 18:19 swift test: 1,069 + 236 + 34 tests pass. The full verify-icu4c.sh starts.
+- 19:09 the full verify-icu4c.sh (18:20–19:09): all 27 components as committed (with calendararithmetic and icu4x). Docs coverage and the examples start.
