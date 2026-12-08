@@ -604,6 +604,11 @@ Decided alone during the overnight run of 2026-12-06 (for the user's review):
 - T20: "100703" is no PlainTime (ICU4X's ambiguity check reads "1007" at the start as a month and day); "T100703" is.
 - T20: the text's date is proleptic Gregorian (ISO 8601); before 1582-10-15, `Gregorian` and `Iso` (ICU4C's calendars) give the same day with Julian fields ("1000-01-01" is 999-12-27 in `Gregorian`, the same day).
 - T20: swift-foundation's Gregorian day numbers before 4717 BCE fixed in icu4s's copy (a bug file in Docs/Swift-Foundation-bugs/main), outside T20's task, because the round trip found it and the fix is one line that ICU4C agrees with.
+- T25: the cut rewrites each locale's rule text (only the sets the styles reach and the sets they call) instead of the task's sketch of one key per rule set with a map of names and the formatter assembling the sets at run time: the layout of the kind, the library and the code of spell-out apps stay as they are (the German all-sets app 211,019 bytes of content, T23's 211,035), and the cut is the same in the Swift tool and the Python reference.
+- T25: a locale whose text keeps no set keeps the key with an empty text, so that it gets no formatter (as with all of its rules) and does not fall back to its parent's rules; a key that no style reads (key 1, the ordinal digits, without `.digitsOrdinal`) goes.
+- T25: a gender or case that is not a literal (`gender: g`) keeps the style and all of its variants ("ordinal/*"); a style that is not a literal, a reference to the initializer, or no call found ships all of the sets, with a note naming `{"keys": {"spellout-style": [...]}}`.
+- T25: `.init(locale:)` or `.init(capitalization:locale:)` of any type, in an app that uses SpelledOutNumbers, adds "cardinal" (the tool cannot tell the type; the cost is the cardinal sets).
+- T25: the app-size case "spellout-ordinal" (Spanish) was built with German data (the default configuration), so it measured no Spanish rules: it has `{"locales": ["es"]}` now (9,757 bytes of data).
 
 Decided alone during the work on question 25, 2026-12-06 (for the user's review):
 - Decision 219 (question 27): parsing only the field sets that have a value type (no `.yearMonth`, `.monthDay` until the user decides on `PlainYearMonth` and `PlainMonthDay`); numbers parsed strictly too; `CurrencyParser` reads the currencies of the app's data.

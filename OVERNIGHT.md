@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run: started 2026-12-07 17:03 (the user's /overnight, no end time; planned end about 07:00 when the queue and the
 final checks are done). Queue order: T25, T26, T27, T28. caffeinate: task bgbfw1jwj (until 09:03). Retry job: 6be0c6b3
 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-07/.
-Now: T25 running since 17:05 (expected end about 21:05). Step 1 done (90e82ea9: the cut, the scan, tests, sizes). Step 2: verify-icu4c.sh spellout (from 17:20, ~15 min, until about 17:35), then the docs coverage and the spell-out tests.
+Now: T26 running since 17:24 (expected end about 20:00). Step 1: measure what of RuleNumbers only spell-out uses.
 
 ## Queue
 
@@ -425,7 +425,7 @@ under 221–224.
 
 ### T25. Spelled-out numbers: the data cut by style (decision 220, point 5)
 
-- Status: running (since 17:05, expected end about 21:05)
+- Status: done (17:23; 90e82ea9): decision 232; German cardinal app data 15,268 -> 9,135 bytes, Russian 77,564 -> 13,998 (content 273,307 -> 209,739); code unchanged; every style, gender and case in every locale with rules writes as with all of them; spellout comparison 3,145,340 the same
 - From: proposed by T23, 2026-12-06; queued by the user 2026-12-07 ("queue it")
 - Estimate: about 3–4 h
 
@@ -439,7 +439,7 @@ before and after; DataKit's tests.
 
 ### T26. The numbering-system apps back to their size before T23 (decision 190)
 
-- Status: to do
+- Status: running (since 17:24, expected end about 20:00)
 - From: T23's decided-alone row (one engine, numbering-system apps +31,132 bytes); queued by the user 2026-12-07 ("queue it")
 - Estimate: about 2–3 h (firmer after the first measurement)
 
@@ -511,8 +511,8 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
-| T25 spell-out data cut by style | running | | |
-| T26 numbering-system apps back to their size | to do | | |
+| T25 spell-out data cut by style | done | the data tool ships only the rule sets of the styles the code names (and those they call); German cardinal app: data 15,268 -> 9,135 bytes; Russian: 77,564 -> 13,998 (content 273,307 -> 209,739); code unchanged; every style, gender and case of CLDR in every locale writes 47 numbers as with all the rules; spellout comparison 3,145,340 lines the same | 90e82ea9 |
+| T26 numbering-system apps back to their size | running | | |
 | T27 ICU4C's add against Temporal's | to do | | |
 | T28 an ICU4X oracle | to do | | |
 
@@ -654,3 +654,4 @@ Comparisons with ICU4C after each task: nothing worse anywhere; better counts in
 resume, a job killed for its pace. Older runs' logs are in git history.)
 
 - 17:03 run started (the user's /overnight). Pre-flight: tree clean, main 0 behind origin (178 ahead, not pushed), disk 1.6 TiB free, the ICU4C oracle build, work/cldr, work/cldr-production present; the release icu4s-verify is from 12-06 23:27 (rebuilt before the first comparison). caffeinate bgbfw1jwj, retry job 6be0c6b3. T25 started.
+- 17:23 T25 done (90e82ea9, records): decision 232; ru cardinal data 77,564 -> 13,998 bytes, de 15,268 -> 9,135; spellout comparison the same; DataKit and spell-out tests pass. T26 started.
