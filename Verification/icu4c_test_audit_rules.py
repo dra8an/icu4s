@@ -143,7 +143,6 @@ TZOBJ = "not built", "time zone objects with rules of their own (SimpleTimeZone,
 TZIDS = "not built", "the identifier API of time zones (lists by region, canonical and equivalent IDs, regions, Windows IDs)"
 R["incaltst.cpp"] = [
  (r"TestTypes", "missing", "the calendar of a locale (with ca and the region): portable in part with the preferred-calendar function (decision 83); the th_TH_TRADITIONAL cases are old forms"),
- (r"TestJapanese3860", *DATEPARSE),
  (r".*", *D76),
 ]
 R["dtfmrgts.cpp"] = [

@@ -50,4 +50,17 @@ private func parser(_ pattern: String, _ locale: String) throws -> (DatePatternF
         let (_, korean) = try parser("yyyy. MMMMM d.", "ko")
         #expect(korean.parse("2009. 7\u{C6D4} 14.") == nil)
     }
+
+    /// incaltst.cpp TestJapanese3860 (overnight T27): a Japanese date without an era is in the current era. "1/5/9" of
+    /// "y/M/d" in ja-JP is Reiwa 1, 5 May 9 (2019-05-09), as ICU4C reads it, strictly or not (checked with ICU4C 80).
+    /// Its second part, "1" of "y" (ICU4C: the first day of the era, 2019-05-01), is not applicable by design: a pattern
+    /// with no month and day gives no date (decision 219).
+    @Test func TestJapanese3860() throws {
+        let formatter = try #require(full.dateFormat.formatter(pattern: "y/M/d", calendarIdentifier: "japanese", among: allCalendars, inLocaleIdentifier: "ja-JP"))
+        let parse = DatePatternParser(formatter, twoDigitYearStart: nil)
+        #expect(parse.parse("1/5/9") == 1_557_360_000)
+        #expect(formatter.format(secondsSince1970: 1_557_360_000, offsetFromUTC: 0) == "1/5/9")
+        let yearOnly = try #require(full.dateFormat.formatter(pattern: "y", calendarIdentifier: "japanese", among: allCalendars, inLocaleIdentifier: "ja-JP"))
+        #expect(DatePatternParser(yearOnly, twoDigitYearStart: nil).parse("1") == nil)
+    }
 }

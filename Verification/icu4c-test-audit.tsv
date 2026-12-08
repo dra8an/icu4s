@@ -495,7 +495,7 @@ intltest	incaltst.cpp	TestBug21046IslamicUmalqura	not applicable	by design (deci
 intltest	incaltst.cpp	TestJapanese	covered	named in PortedTests/CalendarDataDrivenTests.swift
 intltest	incaltst.cpp	TestBuddhistFormat	ported	PortedTests/CalendarDataDrivenTests.swift
 intltest	incaltst.cpp	TestJapaneseFormat	ported	PortedTests/CalendarDataDrivenTests.swift
-intltest	incaltst.cpp	TestJapanese3860	missing	strict date parsing is built (decision 229): its strict parts are portable, its lenient parts not applicable (decisions 102, 219); not ported yet (T22 ported 2)
+intltest	incaltst.cpp	TestJapanese3860	ported	PortedTests/DateParseTests.swift
 intltest	incaltst.cpp	TestForceGannenNumbering	ported	PortedTests/CalendarDataDrivenTests.swift
 intltest	incaltst.cpp	TestPersian	ported	PortedTests/CalendarDataDrivenTests.swift
 intltest	incaltst.cpp	TestPersianJulianDayToYMD	ported	PortedTests/CalendarDataDrivenTests.swift
