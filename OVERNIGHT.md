@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run: started 2026-12-07 17:03 (the user's /overnight, no end time; planned end about 07:00 when the queue and the
 final checks are done). Queue order: T25, T26, T27, T28. caffeinate: task bgbfw1jwj (until 09:03). Retry job: 6be0c6b3
 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-07/.
-Now: T28 running since 17:59 (expected end about 21:30). Step 1: the Rust crate of the oracle (Verification/oracle-icu4x), CARGO_HOME and target in work/.
+Now: T28 running since 17:59 (expected end about 21:30). Steps done in the tree (uncommitted): the Rust oracle (Verification/oracle-icu4x, Scripts/build-icu4x-oracle.sh), arithmetic 40,000 the same as ICU4X, decimal: 2 fixes of DecimalNumber (multiply_pow10 moves the upper magnitude; a rounding to 0 keeps it) -> 150,000 random cases the same. Now: verify-icu4c.sh numbers (from 18:03, ~5 min) for the DecimalNumber fixes; then the field sets.
 
 ## Queue
 
