@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run: started 2026-12-07 17:03 (the user's /overnight, no end time; planned end about 07:00 when the queue and the
 final checks are done). Queue order: T25, T26, T27, T28. caffeinate: task bgbfw1jwj (until 09:03). Retry job: 6be0c6b3
 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-07/.
-Now: T26 running since 17:24 (expected end about 20:00). Step 1: measure what of RuleNumbers only spell-out uses.
+Now: T26 running since 17:24 (expected end about 20:00). Step 1 (uncommitted, in the tree): the spell-out-only parts of RuleNumbers (plural texts, fraction rule sets, String entry points, stripWhitespace) behind a RuleSyntax that SpelledOutNumbers gives: rule-numbers app 403,928 -> 393,167, spell-out app +707; tests pass. Now: verify-icu4c.sh numbers spellout (from 17:33, ~20 min, until about 17:55). A first try without @inline(never) is in /tmp/overnight-2026-12-07/t26-attempt1-syntax-protocol.patch (−2,377 and +9,091: not kept).
 
 ## Queue
 
