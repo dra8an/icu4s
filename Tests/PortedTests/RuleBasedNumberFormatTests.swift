@@ -31,9 +31,9 @@ private func check(_ cases: [(String, String, Bool, String, String)], sourceLoca
 private func rules(_ text: String, _ locale: String, decimal: String = ".") -> RuleNumbers {
     let cardinal = full.pluralRules.rules(.cardinal, inLocaleIdentifier: locale)
     let ordinal = full.pluralRules.rules(.ordinal, inLocaleIdentifier: locale)
-    return RuleNumbers(text, symbols: RuleNumbers.Symbols(decimal: decimal)) { isOrdinal, value in
+    return RuleNumbers.spellout(text, symbols: RuleNumbers.Symbols(decimal: decimal), pluralKeyword: { isOrdinal, value in
         (isOrdinal ? ordinal : cardinal).category(for: value).rawValue
-    }!
+    })!
 }
 
 @Suite struct RuleBasedNumberFormatTests {

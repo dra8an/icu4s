@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run: started 2026-12-07 17:03 (the user's /overnight, no end time; planned end about 07:00 when the queue and the
 final checks are done). Queue order: T25, T26, T27, T28. caffeinate: task bgbfw1jwj (until 09:03). Retry job: 6be0c6b3
 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-07/.
-Now: T26 running since 17:24 (expected end about 20:00). Step 1 (uncommitted, in the tree): the spell-out-only parts of RuleNumbers (plural texts, fraction rule sets, String entry points, stripWhitespace) behind a RuleSyntax that SpelledOutNumbers gives: rule-numbers app 403,928 -> 393,167, spell-out app +707; tests pass. Now: verify-icu4c.sh numbers spellout (from 17:33, ~20 min, until about 17:55). A first try without @inline(never) is in /tmp/overnight-2026-12-07/t26-attempt1-syntax-protocol.patch (−2,377 and +9,091: not kept).
+Now: T27 running since 17:48 (expected end about 20:00). Step 1: the ICU4C oracle for add and fieldDifference, and the cases.
 
 ## Queue
 
@@ -439,7 +439,7 @@ before and after; DataKit's tests.
 
 ### T26. The numbering-system apps back to their size before T23 (decision 190)
 
-- Status: running (since 17:24, expected end about 20:00)
+- Status: done (17:47): decision 233; the numbering-system app 403,928 -> 393,167 bytes (−10,761; not all the way to 372,796: the rest is the reader of the whole syntax and what the numbering systems run through too, listed by function in decision 233); spell-out apps +707; numbering rows about 4% slower, spell-out within noise; numbers and spellout comparisons as committed
 - From: T23's decided-alone row (one engine, numbering-system apps +31,132 bytes); queued by the user 2026-12-07 ("queue it")
 - Estimate: about 2–3 h (firmer after the first measurement)
 
@@ -453,7 +453,7 @@ numbering-system app and the German spell-out app before and after; the spell-ou
 
 ### T27. Calendar arithmetic: the differences from ICU4C's add, and incaltst's TestJapanese3860
 
-- Status: to do
+- Status: running (since 17:48, expected end about 20:00)
 - From: question 29, closed 2026-12-07 (decision 102; PROGRESS D3); queued by the user 2026-12-07 ("queue T27")
 - Estimate: about 1.5–2.5 h
 
@@ -512,8 +512,8 @@ In order; each item is small, committed on its own, and can stop at any point.
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
 | T25 spell-out data cut by style | done | the data tool ships only the rule sets of the styles the code names (and those they call); German cardinal app: data 15,268 -> 9,135 bytes; Russian: 77,564 -> 13,998 (content 273,307 -> 209,739); code unchanged; every style, gender and case of CLDR in every locale writes 47 numbers as with all the rules; spellout comparison 3,145,340 lines the same | 90e82ea9 |
-| T26 numbering-system apps back to their size | running | | |
-| T27 ICU4C's add against Temporal's | to do | | |
+| T26 numbering-system apps back to their size | done | the spell-out-only parts of RuleNumbers (plural texts, fraction rule sets, String entry points) moved to SpelledOutNumbers: numbering-system app 403,928 -> 393,167 bytes (−10,761; the remaining +20 KB listed by function, decision 233); spell-out apps +707; numbering rows ▼ 1.55–1.60× ICU4C (before 1.50–1.54×), spell-out within noise; numbers and spellout comparisons as committed | (this commit) |
+| T27 ICU4C's add against Temporal's | running | | |
 | T28 an ICU4X oracle | to do | | |
 
 ### The run of 2026-12-06 15:54 to 2026-12-07 00:18 (reviewed with the user on 2026-12-07)
@@ -655,3 +655,4 @@ resume, a job killed for its pace. Older runs' logs are in git history.)
 
 - 17:03 run started (the user's /overnight). Pre-flight: tree clean, main 0 behind origin (178 ahead, not pushed), disk 1.6 TiB free, the ICU4C oracle build, work/cldr, work/cldr-production present; the release icu4s-verify is from 12-06 23:27 (rebuilt before the first comparison). caffeinate bgbfw1jwj, retry job 6be0c6b3. T25 started.
 - 17:23 T25 done (90e82ea9, records): decision 232; ru cardinal data 77,564 -> 13,998 bytes, de 15,268 -> 9,135; spellout comparison the same; DataKit and spell-out tests pass. T26 started.
+- 17:47 T26 done (decision 233): numbering-system app −10,761 bytes (393,167), spell-out apps +707; a first try without @inline(never) (−2,377 / +9,091) and an error enum (+751 / +2,375) measured and not kept; numbers and spellout comparisons as committed; speed rows twice. T27 started.

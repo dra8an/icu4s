@@ -169,7 +169,7 @@ extension SpelledOutNumberData {
         let place = LocaleStart(table: table, kind: "numbers/spellout", identifier: locale)
         guard let text = table.find(from: place.start, key: ordinalDigits ? 1 : 0).map({ table.string($0.reference) }) else { return nil }
         let (symbols, plural) = context(locale: locale)
-        return RuleNumbers(text, symbols: symbols, pluralKeyword: plural)
+        return RuleNumbers.spellout(text, symbols: symbols, pluralKeyword: plural)
     }
 
     /// A formatter of a style; nil if the locale has no rules of the style (decision 220, point 2).
@@ -201,7 +201,7 @@ extension SpelledOutNumberData {
                            inLocaleIdentifier locale: String) throws(SpelledOutNumberFormatter.RuleError) -> SpelledOutNumberFormatter {
         let (symbols, plural) = context(locale: locale)
         var why = "the rules"
-        guard let rules = RuleNumbers(text, symbols: symbols, pluralKeyword: plural, failure: { why = $0 }) else {
+        guard let rules = RuleNumbers.spellout(text, symbols: symbols, pluralKeyword: plural, failure: { why = $0 }) else {
             throw SpelledOutNumberFormatter.RuleError(rule: why)
         }
         let set: Int

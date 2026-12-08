@@ -92,7 +92,7 @@ private func spell(_ style: SpelledOutNumberFormatter.Style, _ locale: String, g
         for _ in 0..<3000 {
             let text = (0..<(2 + next(14))).map { _ in pieces[next(pieces.count)] }.joined()
             if Environment.fuzzTrace { print("FUZZ", text) }
-            guard let rules = RuleNumbers(text) else { continue }
+            guard let rules = RuleNumbers.spellout(text) else { continue }
             read += 1
             for set in rules.setNames.indices {
                 for number in [0, 1, -1, 13, 100, 12345] { _ = rules.text(Int64(number), set: set) }
