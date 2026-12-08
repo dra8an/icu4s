@@ -12,7 +12,7 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run: started 2026-12-07 17:03 (the user's /overnight, no end time; planned end about 07:00 when the queue and the
 final checks are done). Queue order: T25, T26, T27, T28. caffeinate: task bgbfw1jwj (until 09:03). Retry job: 6be0c6b3
 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-07/.
-Now: T25 running since 17:05 (expected end about 21:05). Step: read the spell-out data layout and the data tool's cut.
+Now: T25 running since 17:05 (expected end about 21:05). Step 1 done (90e82ea9: the cut, the scan, tests, sizes). Step 2: verify-icu4c.sh spellout (from 17:20, ~15 min, until about 17:35), then the docs coverage and the spell-out tests.
 
 ## Queue
 
