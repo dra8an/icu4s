@@ -516,6 +516,35 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T27 ICU4C's add against Temporal's | done | new component calendararithmetic: 40,000 adds and differences in 16 calendars, 39,850 the same as ICU4C, 150 different by design in 3 kinds (day constrained once 11, month counted at a month's end 19, leap months of Chinese/Korean/Hebrew 120), none new in 6 other seeds (240,000 cases); in known-differences.md; incaltst TestJapanese3860 ported (strict part) | 70dafeda, dc4679ce |
 | T28 an ICU4X oracle | done | Verification/oracle-icu4x + component icu4x (18 s): arithmetic 40,000 the same as ICU4X; Chinese/Korean days 1645–2100 the same from 1921 (63,334 before: ICU4X's published tables, known); DecimalNumber 50,000 random the same after 2 fixes it found (multiplyPow10 moves the shown zeros, a rounding to 0 keeps them; numbers comparison with ICU4C unchanged); field-set patterns in every locale: 54.5% same pattern, 36.3% same skeleton, 9.2% data (widths, hour cycles, era width) and no rule difference; far Chinese/Korean extrema still trap (decision 107), none in years −5000..10000 | 48107fc5 |
 
+| Final checks | running | swift test, the full verify-icu4c.sh (27 components with the 2 new ones), docs coverage, the examples | |
+
+Nothing parked. **Decided alone** (rows T25–T28 in `QUESTIONS.md`, "Decided alone during the run"); those with the most
+weight:
+- T25: the cut rewrites each locale's rule text (only the sets the styles reach) instead of a key per rule set: no
+  change in the library or the apps' code. A style, gender or case chosen at run time ships all the sets, unless
+  `icu-data.json` lists them (`"spellout-style"`).
+- T26: the numbering-system app is 393,167 bytes, not back to 372,796: what only spell-out uses moved (−10,761); the
+  rest is the reader of ICU4C's whole syntax and the step budget, patterns and Double path that the numbering systems run
+  through too (by function in decision 233). The spell-out apps pay +707 bytes and the numbering rows are about 4%
+  slower (▼ 1.55–1.60× ICU4C).
+- T28: DecimalNumber changed twice to match ICU4X (found by the oracle): `multiplyPow10` moves the shown zeros before
+  the number (0.5 × 10² is now "050"), and a rounding to 0 keeps the zeros where the number had digits. The number
+  comparison with ICU4C is unchanged.
+- T28: the field sets are compared with ICU4X by the skeleton of the patterns (each side has its own data); the 10
+  field sets with a zone are not compared yet.
+
+**Found, for later** (not questions yet):
+- Patterns with the week year "Y" (d MMMM Y G, EEEE) in 18 locales (de, gd, ki, ksh, pt, sc and their regions), for
+  some year-month(-day) field sets: ICU4C gives the same (its data); worth a look at CLDR's data.
+- The Chinese and Korean calendars trap on single days far from the present (decision 107's assert), not only at the
+  ends of ECMAScript's range: as near as 10,000,000 days inside it (about the year 248,000); none in −5000 to 10000.
+- `Verification/icu4c-tests.md`'s table of statuses is older than the audit (it predates T19–T24: "missing 0" there,
+  149 in the audit).
+
+**For the user to decide:**
+1. T26: keep the numbering-system apps at +20 KB over before T23 (the shared reader and budget), or look for another cut.
+2. The zone field sets against ICU4X (the oracle's next step), and the far-day traps of the Chinese calendar.
+
 ### The run of 2026-12-06 15:54 to 2026-12-07 00:18 (reviewed with the user on 2026-12-07)
 
 | Task | Status | Numbers | Commit |
