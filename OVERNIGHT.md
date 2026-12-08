@@ -488,7 +488,7 @@ with the most weight:
 - T23: all of a locale's spell-out sets ship (ru 69 KB, de 8.4 KB); the cut by style is proposed as T25 (a style keeps
   6–65% of a locale's rules).
 - T23: `DecimalNumber` input in a glue product, SpelledOutDecimalNumbers (−84.5 KB for a spell-out app without it).
-- T24: `Converter.availableNames()`, `Converter.standards()`, `converter.ccsid()` are functions, not properties (a public
+- T24 (reversed in the review, 2026-12-07: properties, the attribute on the getter): `Converter.availableNames()`, `Converter.standards()`, `converter.ccsid()` are functions, not properties (a public
   property brings its data reading into every executable that links the module).
 - T24: a converter name made at run time ships every table unless `icu-data.json` lists the converters (the one
   `Converter(named:)`); the offsets stay in the machines.

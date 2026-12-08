@@ -442,12 +442,12 @@ extension Converter {
 
     /// ucnv_countAvailable and ucnv_getAvailableName: the canonical names of the converters that open, in the order of
     /// ICU4C's list of names.
-    @_alwaysEmitIntoClient
-    public static func availableNames() -> [String] { available(names: ConverterNames.table, tables: ConverterTables.table) }
+    // The attribute on the getter, not on the property: on the property, a debug build keeps the getter in the library for
+    // the property's descriptor, with its data symbols, and an executable without the data does not link (2026-12-07).
+    public static var availableNames: [String] { @_alwaysEmitIntoClient get { available(names: ConverterNames.table, tables: ConverterTables.table) } }
 
     /// ucnv_getCCSID: the codepage of the converter, or else the number of its IBM name ("ibm-5054").
-    @_alwaysEmitIntoClient
-    public func ccsid() -> Int { ccsid(names: ConverterNames.table) }
+    public var ccsid: Int { @_alwaysEmitIntoClient get { ccsid(names: ConverterNames.table) } }
 
     /// The canonical name of the converter that a name opens (ucnv_io_getConverterName): "windows-1252" ->
     /// "ibm-5348_P100-1997". A name with "x-" before it is tried without it too. nil: no converter has the name.
@@ -465,8 +465,7 @@ extension Converter {
 
     /// The standards (ucnv_getStandard): "UTR22", "IBM", "WINDOWS", "JAVA", "IANA", "MIME", ..., and last "", the names
     /// that no standard lists.
-    @_alwaysEmitIntoClient
-    public static func standards() -> [String] { ConverterNames.table.standards }
+    public static var standards: [String] { @_alwaysEmitIntoClient get { ConverterNames.table.standards } }
 
     /// The preferred name in a standard of the converter that a name opens (ucnv_getStandardName):
     /// ("ibm-5348_P100-1997", "MIME") -> "windows-1252". nil: the standard has no preferred name for it.
