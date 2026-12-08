@@ -9,9 +9,10 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 ## Now
 
-The last run: started 2026-12-06 15:54 (the user's /overnight, no end time), ended 2026-12-07 00:18. Queue order: T19, T17,
-T18, T20, T21, T22, T23, T24.
-Now: No run in progress. (The run of 2026-12-06 15:54 ended 2026-12-07 00:18: the queue T19, T17, T18, T20–T24 done, the final checks passed; the retry job and caffeinate stopped.)
+The run: started 2026-12-07 17:03 (the user's /overnight, no end time; planned end about 07:00 when the queue and the
+final checks are done). Queue order: T25, T26, T27, T28. caffeinate: task bgbfw1jwj (until 09:03). Retry job: 6be0c6b3
+(7,37 * * * *). Temporary files: /tmp/overnight-2026-12-07/.
+Now: T25 running since 17:05 (expected end about 21:05). Step: read the spell-out data layout and the data tool's cut.
 
 ## Queue
 
@@ -424,7 +425,7 @@ under 221–224.
 
 ### T25. Spelled-out numbers: the data cut by style (decision 220, point 5)
 
-- Status: to do
+- Status: running (since 17:05, expected end about 21:05)
 - From: proposed by T23, 2026-12-06; queued by the user 2026-12-07 ("queue it")
 - Estimate: about 3–4 h
 
@@ -506,7 +507,16 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 ## Morning summary
 
-**The run from 2026-12-06 15:54 to 2026-12-07 00:18** (the queue and the final checks done; the run log below has the details).
+**The run from 2026-12-07 17:03** (in progress; kept current).
+
+| Task | Status | Numbers | Commit |
+|---|---|---|---|
+| T25 spell-out data cut by style | running | | |
+| T26 numbering-system apps back to their size | to do | | |
+| T27 ICU4C's add against Temporal's | to do | | |
+| T28 an ICU4X oracle | to do | | |
+
+### The run of 2026-12-06 15:54 to 2026-12-07 00:18 (reviewed with the user on 2026-12-07)
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
@@ -643,41 +653,4 @@ Comparisons with ICU4C after each task: nothing worse anywhere; better counts in
 (One line per event of the latest run: a task started or finished, a check, a decision made alone, a limit hit and the
 resume, a job killed for its pace. Older runs' logs are in git history.)
 
-- 15:54 run started (the user's /overnight). Pre-flight: tree clean, main 0 behind origin (109 ahead, not pushed), disk 1.6 TiB free, ICU4C oracle build, work/cldr, work/cldr-production and the release icu4s-verify present. caffeinate bljoo0991, retry job 2f3e3ce8.
-- 15:54 T19 started.
-- 16:44 T19 comparison done (22 components, 15:54–16:44; dates 1,731 s, numbers 294, converters 254, names 161, translit 138, units 128, zones 91): all as committed but dates (keyword identifiers 5,006 -> 5,005, as expected), numbers (usage 5,993 -> 5,988, as expected) and names (709,271 differences: icu4s-verify's localenames passed ICU4C's items in ICU's form to the library).
-- 16:48 icu4s-verify localenames reads the items through LocaleForm.bcp47 (as the golden test); names again: 312,202 = 166,751 as committed + 145,451 on 75 identifiers that exist only in ICU's form (x_private, i_klingon, en@a=b;c, en_US.UTF-8, ...; the golden test's 715 in its sample). T19 done.
-- 16:48 T17 started.
-- 16:52 T17 step 1: TimeZoneNames built, all tests pass; a1dfa80. 16:55 sizes before/after started.
-- 16:59 T17 sizes (content, clean builds of 6fbf5e5 and a1dfa80): date-plain 281,170 -> 261,678 (−19,492), date-zone without the product 309,334 -> 289,538 (−19,796, data −317), zone-loop −19,796, interval −19,652; with TimeZoneNames +4,962 (date-zone-names 314,296): too much, the writer has the old method's ISO and no-names branches (dead, duplicated): to remove with the copy-code fix after the comparisons (dates, messageformat, 16:58–~17:30).
-- 17:27 T17 comparisons after the move (dates, messageformat): as committed.
-- 17:34 T17 step 2 (2977d4c): the writer without its dead ISO and no-names branches; ZoneNames a final class, TimeZoneRules one reference, ZoneContext plain numbers (the zone a parameter): no copy code; date apps without names −20.3 to −20.8 KB, with the product +1.0 KB. All tests pass.
-- 17:46 T17 step 3 (01abfe9): the cache in TimeZoneNames, one slot (a 4-entry LRU cost 3,111 bytes for the same speed): short names ▲ 1.39–1.47×, long and locations ▲ 1.11–1.14×, +1,297 bytes only with the product (decision 190 passed). All tests pass. 17:49 the comparisons again (zones, messageformat, dates; until about 18:22).
-- 18:19 T17 comparisons with the cache (zones, messageformat, dates): as committed.
-- 18:22 T17 checks: build, DataKit tests (33), docs coverage (0 without a comment), the 55 overview examples (one fixed: the TimeZoneNames page passed .de to a String). check-example.sh failed: its sed edits of the demo app's dependency line no longer matched (the line got TimeZoneNames): the demo app's line kept on one line, the edits match from .product(name: "Core"; then the two-apps case stopped with item 13 B's message as designed (SecondApp shares the data target): SecondApp lists TimeZoneNames too.
-- 18:42 check-example.sh passes (only the apps' sizes change). T17 done. T18 started.
-- 18:47 T18 step 1 (7b165db): UnicodeConverters (UTF8.swift, UTF16.swift, the constants, algorithmic(named:)) out of Converters; TableConverters opens them by name through icu4s_unicode_converters_hook (the data tool's key "unicode" of the converters' kinds, AllConverters re-exports the product); all tests pass. Sizes before/after started (worktree of 26c65b0).
-- 18:52 T18 sizes (content): converter-utf8 139,890 -> 134,266 (−5,624), converter-1252 259,513 -> 229,187 (−30,326), ISO-2022-JP −30,318, converter-listed −30,318, converter-utf7-names (AllConverters) −5,606, converter-loop −30,326. The UTF-8 app smaller too.
-- 18:58 T18 step 2: copy code left in the windows-1252 app 3,412 bytes (Converter 1,284 left to T24; the machines and outputs on the hot path left). ConverterInfo, MBCSPaths, ConverterSelector, ConverterNamePieces as final classes: +1,062 in converter-1252 (worse); only ConverterInfo and MBCSPaths: every app smaller (−607, −128, −504): kept (3bd4eaa); decided alone, QUESTIONS.md.
-- 18:59 T18 comparisons (converters, charsetdetection) started, ~5 min.
-- 19:04 T18 comparisons: converters and charsetdetection as committed.
-- 19:09 T18 speed: converter rows within noise but windows-1252 decode (34.8 committed -> 39 now); the commit before T18 in the same session: 43.3–48.2: not T18 (an older machine state in the committed file).
-- 19:18 T18 checks: docs coverage (the extended module's page added), the 56 overview examples (the script links UnicodeConverters as a hook product), the example apps pass. T18 done. T20 started.
-- 19:30 T20 step 1 (df44cc6): DateParsing and ZonedDateParsing, ICU4X's ixdtf cases pass. The round trip found swift-foundation's Gregorian day numbers a day late before 4717 BCE (truncating division); fixed in icu4s's copy, bug file written; all tests pass.
-- 19:38 T20 sizes: apps without the readers +4 bytes; with them +11,050 (plain date) and +12,149 (zoned), after an internal record of plain numbers saved 3,525. Docs coverage complete, 58 overview examples pass. T20 done. T21 started.
-- 19:53 T21 step 1 (f194567): NumberParsing, ICU4C's strict greedy parser on the formatters' writers (DecimalParser, PercentParser); the sign choice shared with the formatter; all tests pass.
-- 19:57 T21 step 2 (c40fc73): component numberparse against DecimalFormat setLenient(false): 265,019 of 265,160 texts the same; the 141 others in ky-TR (decisions 93, 202). Next: CurrencyParser, ICU4C's parse tests, sizes, speed.
-- 20:09 T21 step 3 (08cefb7): CurrencyParser; numberparse with currencies 442,169 of 448,101; the 5,932 others explained: two ICU4C bugs found and written up (currency names fall back by truncation; a one-character currency after the spacing at the end is skipped by a `||`), DecimalFormat against NumberFormatter, ky-TR, ku-*.
-- 20:13 T21 step 4: the 89 strict parse cases of numberformattestspecification.txt pass; 5 strict tests ported (Test13737, Test20073, Test13734, Test13733, TestStrictParse).
-- 20:21 T21 step 5: sizes: a decimal parser app was +61 KB; the currency search moved to CurrencyParsing behind a protocol: +40 KB; Currencies back as it was (a currency formatting app had grown 576 B).
-- 20:25 T21 step 6: speed: ▼ 5.5× slower at first; the matchers' list once, digits without Unicode properties, the value without a text, switches, an early end of the currency search: ▼ 1.0–1.44×. A crash at the end of a text found by the comparison and fixed before the commit.
-- 20:33 T21 checks: all tests, 60 overview examples, docs coverage; the audit: 5 ported, 68 strict tests "missing" (portable). T21 done. T22 started.
-- 20:47 T22 step 1 (64e00a3): DatePatternParser (module DatePatternParsing): ICU4C's strict SimpleDateFormat parse; the day by the formatter's own calendar function (a search); ParsingCore shared with the number parsers; round trips in 11 calendars and 8 locales.
-- 20:54 T22 step 2 (3cd4ede): comparison dateparse (new): 382,902 of 385,056 texts as ICU4C (the oracle with all 4 leniencies off: setLenient turns off only 2); the 2,154 others: locale data already different (1,220), two ICU4C bugs written up (Chinese r(U) read into the first cycle, 821; Hebrew numeric month + weekday, 113). Next: DateTimeParser, sizes, speed, tests.
-- 20:55 T22 step 3 (b6e24c1): DateTimeParser (DateTimeParsing): PlainDate, PlainTime, PlainDateTime of the field sets.
-- 21:07 T22 step 4 (4881409): sizes: formatting apps had grown 362 B (package internals); DatePattern internal again, PatternItem without Equatable: 180 B smaller than before. Parsers +47 KB / +51 KB.
-- 21:12 T22 step 5 (60db210): speed ▼ 2× -> even with ICU4C (a guess for the search, no era search, one call per month, no fold lookup for uncased scripts); numberparse and dateparse unchanged.
-- 21:15 T22 checks: all tests, docs coverage, 62 overview examples; 2 ICU4C tests ported, the audit updated (ea23a4c). T22 done. T23 started.
-- 22:47 T23 done: the kind numbers/spellout (99 locales), the engine with all of ICU4C's rule syntax, SpelledOutNumberFormatter and the glue SpelledOutDecimalNumbers, the spellout comparison (3,145,340 lines the same), 32 itrbnf tests, fuzzing (3 crashes found in the reader and fixed), speed ▼ 6.4× -> ▼ 1.24–1.34× (a String built by a generic path), sizes, docs, audit, decision 230 (db83e12). T24 started.
-- 23:14 T24 done (099d464 step A, 47f8301 B, 039988e C, 87c6368 D): decision 231. The queue is empty; the final checks start.
-- 00:18 the full verify-icu4c.sh (23:27–00:16): every component as committed. The run ends: the morning summary is current, the retry job cancelled, caffeinate stopped.
+- 17:03 run started (the user's /overnight). Pre-flight: tree clean, main 0 behind origin (178 ahead, not pushed), disk 1.6 TiB free, the ICU4C oracle build, work/cldr, work/cldr-production present; the release icu4s-verify is from 12-06 23:27 (rebuilt before the first comparison). caffeinate bgbfw1jwj, retry job 6be0c6b3. T25 started.
