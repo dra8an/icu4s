@@ -147,6 +147,29 @@ What PlainDate matches (decisions 102 to 105): the day of each date is the user'
 - **The Gregorian-based calendars before 15 October 1582** are Julian, as in Foundation and ICU; ICU4X's are proleptic Gregorian. No case of ICU4X's snapshots differs; `GregorianChangeTests` pin the change.
 - **Accepted by the user (2026-11-19, decision 107):** at the ends of the range of ECMAScript dates (100,000,000 days from 1970, about the years -271,821 and 275,760) the astronomy of the Chinese calendar code gives a month that is not 29 or 30 days long, and the `assert` in `_CalendarChinese.year(relatedISOYear:)` stops a debug build (a release build goes on with that month). ICU4X uses its approximation there. `ICU4XExtremaTests.check_ecma_extrema` leaves the Chinese and Korean calendars out. Years within ±10,000 work (`ICU4XContinuityTests`).
 
+## Calendar arithmetic against ICU4C's add (overnight T27, decision 102)
+
+PlainDate's `added` and `until` follow Temporal's rules (decision 102: a date is a value; ICU4X's arithmetic), not
+ICU4C's Calendar::add and fieldDifference. `Scripts/verify-icu4c.sh calendararithmetic` compares them on 40,000 seeded
+cases in the 16 calendars that both have (1950–2050; durations of one field and of all four, both signs): 39,850 are the
+same, and each of the other 150 is of one of 3 kinds, all by design (`Verification/calendar_arithmetic_known.py` sorts
+them and prints any other as new; 6 other seeds, 240,000 cases: none new).
+
+- **The day constrained once (adds; 11 of the 150).** ICU4C adds one field at a time and constrains the day after each;
+  Temporal adds the years and months together and constrains once. 1988-02-29 minus 1 year 4 months 2 weeks 11 days:
+  ICU4C goes to 1987-02-28 after the year, then ends at 1986-10-03; icu4s ends at 1986-10-04. Only from a day 29 or
+  later (or the last days of the 13th month of the Coptic and Ethiopic calendars), 1 or 2 days apart.
+- **A month counted at a month's end (differences; 19).** ICU4C's fieldDifference counts a month whose day is
+  constrained onto the target; Temporal counts it only when the start's day fits. 1952-03-29 to 1963-02-28: ICU4C
+  10 years 11 months, icu4s 10 years 10 months 30 days. The same at the 13th month of the Coptic and Ethiopic
+  calendars (5 or 6 days), and a day apart where ICU4C constrained the years before the months.
+- **Leap months (the Chinese, Korean and Hebrew calendars; 120).** Adding years, ICU4C keeps a month's place in the
+  year and Temporal its month code: Korean 1984-M10L-16 plus 5 years is 1989-M11-16 in ICU4C, 1989-M10-16 in icu4s (a
+  leap month becomes the month of its number in a year without it; ICU4X does the same). The months between then
+  differ by one, and the days by the 29 or 30 days of the months between. In the Hebrew calendar, across a year of 13
+  months, ICU4C counts 2 years where Temporal counts 1 year 12 months (5760-M05L-17 to 5758-M06-14: −2 years −3 days,
+  and −1 year −12 months −3 days).
+
 ## The building blocks of decisions 108 and 109
 
 Each is compared with ICU4C in every identifier (`Scripts/verify-icu4c.sh numbers` and `dates`); the differences are the ones above, and no new one:

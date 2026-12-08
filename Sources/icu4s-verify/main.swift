@@ -32,6 +32,7 @@ import UnicodeSets
 import DataKit
 import Plurals
 import DatePatterns
+import Dates
 import Numbers
 import NumberParsing
 import SpelledOutNumbers
@@ -143,6 +144,54 @@ case "zones":
         }
         print(out, terminator: "")
     }
+case "calendar-arithmetic":
+    // icu4s-verify calendar-arithmetic     standard input: the cases of Verification/calendar_arithmetic_cases.py
+    // PlainDate's arithmetic (Temporal's rules, decision 102) on the cases of ICU4C's Calendar::add and fieldDifference
+    // (overnight T27): "A <calendar> <julian day> <years> <months> <weeks> <days>" adds the duration (constrain), "U
+    // <calendar> <julian day> <other>" is `until` with the years as the largest unit. The output as the oracle's.
+    func arithmetic<C: CalendarProtocol>(_ calendar: C, _ fields: [Substring]) -> String {
+        let day = PlainDate.fromRataDie(RataDie(Int64(fields[2])! - 1_721_425), calendar: calendar)
+        // "F <calendar> <julian day>": the day's year, month code and day (for the report of the differences).
+        if fields[0] == "F" { return "\(day.extendedYear)-\(day.month.code)-\(day.day)" }
+        if fields[0] == "A" {
+            let amounts = fields[3...6].map { Int64($0)! }
+            let negative = amounts.contains { $0 < 0 }
+            let duration = DateDuration(isNegative: negative, years: UInt32(abs(amounts[0])), months: UInt32(abs(amounts[1])),
+                                        weeks: UInt32(abs(amounts[2])), days: UInt64(abs(amounts[3])))
+            guard let result = try? day.added(duration, overflow: .constrain) else { return "error" }
+            return String(result.rataDie.dayNumber + 1_721_425)
+        }
+        let other = PlainDate.fromRataDie(RataDie(Int64(fields[3])! - 1_721_425), calendar: calendar)
+        let difference = day.until(other, largestUnit: .years)
+        let sign: Int64 = difference.isNegative ? -1 : 1
+        return "\(sign * Int64(difference.years)) \(sign * Int64(difference.months)) \(sign * (Int64(difference.days) + 7 * Int64(difference.weeks)))"
+    }
+    var out = ""
+    while let line = readLine() {
+        let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
+        let result: String
+        switch fields[1] {
+        case "gregorian": result = arithmetic(Gregorian(), fields)
+        case "buddhist": result = arithmetic(Buddhist(), fields)
+        case "japanese": result = arithmetic(Japanese(), fields)
+        case "roc": result = arithmetic(Roc(), fields)
+        case "iso8601": result = arithmetic(Iso(), fields)
+        case "persian": result = arithmetic(Persian(), fields)
+        case "islamic-civil": result = arithmetic(IslamicCivil(), fields)
+        case "islamic-tbla": result = arithmetic(IslamicTabular(), fields)
+        case "islamic-umalqura": result = arithmetic(IslamicUmmAlQura(), fields)
+        case "hebrew": result = arithmetic(Hebrew(), fields)
+        case "chinese": result = arithmetic(Chinese(), fields)
+        case "dangi": result = arithmetic(Dangi(), fields)
+        case "coptic": result = arithmetic(Coptic(), fields)
+        case "ethiopic": result = arithmetic(Ethiopian(), fields)
+        case "ethiopic-amete-alem": result = arithmetic(EthiopianAmeteAlem(), fields)
+        case "indian": result = arithmetic(Indian(), fields)
+        default: result = "error"
+        }
+        out += line + "\t" + result + "\n"
+    }
+    print(out, terminator: "")
 case "calendar-of":
     // icu4s-verify calendar-of     standard input: one identifier on each line; the output as
     // Verification/oracle/icu_calendar_type.cpp: the identifier and the calendar that it asks for.

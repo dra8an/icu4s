@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 ICU=${ICU:-experiments/02-icu4c-manifest/work/icu-full}
 ICU_DATA=${ICU_DATA:-experiments/02-icu4c-manifest/work/src/icu4c/source/data}
 W=work/verify
-ALL="dates dateparse zones numbers numberparse spellout units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat stringprep translit"
+ALL="dates dateparse calendararithmetic zones numbers numberparse spellout units names converters lists normalization segmentation casemap collation bidi properties unicodeset idna spoof alphaindex charsetdetection gender messageformat stringprep translit"
 
 if [ "$1" = "--list" ]; then
     cat <<'END'
@@ -42,6 +42,7 @@ idna        UTS #46: every source of IdnaTestV2.txt, 4 functions, 4 sets of opti
 spoof       UTS #39: the checks and skeletons of 5,000 random identifiers, areConfusable of 10,000 pairs.
 alphaindex  the labels of the alphabetic index of every locale, and the bucket of the names of alphaindex-names.txt.
 charsetdetection  detectAll of texts of 25 languages in 32 charsets and of random bytes, with and without stripping markup.
+calendararithmetic  PlainDate's added and until (Temporal's rules, decision 102) against Calendar::add and fieldDifference: 40,000 seeded cases in 16 calendars; the differences by design counted by kind.
 spellout          spelled-out numbers (SpelledOutNumberFormatter, RuleNumbers): every public rule set of the spell-out and ordinal rules of every locale against RuleBasedNumberFormat, on 335 numbers.
 numberparse       the strict number parsers (DecimalParser, PercentParser) against DecimalFormat with setLenient(false): what the formatters write in every locale, seeded changes of it, fixed texts.
 dateparse         the strict date parser (DatePatternParser) against SimpleDateFormat with setLenient(false) and the 4 leniencies off: what the date formatter writes (styles and 4 patterns, 6 instants) in every locale (Gregorian) and in 20 locales in every calendar, seeded changes of it.
@@ -1151,6 +1152,17 @@ $VERIFY numberparse < $W/numberparse-inputs.txt | python3 -I -B Verification/nor
 icu $W/icu_numberparse < $W/numberparse-inputs.txt | python3 -I -B Verification/normalize_numberparse.py > $W/numberparse-icu.txt
 python3 -I -B Verification/compare_exact.py $W/numberparse-swift.txt $W/numberparse-icu.txt --show 25
 } | tee Verification/results/numberparse.txt
+}
+
+calendararithmetic() {
+oracle icu_calendar_arithmetic.cpp "$I18N"
+{
+python3 -I -B Verification/calendar_arithmetic_cases.py ${MONKEY_SEED:-20261207} > $W/calendar-arithmetic-cases.txt
+echo "== calendararithmetic: PlainDate's added and until (Temporal, decision 102) against ICU4C's Calendar::add and fieldDifference: $(wc -l < $W/calendar-arithmetic-cases.txt | tr -d ' ') cases in 16 calendars (Verification/calendar_arithmetic_cases.py); the kinds of difference in Verification/known-differences.md =="
+$VERIFY calendar-arithmetic < $W/calendar-arithmetic-cases.txt > $W/calendar-arithmetic-swift.txt
+icu $W/icu_calendar_arithmetic < $W/calendar-arithmetic-cases.txt > $W/calendar-arithmetic-icu.txt
+python3 -I -B Verification/calendar_arithmetic_known.py $W/calendar-arithmetic-swift.txt $W/calendar-arithmetic-icu.txt $VERIFY_BIN --show 20
+} | tee Verification/results/calendararithmetic.txt
 }
 
 spellout() {

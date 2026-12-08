@@ -1,0 +1,19 @@
+== calendararithmetic: PlainDate's added and until (Temporal, decision 102) against ICU4C's Calendar::add and fieldDifference: 40000 cases in 16 calendars (Verification/calendar_arithmetic_cases.py); the kinds of difference in Verification/known-differences.md ==
+  chinese              add   leap-month 34
+  chinese              until leap-month 34
+  coptic               until month-end  2
+  dangi                add   leap-month 19
+  dangi                until leap-month 33
+  ethiopic             until month-end  2
+  ethiopic-amete-alem  until month-end  1
+  gregorian            add   constrain  1
+  gregorian            until month-end  1
+  hebrew               add   constrain  1
+  hebrew               until month-end  1
+  islamic-civil        add   constrain  2
+  islamic-tbla         until month-end  1
+  islamic-umalqura     add   constrain  7
+  islamic-umalqura     until month-end  8
+  iso8601              until month-end  2
+  roc                  until month-end  1
+compared: 40000 cases. The same: 39850. Different by design: 150 (constrain 11, leap-month 120, month-end 19). New: 0
