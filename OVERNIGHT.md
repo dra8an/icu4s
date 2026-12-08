@@ -512,7 +512,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
 | T25 spell-out data cut by style | done | the data tool ships only the rule sets of the styles the code names (and those they call); German cardinal app: data 15,268 -> 9,135 bytes; Russian: 77,564 -> 13,998 (content 273,307 -> 209,739); code unchanged; every style, gender and case of CLDR in every locale writes 47 numbers as with all the rules; spellout comparison 3,145,340 lines the same | 90e82ea9 |
-| T26 numbering-system apps back to their size | done | the spell-out-only parts of RuleNumbers (plural texts, fraction rule sets, String entry points) moved to SpelledOutNumbers: numbering-system app 403,928 -> 393,167 bytes (−10,761; the remaining +20 KB listed by function, decision 233); spell-out apps +707; numbering rows ▼ 1.55–1.60× ICU4C (before 1.50–1.54×), spell-out within noise; numbers and spellout comparisons as committed | (this commit) |
+| T26 numbering-system apps back to their size | done | the spell-out-only parts of RuleNumbers (plural texts, fraction rule sets, String entry points) moved to SpelledOutNumbers: numbering-system app 403,928 -> 393,167 bytes (−10,761; the remaining +20 KB listed by function, decision 233); spell-out apps +707; numbering rows ▼ 1.55–1.60× ICU4C (before 1.50–1.54×), spell-out within noise; numbers and spellout comparisons as committed | b7477d3a |
 | T27 ICU4C's add against Temporal's | running | | |
 | T28 an ICU4X oracle | to do | | |
 
