@@ -121,7 +121,8 @@ extension SpelledOutNumberData: @unchecked @retroactive Sendable {}
 /// The rule sets' names of a style, with a gender and a case (decision 220, point 1): the name, then without the case,
 /// then without the gender; a cardinal falls back to the numbering set.
 extension SpelledOutNumberFormatter.Style {
-    func setNames(gender: SpelledOutNumberFormatter.Gender?, grammaticalCase: SpelledOutNumberFormatter.GrammaticalCase?) -> [String] {
+    /// The names of the rule sets that the formatter tries, in order; the data tool cuts by them (overnight T25).
+    package func setNames(gender: SpelledOutNumberFormatter.Gender?, grammaticalCase: SpelledOutNumberFormatter.GrammaticalCase?) -> [String] {
         let base: String
         switch self {
         case .cardinal: base = "%spellout-cardinal"

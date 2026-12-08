@@ -41,6 +41,13 @@ print(try! SpelledOutNumberFormatter(rules: rules, locale: "en").format(213))   
 ### Data
 
 The spell-out and ordinal rules of the locale (the kind numbers/spellout: 99 locales of CLDR have rules; all the sets
-of a locale ship together, 1.2 KB for ja, 8.4 KB for de, 69 KB for ru), its plural rules and number symbols. A German
-app that spells out numbers: 15,268 bytes of data. Other locales take the rules of their parents, as CLDR's
-inheritance; root's rules write the number in digits.
+of a locale are 1.2 KB for ja, 8.4 KB for de, 69 KB for ru), its plural rules and number symbols. Other locales take
+the rules of their parents, as CLDR's inheritance; root's rules write the number in digits.
+
+The data tool ships only the rule sets of the styles that the app's code names, and the sets they call: for
+`SpelledOutNumberFormatter(.cardinal, locale: "ru")` 4.1 KB of Russian rules in the place of 67 KB. A German app that
+spells out cardinal numbers has 9,135 bytes of data (15,268 with all the sets), a Russian one 13,998 (77,564). A style,
+gender or case chosen at run time ships all the sets of the app's locales (the tool says so), unless `icu-data.json`
+lists the styles: `{"keys": {"spellout-style": ["cardinal", "ordinal/feminine", "cardinal/-/genitive"]}}` (a style,
+then a gender and a case: "-" for none, "*" for any; `"*"` alone: all the sets). Rules of the caller's own
+(`init(rules:set:capitalization:locale:)`) need none of the locale's sets.

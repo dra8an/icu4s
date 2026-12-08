@@ -19,9 +19,12 @@ DATES = ["dates/names", "dates/patterns", "numbers"]
 
 
 def request(locales, calendars=None, zones=None, currencies=None, units=None, converters=None, regions=None, recent_zones=None, types=None, ids=None,
-            root=None, likely=None):
-    return {"locales": locales, "calendars": calendars, "zones": zones, "currencies": currencies, "units": units, "converters": converters,
-            "regions": regions, "recent_zones": recent_zones, "types": types, "ids": ids, "root": root, "likely": likely}
+            root=None, likely=None, styles=None):
+    out = {"locales": locales, "calendars": calendars, "zones": zones, "currencies": currencies, "units": units, "converters": converters,
+           "regions": regions, "recent_zones": recent_zones, "types": types, "ids": ids, "root": root, "likely": likely}
+    if styles is not None:
+        out["styles"] = styles
+    return out
 
 
 def measures(locales, units):
@@ -126,6 +129,14 @@ CUTS = [
     {"regions/preferences": request(None, regions=["GB"], likely=True)},
     dict(formatting(["de"], ["gregorian"]), **{"regions/preferences": request(None, regions=["DE", "001", "XX"], likely=False)}),
     # Lists: one locale; locales with their parents (es-MX: es-419 and es; he: the Hebrew rule; en-IN: en-001); all.
+    # The spelled-out numbers cut by style (overnight T25): one style; gender and case; a wildcard; the ordinal digits;
+    # several styles with their plurals and numbers; all.
+    {"numbers/spellout": request(["de"], styles=["cardinal"])},
+    {"numbers/spellout": request(["ru", "pl", "de-CH"], styles=["ordinal/feminine", "cardinal/-/genitive", "cardinal/masculine/instrumental"])},
+    {"numbers/spellout": request(None, styles=["cardinal/*/*"])},
+    {"numbers/spellout": request(["en", "fr", "ar"], styles=["digitsOrdinal"])},
+    {"numbers/spellout": request(FIVE, styles=["cardinal", "year", "ordinal", "digitsOrdinal"]), "plurals": request(FIVE), "numbers": request(FIVE)},
+    {"numbers/spellout": request(None, styles=["*"])},
     {"lists": request(["de"])},
     {"lists": request(["es-MX", "he", "en-IN"])},
     {"lists": request(None)},

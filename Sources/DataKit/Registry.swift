@@ -301,7 +301,7 @@ public enum Registry {
         "regions/preferences": (false, ["region", "likely"]),
         "dates/relative": (true, []),
         "numbers": (true, ["numbering-system"]),
-        "numbers/spellout": (true, []),
+        "numbers/spellout": (true, ["style"]),
         "plurals": (true, []),
         "numbers/compact": (true, []),
         "currencies": (true, ["currency"]),

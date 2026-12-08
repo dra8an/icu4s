@@ -104,6 +104,7 @@ let cutCases: [CutCase] = {
             one.requests[kind]!.transliterators = value["ids"] as? [String]
             one.requests[kind]!.collationRoot = value["root"] as? String
             one.requests[kind]!.likelySubtags = value["likely"] as? Bool
+            one.requests[kind]!.spelloutStyles = value["styles"] as? [String]
         }
         one.list = item["list"] as! Int
         one.helpers = item["helpers"] as! Int
@@ -139,6 +140,9 @@ let five = ["de", "en", "ja", "sv", "es-MX"]
             if kind == "collation", one.requests[kind]!.collationRoot == "implicithan" {
                 table = table.withCollationRoot(full.tables["collation/implicithan"]!.entries["und"]![0]!)
             }
+            // The spelled-out numbers cut by style (overnight T25): compared with the full table cut by the same styles (that
+            // cut writes every number as the full rules do: SpelloutCutTests).
+            if kind == "numbers/spellout", let styles = one.requests[kind]!.spelloutStyles { table = table.cutSpellout(styles) }
             var keys: [Int]
             if Registry.calendarKinds.contains(kind) {
                 // Every set and every item of the calendars of the cut (all calendars: every third locale below).

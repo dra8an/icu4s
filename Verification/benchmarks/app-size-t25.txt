@@ -1,0 +1,8 @@
+# Scripts/app-size.py at ebd31365+
+# case	stripped	over reference	content	content over reference	data bytes	property kinds (bytes)
+reference	95600	+0	40241	+0	5986	0 kinds, 0 bytes
+spellout	262736	+167136	204891	+164650	9135	0 kinds, 0 bytes
+spellout-all	279248	+183648	211019	+170778	15268	0 kinds, 0 bytes
+spellout-ordinal	262736	+167136	205499	+165258	9757	0 kinds, 0 bytes
+spellout-ru	262736	+167136	209739	+169498	13998	0 kinds, 0 bytes
+spellout-ru-all	328784	+233184	273307	+233066	77564	0 kinds, 0 bytes

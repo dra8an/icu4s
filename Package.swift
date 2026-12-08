@@ -211,7 +211,7 @@ let package = Package(
         .target(name: "ZonedDateParsing", dependencies: ["CalendarCore", "CData", "DatePatterns", "DateParsing", "DateTimeFormats"]),
         .target(name: "DateTimeFormats", dependencies: ["Core", "DatePatterns", "CalendarCore"]),
         // The data set format, the cut and the manifest: what the tool and the tests share.
-        .target(name: "DataKit", dependencies: ["Core", "Locales", "UnicodeProperties", "UnicodeSets", "UnicodeNames", "UnicodePropertyNames", "UnicodePropertySource", "TableConverters", "UnicodeConverters"]),
+        .target(name: "DataKit", dependencies: ["Core", "Locales", "UnicodeProperties", "UnicodeSets", "UnicodeNames", "UnicodePropertyNames", "UnicodePropertySource", "TableConverters", "UnicodeConverters", "SpelledOutNumbers"]),
         // The tool of an app developer: update, check, emit.
         .executableTarget(name: "icu4s-data", dependencies: ["DataKit"]),
         .plugin(

@@ -174,7 +174,17 @@ print(SpelledOutNumberFormatter(.cardinal, locale: "de")!.format(Int(CommandLine
 ''', []),
     "spellout-ordinal": (["SpelledOutNumbers"], '''import SpelledOutNumbers
 print(SpelledOutNumberFormatter(.ordinal, gender: .feminine, locale: "es")!.format(Int(CommandLine.arguments.last!) ?? 21))
-''', []),
+''', {"locales": ["es"]}),
+    # Overnight T25: only the rule sets of the styles that the code names ship; "*" ships all of them (as before T25).
+    "spellout-ru": (["SpelledOutNumbers"], '''import SpelledOutNumbers
+print(SpelledOutNumberFormatter(.cardinal, locale: "ru")!.format(Int(CommandLine.arguments.last!) ?? 1234))
+''', {"locales": ["ru"]}),
+    "spellout-ru-all": (["SpelledOutNumbers"], '''import SpelledOutNumbers
+print(SpelledOutNumberFormatter(.cardinal, locale: "ru")!.format(Int(CommandLine.arguments.last!) ?? 1234))
+''', {"locales": ["ru"], "keys": {"spellout-style": ["*"]}}),
+    "spellout-all": (["SpelledOutNumbers"], '''import SpelledOutNumbers
+print(SpelledOutNumberFormatter(.cardinal, locale: "de")!.format(Int(CommandLine.arguments.last!) ?? 1234))
+''', {"locales": ["de"], "keys": {"spellout-style": ["*"]}}),
     # Overnight T20: the date values without and with their machine forms (DateParsing, ZonedDateParsing).
     "plaindate": (["Dates"], '''import Dates
 let date = try! PlainDate(year: .extended(Int32(CommandLine.arguments.count) + 2023), month: .new(1), day: 5, calendar: Gregorian())

@@ -2915,6 +2915,237 @@
   }
  },
  {
+  "crc": 2329943693,
+  "helpers": 6,
+  "list": 108,
+  "locales": 8,
+  "requests": {
+   "numbers/spellout": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "ids": null,
+    "likely": null,
+    "locales": [
+     "de"
+    ],
+    "recent_zones": null,
+    "regions": null,
+    "root": null,
+    "styles": [
+     "cardinal"
+    ],
+    "types": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "numbers/spellout": 2456
+  }
+ },
+ {
+  "crc": 3314946372,
+  "helpers": 13,
+  "list": 204,
+  "locales": 18,
+  "requests": {
+   "numbers/spellout": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "ids": null,
+    "likely": null,
+    "locales": [
+     "ru",
+     "pl",
+     "de-CH"
+    ],
+    "recent_zones": null,
+    "regions": null,
+    "root": null,
+    "styles": [
+     "ordinal/feminine",
+     "cardinal/-/genitive",
+     "cardinal/masculine/instrumental"
+    ],
+    "types": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "numbers/spellout": 31683
+  }
+ },
+ {
+  "crc": 3517276510,
+  "helpers": 0,
+  "list": 10028,
+  "locales": 1000,
+  "requests": {
+   "numbers/spellout": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "ids": null,
+    "likely": null,
+    "locales": null,
+    "recent_zones": null,
+    "regions": null,
+    "root": null,
+    "styles": [
+     "cardinal/*/*"
+    ],
+    "types": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "numbers/spellout": 385327
+  }
+ },
+ {
+  "crc": 1817892728,
+  "helpers": 204,
+  "list": 2116,
+  "locales": 208,
+  "requests": {
+   "numbers/spellout": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "ids": null,
+    "likely": null,
+    "locales": [
+     "en",
+     "fr",
+     "ar"
+    ],
+    "recent_zones": null,
+    "regions": null,
+    "root": null,
+    "styles": [
+     "digitsOrdinal"
+    ],
+    "types": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "numbers/spellout": 399
+  }
+ },
+ {
+  "crc": 3227955771,
+  "helpers": 166,
+  "list": 1768,
+  "locales": 174,
+  "requests": {
+   "numbers": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "ids": null,
+    "likely": null,
+    "locales": [
+     "de",
+     "en",
+     "ja",
+     "sv",
+     "es-MX"
+    ],
+    "recent_zones": null,
+    "regions": null,
+    "root": null,
+    "types": null,
+    "units": null,
+    "zones": null
+   },
+   "numbers/spellout": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "ids": null,
+    "likely": null,
+    "locales": [
+     "de",
+     "en",
+     "ja",
+     "sv",
+     "es-MX"
+    ],
+    "recent_zones": null,
+    "regions": null,
+    "root": null,
+    "styles": [
+     "cardinal",
+     "year",
+     "ordinal",
+     "digitsOrdinal"
+    ],
+    "types": null,
+    "units": null,
+    "zones": null
+   },
+   "plurals": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "ids": null,
+    "likely": null,
+    "locales": [
+     "de",
+     "en",
+     "ja",
+     "sv",
+     "es-MX"
+    ],
+    "recent_zones": null,
+    "regions": null,
+    "root": null,
+    "types": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "numbers": 981,
+   "numbers/spellout": 10922,
+   "plurals": 521
+  }
+ },
+ {
+  "crc": 1617712651,
+  "helpers": 0,
+  "list": 10028,
+  "locales": 1000,
+  "requests": {
+   "numbers/spellout": {
+    "calendars": null,
+    "converters": null,
+    "currencies": null,
+    "ids": null,
+    "likely": null,
+    "locales": null,
+    "recent_zones": null,
+    "regions": null,
+    "root": null,
+    "styles": [
+     "*"
+    ],
+    "types": null,
+    "units": null,
+    "zones": null
+   }
+  },
+  "tables": {
+   "numbers/spellout": 744983
+  }
+ },
+ {
   "crc": 840635367,
   "helpers": 7,
   "list": 120,

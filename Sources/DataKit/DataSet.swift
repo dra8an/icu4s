@@ -650,6 +650,10 @@ public struct CutRequest: Sendable {
     public var likelySubtags: Bool?
     /// For collation/types: the collation types to ship (ICU4C's names: "phonebook", "pinyin"). nil means all.
     public var collationTypes: [String]?
+    // Overnight T25.
+    /// For numbers/spellout: the styles whose rule sets ship ("cardinal", "ordinal/feminine", "cardinal/-/genitive";
+    /// "*": all). nil means all.
+    public var spelloutStyles: [String]?
     // Decision 168.
     /// For collation: "implicithan", ICU4C's other root; nil, the default root.
     public var collationRoot: String?
@@ -768,6 +772,7 @@ public struct DataSet: Sendable {
                 guard let root = tables["collation/implicithan"]?.entries["und"]?[0] else { preconditionFailure("the pack has no root implicithan") }
                 table = table.withCollationRoot(root)
             }
+            if let styles = request.spelloutStyles, kind == "numbers/spellout" { table = table.cutSpellout(styles) }
             if let types = request.collationTypes, kind == "collation/types" { table = table.cutCollationTypes(types) }
             if let ids = request.transliterators, kind == "transliteration" { table = table.cutTransliteration(ids) }
             if let patterns = request.patterns, kind == Registry.patternKind, let resolved = try? resolvedPatterns(patterns) { table = resolved }

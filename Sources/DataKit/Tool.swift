@@ -22,7 +22,9 @@
 //                     (the key "transliterator": the identifiers of the transliterators that the app makes, decision 142;
 //                     the key "collation-root": ["implicithan"], ICU4C's smaller root of collation, decision 168;
 //                     the key "likely-subtags": ["on"], the likely regions of languages, 12.9 KB, for the week and the hour
-//                     cycle of an identifier with no region that the data does not have, as ICU4C; overnight T5)
+//                     cycle of an identifier with no region that the data does not have, as ICU4C; overnight T5;
+//                     the key "spellout-style": ["cardinal", "ordinal/feminine", ...], the styles of spelled-out numbers that
+//                     the app makes at run time, whose rule sets ship; overnight T25)
 //
 // Files in the app package:
 //     icu-data.json             the configuration, written by a person (optional)
@@ -31,6 +33,7 @@
 //                               the list of locales, a table for each kind, and the anchors
 
 import Foundation
+import SpelledOutNumbers
 
 public struct Stop: Error, CustomStringConvertible {
     public let description: String
@@ -653,6 +656,33 @@ public struct Tool {
             }
         }
 
+        // The styles of the spelled-out numbers (overnight T25): those of the app's calls `SpelledOutNumberFormatter(...)`
+        // with literal values, and those of the configuration ({"keys": {"spellout-style": ["cardinal", "ordinal/feminine"]}},
+        // "*": all). A style, gender or case chosen at run time, without a list, ships all of the rules of the app's locales.
+        if result.kinds["numbers/spellout"] != nil {
+            var listed: [String]? = nil
+            if let text = try? String(contentsOfFile: configurationPath, encoding: .utf8), case .object(let configuration) = try JSON.parse(text),
+               case .object(let keys)? = configuration["keys"], case .array(let items)? = keys["spellout-style"] {
+                listed = items.compactMap { if case .string(let name) = $0 { return name } else { return nil } }
+                for name in listed! where name != Manifest.all && !SpelloutStyles.isValid(name) {
+                    throw Stop("\(Tool.configurationFile): not a spell-out style (\"cardinal\", \"ordinal/feminine\", \"cardinal/-/genitive\"; "
+                        + "the styles: cardinal ordinal year numbering digitsOrdinal): \(name)")
+                }
+            }
+            let (found, allKnown) = try Tool.spelloutStyles(in: sourceFolders, dataTarget: dataTarget)
+            if !(listed?.contains(Manifest.all) ?? false) {
+                if allKnown || listed != nil {
+                    var kindKeys = result.kinds["numbers/spellout"]!.keys ?? [:]
+                    kindKeys["style"] = Set(found + (listed ?? [])).sorted(by: byBytes)
+                    result.kinds["numbers/spellout"]!.keys = kindKeys
+                } else {
+                    notes.append("the app makes spelled-out number formatters with a style, gender or case chosen at run time: it gets all the "
+                        + "spell-out rules of its locales; list the styles in \(Tool.configurationFile), for example "
+                        + "{\"keys\": {\"spellout-style\": [\"cardinal\", \"ordinal/feminine\"]}}")
+                }
+            }
+        }
+
         // The transliterators go to the kind of transliteration (decisions 142, 147): those that the code names as values
         // (`.greekLatin`) and those of the configuration. An identifier or rules made of strings at run time can name
         // any transliterator: without a list in the configuration, the app then ships all of them.
@@ -902,6 +932,11 @@ public struct Tool {
                 request.collationTypes = types
             }
             request.units = entry.keys?["unit"]
+            if let styles = entry.keys?["style"], kind == "numbers/spellout" {
+                let bad = styles.filter { $0 != Manifest.all && !SpelloutStyles.isValid($0) }
+                if !bad.isEmpty { throw Stop("no spell-out style \(bad.joined(separator: ", ")) (a style is \"cardinal\", \"ordinal/feminine\", \"cardinal/-/genitive\")") }
+                request.spelloutStyles = styles
+            }
             if let roots = entry.keys?["root"], kind == "collation" {
                 guard roots.count == 1, roots[0] == "implicithan" || roots[0] == "unihan" else {
                     throw Stop("the key root of collation is \"implicithan\" or \"unihan\" (the default), not \(roots.joined(separator: ", "))")
@@ -981,6 +1016,95 @@ public struct Tool {
             }
         }
         return (patterns, allLiteral && !patterns.isEmpty)
+    }
+
+    // Overnight T25.
+    /// The spell-out styles of the app's calls `SpelledOutNumberFormatter(...)` ("cardinal", "ordinal/feminine",
+    /// "cardinal/-/genitive"; "*" for a gender or case that is not a literal), and whether every call is read: a style
+    /// that is not a literal, a reference to the initializer, or no call at all is not. A call with the caller's
+    /// `rules:` needs no style. `.init(...)` with a style, a gender or a case is read as such a call; `.init(locale:)` or
+    /// `.init(capitalization:locale:)` may be one too, so it adds "cardinal" (the default style).
+    static func spelloutStyles(in folders: [String], dataTarget: String) throws -> (styles: [String], allKnown: Bool) {
+        let files = folders.filter { ($0 as NSString).lastPathComponent != dataTarget }.flatMap { folder in
+            (FileManager.default.enumerator(atPath: folder)?.compactMap { $0 as? String } ?? [])
+                .filter { $0.hasSuffix(".swift") && !$0.hasPrefix(dataTarget + "/") }.map { folder + "/" + $0 }
+        }
+        let named = try NSRegularExpression(pattern: #"\bSpelledOutNumberFormatter\s*(\.init\s*)?\("#)
+        let bare = try NSRegularExpression(pattern: #"(?<!SpelledOutNumberFormatter)\.init\s*\("#)
+        let reference = try NSRegularExpression(pattern: #"\bSpelledOutNumberFormatter\s*\.init\b(?!\s*\()"#)
+        var styles: Set<String> = []
+        var allKnown = true, calls = 0
+        // The arguments of a call whose "(" ends at `start`: (label or nil, value), at depth 0, strings skipped.
+        func arguments(_ text: [Character], from start: Int) -> [(label: String?, value: String)]? {
+            var depth = 0, i = start, inString = false, current = "", out: [String] = []
+            while i < text.count {
+                let c = text[i]
+                if inString {
+                    if c == "\\" { current.append(c); i += 1; if i < text.count { current.append(text[i]) } } else { if c == "\"" { inString = false }; current.append(c) }
+                } else if c == "\"" { inString = true; current.append(c)
+                } else if c == "(" || c == "[" || c == "{" { depth += 1; current.append(c)
+                } else if c == ")" || c == "]" || c == "}" {
+                    if depth == 0 { out.append(current); return out.map { argument in
+                        let trimmed = argument.trimmingCharacters(in: .whitespacesAndNewlines)
+                        if let colon = trimmed.firstIndex(of: ":"), trimmed[..<colon].allSatisfy({ $0.isLetter || $0.isNumber || $0 == "_" }), colon != trimmed.startIndex {
+                            return (String(trimmed[..<colon]), trimmed[trimmed.index(after: colon)...].trimmingCharacters(in: .whitespacesAndNewlines))
+                        }
+                        return (nil, trimmed)
+                    } }
+                    depth -= 1; current.append(c)
+                } else if c == "," && depth == 0 { out.append(current); current = ""
+                } else { current.append(c) }
+                i += 1
+            }
+            return nil
+        }
+        // The style of a call's arguments; nil: not known. `sure`: the call is surely one of SpelledOutNumberFormatter.
+        func style(of args: [(label: String?, value: String)], sure: Bool) -> String?? {
+            let labels = args.compactMap(\.label)
+            if labels.contains("rules") { return .some(nil) }
+            var name = "cardinal"
+            if let first = args.first, first.label == nil, !(args.count == 1 && first.value.isEmpty) {
+                guard first.value.hasPrefix("."), SpelloutStyles.style(named: String(first.value.dropFirst())) != nil else { return sure ? nil : .some(nil) }
+                name = String(first.value.dropFirst())
+            }
+            func literal(_ label: String, _ valid: (String) -> Bool) -> String {
+                guard let value = args.first(where: { $0.label == label })?.value else { return "-" }
+                if value == "nil" { return "-" }
+                return value.hasPrefix(".") && valid(String(value.dropFirst())) ? String(value.dropFirst()) : "*"
+            }
+            let gender = literal("gender") { SpelledOutNumberFormatter.Gender(rawValue: $0) != nil }
+            let grammaticalCase = literal("grammaticalCase") { SpelledOutNumberFormatter.GrammaticalCase(rawValue: $0) != nil }
+            var text = name + "/" + gender + "/" + grammaticalCase
+            while text.hasSuffix("/-") { text.removeLast(2) }
+            return .some(text)
+        }
+        for file in files.sorted() {
+            guard let text = try? String(contentsOfFile: file, encoding: .utf8) else { continue }
+            let range = NSRange(text.startIndex..., in: text)
+            if reference.firstMatch(in: text, range: range) != nil { allKnown = false }
+            for (expression, sure) in [(named, true), (bare, false)] {
+                for match in expression.matches(in: text, range: range) {
+                    guard let matched = Range(match.range, in: text) else { allKnown = false; continue }
+                    let characters = Array(text[matched.upperBound...].prefix(4096))
+                    guard let args = arguments(characters, from: 0) else { if sure { allKnown = false }; continue }
+                    if !sure {
+                        // `.init(...)` of another type, unless its labels or its first value say it is this one.
+                        let labels = Set(args.compactMap(\.label))
+                        let styled = args.first.map { $0.label == nil && $0.value.hasPrefix(".") && SpelloutStyles.style(named: String($0.value.dropFirst())) != nil } ?? false
+                        if styled || labels.contains("gender") || labels.contains("grammaticalCase") {
+                            calls += 1
+                            if let found = style(of: args, sure: true) { if let found { styles.insert(found) } } else { allKnown = false }
+                        } else if labels.contains("locale") && labels.isSubset(of: ["locale", "capitalization"]) && args.allSatisfy({ $0.label != nil }) {
+                            styles.insert("cardinal")
+                        }
+                        continue
+                    }
+                    calls += 1
+                    if let found = style(of: args, sure: true) { if let found { styles.insert(found) } } else { allKnown = false }
+                }
+            }
+        }
+        return (styles.sorted(by: byBytes), allKnown && calls > 0)
     }
 
     /// The value of a Swift string literal at the start of a text ("...", or #"..."# without escapes); nil otherwise.

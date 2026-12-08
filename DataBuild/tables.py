@@ -175,6 +175,7 @@ numbers: a key is 32 bits: numbering system (8 bits), set (8 bits), item (16 bit
                            Only the systems that the library does not write by hand (DataBuild/kind_numbers.py).
     No section.
 """
+import re
 import os
 import struct
 import zlib
@@ -327,6 +328,29 @@ KEY_SIZES.update({kind: 2 for kind in PROPERTY_KINDS})
 BINARY_KINDS |= set(PROPERTY_KINDS)
 LARGE_VALUE_KINDS |= set(PROPERTY_KINDS)
 CONVERTER_KINDS = {"converters"}
+# The spelled-out numbers (overnight T25): the first rule set of each style that SpelledOutNumberFormatter looks for
+# (Style.setNames), key 0 the spell-out rules, key 1 the ordinal digits; the cardinal style falls back to the numbering.
+SPELLOUT_STYLES = {"cardinal": "%spellout-cardinal", "ordinal": "%spellout-ordinal", "year": "%spellout-numbering-year",
+                   "numbering": "%spellout-numbering", "digitsOrdinal": "%digits-ordinal"}
+SPELLOUT_SET = re.compile(r"(?:^|(?<=;))(%%?[\w-]+):", re.ASCII)
+SPELLOUT_REFERENCE = re.compile(r"%%?[\w-]+", re.ASCII)
+
+
+def spellout_chain(style, gender, case):
+    """The names of rule sets that the formatter tries for a style, a gender and a case (None: not given), in order: as
+    SpelledOutNumberFormatter.Style.setNames."""
+    base = SPELLOUT_STYLES[style]
+    names = []
+    if gender is not None and case is not None:
+        names.append(base + "-" + gender + "-" + case)
+    if case is not None and gender is None:
+        names.append(base + "-" + case)
+    if gender is not None:
+        names.append(base + "-" + gender)
+    names.append(base)
+    if style == "cardinal":
+        names.append("%spellout-numbering")
+    return names
 # The kinds whose keys start with a calendar and a set, and that have the fallbacks of root.
 CALENDAR_KINDS = {"dates/names", "dates/patterns", "dates/intervals"}
 
@@ -680,6 +704,50 @@ class Table:
         result.entries.setdefault("und", {})[0] = root
         return result
 
+    def cut_spellout(self, styles):
+        """numbers/spellout: in each text, only the rule sets that the styles reach (overnight T25). A style is
+        "cardinal", "ordinal/feminine", "cardinal/-/genitive" (style, gender, case; "-": none, "*": any). An exact style
+        keeps the set that the formatter takes (the first of its chain that the text has); a style with "*" keeps the
+        style's sets and its variants. Then the sets that the kept ones name, in the order of the text. A text that keeps
+        no set stays as "" (its locale must not fall back to its parent's rules); a key that no style reads goes."""
+        if "*" in styles:
+            return self
+        asked = {0: [], 1: []}
+        for text in styles:
+            parts = (text.split("/") + ["-", "-"])[:3]
+            if parts[0] not in SPELLOUT_STYLES:
+                continue
+            gender = None if parts[1] == "-" else parts[1]
+            case = None if parts[2] == "-" else parts[2]
+            asked[1 if parts[0] == "digitsOrdinal" else 0].append((parts[0], gender, case))
+        result = Table(self.kind)
+        for locale, entries in self.entries.items():
+            left = {}
+            for key, text in entries.items():
+                if not asked.get(key):
+                    continue
+                pieces = SPELLOUT_SET.split(text)
+                names, bodies = pieces[1::2], pieces[2::2]
+                keep = set()
+                for style, gender, case in asked[key]:
+                    chain = spellout_chain(style, None if gender == "*" else gender, None if case == "*" else case)
+                    if gender == "*" or case == "*":
+                        base = SPELLOUT_STYLES[style]
+                        keep.update(name for name in names if name == base or name.startswith(base + "-") or name in chain)
+                    else:
+                        keep.update(next(([name] for name in chain if name in names), []))
+                todo = list(keep)
+                while todo:
+                    body = bodies[names.index(todo.pop())]
+                    for name in SPELLOUT_REFERENCE.findall(body):
+                        if name in names and name not in keep:
+                            keep.add(name)
+                            todo.append(name)
+                left[key] = "".join("%s:%s" % (name, body) for name, body in zip(names, bodies) if name in keep)
+            if left:
+                result.entries[locale] = left
+        return result
+
     def cut_collation_types(self, asked):
         """collation/types: the table with only these collation types (ICU4C's names, COLLATION_TYPES)."""
         keep = {COLLATION_TYPES.index(name) for name in asked if name in COLLATION_TYPES}
@@ -1017,6 +1085,8 @@ class DataSet:
                 table = table.cut_zones(zones, request.get("recent_zones") if kind == "zones/rules" else None)
             if request.get("root") == "implicithan" and kind == "collation":
                 table = table.with_collation_root(self.tables["collation/implicithan"].entries["und"][0])
+            if request.get("styles") is not None and kind == "numbers/spellout":
+                table = table.cut_spellout(request["styles"])
             if request.get("types") is not None and kind == "collation/types":
                 table = table.cut_collation_types(request["types"])
             if request.get("ids") is not None and kind == "transliteration":

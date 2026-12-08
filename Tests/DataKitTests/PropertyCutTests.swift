@@ -118,6 +118,38 @@ import UnicodePropertySource
         #expect(try !Tool.converterNameLiterals(in: [folder + "/Sources/App"], dataTarget: "AppData").allLiteral)
     }
 
+    // Overnight T25: the styles of the spelled-out numbers that the app's code names.
+    @Test func theScanOfTheSpellOutStyles() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("icu4s-spellout-scan-\(UUID().uuidString)").path
+        defer { try? FileManager.default.removeItem(atPath: folder) }
+        try FileManager.default.createDirectory(atPath: folder + "/Sources/App", withIntermediateDirectories: true)
+        func scan(_ code: String) throws -> (styles: [String], allKnown: Bool) {
+            try (code + "\n").write(toFile: folder + "/Sources/App/main.swift", atomically: true, encoding: .utf8)
+            return try Tool.spelloutStyles(in: [folder + "/Sources/App"], dataTarget: "AppData")
+        }
+        let cases: [(String, [String], Bool)] = [
+            ("let f = SpelledOutNumberFormatter(locale: .de)", ["cardinal"], true),
+            ("let f = SpelledOutNumberFormatter(.ordinal, gender: .feminine, locale: \"ru\")!", ["ordinal/feminine"], true),
+            ("let f = SpelledOutNumberFormatter(.cardinal, grammaticalCase: .genitive, capitalization: .beginningOfSentence, locale: .pl)", ["cardinal/-/genitive"], true),
+            ("let f = SpelledOutNumberFormatter(.cardinal, gender: .masculine, grammaticalCase: .instrumental, locale: x)", ["cardinal/masculine/instrumental"], true),
+            ("let a = SpelledOutNumberFormatter(.year, locale: \"en\")\nlet b = SpelledOutNumberFormatter.init(.digitsOrdinal, gender: nil, locale: \"en\")", ["digitsOrdinal", "year"], true),
+            ("let f = SpelledOutNumberFormatter(.ordinal, gender: g, locale: \"de\")", ["ordinal/*"], true),
+            ("let f = SpelledOutNumberFormatter(style, locale: \"de\")", [], false),
+            ("let f = try SpelledOutNumberFormatter(rules: \"%a: one;\", locale: \"en\")", [], true),
+            ("let f: SpelledOutNumberFormatter? = .init(.ordinal, locale: \"de\")", ["ordinal"], true),
+            ("let f: SpelledOutNumberFormatter? = .init(locale: \"de\")\nlet g = SpelledOutNumberFormatter(.year, locale: \"de\")", ["cardinal", "year"], true),
+            ("let make = SpelledOutNumberFormatter.init\nlet g = SpelledOutNumberFormatter(.year, locale: \"de\")", ["year"], false),
+            ("let x = 1", [], false),
+        ]
+        for (code, styles, allKnown) in cases {
+            let found = try scan(code)
+            #expect(found.styles == styles && found.allKnown == allKnown, "\(code): \(found)")
+        }
+        // The styles of a manifest or the configuration.
+        for good in ["cardinal", "ordinal/feminine", "cardinal/-/genitive", "cardinal/*/*", "digitsOrdinal"] { #expect(SpelloutStyles.isValid(good), "\(good)") }
+        for bad in ["", "cardinals", "ordinal/female", "cardinal/-/genitiv", "cardinal/-/-/-"] { #expect(!SpelloutStyles.isValid(bad), "\(bad)") }
+    }
+
     @Test func theHookListsTheShippedProperties() {
         let none = Tool.propertyHook([])
         #expect(none.contains("icu4s_property_list list = { 0, 0, icu4s_locales_v1 }") && !none.contains("icu4s_properties_"))
