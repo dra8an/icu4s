@@ -1528,15 +1528,21 @@ case "fieldsets":
     }
 case "fieldset-patterns":
     // icu4s-verify fieldset-patterns <field sets file> <calendar>     standard input: one locale on each line
-    // The pattern of each field set of decision 108 without a zone for 2025-01-05 14:07:09.25 (overnight T28: the
-    // comparison with ICU4X's DateTimeFormatter, which the oracle asks for the same instant). Each line: locale, calendar, field set, the pattern ("ZONE" for a field set with a zone).
+    // The pattern of each field set of decision 108 for 2025-01-05 14:07:09.25 UTC (overnight T28: the comparison with
+    // ICU4X's DateTimeFormatter, which the oracle asks for the same instant; a field set without a zone as the local
+    // time 14:07:09.25, one with a zone as the instant in its zone). Each line: locale, calendar, field set, the
+    // pattern; for a field set with a zone also the text and the text of its zone alone (the zone's name is the
+    // data's, not the pattern's).
     let sets = try! String(contentsOfFile: arguments[1], encoding: .utf8).split(separator: "\n").map(String.init)
     let calendar = arguments[2]
     while let locale = readLine() {
         var out = ""
         for set in sets {
-            let pattern = set.hasSuffix(" -") ? fieldSetPattern(set, calendar: calendar, locale: locale, at: 1_736_086_029.25) ?? "ERROR" : "ZONE"
-            out += "\(locale)\t\(calendar)\t\(set)\t\(pattern)\n"
+            let pattern = fieldSetPattern(set, calendar: calendar, locale: locale, at: 1_736_086_029.25) ?? "ERROR"
+            func text(_ spec: String) -> String { fieldSetFormatter(spec, calendar: calendar, locale: locale)?(1_736_086_029.25) ?? "ERROR" }
+            let zone = set.split(separator: " ").last!
+            let texts = zone == "-" ? "" : "\t" + text(set) + "\t" + text("zone - auto auto - " + zone)
+            out += "\(locale)\t\(calendar)\t\(set)\t\(pattern)\(texts)\n"
         }
         print(out, terminator: "")
     }

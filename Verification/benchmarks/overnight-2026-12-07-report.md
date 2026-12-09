@@ -70,3 +70,23 @@ Checked: `verify-icu4c.sh numbers spellout` as committed.
 
 The Chinese and Korean extrema: icu4s traps on single days far out (decision 107), at both ends of ECMAScript's range
 and as near as 10,000,000 days inside; none in the years −5000 to 10000 (782,664 days, one in 7).
+
+## After the review (2026-12-09)
+
+The user's answers: T26 kept (A); both next steps of T28 done in the day.
+
+- The far days of the Chinese and Korean calendars (decision 107, amended): a release build trapped too, on a day
+  between one year's end and the next New Year (`fromRataDie`'s force unwrap; 93 of 400 days near the year 248,000).
+  Such a day now gets the previous year's last day. 8,004 far days of both calendars at both ends: none traps.
+- The 13 field sets with a zone against ICU4X (decision 235, added), every locale, Gregorian:
+
+| Zoned texts | Count |
+|---|---:|
+| the same | 9,790 |
+| only the zone's text: the names of the data | 1,185 |
+| only the zone's text: the form of an offset (hour format, marks) | 510 |
+| only the zone's text: ICU4X's fallback "Berlin (+0)" where ICU4C writes "GMT+01:00" | 455 |
+| the date's or time's pattern (as without a zone) | 937 |
+| other data (no month names in ICU4X's ce) | 110 |
+
+  The patterns of the zone alone: all 9,990 the same.

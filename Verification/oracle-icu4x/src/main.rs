@@ -7,8 +7,10 @@
 //!     decimal      "<number>\t<operations>": the operations of ICU4X's tests of Decimal ("round_with_mode -1 HalfCeil",
 //!                  "pad_start 4"), "|" between them; the output the number's text
 //!     fieldsets <field sets file> <calendar>   standard input: one locale on each line; for each field set of
-//!                  Verification/fieldset-cases.txt without a zone, the pattern of DateTimeFormatter for 2025-01-05
-//!                  14:07:09.25 ("locale, calendar, field set, pattern", as `icu4s-verify fieldset-patterns`)
+//!                  Verification/fieldset-cases.txt, the pattern of DateTimeFormatter for 2025-01-05 14:07:09.25 UTC
+//!                  ("locale, calendar, field set, pattern", as `icu4s-verify fieldset-patterns`): without a zone the
+//!                  local time 14:07:09.25; with a zone the instant in that zone, and then also the text and the
+//!                  text of the zone alone
 
 use std::io::{self, BufRead, Write};
 
@@ -16,14 +18,16 @@ use fixed_decimal::{Decimal, RoundingIncrement, SignDisplay, SignedRoundingMode,
 use icu_calendar::cal::AnyCalendarKind;
 use icu_calendar::options::{DateAddOptions, DateDifferenceOptions, DateDurationUnit, Overflow};
 use icu_calendar::types::{DateDuration, RataDie};
-use icu_calendar::{AnyCalendar, Date, Ref};
+use icu_calendar::{AnyCalendar, Date, Iso, Ref};
 use icu_datetime::fieldsets::builder::{DateFields, FieldSetBuilder};
-use icu_datetime::fieldsets::enums::CompositeDateTimeFieldSet;
+use icu_datetime::fieldsets::builder::ZoneStyle;
+use icu_datetime::fieldsets::enums::{CompositeDateTimeFieldSet, CompositeFieldSet};
 use icu_datetime::options::{Alignment, Length, SubsecondDigits, TimePrecision, YearStyle};
 use icu_datetime::DateTimeFormatter;
 use icu_locale_core::extensions::unicode::{key, Value};
 use icu_locale_core::Locale;
-use icu_time::{DateTime, Time};
+use icu_time::zone::IanaParser;
+use icu_time::{DateTime, Time, ZonedDateTime};
 use writeable::Writeable;
 
 const JULIAN_DAY_OF_RATA_DIE_0: i64 = 1_721_425;
@@ -150,12 +154,10 @@ fn decimal(line: &str) -> String {
     number.to_string()
 }
 
-/// The field set of a line of Verification/fieldset-cases.txt ("ymd medium column full - -"), nil for one with a zone.
-fn field_set(spec: &str) -> Option<CompositeDateTimeFieldSet> {
+/// The builder of a line of Verification/fieldset-cases.txt ("ymd medium column full - -",
+/// "zone - auto auto - specificLong@Europe/Berlin").
+fn builder(spec: &str) -> FieldSetBuilder {
     let w: Vec<&str> = spec.split(' ').collect();
-    if w[5] != "-" {
-        return None;
-    }
     let mut builder = FieldSetBuilder::new();
     let kind = w[0];
     let date = if kind == "t" { "" } else { kind.strip_suffix('t').unwrap_or(kind) };
@@ -194,7 +196,41 @@ fn field_set(spec: &str) -> Option<CompositeDateTimeFieldSet> {
         "subsecond3" => Some(TimePrecision::Subsecond(SubsecondDigits::S3)),
         _ => None,
     };
-    builder.build_composite_datetime().ok()
+    builder.zone_style = match w[5].split('@').next().unwrap() {
+        "specificLong" => Some(ZoneStyle::SpecificLong),
+        "specificShort" => Some(ZoneStyle::SpecificShort),
+        "genericLong" => Some(ZoneStyle::GenericLong),
+        "genericShort" => Some(ZoneStyle::GenericShort),
+        "localizedOffsetLong" => Some(ZoneStyle::LocalizedOffsetLong),
+        "localizedOffsetShort" => Some(ZoneStyle::LocalizedOffsetShort),
+        "location" => Some(ZoneStyle::Location),
+        "exemplarCity" => Some(ZoneStyle::ExemplarCity),
+        _ => None,
+    };
+    builder
+}
+
+/// The field set of a line without a zone.
+fn field_set(spec: &str) -> Option<CompositeDateTimeFieldSet> {
+    builder(spec).build_composite_datetime().ok()
+}
+
+/// The field set of a line with a zone.
+fn zoned_field_set(spec: &str) -> Option<CompositeFieldSet> {
+    builder(spec).build_composite().ok()
+}
+
+/// 2025-01-05 14:07:09.25 UTC in the zones of Verification/fieldset-cases.txt, as RFC 9557 text (their offsets in
+/// January 2025).
+fn zoned_instant(zone: &str) -> Option<&'static str> {
+    Some(match zone {
+        "Europe/Berlin" => "2025-01-05T15:07:09.25+01:00[Europe/Berlin]",
+        "America/Los_Angeles" => "2025-01-05T06:07:09.25-08:00[America/Los_Angeles]",
+        "America/New_York" => "2025-01-05T09:07:09.25-05:00[America/New_York]",
+        "Asia/Tokyo" => "2025-01-05T23:07:09.25+09:00[Asia/Tokyo]",
+        "Australia/Sydney" => "2025-01-06T01:07:09.25+11:00[Australia/Sydney]",
+        _ => return None,
+    })
 }
 
 fn fieldsets(sets: &[String], calendar: &str, locale_text: &str, out: &mut impl Write) {
@@ -209,13 +245,26 @@ fn fieldsets(sets: &[String], calendar: &str, locale_text: &str, out: &mut impl 
             Err(_) => "ERROR".to_string(),
             Ok(mut locale) => {
                 locale.extensions.unicode.keywords.set(key!("ca"), Value::try_from_str(ca).unwrap());
+                if !set.ends_with(" -") {
+                    let zone = set.rsplit('@').next().unwrap();
+                    let zoned = zoned_instant(zone).and_then(|text| ZonedDateTime::try_strict_from_str(text, Iso, IanaParser::new()).ok());
+                    let made = |spec: &str| {
+                        let formatter = DateTimeFormatter::try_new((&locale).into(), zoned_field_set(spec)?).ok()?;
+                        let formatted = formatter.format(zoned.as_ref()?);
+                        Some((formatted.pattern().write_to_string().into_owned(), formatted.write_to_string().into_owned()))
+                    };
+                    match (made(set), made(&format!("zone - auto auto - {}", set.rsplit(' ').next().unwrap()))) {
+                        (Some((pattern, text)), Some((_, alone))) => format!("{pattern}\t{text}\t{alone}"),
+                        _ => "ERROR\tERROR\tERROR".to_string(),
+                    }
+                } else {
                 match field_set(set) {
-                    None if !set.ends_with(" -") => "ZONE".to_string(),
                     None => "ERROR".to_string(),
                     Some(fs) => match DateTimeFormatter::try_new((&locale).into(), fs) {
                         Ok(formatter) => formatter.format(&instant).pattern().write_to_string().into_owned(),
                         Err(_) => "ERROR".to_string(),
                     },
+                }
                 }
             }
         };

@@ -16,9 +16,16 @@ of the field set's rules, which give the same skeleton letters): the numeric wid
 "GGGGG"; ICU4X sets the abbreviated width), the width of the minutes (ICU4X's patterns "H:m" of a weekday and a time),
 and other.
 
+The field sets with a zone (2026-12-09, the user's review of T28) are compared the same way, and their texts too: the
+instant in the zone (2025-01-05 14:07:09.25 UTC), where the zone's name or offset is the data's of each side. A text
+that differs only in the zone's part is counted as "zone name" (and by kind: ICU4X's fallback for a specific name, the
+form of an offset, the names of the data) (the rest of the text the same, each side's zone text
+alone, the 6th column, taken out), "pattern" when the patterns differ (counted above), else "other".
+
     fieldset_icu4x_compare.py <icu4s patterns> <ICU4X patterns> [--show n]
 """
 import collections
+import re
 import sys
 
 ALIASES = {"L": "M", "c": "E", "e": "E", "k": "H", "K": "h"}
@@ -48,6 +55,23 @@ def fields(pattern):
     return dict(out)
 
 
+def zone_kind(ours, theirs):
+    """What differs in a zone's text: ICU4X's fallback for a specific name that the locale does not have (root's region
+    format "{0} (+0)" / "{0} (+1)"; ICU4C writes the offset), the form of an offset (the hour format, marks), or the
+    names of the data."""
+    if re.search(r" \(\+[01]\)$", theirs):
+        return "ICU4X specific-name fallback"
+    if re.search(r"\d", ours) and re.search(r"\d", theirs):
+        return "offset form"
+    return "names in the data"
+
+
+def without_zone(text, zone):
+    """The text without its zone's part (the last occurrence of the zone's text alone), None when it is not there."""
+    i = text.rfind(zone)
+    return None if i < 0 or not zone else text[:i] + text[i + len(zone):]
+
+
 def level(ours, theirs):
     if ours == theirs:
         return "same pattern"
@@ -69,7 +93,7 @@ def main():
     skipped = 0
     for a, b in zip(ours, theirs):
         assert a[:3] == b[:3], (a, b)
-        if a[3] in ("ZONE", "ERROR") or b[3] in ("ZONE", "ERROR"):
+        if a[3] == "ERROR" or b[3] == "ERROR":
             skipped += 1
             continue
         found = level(a[3], b[3])
@@ -78,7 +102,7 @@ def main():
         if found in ("other fields", "same fields") and len(examples[(a[2], found)]) < 3:
             examples[(a[2], found)].append("%s %s: icu4s %s | ICU4X %s" % (a[0], a[1], a[3], b[3]))
     total = sum(counts.values())
-    print("compared: %d patterns (%d with a zone or not made, left out). %s" % (
+    print("compared: %d patterns (%d not made, left out). %s" % (
         total, skipped, ". ".join("%s: %d (%.1f%%)" % (k, counts[k], 100.0 * counts[k] / max(total, 1))
                                   for k in ["same pattern", "same skeleton", "same fields", "other fields"])))
     for kind in sorted(by_kind):
@@ -86,7 +110,7 @@ def main():
         print("  %-6s %s" % (kind, "  ".join("%s %d" % (k, c[k]) for k in ["same pattern", "same skeleton", "same fields", "other fields"] if c[k])))
     kinds, first = collections.Counter(), {}
     for a, b in zip(ours, theirs):
-        if a[3] in ("ZONE", "ERROR") or b[3] in ("ZONE", "ERROR") or a[3] == b[3]:
+        if a[3] == "ERROR" or b[3] == "ERROR" or a[3] == b[3]:
             continue
         fa, fb = fields(a[3]), fields(b[3])
         if fa == fb:
@@ -107,6 +131,31 @@ def main():
     print("  not the same skeleton, by what differs:")
     for found, n in kinds.most_common():
         print("    %-26s %6d  e.g. %s" % (found, n, first[found]))
+    zoned = [(a, b) for a, b in zip(ours, theirs) if len(a) > 4 and len(b) > 4 and "ERROR" not in (a[4], b[4])]
+    texts, zone_kinds, zone_first = collections.Counter(), collections.Counter(), {}
+    for a, b in zoned:
+        if a[4] == b[4]:
+            texts["same text"] += 1
+            continue
+        rest_a, rest_b = without_zone(a[4], a[5]), without_zone(b[4], b[5])
+        if rest_a is not None and rest_a == rest_b:
+            found = "zone name"
+            zone_kinds[("  " + zone_kind(a[5], b[5]), "")] += 1
+        elif a[3] != b[3]:
+            found = "pattern"
+        else:
+            found = "other"
+        texts[found] += 1
+        style = a[2].split(" ")[-1]
+        zone_kinds[(found, style)] += 1
+        zone_first.setdefault((found, style), "%s: icu4s %s | ICU4X %s" % (a[0], a[4], b[4]))
+    print("  zoned texts: %d. %s" % (len(zoned), ". ".join("%s: %d" % (k, texts[k]) for k in ["same text", "zone name", "pattern", "other"])))
+    for (found, style), n in sorted(zone_kinds.items(), key=lambda item: -item[1]):
+        if found.startswith("  "):
+            continue
+        print("    %-10s %-42s %5d  e.g. %s" % (found, style, n, zone_first[(found, style)]))
+    print("  the zone texts that differ, by kind: %s" % ", ".join(
+        "%s %d" % (found.strip(), n) for (found, _), n in sorted(zone_kinds.items(), key=lambda item: -item[1]) if found.startswith("  ")))
     shown = 0
     for (spec, found), lines in sorted(examples.items(), key=lambda item: item[0][1], reverse=True):
         if shown >= show:

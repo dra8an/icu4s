@@ -545,7 +545,8 @@ weight:
 1. T26: keep the numbering-system apps at +20 KB over before T23 (the shared reader and budget), or look for another cut.
    **The user, 2026-12-09: A, kept.**
 2. The zone field sets against ICU4X (the oracle's next step), and the far-day traps of the Chinese calendar.
-   **The user, 2026-12-09: A for both, done in the day: the traps fixed; the zone field sets in progress.**
+   **The user, 2026-12-09: A for both, done in the day: the traps fixed (decision 107, amended); the zoned field sets
+   compared (decision 235, added: no difference of the rules; the zone texts differ by each side's data).**
 
 ### The run of 2026-12-06 15:54 to 2026-12-07 00:18 (reviewed with the user on 2026-12-07)
 

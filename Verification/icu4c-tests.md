@@ -411,4 +411,7 @@ ICU4X 2.4.0, `components/calendar`. The tests are in `Tests/PortedTests/DateArit
 calendararithmetic component (all the same), every day of the Chinese and Korean calendars of 1645–2100 (the same from
 1921; before, ICU4X's tables, known), 50,000 random numbers through DecimalNumber's operations (all the same, after 2
 fixes), and the patterns of the field sets in every locale (91% the same skeleton; the rest the data of each side).
+Since 2026-12-09 the field sets with a zone too: their patterns (the zone alone: all 9,990 the same) and their texts
+(12,987: 9,790 the same; 2,150 differ only in the zone's text: names of the data 1,185, the form of an offset 510,
+ICU4X's fallback for a specific name that a locale lacks, root's "{0} (+0)", 455; the rest the patterns' or data's).
 

@@ -1186,7 +1186,7 @@ echo "-- DecimalNumber (decision 109): $(wc -l < $W/icu4x-decimal-cases.txt | tr
 $VERIFY decimal < $W/icu4x-decimal-cases.txt > $W/icu4x-decimal-swift.txt
 $ORACLE decimal < $W/icu4x-decimal-cases.txt > $W/icu4x-decimal-icu4x.txt
 python3 -I -B Verification/compare_exact.py $W/icu4x-decimal-swift.txt $W/icu4x-decimal-icu4x.txt --show 10
-echo "-- the field sets (decision 108): the pattern of each field set without a zone, every locale, Gregorian (Verification/fieldset_icu4x_compare.py)"
+echo "-- the field sets (decision 108): the pattern of each field set, every locale, Gregorian; with a zone also the text (Verification/fieldset_icu4x_compare.py)"
 $VERIFY fieldset-patterns Verification/fieldset-cases.txt gregorian < $W/locales.txt > $W/icu4x-fieldsets-swift.txt
 $ORACLE fieldsets Verification/fieldset-cases.txt gregorian < $W/locales.txt > $W/icu4x-fieldsets-icu4x.txt
 python3 -I -B Verification/fieldset_icu4x_compare.py $W/icu4x-fieldsets-swift.txt $W/icu4x-fieldsets-icu4x.txt --show 0

@@ -13,7 +13,7 @@ public func fieldSetFormatter(_ spec: String, calendar: String, locale: String) 
     fieldSetFormat(spec, calendar: calendar, locale: locale)?.format
 }
 
-/// The pattern that a field set's formatter uses for an instant (a local time; nil for a field set with a zone), for
+/// The pattern that a field set's formatter uses for an instant (a local time, or the instant in the zone of the set), for
 /// `icu4s-verify fieldset-patterns` (the comparison with ICU4X, overnight T28). Made here, with the formatter's own
 /// choice of the variant (`yearVariant`, `ambiguity`) and the pattern of its request: no code of the library only for
 /// this (an accessor in DateTimeFormats was 400 bytes in every app with field sets).
@@ -35,7 +35,7 @@ func variantPattern<FS: FieldSet>(_ set: FS, calendar: String, locale: String, a
     return data.formatter(fieldSet: variant.request, calendar: identifier, locale: locale)?.pattern
 }
 
-/// The formatting function of a field set and the pattern it uses for an instant (nil for one with a zone).
+/// The formatting function of a field set and the pattern it uses for an instant.
 func fieldSetFormat(_ spec: String, calendar: String, locale: String) -> (format: (Double) -> String, pattern: ((Double) -> String?)?)? {
     let words = spec.split(separator: " ").map(String.init)
     let kind = words[0]
@@ -71,7 +71,8 @@ func fieldSetFormat(_ spec: String, calendar: String, locale: String) -> (format
     }
     func zoned(_ set: ZonedFieldSet) -> ((Double) -> String, ((Double) -> String?)?)? {
         guard let formatter = made(set), let (_, timeZone) = zone else { return nil }
-        return ({ formatter.format(ZonedDateTime(secondsSince1970: $0, zone: timeZone, calendar: Gregorian())) }, nil)
+        return ({ formatter.format(ZonedDateTime(secondsSince1970: $0, zone: timeZone, calendar: Gregorian())) },
+                { variantPattern(set, calendar: calendar, locale: locale, at: $0) })
     }
     if kind == "zone" { return zoned(ZonedFieldSet.zone(zone!.0)) }
     if kind == "t" {
