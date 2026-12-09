@@ -537,12 +537,15 @@ weight:
   some year-month(-day) field sets: ICU4C gives the same (its data); worth a look at CLDR's data.
 - The Chinese and Korean calendars trap on single days far from the present (decision 107's assert), not only at the
   ends of ECMAScript's range: as near as 10,000,000 days inside it (about the year 248,000); none in −5000 to 10000.
+  Review (2026-12-09): a release build trapped too (`fromRataDie`'s force unwrap); fixed (decision 107, amended).
 - `Verification/icu4c-tests.md`'s table of statuses is older than the audit (it predates T19–T24: "missing 0" there,
   149 in the audit).
 
 **For the user to decide:**
 1. T26: keep the numbering-system apps at +20 KB over before T23 (the shared reader and budget), or look for another cut.
+   **The user, 2026-12-09: A, kept.**
 2. The zone field sets against ICU4X (the oracle's next step), and the far-day traps of the Chinese calendar.
+   **The user, 2026-12-09: A for both, done in the day: the traps fixed; the zone field sets in progress.**
 
 ### The run of 2026-12-06 15:54 to 2026-12-07 00:18 (reviewed with the user on 2026-12-07)
 

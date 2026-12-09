@@ -94,8 +94,16 @@ public struct ChineseCalendar<V: EastAsianVariant>: CalendarProtocol, Sendable {
         var year = year(related)
         while day < year.newYearRataDie { related -= 1; year = self.year(related) }
         while day >= year.endRataDie { related += 1; year = self.year(related) }
-        let found = year.ordinalAndDay(rataDie: day)!
-        return ChineseDateInner(relatedISOYear: related, ordinal: found.ordinal, day: found.day, year: year)
+        if let found = year.ordinalAndDay(rataDie: day) {
+            return ChineseDateInner(relatedISOYear: related, ordinal: found.ordinal, day: found.day, year: year)
+        }
+        // Far from the present (about 248,000 years out, decision 107) the astronomy's years do not meet: a day can
+        // fall between one year's end and the next New Year. It gets the previous year's last day, an approximation
+        // as ICU4X's far years, rather than a trap.
+        related -= 1
+        year = self.year(related)
+        let last = Int(year.monthCount)
+        return ChineseDateInner(relatedISOYear: related, ordinal: last, day: year.monthLength(ordinal: last), year: year)
     }
 
     public func yearInfo(_ date: ChineseDateInner) -> YearInfo {
