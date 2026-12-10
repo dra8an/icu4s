@@ -535,6 +535,8 @@ weight:
 **Found, for later** (not questions yet):
 - Patterns with the week year "Y" (d MMMM Y G, EEEE) in 18 locales (de, gd, ki, ksh, pt, sc and their regions), for
   some year-month(-day) field sets: ICU4C gives the same (its data); worth a look at CLDR's data.
+  Review (2026-12-09): CLDR's data (`Y` where the skeleton has `y`; CheckDates reads `Y` as `y`); the user: A, written
+  up as a CLDR bug with a Jira draft (`Docs/CLDR-bugs/`), icu4s stays as ICU4C.
 - The Chinese and Korean calendars trap on single days far from the present (decision 107's assert), not only at the
   ends of ECMAScript's range: as near as 10,000,000 days inside it (about the year 248,000); none in −5000 to 10000.
   Review (2026-12-09): a release build trapped too (`fromRataDie`'s force unwrap); fixed (decision 107, amended).
