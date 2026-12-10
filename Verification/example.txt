@@ -451,7 +451,7 @@ data: names/regions     28,095 bytes (the full table: 1,181,068 bytes). Locales 
 data: in total         126,565 bytes
 Build complete!
 de languages: Englisch, Französisch, Japanisch
-the app: 770968 bytes
+the app: 776808 bytes
 -- the code shows the name of a whole locale: 4 kinds of names
   + kind names/locales
   + kind names/scripts
@@ -462,7 +462,7 @@ data: names/scripts     18,748 bytes (the full table: 426,512 bytes). Locales wi
 data: in total         204,050 bytes
 Build complete!
 de locale: Chinesisch (Traditionell, Taiwan)
-the app: 976200 bytes
+the app: 982024 bytes
 
 == 12. An app of the new building blocks (decisions 108, 109, 112): one form of each call, values at run time ==
 -- nothing lists the values that the code takes at run time

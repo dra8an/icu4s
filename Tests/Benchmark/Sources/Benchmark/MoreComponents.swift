@@ -59,9 +59,9 @@ let scriptCodes = ["Latn", "Cyrl", "Arab", "Hans", "Hant", "Jpan", "Deva", "Grek
 
 func codeNameRows() {
     for locale in ["en", "de", "ja", "ar"] {
-        let languages = CodeNames(languages: DisplayNameOptions(), locale: locale)
-        let regions = CodeNames(regions: DisplayNameOptions(), locale: locale)
-        let scripts = CodeNames(scripts: DisplayNameOptions(), locale: locale)
+        let languages = LanguageDisplayNames(locale: locale)
+        let regions = RegionDisplayNames(locale: locale)
+        let scripts = ScriptDisplayNames(locale: locale)
         measure("names.codes.\(locale)", items: languageCodes.count + regionCodes.count + scriptCodes.count) {
             var hash = OutputHash()
             for code in languageCodes { hash.add(languages.name(for: code) ?? code) }

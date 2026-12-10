@@ -6,5 +6,5 @@ print(DateTimeFormatter(DateFieldSet.yearMonthDay(.long).withTime(), locale: .de
 let countries = LocalizedNames(locale: "de")
 let names = ["FR", "AT", "JP", "DE", "CH"].map { countries[$0] ?? $0 }
 print(names.sorted(by: Collator(locale: .de).areInIncreasingOrder))
-print(CodeNames(languages: DisplayNameOptions(), locale: .de).name(for: "fr") ?? "?")
+print(LanguageDisplayNames(locale: .de).name(for: "fr") ?? "?")
 print(DecimalFormatter(locale: .de).format(DecimalNumber("1234567.891")!), CurrencyFormatter(currency: .chf, locale: .de).format(DecimalNumber("19.90")!))

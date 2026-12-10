@@ -3,7 +3,7 @@ import DemoM5NearlyEverythingKit
 
 let now = ZonedDateTime(secondsSince1970: 1_763_904_800, zone: "Europe/Berlin", calendar: Gregorian())
 print(DateTimeFormatter(DateFieldSet.yearMonthDayWeekday(.long), locale: .de).format(now))
-print(CodeNames(languages: DisplayNameOptions(), locale: .de).name(for: "ja") ?? "", LocaleNamesFormatter(locale: .de).localeDisplayName("pt-BR") ?? "")
+print(LanguageDisplayNames(locale: .de).name(for: "ja") ?? "", LocaleNamesFormatter(locale: .de).localeDisplayName("pt-BR") ?? "")
 let collator = Collator(locale: .de)
 print(["Öl", "Ofen", "Zahl"].sorted(by: collator.areInIncreasingOrder), Collator(locale: .de, options: Collator.Options(strength: .primary)).contains("ol", in: "Speiseöl"))
 print(CurrencyFormatter(currency: .eur, locale: .de).format(DecimalNumber("9.99")!), CompactDecimalFormatter(locale: .de).format(DecimalNumber(15000)))

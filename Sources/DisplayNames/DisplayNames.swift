@@ -212,23 +212,60 @@ package struct CodeNameLookup: Sendable {
                                          "TP": "TL", "UK": "GB", "VD": "VN", "YD": "YE", "YU": "RS", "ZR": "CD"]
 }
 
-/// The names of the codes of one kind (languages, scripts or regions) in one locale, with settings.
-public struct CodeNames: Sendable {
+// The public values: one type for each kind of code, as ICU4X's LanguageDisplayNames, ScriptDisplayNames and
+// RegionDisplayNames (the user, 2026-12-10: the names in place of `CodeNames(languages:)`, `(scripts:)`, `(regions:)`).
+
+/// The names of languages in one locale: "German" for "de", "British English" for "en-GB" with dialect names.
+public struct LanguageDisplayNames: Sendable {
     let lookup: CodeNameLookup
-    let find: @Sendable (CodeNameLookup, String) -> String?
 
     /// The settings of the names.
     public var options: DisplayNameOptions { lookup.options }
     /// The locale that the caller asked for, in canonical form.
-    package var requestedLocale: String { (lookup.languages ?? lookup.scripts ?? lookup.regions)!.requested }
+    package var requestedLocale: String { lookup.languages!.requested }
     /// True when the data has all that the full data has for the locale.
-    package var isComplete: Bool { (lookup.languages ?? lookup.scripts ?? lookup.regions)!.isComplete }
+    package var isComplete: Bool { lookup.languages!.isComplete }
 
-    /// The name of a code: "German" for "de", "Latin" for "Latn", "Japan" for "JP". For a code with no name:
-    /// the code, or nil when the settings ask for that.
-    public func name(for code: String) -> String? { find(lookup, code) }
+    /// The name of a language code, or of a code with more parts ("en_GB"); for a code with no name: the code, or
+    /// nil when the settings ask for that.
+    public func name(for code: String) -> String? { lookup.languageDisplayName(code) }
     /// The name of a code, as `name(for:)`: `names["de"]` is "German".
-    public subscript(code: String) -> String? { find(lookup, code) }
+    public subscript(code: String) -> String? { lookup.languageDisplayName(code) }
+}
+
+/// The names of scripts in one locale: "Latin" for "Latn".
+public struct ScriptDisplayNames: Sendable {
+    let lookup: CodeNameLookup
+
+    /// The settings of the names.
+    public var options: DisplayNameOptions { lookup.options }
+    /// The locale that the caller asked for, in canonical form.
+    package var requestedLocale: String { lookup.scripts!.requested }
+    /// True when the data has all that the full data has for the locale.
+    package var isComplete: Bool { lookup.scripts!.isComplete }
+
+    /// The name of a script code ("Latn"); for a code with no name: the code, or nil when the settings ask for that.
+    public func name(for code: String) -> String? { lookup.scriptDisplayName(code) }
+    /// The name of a code, as `name(for:)`: `names["Cyrl"]` is "Cyrillic".
+    public subscript(code: String) -> String? { lookup.scriptDisplayName(code) }
+}
+
+/// The names of regions in one locale: "Japan" for "JP", "US" for "US" with short names.
+public struct RegionDisplayNames: Sendable {
+    let lookup: CodeNameLookup
+
+    /// The settings of the names.
+    public var options: DisplayNameOptions { lookup.options }
+    /// The locale that the caller asked for, in canonical form.
+    package var requestedLocale: String { lookup.regions!.requested }
+    /// True when the data has all that the full data has for the locale.
+    package var isComplete: Bool { lookup.regions!.isComplete }
+
+    /// The name of a region code ("JP", "001"); for a code with no name: the code, or nil when the settings ask for
+    /// that.
+    public func name(for code: String) -> String? { lookup.regionDisplayName(code) }
+    /// The name of a code, as `name(for:)`: `names["JP"]` is "Japan".
+    public subscript(code: String) -> String? { lookup.regionDisplayName(code) }
 }
 
 extension LanguageNames: @unchecked @retroactive Sendable {}
@@ -237,104 +274,97 @@ extension ScriptNames: @unchecked @retroactive Sendable {}
 extension LanguageNames {
     /// The names of languages in a locale that the code names.
     @usableFromInline
-    package func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: LocaleIdentifier) -> CodeNames {
+    package func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: LocaleIdentifier) -> LanguageDisplayNames {
         resolve(options, String(cString: locale.identifier))
     }
 
     /// The names of languages in a locale that is known only at run time.
     @usableFromInline
-    package func names(_ options: DisplayNameOptions = DisplayNameOptions(), inLocaleIdentifier identifier: String) -> CodeNames {
+    package func names(_ options: DisplayNameOptions = DisplayNameOptions(), inLocaleIdentifier identifier: String) -> LanguageDisplayNames {
         resolve(options, identifier)
     }
 
-    func resolve(_ options: DisplayNameOptions, _ locale: String) -> CodeNames {
-        CodeNames(lookup: CodeNameLookup(languages: TableReader(table: self.table, locales: self.locales, kind: 12, name: "names/languages"), locale: locale, options: options),
-                     find: { $0.languageDisplayName($1) })
+    func resolve(_ options: DisplayNameOptions, _ locale: String) -> LanguageDisplayNames {
+        LanguageDisplayNames(lookup: CodeNameLookup(languages: TableReader(table: self.table, locales: self.locales, kind: 12, name: "names/languages"), locale: locale, options: options))
     }
 }
 
 extension ScriptNames {
     /// The names of scripts in a locale that the code names.
     @usableFromInline
-    package func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: LocaleIdentifier) -> CodeNames {
+    package func names(_ options: DisplayNameOptions = DisplayNameOptions(), in locale: LocaleIdentifier) -> ScriptDisplayNames {
         resolve(options, String(cString: locale.identifier))
     }
 
     /// The names of scripts in a locale that is known only at run time.
     @usableFromInline
-    package func names(_ options: DisplayNameOptions = DisplayNameOptions(), inLocaleIdentifier identifier: String) -> CodeNames {
+    package func names(_ options: DisplayNameOptions = DisplayNameOptions(), inLocaleIdentifier identifier: String) -> ScriptDisplayNames {
         resolve(options, identifier)
     }
 
-    func resolve(_ options: DisplayNameOptions, _ locale: String) -> CodeNames {
-        CodeNames(lookup: CodeNameLookup(scripts: TableReader(table: self.table, locales: self.locales, kind: 13, name: "names/scripts"), locale: locale, options: options),
-                     find: { $0.scriptDisplayName($1) })
+    func resolve(_ options: DisplayNameOptions, _ locale: String) -> ScriptDisplayNames {
+        ScriptDisplayNames(lookup: CodeNameLookup(scripts: TableReader(table: self.table, locales: self.locales, kind: 13, name: "names/scripts"), locale: locale, options: options))
     }
 }
 
 extension RegionNames {
     /// The names of regions, with settings (the short names, a capital letter for a menu), in a locale that the code names.
     @usableFromInline
-    package func regionNames(_ options: DisplayNameOptions, in locale: LocaleIdentifier) -> CodeNames {
+    package func regionNames(_ options: DisplayNameOptions, in locale: LocaleIdentifier) -> RegionDisplayNames {
         resolveRegions(options, String(cString: locale.identifier))
     }
 
     /// The names of regions, with settings, in a locale that is known only at run time.
     @usableFromInline
-    package func regionNames(_ options: DisplayNameOptions, inLocaleIdentifier identifier: String) -> CodeNames {
+    package func regionNames(_ options: DisplayNameOptions, inLocaleIdentifier identifier: String) -> RegionDisplayNames {
         resolveRegions(options, identifier)
     }
 
-    func resolveRegions(_ options: DisplayNameOptions, _ locale: String) -> CodeNames {
-        CodeNames(lookup: CodeNameLookup(regions: TableReader(table: self.table, locales: self.locales, kind: 1, name: "names/regions"), locale: locale, options: options),
-                     find: { $0.regionDisplayName($1) })
+    func resolveRegions(_ options: DisplayNameOptions, _ locale: String) -> RegionDisplayNames {
+        RegionDisplayNames(lookup: CodeNameLookup(regions: TableReader(table: self.table, locales: self.locales, kind: 1, name: "names/regions"), locale: locale, options: options))
     }
 }
 
 // One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
 // types are `package`, the initializers are the API).
-extension CodeNames {
-    /// The names of languages in a locale that the code names.
+extension LanguageDisplayNames {
+    /// The names of languages in a locale that the code names; the settings are ICU4C's defaults when not given.
     @_alwaysEmitIntoClient
-    public init(languages options: DisplayNameOptions, locale: LocaleIdentifier) {
+    public init(locale: LocaleIdentifier, options: DisplayNameOptions = DisplayNameOptions()) {
         self = LanguageNames.table.names(options, in: locale)
     }
 
     /// The names of languages in a locale that is known only at run time.
     @_alwaysEmitIntoClient
-    public init(languages options: DisplayNameOptions, locale: String) {
+    public init(locale: String, options: DisplayNameOptions = DisplayNameOptions()) {
         self = LanguageNames.table.names(options, inLocaleIdentifier: locale)
     }
 }
 
-// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
-// types are `package`, the initializers are the API).
-extension CodeNames {
-    /// The names of scripts in a locale that the code names.
+extension ScriptDisplayNames {
+    /// The names of scripts in a locale that the code names; the settings are ICU4C's defaults when not given.
     @_alwaysEmitIntoClient
-    public init(scripts options: DisplayNameOptions, locale: LocaleIdentifier) {
+    public init(locale: LocaleIdentifier, options: DisplayNameOptions = DisplayNameOptions()) {
         self = ScriptNames.table.names(options, in: locale)
     }
 
     /// The names of scripts in a locale that is known only at run time.
     @_alwaysEmitIntoClient
-    public init(scripts options: DisplayNameOptions, locale: String) {
+    public init(locale: String, options: DisplayNameOptions = DisplayNameOptions()) {
         self = ScriptNames.table.names(options, inLocaleIdentifier: locale)
     }
 }
 
-// One form of each initializer (decision 112 (a); overnight H3 (D), 2026-11-24: the factories on the data's
-// types are `package`, the initializers are the API).
-extension CodeNames {
-    /// The names of regions, with settings (the short names, a capital letter for a menu), in a locale that the code names.
+extension RegionDisplayNames {
+    /// The names of regions in a locale that the code names; the settings are ICU4C's defaults when not given.
     @_alwaysEmitIntoClient
-    public init(regions options: DisplayNameOptions, locale: LocaleIdentifier) {
+    public init(locale: LocaleIdentifier, options: DisplayNameOptions = DisplayNameOptions()) {
         self = RegionNames.regions.regionNames(options, in: locale)
     }
 
-    /// The names of regions, with settings, in a locale that is known only at run time.
+    /// The names of regions in a locale that is known only at run time.
     @_alwaysEmitIntoClient
-    public init(regions options: DisplayNameOptions, locale: String) {
+    public init(locale: String, options: DisplayNameOptions = DisplayNameOptions()) {
         self = RegionNames.regions.regionNames(options, inLocaleIdentifier: locale)
     }
 }

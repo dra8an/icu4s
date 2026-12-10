@@ -179,7 +179,7 @@ copy_app NamesApp
 sed -i '' 's|.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), "DemoAppICUData"\]|.product(name: "Core", package: "icu4s"), .product(name: "DatePatterns", package: "icu4s"), .product(name: "DisplayNames", package: "icu4s"), "DemoAppICUData"]|' work/NamesApp/Package.swift
 sed -i '' 's|^import Core$|import Core\nimport DisplayNames|' work/NamesApp/Sources/DemoApp/main.swift
 cat >> work/NamesApp/Sources/DemoApp/main.swift <<'SWIFT'
-print("de languages: " + ["en", "fr", "ja"].map { CodeNames(languages: DisplayNameOptions(), locale: .de)[$0] ?? "?" }.joined(separator: ", "))
+print("de languages: " + ["en", "fr", "ja"].map { LanguageDisplayNames(locale: .de)[$0] ?? "?" }.joined(separator: ", "))
 SWIFT
 echo "-- the code shows only the names of languages"
 tool work/NamesApp update | grep -E '^  [+~]|^data: names|in total' | cut -c1-200

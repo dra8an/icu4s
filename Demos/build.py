@@ -167,11 +167,11 @@ import Core
 import DisplayNames
 import LocaleNames
 
-let languages = CodeNames(languages: DisplayNameOptions(), locale: .de)
+let languages = LanguageDisplayNames(locale: .de)
 for code in ["en", "fr", "ja", "sw"] { print(code, languages.name(for: code) ?? "?") }
 let locales = LocaleNamesFormatter(locale: .de)
 for identifier in ["zh-Hant-TW", "en-GB", "pt-BR"] { print(identifier, locales.localeDisplayName(identifier) ?? "?") }
-""", ["CodeNames(languages: DisplayNameOptions(), locale:)", "CodeNames.name(for:)", "LocaleNamesFormatter(locale:)", "LocaleNamesFormatter.localeDisplayName"])
+""", ["LanguageDisplayNames(locale:)", "LanguageDisplayNames.name(for:)", "LocaleNamesFormatter(locale:)", "LocaleNamesFormatter.localeDisplayName"])
 
 demo("13-old-file", "An old file: charset detection and converters", ["CharsetDetection", "TableConverters"], """
 import Core
@@ -215,12 +215,12 @@ print(DateTimeFormatter(DateFieldSet.yearMonthDay(.long).withTime(), locale: .de
 let countries = LocalizedNames(locale: "de")
 let names = ["FR", "AT", "JP", "DE", "CH"].map { countries[$0] ?? $0 }
 print(names.sorted(by: Collator(locale: .de).areInIncreasingOrder))
-print(CodeNames(languages: DisplayNameOptions(), locale: .de).name(for: "fr") ?? "?")
+print(LanguageDisplayNames(locale: .de).name(for: "fr") ?? "?")
 print(DecimalFormatter(locale: .de).format(DecimalNumber("1234567.891")!), CurrencyFormatter(currency: .chf, locale: .de).format(DecimalNumber("19.90")!))
 """
 demo("M1-date-names-collation-numbers", "M1: a date, display names, collation, numbers",
      ["DateTimeFormats", "DisplayNames", "Collation", "Numbers", "Currencies"], M1,
-     ["DateTimeFormatter", "RegionNames.regions.names", "CodeNames(languages: DisplayNameOptions(), locale:)", "Collator.areInIncreasingOrder", "DecimalFormatter", "CurrencyFormatter"],
+     ["DateTimeFormatter", "RegionNames.regions.names", "LanguageDisplayNames(locale:)", "Collator.areInIncreasingOrder", "DecimalFormatter", "CurrencyFormatter"],
      config={"locales": ["de"], "keys": {"zone": ["Europe/Berlin"]}}, group="mixed")
 
 demo("M2-units-relative-lists", "M2: units, relative dates, lists", ["Units", "RelativeDates", "Lists"], """
@@ -296,7 +296,7 @@ import AlphabeticIndexes
 
 let now = ZonedDateTime(secondsSince1970: 1_763_904_800, zone: "Europe/Berlin", calendar: Gregorian())
 print(DateTimeFormatter(DateFieldSet.yearMonthDayWeekday(.long), locale: .de).format(now))
-print(CodeNames(languages: DisplayNameOptions(), locale: .de).name(for: "ja") ?? "", LocaleNamesFormatter(locale: .de).localeDisplayName("pt-BR") ?? "")
+print(LanguageDisplayNames(locale: .de).name(for: "ja") ?? "", LocaleNamesFormatter(locale: .de).localeDisplayName("pt-BR") ?? "")
 let collator = Collator(locale: .de)
 print(["Öl", "Ofen", "Zahl"].sorted(by: collator.areInIncreasingOrder), Collator(locale: .de, options: Collator.Options(strength: .primary)).contains("ol", in: "Speiseöl"))
 print(CurrencyFormatter(currency: .eur, locale: .de).format(DecimalNumber("9.99")!), CompactDecimalFormatter(locale: .de).format(DecimalNumber(15000)))
@@ -315,7 +315,7 @@ print(AlphabeticIndex(locale: .de).label(of: "Ärger"))
 LADDER = [("L1-numbers", ["Numbers"], ["import Numbers"], ["print(DecimalFormatter(locale: .de).format(DecimalNumber(\"1234.5\")!))"]),
           ("L2-dates", ["DateTimeFormats"], ["import Core", "import DateTimeFormats"],
            ["print(DateTimeFormatter(DateFieldSet.yearMonthDay(.long), locale: .de).format(ZonedDateTime(secondsSince1970: 1_763_904_800, zone: \"Europe/Berlin\", calendar: Gregorian())))"]),
-          ("L3-display-names", ["DisplayNames"], ["import DisplayNames"], ["print(CodeNames(languages: DisplayNameOptions(), locale: .de).name(for: \"fr\") ?? \"?\")"]),
+          ("L3-display-names", ["DisplayNames"], ["import DisplayNames"], ["print(LanguageDisplayNames(locale: .de).name(for: \"fr\") ?? \"?\")"]),
           ("L4-collation", ["Collation"], ["import Collation"], ["print([\"Öl\", \"Ofen\"].sorted(by: Collator(locale: .de).areInIncreasingOrder))"]),
           ("L5-transliteration", ["Transliteration"], ["import Transliteration"], ["print(try! Transliterator(.greekLatin).transliterate(\"Αθήνα\"))"]),
           ("L6-bidi-segmentation", ["Bidi", "Segmentation"], ["import Bidi", "import Segmentation"],
