@@ -691,7 +691,7 @@ The user, 2026-11-23: "tomorrow we will address that large group". First: are th
 | Spelled-out numbers (RBNF spellout, ordinal, duration) | 27 | 68 |
 | The locale machinery: a parsed locale type, building identifiers, likely subtags at run time, locale matching | 25, 30 | 176 |
 | Calendars as objects (add, roll, fields to time) and whether parsing is wanted | 29 | |
-| MessageFormat 2: the plan with an estimate (decided, decision 148; its names open at 9) | 9 | |
+| MessageFormat 2: **on hold** (the user, 2026-12-09: until everything else is done; Deferred, item 9) | 9 | |
 
 Also waiting from 2026-11-23: question 19 (normalization: the quick check, now or overnight; leave NFKC_Casefold, UTS #46 mappings, UTF-8 and append functions) was shown and not answered.
 
@@ -776,7 +776,6 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | 3 | Typed property values (`Script.greek`) | d132 q2 | Built as open C enums, +1.4 KB (Swift structs +54 KB, dropped) (decision 146, 2026-11-23) |
 | 7 | Transliterator identifiers as strings or typed | d142 q5 | Typed values beside strings: the data tool sees them, +32 bytes (decision 147, 2026-11-23) |
 | 8 | A lighter MessageFormat without dates and currencies | d139 q1 | Dropped: MF1 is frozen for existing translations (decision 148, 2026-11-23) |
-| 9 | MessageFormat 2 | d139 q2 | To be the message API of icu4s, as a new module; a plan with an estimate to schedule (decision 148, 2026-11-23). Its names are open, to revisit with the plan (the user, 2026-11-23: "we can revisit later, this one is work in progress"): ICU4C has the namespace `icu::message2` (messageformat2.h) with the class `MessageFormatter`, ICU4J the package `com.ibm.icu.message2`; for icu4s, for example, a module `MessageFormat2` with `MessageFormatter`, MF1 keeping `MessageFormat` |
 | 11 | The plan of the second run, made alone (the areas chosen, the order) | d130 | Accepted as carried out; objections to a module go to question 12 (decision 149, 2026-11-23) |
 | 12 | The API drafts of the modules of the second run, one by one | design doc "New components 2026-11-21" §1–11 | Bidi: `String.Index` positions (decision 150); UnicodeProperties: `init()`, a typed `Property` (151); UnicodeSets: the error's index, comparisons (152); IDNA: `DomainNameConverter`, a default with CheckBidi and CheckJoiners (153); Spoof: Swift names, the module SpoofBidi (154); AlphabeticIndexes: English labels, sections (155); CharsetDetection: deferred (33); Gender: the module `Genders`, `ListGender` (156); MessageFormats: a time zone, the `LocaleIdentifier` form (157); StringPrep: errors with the character (158); Transliteration: the error's index (159). 2026-11-23 |
 | 13 | The test audit's areas "not applicable by design" (strings and UTF utilities, resource bundles, services, astronomy, ustdio) | d140 | Accepted (decision 160, 2026-11-23); the 541 statuses given by a test's name alone checked by reading each test (decision 161) |
@@ -819,6 +818,7 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 | 19b | Normalization: the UTS #46 mapping as a normalizer, NFKC_Casefold, normalizing UTF-8 in place, appending (`normalizeSecondAndAppend`) | d125, §2 (q19) | 2026-12-01, "yes, go with your recommendation" | NFKC_Casefold is the one most likely to be wanted (identifiers, UTS #31/#39): new data, to be measured |
 | 21b | Case mapping: edits (ICU4C's `Edits`), case closure (`closeOver(USET_CASE_INSENSITIVE)`), simple mappings (`u_tolower(c)`) | d127, §4 (q21) | 2026-12-01, "yes, go with your recommendation" | case closure comes back with regular expressions, if they are ported |
 | 22b | Line breaking: ICU4X's CSS options that ICU4C lacks (`KeepAll`, `BreakAll`, `Anywhere`) | d128, §5 (q22) | 2026-12-01, "yes, go with your recommendation" | |
+| 9 | **On hold until everything else is done** (the user, 2026-12-09: "Put MF2 on hold and dont mention it until we're done with everything else"). MessageFormat 2 | d139 q2 | 2026-12-09, on hold | Decision 148 stands (MF2 is to be the message API; MF1 frozen); the plan with an estimate waits. To be the message API of icu4s, as a new module; a plan with an estimate to schedule (decision 148, 2026-11-23). Its names are open, to revisit with the plan (the user, 2026-11-23: "we can revisit later, this one is work in progress"): ICU4C has the namespace `icu::message2` (messageformat2.h) with the class `MessageFormatter`, ICU4J the package `com.ibm.icu.message2`; for icu4s, for example, a module `MessageFormat2` with `MessageFormatter`, MF1 keeping `MessageFormat` |
 
 ## Open, in the order they will be shown
 
