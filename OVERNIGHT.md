@@ -491,6 +491,33 @@ in `known-differences.md`:
 **Checks.** Each comparison's counts in the run's report; `Verification/icu4c-tests.md`'s ICU4X section updated
 (extrema); the oracle's build reproducible from a clean `work/`.
 
+### T29. Who named each public type and initializer label: a list for the user's review (no renames)
+
+- Status: to do
+- From: the D4 review, 2026-12-10: `CodeNames` had been named alone in the run of 2026-11-17 and never asked (decision
+  236); the user: "I am worried now that you made similar decisions and I didnt catch them", then "yes, queue it for
+  tonight"
+- Estimate: about 1–2 h
+
+**What.** `Verification/public-names-audit.md`: one row for each public type (about 200, every module) and each public
+initializer's labels, with:
+1. the module and the name (for an initializer: the type and the full label list, `RegionDisplayNames(locale:options:)`);
+2. **who named it**: the user (the decision number, and the user's words where DECISIONS.md or QUESTIONS.md quotes them),
+   or **chosen alone** (the run or day, the commit that first has it: `git log -S`, through the renames, e.g. R2/R3
+   dropped the ICU prefix; `Verification/public-api-h3.md` for the H3 labels). Where the records do not say, look in the
+   session transcripts (`~/.claude/projects/-Users-draganm5studio-Projects-dra8an/*.jsonl`, read only) for the user's own
+   message naming it; still unclear: "not recorded", never a guess;
+3. the name of the same thing in ICU4C and in ICU4X (or "none").
+Sorted: chosen alone and not recorded first, by module; then the user's. A count at the top (by module: the user's /
+chosen alone / not recorded).
+
+**Rules.** No renames and no name suggestions in the list or the summary (the user decides, one by one, in the daytime
+review; "STOP BRINGING THAT RENAMING SUGGESTIONS"). No code changes. The 5 names kept with the ICU prefix for Foundation
+clashes are listed as they are, with their decision.
+
+**Checks.** Every public type of `swift package dump-symbol-graph` (or the docs coverage list) has a row; the counts add
+up; each "the user" row has a decision number that says so.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
