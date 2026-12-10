@@ -542,6 +542,7 @@ weight:
   Review (2026-12-09): a release build trapped too (`fromRataDie`'s force unwrap); fixed (decision 107, amended).
 - `Verification/icu4c-tests.md`'s table of statuses is older than the audit (it predates T19–T24: "missing 0" there,
   149 in the audit).
+  Review (2026-12-09): refreshed from the audit of 2026-12-07 (the user: "refresh it"); the 149 missing tests not queued.
 
 **For the user to decide:**
 1. T26: keep the numbering-system apps at +20 KB over before T23 (the shared reader and budget), or look for another cut.
