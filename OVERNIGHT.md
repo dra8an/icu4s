@@ -12,14 +12,17 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-10: started 17:17 (the user's /overnight, no end time), planned end about 04:30 (the queue T29, T30, then
 the final checks, the morning summary, the fallback list). caffeinate: task bx0pf9v5d (until about 06:30). Retry job:
 b46d9cde (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-10/.
-Now: T30 running (since 17:43, expected end about 00:45; past 12 h it is parked).
+Now: T30 running (since 17:41, expected end about 00:45; past 12 h it is parked). Step: the release build of the PR with
+the harness in /tmp/overnight-2026-12-10/pr2515 (started 17:58, ~30 min, until about 18:30; log build.log), reading the
+PR meanwhile.
 
 ### Run log, 2026-12-10
 
 - 17:17 started; pre-flight: git clean, not behind origin/main, 1.6 TB free, ICU4C oracle, work/cldr, work/cldr-production
   and the release icu4s-verify present.
-- 17:42 T29 done (25 min of its 1–2 h): the list of who named each public name, `Verification/public-names-audit.md`.
-- 17:43 T30 started.
+- 17:40 T29 done (25 min of its 1–2 h): the list of who named each public name, `Verification/public-names-audit.md`.
+- 17:41 T30 started: the PR cloned into /tmp (head 69869e69, unchanged); read NumberPatternFormatter, the lookup, the
+  pattern parser and the CLDR step; the flag read from T30_NEW_PATH in the /tmp clone only (test-only change).
 
 ## Queue
 
