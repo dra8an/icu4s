@@ -5,23 +5,46 @@ import Foundation
 import Testing
 import Core
 import DatePatterns
+import DisplayNames
 import DataKit
 import TestSupport
 
+/// The names of regions in a locale, with no name (nil) for a code that has none: `RegionDisplayNames` with
+/// `substitute` off. (Core's `LocalizedNames`, which these tests read until 2026-12-10, was deleted: the user.)
+func regionNames(_ data: LoadedData, _ locale: String) -> RegionDisplayNames {
+    var options = DisplayNameOptions()
+    options.substitute = false
+    return data.regions.regionNames(options, inLocaleIdentifier: locale)
+}
+
+/// The locale of the data that the names of regions of a locale start from ("und" when the data has nothing for it).
+func regionSource(_ data: LoadedData, _ locale: String) -> String {
+    let table = TableReader(table: data.regions.table, locales: data.regions.locales, kind: 1, name: "names/regions")
+    return LocaleStart(table: table, kind: "names/regions", identifier: locale).source
+}
+
+/// The locale that the name of a region comes from (in de-AT, "Deutschland" comes from de).
+func regionNameSource(_ data: LoadedData, _ locale: String, _ code: String) -> String? {
+    let table = TableReader(table: data.regions.table, locales: data.regions.locales, kind: 1, name: "names/regions")
+    let start = LocaleStart(table: table, kind: "names/regions", identifier: locale).start
+    return CodeNameLookup.regionKey(code).flatMap { table.find(from: start, key: $0) }.map { table.locales.name($0.locale) }
+}
+
 @Suite struct RegionNameTests {
     @Test func someNames() {
-        let german = full.regions.names(inLocaleIdentifier: "de")
-        #expect(german["DE"] == "Deutschland" && german["001"] == "Welt" && german["jp"] == "Japan")
-        #expect(german.isComplete && german.locale == "de" && german.requestedLocale == "de")
+        let german = regionNames(full, "de")
+        #expect(german["DE"] == "Deutschland" && german["001"] == "Welt")
+        // As ICU4C: a code in small letters has no name.
+        #expect(german["jp"] == nil)
+        #expect(german.isComplete && regionSource(full, "de") == "de" && german.requestedLocale == "de")
         #expect(german["XX"] == nil && german["D"] == nil && german["1234"] == nil)
-        #expect(full.regions.names(inLocaleIdentifier: "de-at").requestedLocale == "de-AT")
-        let austrian = full.regions.names(inLocaleIdentifier: "de-AT")
-        #expect(austrian.name(for: "DE")?.locale == "de")
+        #expect(regionNames(full, "de-at").requestedLocale == "de-AT")
+        #expect(regionNames(full, "de-AT")["DE"] == "Deutschland" && regionNameSource(full, "de-AT", "DE") == "de")
         // A locale that CLDR does not have: the names of the language, and "not complete".
-        let unknown = full.regions.names(inLocaleIdentifier: "de-XX")
-        #expect(unknown["DE"] == "Deutschland" && !unknown.isComplete && unknown.locale == "de")
-        let nothing = full.regions.names(inLocaleIdentifier: "xx")
-        #expect(nothing["DE"] == nil && !nothing.isComplete && nothing.locale == "und")
+        let unknown = regionNames(full, "de-XX")
+        #expect(unknown["DE"] == "Deutschland" && !unknown.isComplete && regionSource(full, "de-XX") == "de")
+        let nothing = regionNames(full, "xx")
+        #expect(nothing["DE"] == nil && !nothing.isComplete && regionSource(full, "xx") == "und")
     }
 
     /// Every name of every locale: the library gives what the model gives.
@@ -31,7 +54,7 @@ import TestSupport
         let keys = Set(table.entries.values.flatMap(\.keys)).filter { $0 < 2048 }.sorted()
         var compared = 0, wrong = 0
         for locale in full.data.locales.locales {
-            let names = full.regions.names(inLocaleIdentifier: locale)
+            let names = regionNames(full, locale)
             if !names.isComplete { wrong += 1 }
             for key in keys {
                 let expected = table.lookup(full.data.locales, locale, key).map { String(decoding: $0.text, as: UTF8.self) }
@@ -45,10 +68,10 @@ import TestSupport
     /// The names that ICU4C 80 gives for the sample locales.
     @Test func againstICU4C() {
         var compared = 0, different: [String] = []
-        var names: LocalizedNames?
+        var names: RegionDisplayNames?
         for line in golden("regions-icu4c.tsv") {
             let fields = line.split(separator: "\t", omittingEmptySubsequences: false)
-            if names?.requestedLocale != String(fields[0]) { names = full.regions.names(inLocaleIdentifier: String(fields[0])) }
+            if names?.requestedLocale != String(fields[0]) { names = regionNames(full, String(fields[0])) }
             compared += 1
             // ICU4C gives the code when it has no name.
             if (names![String(fields[1])] ?? String(fields[1])) != fields[2] { different.append(String(line)) }
@@ -149,7 +172,7 @@ import TestSupport
         let keys = Set(full.data.tables["names/regions"]!.entries.values.flatMap(\.keys)).filter { $0 < 2048 }.sorted().map(regionText)
         var complete = 0, wrong = 0
         for locale in full.data.locales.locales {
-            let names = cut.regions.names(inLocaleIdentifier: locale), all = full.regions.names(inLocaleIdentifier: locale)
+            let names = regionNames(cut, locale), all = regionNames(full, locale)
             if names.isComplete != cutSet.isComplete("names/regions", locale) { wrong += 1 }
             let dates = try #require(cut.dateNames.names(forCalendarIdentifier: "gregorian", inLocaleIdentifier: locale))
             if dates.isComplete != cutSet.isComplete("dates/names", locale) { wrong += 1 }
@@ -166,12 +189,11 @@ import TestSupport
         }
         #expect(complete == 40 && wrong == 0, "\(complete) \(wrong)")
         // What a cut says about a locale that it does not have.
-        let french = cut.regions.names(inLocaleIdentifier: "fr")
-        #expect(!french.isComplete && french.locale == "und" && french["DE"] == nil)
-        let austrian = cut.regions.names(inLocaleIdentifier: "de-AT")
-        #expect(!austrian.isComplete && austrian.locale == "de" && austrian["DE"] == "Deutschland")
-        let argentine = cut.regions.names(inLocaleIdentifier: "es-AR")
-        #expect(!argentine.isComplete && argentine.locale == "es-419")
+        let french = regionNames(cut, "fr")
+        #expect(!french.isComplete && regionSource(cut, "fr") == "und" && french["DE"] == nil)
+        let austrian = regionNames(cut, "de-AT")
+        #expect(!austrian.isComplete && regionSource(cut, "de-AT") == "de" && austrian["DE"] == "Deutschland")
+        #expect(!regionNames(cut, "es-AR").isComplete && regionSource(cut, "es-AR") == "es-419")
         // A calendar that the cut does not have.
         #expect(cut.dateNames.names(forCalendarIdentifier: "japanese", inLocaleIdentifier: "ja") == nil)
     }
@@ -185,10 +207,10 @@ import TestSupport
             let other = try #require(full.dateFormat.formatter(date: .full, time: .short, calendarIdentifier: "gregorian", among: allCalendars, inLocaleIdentifier: locale))
             #expect(one.format(secondsSince1970: 1_704_445_623) == other.format(secondsSince1970: 1_704_445_623), "\(alias)")
             #expect(one.isComplete)
-            #expect(full.regions.names(inLocaleIdentifier: alias)["DE"] == full.regions.names(inLocaleIdentifier: locale)["DE"])
+            #expect(regionNames(full, alias)["DE"] == regionNames(full, locale)["DE"])
         }
         // Without the alias, "zh-TW" would be "zh": Chinese in simplified script.
-        #expect(full.regions.names(inLocaleIdentifier: "zh-TW")["US"] == "美國" && full.regions.names(inLocaleIdentifier: "zh")["US"] == "美国")
+        #expect(regionNames(full, "zh-TW")["US"] == "美國" && regionNames(full, "zh")["US"] == "美国")
     }
 
     /// A cut keeps the alias of a locale that it keeps, and no other alias.
@@ -196,9 +218,9 @@ import TestSupport
         let cutSet = full.data.cut(["names/regions": CutRequest(locales: ["zh-Hant-TW", "de"])]).data
         #expect(cutSet.locales.locales.contains("zh-TW") && !cutSet.locales.locales.contains("zh-CN") && !cutSet.locales.locales.contains("iw"))
         let cut = try LoadedData(cutSet)
-        #expect(cut.regions.names(inLocaleIdentifier: "zh-TW")["US"] == "美國")
+        #expect(regionNames(cut, "zh-TW")["US"] == "美國")
         // An app can also name the alias.
         let other = full.data.cut(["names/regions": CutRequest(locales: ["zh-TW"])]).data
-        #expect(try LoadedData(other).regions.names(inLocaleIdentifier: "zh-Hant-TW")["US"] == "美國")
+        #expect(try regionNames(LoadedData(other), "zh-Hant-TW")["US"] == "美國")
     }
 }

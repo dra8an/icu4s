@@ -9,7 +9,7 @@ import Currencies
 
 let now = ZonedDateTime(secondsSince1970: 1_763_904_800, zone: "Europe/Berlin", calendar: Gregorian())
 print(DateTimeFormatter(DateFieldSet.yearMonthDay(.long).withTime(), locale: .de).format(now))
-let countries = LocalizedNames(locale: "de")
+let countries = RegionDisplayNames(locale: "de")
 let names = ["FR", "AT", "JP", "DE", "CH"].map { countries[$0] ?? $0 }
 print(names.sorted(by: Collator(locale: .de).areInIncreasingOrder))
 print(LanguageDisplayNames(locale: .de).name(for: "fr") ?? "?")

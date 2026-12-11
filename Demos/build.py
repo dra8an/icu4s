@@ -212,7 +212,7 @@ import Currencies
 
 let now = ZonedDateTime(secondsSince1970: 1_763_904_800, zone: "Europe/Berlin", calendar: Gregorian())
 print(DateTimeFormatter(DateFieldSet.yearMonthDay(.long).withTime(), locale: .de).format(now))
-let countries = LocalizedNames(locale: "de")
+let countries = RegionDisplayNames(locale: "de")
 let names = ["FR", "AT", "JP", "DE", "CH"].map { countries[$0] ?? $0 }
 print(names.sorted(by: Collator(locale: .de).areInIncreasingOrder))
 print(LanguageDisplayNames(locale: .de).name(for: "fr") ?? "?")
@@ -220,7 +220,7 @@ print(DecimalFormatter(locale: .de).format(DecimalNumber("1234567.891")!), Curre
 """
 demo("M1-date-names-collation-numbers", "M1: a date, display names, collation, numbers",
      ["DateTimeFormats", "DisplayNames", "Collation", "Numbers", "Currencies"], M1,
-     ["DateTimeFormatter", "RegionNames.regions.names", "LanguageDisplayNames(locale:)", "Collator.areInIncreasingOrder", "DecimalFormatter", "CurrencyFormatter"],
+     ["DateTimeFormatter", "RegionDisplayNames(locale:)", "LanguageDisplayNames(locale:)", "Collator.areInIncreasingOrder", "DecimalFormatter", "CurrencyFormatter"],
      config={"locales": ["de"], "keys": {"zone": ["Europe/Berlin"]}}, group="mixed")
 
 demo("M2-units-relative-lists", "M2: units, relative dates, lists", ["Units", "RelativeDates", "Lists"], """

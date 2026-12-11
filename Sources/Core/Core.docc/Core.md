@@ -1,20 +1,14 @@
 # ``Core``
 
-The core module `Core`: locales, tables, region names, digits.
+The core module `Core`: locales, tables, digits.
 
 ## Overview
 
 The base of every module: locale identifiers (`LocaleIdentifier`, `.de`), the reading of the app's data, the
-fallback of locales, region names, digits and numbering systems, and the plural categories. An app always links it.
+fallback of locales, digits and numbering systems, and the plural categories. An app always links it.
 
-```swift
-import Core
-
-let regions = LocalizedNames(locale: .de)
-print(regions.name(for: "JP")?.name ?? "-")   // Japan
-print(regions["FR"] ?? "-")   // Frankreich
-```
+The names of regions are read with `RegionDisplayNames` of the product DisplayNames.
 
 ### Data
 
-The list of the app's locales, and the names of regions for the locales that the code names (names/regions).
+The list of the app's locales.

@@ -4,12 +4,13 @@
 
 import Core
 import DatePatterns
+import DisplayNames
 
 /// 5 January 2024, 09:07:03 UTC.
 let moment = 1_704_445_623.0
 
-func show(_ names: LocalizedNames, _ locale: String) {
-    let text = ["DE", "JP", "US"].map { names[$0] ?? "(\($0))" }.joined(separator: ", ")
+func show(_ names: RegionDisplayNames, _ locale: String) {
+    let text = ["DE", "JP", "US"].map { names[$0] ?? $0 }.joined(separator: ", ")
     print("\(locale) regions: \(text)")
 }
 
@@ -26,10 +27,10 @@ func show(_ formatter: DatePatternFormatter, _ locale: String) {
     print("\(locale) date: \(formatter.format(secondsSince1970: moment, in: berlin))")
 }
 
-show(LocalizedNames(locale: .de), "de")
+show(RegionDisplayNames(locale: .de), "de")
 show(CalendarNames(for: .gregorian, locale: .de), "de")
 show(DatePatternFormatter(date: .full, time: .full, calendar: .gregorian, locale: .de), "de")
 for identifier in CommandLine.arguments.dropFirst() {
-    show(LocalizedNames(locale: identifier), identifier)
+    show(RegionDisplayNames(locale: identifier), identifier)
     show(DatePatternFormatter(date: .full, time: .full, calendar: .gregorian, locale: identifier), identifier)
 }

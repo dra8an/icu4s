@@ -44,11 +44,12 @@ ALL = ["decimal", "percent", "currency", "compact", "scientific", "units", "skel
 
 TEMPLATE = '''// The benchmark app of Scripts/bench-numbers.py: case {name}.
 import Core
+import DisplayNames
 {imports}
 
 let place = CommandLine.arguments.count > 2 ? CommandLine.arguments[2] : "de"
 // What every app does, the reference too: a name of a region.
-print(LocalizedNames(locale: place)["JP"] ?? "?")
+print(RegionDisplayNames(locale: place)["JP"] ?? "?")
 {body}
 '''
 
@@ -98,7 +99,7 @@ def write_app(folder, products, source):
     shutil.rmtree(folder, ignore_errors=True)
     os.makedirs(os.path.join(folder, "Sources", "Bench"))
     os.makedirs(os.path.join(folder, "Sources", "BenchICUData"))
-    dependencies = ", ".join(['.product(name: "%s", package: "icu4s")' % p for p in ["Core"] + products] + ['"BenchICUData"'])
+    dependencies = ", ".join(['.product(name: "%s", package: "icu4s")' % p for p in ["Core", "DisplayNames"] + products] + ['"BenchICUData"'])
     with open(os.path.join(folder, "Package.swift"), "w") as f:
         f.write('''// swift-tools-version: 6.0
 import PackageDescription

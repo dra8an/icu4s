@@ -214,6 +214,7 @@ package struct CodeNameLookup: Sendable {
 
 // The public values: one type for each kind of code, as ICU4X's LanguageDisplayNames, ScriptDisplayNames and
 // RegionDisplayNames (the user, 2026-12-10: the names in place of `CodeNames(languages:)`, `(scripts:)`, `(regions:)`).
+// RegionDisplayNames is the one API for the names of regions: Core's `LocalizedNames` was deleted (the user, 2026-12-10).
 
 /// The names of languages in one locale: "German" for "de", "British English" for "en-GB" with dialect names.
 public struct LanguageDisplayNames: Sendable {
@@ -270,6 +271,7 @@ public struct RegionDisplayNames: Sendable {
 
 extension LanguageNames: @unchecked @retroactive Sendable {}
 extension ScriptNames: @unchecked @retroactive Sendable {}
+extension RegionNames: @unchecked @retroactive Sendable {}
 
 extension LanguageNames {
     /// The names of languages in a locale that the code names.

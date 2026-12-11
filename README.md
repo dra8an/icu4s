@@ -9,10 +9,11 @@ A modular ICU in Swift. An app ships only the data that it uses: the kinds of da
 `Examples/DemoApp` is a complete app. Its code:
 
 ```swift
-import Core           // locales, region names
+import Core           // locales
 import DatePatterns   // date names, date formatting with patterns, time zones
+import DisplayNames   // names of regions, languages, scripts
 
-let regions = LocalizedNames(locale: .de)
+let regions = RegionDisplayNames(locale: .de)
 regions["JP"]                     // "Japan"
 
 let names = CalendarNames(for: .gregorian, locale: .de)

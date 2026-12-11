@@ -72,7 +72,7 @@ case "dates":
 case "regions":
     let codes = (readLine() ?? "").split(separator: " ").map(String.init)
     while let locale = readLine() {
-        let names = data.regions.names(inLocaleIdentifier: locale)
+        let names = data.regions.regionNames(DisplayNameOptions(), inLocaleIdentifier: locale)
         var out = ""
         for code in codes { out += "\(locale)\t\(code)\t\(names[code] ?? code)\n" }
         print(out, terminator: "")
