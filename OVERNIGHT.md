@@ -550,14 +550,14 @@ feature flag and `#if ICU` guards, Linux/Windows/CMake, test coverage (what the 
 behaviour changes for current users with the flag on. Each finding: file and line, what is wrong, a reproducing input
 and its output against what ICU gives; severity. Proven by running it where possible (below), not only by reading.
 
-**2. Differential testing, measured.** Build the PR with the flag on, in release. A harness (its code in
-`Verification/swift-foundation-pr2515/`, committed; the build in `/tmp`) formats seeded random inputs (integers of every
+**2. Differential testing, measured.** Build the PR with the flag on, in release. A harness (its code and
+its build in `/tmp/overnight-<date>/pr2515/`, in no repository) formats seeded random inputs (integers of every
 size, doubles from the full range and near rounding edges, `Decimal`s) with each option the new path supports, in every
 locale the PR's data has, 4 ways: the PR's new path, the PR's ICU path (the same build, flag off or the ICU formatter
 directly), icu4s (the formatter with the same options: `DecimalFormatter` / `NumberOptionsFormatter`), and ICU4C 80
 (`experiments/02-icu4c-manifest/work`, the oracle). Count same / different for each pair; classify every kind of
 difference by cause (the PR's bug, icu4s's bug, CLDR version of each side's data, ICU's behaviour, a deliberate
-difference) with an example each. A difference that is an icu4s bug: written up in the report and in `QUESTIONS.md`
+difference) with an example each. A difference that is an icu4s bug: written up in the report
 with its input, not fixed tonight (the user decides). An ICU4C bug found: the usual write-up in `Docs/ICU4C-bugs`.
 
 **3. Side by side, the parts that compare** (the APIs differ, the work inside does not): the data (format, what is
@@ -573,7 +573,9 @@ an app formatting integers and doubles in one locale with the PR's new path, wit
 (`Benchmarks/.../BenchmarkNumberFormat.swift`) and the same cases in icu4s's benchmark (creation and per-format time),
 the same inputs, best of 5; reported with ▲ N× faster / ▼ N× slower.
 
-**Rules.** No change to icu4s's library code in this task (an evaluation); no change in any other repository. If the
+**Rules.** The user, 2026-12-10 17:16: "give me a report, dont commit or push into repo". The result is the report
+only: nothing of this task is committed or pushed anywhere (not icu4s, not swift-foundation, not the PR's clone in
+`/tmp`), and no change to icu4s's code. Only this queue's status lines in `OVERNIGHT.md` are committed, as for every task. If the
 PR does not build or the flag cannot be turned on, say why, review by reading, and still do parts 3 and 4 as far as
 possible.
 
@@ -581,8 +583,8 @@ possible.
 a README index as the other bug folders): an evaluation on top (one page: how good the PR is, its main problems, how it
 compares with icu4s, what each could take from the other), then the review findings by severity, then the measured
 comparison tables (same/different counts with the classified kinds, size, speed), then the side-by-side of part 3. A
-pointer to it and the summary numbers in the morning summary; the harness's results in
-`Verification/swift-foundation-pr2515/`.
+pointer to it and the summary numbers in the morning summary; the harness's code and raw results stay in
+`/tmp/overnight-<date>/pr2515/` (named in the report).
 
 ## Fallback (when the queue is empty and the run's window is not over)
 
