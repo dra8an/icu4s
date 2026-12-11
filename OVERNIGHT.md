@@ -21,6 +21,9 @@ after each). Planned end about 04:30.
 - 17:17 started; pre-flight: git clean, not behind origin/main, 1.6 TB free, ICU4C oracle, work/cldr, work/cldr-production
   and the release icu4s-verify present.
 - 17:40 T29 done (25 min of its 1–2 h): the list of who named each public name, `Verification/public-names-audit.md`.
+- 22:08 seed 43 (21:10-22:00): no new kind: usage (earth-mass beyond 64 bits, cup-jp below a power of ten), ranges
+  (rounding-mode-unnecessary on doubles both ways, ICU's approximate scaled double), bidi (an ltr and an rtl text: the mark
+  after a paired bracket N0 resolved), the known transliteration rule kinds.
 - 21:11 seed 42 (20:11-21:02, units and numbers again 21:03-21:10): no new kind: the unit monkey's 42 lines are unit/generic
   (ICU4C's error), the usage monkey's 110 the mixed units beyond 64 bits; the Hebrew MMMMMM month 14 (decided 2026-11-25).
   The first loop did not keep the outputs: replaced by seeds2.sh, which does.
