@@ -12,14 +12,14 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-10: started 17:17 (the user's /overnight, no end time), planned end about 04:30 (the queue T29, T30, then
 the final checks, the morning summary, the fallback list). caffeinate: task bx0pf9v5d (until about 06:30). Retry job:
 b46d9cde (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-10/.
-Now: the final checks: swift test passed (1,069 + 236 + 34, 18:28); the full verify-icu4c.sh (started 18:29, about 50 min,
-until about 19:20; log /tmp/overnight-2026-12-10/verify-full.log). Beside it: T30 seeds 4-5 (all locales) in /tmp.
+Now: the fallback list (item 2: the monkeys with new seeds, one component at a time), until the planned end about 04:30.
 
 ### Run log, 2026-12-10
 
 - 17:17 started; pre-flight: git clean, not behind origin/main, 1.6 TB free, ICU4C oracle, work/cldr, work/cldr-production
   and the release icu4s-verify present.
 - 17:40 T29 done (25 min of its 1–2 h): the list of who named each public name, `Verification/public-names-audit.md`.
+- 19:20 the full verify-icu4c.sh (18:29-19:20): all 27 components as committed (results.txt unchanged), no crash. Final checks done.
 - 18:28 swift test: 1,069 + 236 + 34 tests pass.
 - 18:24 T30 done (43 min of its 5-7 h): the report in Docs/Swift-Foundation-PRs/; the final checks start.
 - 18:19 T30: edge sets, seeds 2-3, attributed runs, speed and size measured; ICU4C bug (scale dropped past 34 digits)
@@ -624,6 +624,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 |---|---|---|---|
 | T29 who named each public name | done | `Verification/public-names-audit.md`: 380 public names (234 types, 146 initializer label lists) and the 162 data C types; 327 chosen alone, 256 of them never put to the user: **156 names of my own** (76 types, 80 initializers; the first section, the one to review), 50 only mentioned in a decision about something else, 50 the same name as ICU4X or ICU4C; 34 H3 labels and 33 recorded as chosen alone; the user chose or approved 16 in a decision about the name, named 9, approved 28 with a recommendation; the 108 rows that a decision names read by hand; every ICU4C/ICU4X counterpart checked in the clones; no renames, no suggestions | (this commit) |
 | T30 swift-foundation PR 2515 | done | report: `Docs/Swift-Foundation-PRs/PR-2515-number-formatting-2026-12-10.md`. 29M formats per side (5 random seeds, 4 edge sets), 4 ways (PR new path, PR ICU 76 path, ICU4C 80, icu4s), 1,000 locales: the formatting logic matches ICU everywhere but 2 small bugs ("0." for "." with zero integer digits; scale/increment wrong past 38 digits); attributes identical (182k); ▲ 1.1–2.1× faster than its ICU path, close to icu4s (PR ▲ 1.4× on significant digits and scientific, icu4s ▲ 1.3× on integers). High: the committed data is not public CLDR 48 (the PR's generator on public CLDR 48 gives 984 locales, not 1,071, and other values) and changes fr-CH (decimal ".") and syr ("1-"); no test runs the new path; compact returns a placeholder. 4 inputs where ICU is wrong and the PR right. 2 new ICU4C bugs written up (a scale dropped past 34 digits; an increment rounding down a magnitude gives 0 or a 10–1000× wrong value in scientific/compact — icu4s copies the second) | (no commit: the user's rule) |
+| Final checks | done | swift test: 1,069 + 236 + 34 tests pass; the full verify-icu4c.sh (18:29–19:20): all 27 components as committed | (no code change) |
 
 Nothing parked. **Decided alone** (T29 in `QUESTIONS.md`, "Decided alone during the run"; T30 only here, as the user's
 rule for T30 commits nothing of it):
