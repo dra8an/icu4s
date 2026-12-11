@@ -12,15 +12,16 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-10: started 17:17 (the user's /overnight, no end time), planned end about 04:30 (the queue T29, T30, then
 the final checks, the morning summary, the fallback list). caffeinate: task bx0pf9v5d (until about 06:30). Retry job:
 b46d9cde (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-10/.
-Now: the fallback list, item 2: seeds 42-49 done (no new kind); seed 50 in full since 03:02, until about 03:55
-(/tmp/overnight-2026-12-10/seeds3.sh, log seeds2.log, outputs in seed50/). Then: its check, the morning summary, the end
-of the run (retry job and caffeinate stopped). Planned end about 04:30.
+Now: **No run in progress.** The run of 2026-12-10 ended 2026-12-11 03:53; the morning summary below.
 
 ### Run log, 2026-12-10
 
 - 17:17 started; pre-flight: git clean, not behind origin/main, 1.6 TB free, ICU4C oracle, work/cldr, work/cldr-production
   and the release icu4s-verify present.
 - 17:40 T29 done (25 min of its 1–2 h): the list of who named each public name, `Verification/public-names-audit.md`.
+- 03:53 seed 50 (03:02-03:53): no new kind (usage cup-jp floor below a power of ten, bidi FSI ended by a paragraph
+  separator 5, the mark after a bracket 3). End of the run: morning summary current, retry job b46d9cde and caffeinate
+  bx0pf9v5d stopped.
 - 03:05 seed 49 (02:12-03:02): no new kind: collation lt dot above, usage (parsec beyond 64 bits), bidi (FSI ended by a
   paragraph separator 2, the mark after a bracket 3, the angle bracket synonym 1). Seeds 42-49 done; seed 50 started
   (seeds3.sh, until about 03:55), then the end of the run.
@@ -642,13 +643,15 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 ## Morning summary
 
-**The run from 2026-12-10 17:17** (running; the run log under "Now" has the details).
+**The run from 2026-12-10 17:17 to 2026-12-11 03:53** (the queue T29, T30, the final checks and the fallback list done; the
+run log has the details).
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
 | T29 who named each public name | done | `Verification/public-names-audit.md`: 380 public names (234 types, 146 initializer label lists) and the 162 data C types; 327 chosen alone, 256 of them never put to the user: **156 names of my own** (76 types, 80 initializers; the first section, the one to review), 50 only mentioned in a decision about something else, 50 the same name as ICU4X or ICU4C; 34 H3 labels and 33 recorded as chosen alone; the user chose or approved 16 in a decision about the name, named 9, approved 28 with a recommendation; the 108 rows that a decision names read by hand; every ICU4C/ICU4X counterpart checked in the clones; no renames, no suggestions | (this commit) |
 | T30 swift-foundation PR 2515 | done | report: `Docs/Swift-Foundation-PRs/PR-2515-number-formatting-2026-12-10.md`. 29M formats per side (5 random seeds, 4 edge sets), 4 ways (PR new path, PR ICU 76 path, ICU4C 80, icu4s), 1,000 locales: the formatting logic matches ICU everywhere but 2 small bugs ("0." for "." with zero integer digits; scale/increment wrong past 38 digits); attributes identical (182k); ▲ 1.1–2.1× faster than its ICU path, close to icu4s (PR ▲ 1.4× on significant digits and scientific, icu4s ▲ 1.3× on integers). High: the committed data is not public CLDR 48 (the PR's generator on public CLDR 48 gives 984 locales, not 1,071, and other values) and changes fr-CH (decimal ".") and syr ("1-"); no test runs the new path; compact returns a placeholder. 4 inputs where ICU is wrong and the PR right. 2 new ICU4C bugs written up (a scale dropped past 34 digits; an increment rounding down a magnitude gives 0 or a 10–1000× wrong value in scientific/compact — icu4s copies the second) | (no commit: the user's rule) |
 | Final checks | done | swift test: 1,069 + 236 + 34 tests pass; the full verify-icu4c.sh (18:29–19:20): all 27 components as committed | (no code change) |
+| Fallback: random seeds | done | `MONKEY_SEED` 41–50 with the full verify-icu4c.sh (one about 50 min each, 19:20–03:53): every difference a known kind (bidi: the mark after a paired bracket, the FSI ended by a paragraph separator, the angle-bracket synonym; usage: mixed units beyond 64 bits, floor below a power of ten; collation: numeric after an equal prefix, the lt dot above; ranges; unit/generic). No new kind, nothing fixed. One more example (ż + grave in `lt`) added to the ICU4C bug file `collation/Vietnamese-canonical-equivalents-sort-apart.md` | (no code change) |
 
 Nothing parked. **Decided alone** (T29 in `QUESTIONS.md`, "Decided alone during the run"; T30 only here, as the user's
 rule for T30 commits nothing of it):
