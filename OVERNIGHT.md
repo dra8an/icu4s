@@ -21,6 +21,8 @@ after each). Planned end about 04:30.
 - 17:17 started; pre-flight: git clean, not behind origin/main, 1.6 TB free, ICU4C oracle, work/cldr, work/cldr-production
   and the release icu4s-verify present.
 - 17:40 T29 done (25 min of its 1–2 h): the list of who named each public name, `Verification/public-names-audit.md`.
+- 02:14 seed 48 (01:22-02:12): no new kind: collation lt dot above (7 lines), bidi (angle bracket synonym 3 texts, FSI
+  ended by a paragraph separator 1, the mark after a bracket 1), usage, ranges, units known.
 - 01:27 seed 47 (00:31-01:22): no new kind: collation numeric after an equal prefix (fullwidth 1 then an untailored
   digit, 47 locales), lt ż + grave keeps the dot above in ICU4C (the Vietnamese/Lithuanian canonical-equivalence bug, example
   added to its file), bidi (FSI ended by a paragraph separator 4, the mark after a bracket 1, the angle bracket synonym 1).
