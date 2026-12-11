@@ -12,15 +12,18 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-10: started 17:17 (the user's /overnight, no end time), planned end about 04:30 (the queue T29, T30, then
 the final checks, the morning summary, the fallback list). caffeinate: task bx0pf9v5d (until about 06:30). Retry job:
 b46d9cde (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-10/.
-Now: T30 running (since 17:41, expected end about 00:45; past 12 h it is parked). Step: the release build of the PR with
-the harness in /tmp/overnight-2026-12-10/pr2515 (started 17:58, ~30 min, until about 18:30; log build.log), reading the
-PR meanwhile.
+Now: T30 running (since 17:41, expected end about 00:45). Working notes: /tmp/overnight-2026-12-10/pr2515/findings.md
+(read it after a context reset). Done: the PR read; harness (debug) built; set s1 run 4 ways; the PR's generator rerun on
+public CLDR 48 (does not reproduce the committed data). Next: more seeds and edge sets, B1-B3 details, the ICU4C scale bug,
+size and speed (release link problem), the report.
 
 ### Run log, 2026-12-10
 
 - 17:17 started; pre-flight: git clean, not behind origin/main, 1.6 TB free, ICU4C oracle, work/cldr, work/cldr-production
   and the release icu4s-verify present.
 - 17:40 T29 done (25 min of its 1–2 h): the list of who named each public name, `Verification/public-names-audit.md`.
+- 18:01 T30: set s1 compared 4 ways (4.8M lines each); 3 new-path bugs (B1-B3), data not reproducible from public
+  CLDR 48 (D1), 4 cases where ICU is wrong and the new path right.
 - 17:41 T30 started: the PR cloned into /tmp (head 69869e69, unchanged); read NumberPatternFormatter, the lookup, the
   pattern parser and the CLDR step; the flag read from T30_NEW_PATH in the /tmp clone only (test-only change).
 
