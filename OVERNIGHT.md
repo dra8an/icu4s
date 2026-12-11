@@ -12,7 +12,8 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-10: started 17:17 (the user's /overnight, no end time), planned end about 04:30 (the queue T29, T30, then
 the final checks, the morning summary, the fallback list). caffeinate: task bx0pf9v5d (until about 06:30). Retry job:
 b46d9cde (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-10/.
-Now: the fallback list (item 2: the monkeys with new seeds, one component at a time), until the planned end about 04:30.
+Now: the fallback list, item 2: verify-icu4c.sh with MONKEY_SEED=41 (started 19:21, about 50 min, until about 20:15; log
+/tmp/overnight-2026-12-10/verify-seed41.log; the generated files restored after the comparison). Planned end about 04:30.
 
 ### Run log, 2026-12-10
 
