@@ -21,8 +21,9 @@ after each). Planned end about 04:30.
 - 17:17 started; pre-flight: git clean, not behind origin/main, 1.6 TB free, ICU4C oracle, work/cldr, work/cldr-production
   and the release icu4s-verify present.
 - 17:40 T29 done (25 min of its 1–2 h): the list of who named each public name, `Verification/public-names-audit.md`.
-- 21:04 seed 42 (20:11-21:02): no new kind found in the results; the unit and usage monkeys' lines (42 and 110) are rerun
-  to see their kinds (the first loop did not keep the outputs; stopped and replaced by seeds2.sh).
+- 21:11 seed 42 (20:11-21:02, units and numbers again 21:03-21:10): no new kind: the unit monkey's 42 lines are unit/generic
+  (ICU4C's error), the usage monkey's 110 the mixed units beyond 64 bits; the Hebrew MMMMMM month 14 (decided 2026-11-25).
+  The first loop did not keep the outputs: replaced by seeds2.sh, which does.
 - 20:11 seed 41 (19:21-20:10): no new kind of difference in any component (bidi, usage, ranges, transliteration rules: the
   known kinds in other numbers); the generated files restored.
 - 19:20 the full verify-icu4c.sh (18:29-19:20): all 27 components as committed (results.txt unchanged), no crash. Final checks done.
