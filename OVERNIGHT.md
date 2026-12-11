@@ -628,6 +628,51 @@ comparison tables (same/different counts with the classified kinds, size, speed)
 pointer to it and the summary numbers in the morning summary; the harness's code and raw results stay in
 `/tmp/overnight-<date>/pr2515/` (named in the report).
 
+### T31. Number formatting: take the speed-ups of swift-foundation PR 2515
+
+- Status: queued (2026-12-11)
+- From: the user, 2026-12-11, after T30's report: "lets take anything from them that can speed us up"
+- Estimate: about 4–6 h
+
+**What the PR does faster** (T30's report, section 4 and 3.5; `~/Projects/dra8an/Docs/Swift-Foundation-PRs/PR-2515-number-formatting-2026-12-10.md`;
+the PR's code in `/tmp/overnight-2026-12-10/pr2515/swift-foundation`, `NumberPatternFormatter.swift`):
+1. **One buffer of computed size.** It counts the UTF-8 bytes of the result first (digits, grouping separators, decimal
+   separator, exponent, prefix and suffix), then writes them once into `String(unsafeUninitializedCapacity:)`. icu4s's
+   `NumberWriter` (`Sources/Numbers/NumberWriter.swift`) appends a `String` per digit and per separator (`number += ...`
+   in `pieces`, lines 156–190), then joins prefix, number and suffix (`assemble`, `withAffixes`). This is why the PR is
+   ▲ 1.4–1.5× faster for significant digits and scientific notation. Do it in `NumberWriter` itself, so that every user
+   of it gets it (decimal, skeleton, percent, currency, units, compact, ranges, messages): no second writer (no code
+   duplication), and the per-call state as plain values (no per-type copy code).
+2. **Patterns parsed once, not per formatter.** The PR parses CLDR's patterns at build time into prefix, suffix and
+   grouping sizes with placeholders for the symbols. icu4s parses them when a formatter is made (2.7 µs for a decimal
+   formatter, 5.3 µs for a skeleton formatter). First measure where those µs go; take the build-time form only if the
+   data does not grow for apps (size first), else cache the parse per pattern, or leave it and report.
+3. **Integers.** icu4s is already ▲ 1.25–1.3× faster there: keep it (check it after 1).
+4. Anything else found in the PR's code that is faster for the same result (its `Double` digits, its rounding): measure,
+   then take it or say why not.
+
+**Rules.** Decision 190: a speed change keeps at least 5% per KB in the apps that use it and adds nothing to the apps that
+don't (`Scripts/app-size.py` before and after). Output unchanged: `swift test`, `Scripts/verify-icu4c.sh` for numbers,
+units, currencies, compact, ranges, messages (sample locales while working, the full run at the end of the queue).
+Speed: `Scripts/bench-numbers.py` before and after, and the PR's own cases (T30's harness `bench2`), with the factors
+against ICU4C and against the PR's new path (▲/▼). Each step committed when its checks pass.
+
+### T32. Text joined from pieces elsewhere: find it, measure it, fix what pays
+
+- Status: queued (2026-12-11), after T31 (uses what T31 learns)
+- From: the user, 2026-12-11: "can you try to find if we are doing the same error with joining pieces elsewhere?"
+- Estimate: the survey about 1–2 h; the fixes timeboxed, about 1 h each, the slowest first
+
+1. **Survey.** Every formatter's output path in `Sources/` (dates, intervals, relative dates, durations, lists, units,
+   currencies, compact numbers, ranges, spelled-out numbers, plurals' digits, messages, person names, display names,
+   case mapping, normalization, transliteration, converters, bidi, IDNA): where the result is built by `+=`, `append`,
+   `joined()`, string interpolation or pieces glued after the fact, rather than written once into a buffer of known
+   size. A table in `Verification/benchmarks/joined-pieces.md`: the place (file:line), what is joined, how often per
+   call, and the measured cost (the component's benchmark, before).
+2. **Fix** in the order of what it costs the user, with the same technique as T31 (shared, not copied), each measured
+   (▲/▼ against before and against ICU4C) and checked for size (decision 190) and output (the component's comparison).
+   A fix that does not pay is reverted and listed with its numbers.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
