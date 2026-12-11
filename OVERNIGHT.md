@@ -12,12 +12,14 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-10: started 17:17 (the user's /overnight, no end time), planned end about 04:30 (the queue T29, T30, then
 the final checks, the morning summary, the fallback list). caffeinate: task bx0pf9v5d (until about 06:30). Retry job:
 b46d9cde (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-10/.
-Now: T29 running (since 17:17, expected end about 19:15).
+Now: T30 running (since 17:43, expected end about 00:45; past 12 h it is parked).
 
 ### Run log, 2026-12-10
 
 - 17:17 started; pre-flight: git clean, not behind origin/main, 1.6 TB free, ICU4C oracle, work/cldr, work/cldr-production
   and the release icu4s-verify present.
+- 17:42 T29 done (25 min of its 1–2 h): the list of who named each public name, `Verification/public-names-audit.md`.
+- 17:43 T30 started.
 
 ## Queue
 
@@ -499,7 +501,7 @@ in `known-differences.md`:
 
 ### T29. Who named each public type and initializer label: a list for the user's review (no renames)
 
-- Status: running (since 17:17, expected end about 19:15)
+- Status: done (17:42): `Verification/public-names-audit.md`; 156 names of my own never put to the user (76 types, 80 initializers), 50 only mentioned in a decision about something else, 50 the same as ICU4X/ICU4C; the user chose or approved 16, named 9, approved 28 with a recommendation
 - From: the D4 review, 2026-12-10: `CodeNames` had been named alone in the run of 2026-11-17 and never asked (decision
   236); the user: "I am worried now that you made similar decisions and I didnt catch them", then "yes, queue it for
   tonight"
@@ -526,7 +528,7 @@ up; each "the user" row has a decision number that says so.
 
 ### T30. swift-foundation PR 2515 (number formatting from CLDR data without ICU): a deep comparison with icu4s, and a review of the PR on its own
 
-- Status: to do
+- Status: running (since 17:43, expected end about 00:45)
 - From: the user, 2026-12-10 17:10: "Compare that to what we did and give me an evaluation. It is different API so we may
   not compare apples to apples, but I still think there are part of code that can compare ... I want extremely deep
   analysys. You can also need to review that PR on its own for problems. Add that to overnight"
@@ -606,6 +608,13 @@ In order; each item is small, committed on its own, and can stop at any point.
 5. Documentation: the overview pages and their examples (`Scripts/check-doc-examples.py`).
 
 ## Morning summary
+
+**The run from 2026-12-10 17:17** (running; the run log under "Now" has the details).
+
+| Task | Status | Numbers | Commit |
+|---|---|---|---|
+| T29 who named each public name | done | `Verification/public-names-audit.md`: 380 public names (234 types, 146 initializer label lists) and the 162 data C types; 327 chosen alone, 256 of them never put to the user: **156 names of my own** (76 types, 80 initializers; the first section, the one to review), 50 only mentioned in a decision about something else, 50 the same name as ICU4X or ICU4C; 34 H3 labels and 33 recorded as chosen alone; the user chose or approved 16 in a decision about the name, named 9, approved 28 with a recommendation; the 108 rows that a decision names read by hand; every ICU4C/ICU4X counterpart checked in the clones; no renames, no suggestions | (this commit) |
+| T30 swift-foundation PR 2515 | to do | | |
 
 **The run from 2026-12-07 17:03 to 19:30** (the queue T25–T28 and the final checks done; the run log below has the details).
 
