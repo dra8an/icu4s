@@ -9,9 +9,15 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 ## Now
 
-The last run: started 2026-12-07 17:03 (the user's /overnight, no end time), ended 19:30 (planned about 07:00; the queue took 1 h 15 min of its 10–13 h estimate). Queue order: T25, T26, T27, T28. caffeinate: task bgbfw1jwj (until 09:03). Retry job: 6be0c6b3
-(7,37 * * * *). Temporary files: /tmp/overnight-2026-12-07/.
-Now: No run in progress. (The run of 2026-12-07 17:03 ended 19:30: the queue T25–T28 done, the final checks passed; the retry job and caffeinate stopped.)
+The run of 2026-12-10: started 17:17 (the user's /overnight, no end time), planned end about 04:30 (the queue T29, T30, then
+the final checks, the morning summary, the fallback list). caffeinate: task bx0pf9v5d (until about 06:30). Retry job:
+b46d9cde (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-10/.
+Now: T29 running (since 17:17, expected end about 19:15).
+
+### Run log, 2026-12-10
+
+- 17:17 started; pre-flight: git clean, not behind origin/main, 1.6 TB free, ICU4C oracle, work/cldr, work/cldr-production
+  and the release icu4s-verify present.
 
 ## Queue
 
@@ -493,7 +499,7 @@ in `known-differences.md`:
 
 ### T29. Who named each public type and initializer label: a list for the user's review (no renames)
 
-- Status: to do
+- Status: running (since 17:17, expected end about 19:15)
 - From: the D4 review, 2026-12-10: `CodeNames` had been named alone in the run of 2026-11-17 and never asked (decision
   236); the user: "I am worried now that you made similar decisions and I didnt catch them", then "yes, queue it for
   tonight"
