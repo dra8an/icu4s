@@ -12,8 +12,8 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-10: started 17:17 (the user's /overnight, no end time), planned end about 04:30 (the queue T29, T30, then
 the final checks, the morning summary, the fallback list). caffeinate: task bx0pf9v5d (until about 06:30). Retry job:
 b46d9cde (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-10/.
-Now: the fallback list, item 2: verify-icu4c.sh with MONKEY_SEED 42..49, one after the other (/tmp/overnight-2026-12-10/seeds.sh,
-log seeds.log; each about 50 min; no new seed after 03:30; results and logs per seed in /tmp, the generated files restored
+Now: the fallback list, item 2: seed 42 again for units and numbers, then MONKEY_SEED 43..49 in full, one after the other
+(/tmp/overnight-2026-12-10/seeds2.sh, log seeds2.log; each seed's monkey outputs kept in /tmp/overnight-2026-12-10/seedN/; each about 50 min; no new seed after 03:30; results and logs per seed in /tmp, the generated files restored
 after each). Planned end about 04:30.
 
 ### Run log, 2026-12-10
@@ -21,6 +21,8 @@ after each). Planned end about 04:30.
 - 17:17 started; pre-flight: git clean, not behind origin/main, 1.6 TB free, ICU4C oracle, work/cldr, work/cldr-production
   and the release icu4s-verify present.
 - 17:40 T29 done (25 min of its 1–2 h): the list of who named each public name, `Verification/public-names-audit.md`.
+- 21:04 seed 42 (20:11-21:02): no new kind found in the results; the unit and usage monkeys' lines (42 and 110) are rerun
+  to see their kinds (the first loop did not keep the outputs; stopped and replaced by seeds2.sh).
 - 20:11 seed 41 (19:21-20:10): no new kind of difference in any component (bidi, usage, ranges, transliteration rules: the
   known kinds in other numbers); the generated files restored.
 - 19:20 the full verify-icu4c.sh (18:29-19:20): all 27 components as committed (results.txt unchanged), no crash. Final checks done.
