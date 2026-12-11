@@ -12,14 +12,15 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-10: started 17:17 (the user's /overnight, no end time), planned end about 04:30 (the queue T29, T30, then
 the final checks, the morning summary, the fallback list). caffeinate: task bx0pf9v5d (until about 06:30). Retry job:
 b46d9cde (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-10/.
-Now: the final checks: full swift test (started 18:26, until about 18:40; log /tmp/overnight-2026-12-10/swift-test.log), then the
-full verify-icu4c.sh (about 50 min), then the fallback list.
+Now: the final checks: swift test passed (1,069 + 236 + 34, 18:28); the full verify-icu4c.sh (started 18:29, about 50 min,
+until about 19:20; log /tmp/overnight-2026-12-10/verify-full.log). Beside it: T30 seeds 4-5 (all locales) in /tmp.
 
 ### Run log, 2026-12-10
 
 - 17:17 started; pre-flight: git clean, not behind origin/main, 1.6 TB free, ICU4C oracle, work/cldr, work/cldr-production
   and the release icu4s-verify present.
 - 17:40 T29 done (25 min of its 1–2 h): the list of who named each public name, `Verification/public-names-audit.md`.
+- 18:28 swift test: 1,069 + 236 + 34 tests pass.
 - 18:24 T30 done (43 min of its 5-7 h): the report in Docs/Swift-Foundation-PRs/; the final checks start.
 - 18:19 T30: edge sets, seeds 2-3, attributed runs, speed and size measured; ICU4C bug (scale dropped past 34 digits)
   written up in Docs/ICU4C-bugs; writing the report.
