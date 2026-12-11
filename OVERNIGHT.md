@@ -12,15 +12,14 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-10: started 17:17 (the user's /overnight, no end time), planned end about 04:30 (the queue T29, T30, then
 the final checks, the morning summary, the fallback list). caffeinate: task bx0pf9v5d (until about 06:30). Retry job:
 b46d9cde (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-10/.
-Now: T30 running (since 17:41, expected end about 00:45). Working notes: /tmp/overnight-2026-12-10/pr2515/findings.md.
-Done: review, 3 random seeds + 4 edge sets four ways, attributed runs, speed, size, the PR generator on public CLDR 48, an
-ICU4C bug written up. Now: writing the report (Docs/Swift-Foundation-PRs/), until about 19:00.
+Now: the queue is done (T29, T30). Next: the final checks (full swift test, full verify-icu4c.sh), then the fallback list.
 
 ### Run log, 2026-12-10
 
 - 17:17 started; pre-flight: git clean, not behind origin/main, 1.6 TB free, ICU4C oracle, work/cldr, work/cldr-production
   and the release icu4s-verify present.
 - 17:40 T29 done (25 min of its 1–2 h): the list of who named each public name, `Verification/public-names-audit.md`.
+- 18:31 T30 done (50 min of its 5-7 h): the report in Docs/Swift-Foundation-PRs/; the final checks start.
 - 18:19 T30: edge sets, seeds 2-3, attributed runs, speed and size measured; ICU4C bug (scale dropped past 34 digits)
   written up in Docs/ICU4C-bugs; writing the report.
 - 18:01 T30: set s1 compared 4 ways (4.8M lines each); 3 new-path bugs (B1-B3), data not reproducible from public
@@ -535,7 +534,8 @@ up; each "the user" row has a decision number that says so.
 
 ### T30. swift-foundation PR 2515 (number formatting from CLDR data without ICU): a deep comparison with icu4s, and a review of the PR on its own
 
-- Status: running (since 17:43, expected end about 00:45)
+- Status: done (18:31): the report `~/Projects/dra8an/Docs/Swift-Foundation-PRs/PR-2515-number-formatting-2026-12-10.md`
+  (with a README index); nothing of it committed (the user's rule); harness and raw results in /tmp/overnight-2026-12-10/pr2515/
 - From: the user, 2026-12-10 17:10: "Compare that to what we did and give me an evaluation. It is different API so we may
   not compare apples to apples, but I still think there are part of code that can compare ... I want extremely deep
   analysys. You can also need to review that PR on its own for problems. Add that to overnight"
@@ -621,7 +621,7 @@ In order; each item is small, committed on its own, and can stop at any point.
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
 | T29 who named each public name | done | `Verification/public-names-audit.md`: 380 public names (234 types, 146 initializer label lists) and the 162 data C types; 327 chosen alone, 256 of them never put to the user: **156 names of my own** (76 types, 80 initializers; the first section, the one to review), 50 only mentioned in a decision about something else, 50 the same name as ICU4X or ICU4C; 34 H3 labels and 33 recorded as chosen alone; the user chose or approved 16 in a decision about the name, named 9, approved 28 with a recommendation; the 108 rows that a decision names read by hand; every ICU4C/ICU4X counterpart checked in the clones; no renames, no suggestions | (this commit) |
-| T30 swift-foundation PR 2515 | to do | | |
+| T30 swift-foundation PR 2515 | done | report: `Docs/Swift-Foundation-PRs/PR-2515-number-formatting-2026-12-10.md`. 14.7M formats per side, 4 ways (PR new path, PR ICU 76 path, ICU4C 80, icu4s), 1,000 locales: the formatting logic matches ICU everywhere but 2 small bugs ("0." for "." with zero integer digits; scale/increment wrong past 38 digits); attributes identical (182k); ▲ 1.1–2.1× faster than its ICU path, close to icu4s (PR ▲ 1.4× on significant digits and scientific, icu4s ▲ 1.3× on integers). High: the committed data is not public CLDR 48 (the PR's generator on public CLDR 48 gives 984 locales, not 1,071, and other values) and changes fr-CH (decimal ".") and syr ("1-"); no test runs the new path; compact returns a placeholder. 4 inputs where ICU is wrong and the PR right. New ICU4C bug written up (scale dropped past 34 digits) | (no commit: the user's rule) |
 
 **The run from 2026-12-07 17:03 to 19:30** (the queue T25–T28 and the final checks done; the run log below has the details).
 
