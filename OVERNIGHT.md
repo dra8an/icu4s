@@ -518,6 +518,72 @@ clashes are listed as they are, with their decision.
 **Checks.** Every public type of `swift package dump-symbol-graph` (or the docs coverage list) has a row; the counts add
 up; each "the user" row has a decision number that says so.
 
+### T30. swift-foundation PR 2515 (number formatting from CLDR data without ICU): a deep comparison with icu4s, and a review of the PR on its own
+
+- Status: to do
+- From: the user, 2026-12-10 17:10: "Compare that to what we did and give me an evaluation. It is different API so we may
+  not compare apples to apples, but I still think there are part of code that can compare ... I want extremely deep
+  analysys. You can also need to review that PR on its own for problems. Add that to overnight"
+- Estimate: about 5–7 h (the longest task of the night: T29 first, then this; past 12 h it is parked as the rules say)
+
+**The PR.** https://github.com/swiftlang/swift-foundation/pull/2515, "Format numbers with CLDR locale data without calling
+ICU", open; head `69869e6950b7388dbdce9a0773f6fb35707997c6` when queued (2026-12-10 17:13; if the head moved, use the new
+one and say which). 24 files, +11,123 −4,979: `NumberPatternFormatter.swift` (596 lines, new) for `IntegerFormatStyle`,
+`FloatingPointFormatStyle` and `Decimal.FormatStyle`, built on `Decimal`; the CLDR number patterns parsed at build time
+into symbol tables (`utils/number-pattern.swift`, `build-locale-number-data-impl.swift`, `LocaleNumberData.json/.swift`,
+`LocaleNumberLookup.swift`); helpers in `Decimal`; behind the feature flag `foundation_number_format_feature_enabled`
+(off) and `#if ICU`. The PR says: about 10.3 KB of data, 10%–150% faster; no compact, percent or currency styles yet.
+
+**Getting it (read only, nothing outward).** Clone `https://github.com/swiftlang/swift-foundation` into
+`/tmp/overnight-<date>/swift-foundation-pr2515` and fetch the PR's head there (`git fetch origin pull/2515/head`).
+The clone in `~/Projects/dra8an/swift-foundation` stays untouched (no fetch: it would write there). No comments,
+reviews or reactions on GitHub; no `@` mentions anywhere.
+
+**1. The review of the PR on its own** (read every changed line: the code, the data scripts, the data, the tests):
+correctness of each step against CLDR's and ICU's rules (pattern parsing, primary/secondary grouping, minimum grouping
+digits, the symbols and the numbering systems, -u-nu, prefixes and suffixes, negative patterns, signs and sign display,
+rounding modes and increments, significant and fraction digits, scale, precision when a `Double` or a large integer goes
+through `Decimal` (38 digits; `Int64.min`, `UInt64.max`, subnormals, 0.1 + 0.2, shortest round trip), NaN, infinity,
+negative zero), locale fallback and aliases, the data build (what the scripts drop or get wrong, how the JSON grew by
+8,871 lines, the `LocaleIDData` change), thread safety and `Sendable`, allocations and speed in the hot path, the
+feature flag and `#if ICU` guards, Linux/Windows/CMake, test coverage (what the 50 lines of tests miss), API and
+behaviour changes for current users with the flag on. Each finding: file and line, what is wrong, a reproducing input
+and its output against what ICU gives; severity. Proven by running it where possible (below), not only by reading.
+
+**2. Differential testing, measured.** Build the PR with the flag on, in release. A harness (its code in
+`Verification/swift-foundation-pr2515/`, committed; the build in `/tmp`) formats seeded random inputs (integers of every
+size, doubles from the full range and near rounding edges, `Decimal`s) with each option the new path supports, in every
+locale the PR's data has, 4 ways: the PR's new path, the PR's ICU path (the same build, flag off or the ICU formatter
+directly), icu4s (the formatter with the same options: `DecimalFormatter` / `NumberOptionsFormatter`), and ICU4C 80
+(`experiments/02-icu4c-manifest/work`, the oracle). Count same / different for each pair; classify every kind of
+difference by cause (the PR's bug, icu4s's bug, CLDR version of each side's data, ICU's behaviour, a deliberate
+difference) with an example each. A difference that is an icu4s bug: written up in the report and in `QUESTIONS.md`
+with its input, not fixed tonight (the user decides). An ICU4C bug found: the usual write-up in `Docs/ICU4C-bugs`.
+
+**3. Side by side, the parts that compare** (the APIs differ, the work inside does not): the data (format, what is
+precomputed, bytes for all locales and for one, how a locale and its numbering system are found), pattern handling
+(build time against icu4s's), rounding and digits (`Decimal` against icu4s's `DecimalNumber`), grouping, the sign and
+affixes, the conversion of `Double` and integers, the numbering systems, the hot path (allocations, copies, String
+building). For each: what each side does, which is right where they differ, which is smaller and faster, and what one
+could take from the other.
+
+**4. Size and speed, measured on this machine** (decision 190's way of measuring: stripped release, content):
+an app formatting integers and doubles in one locale with the PR's new path, with its ICU path, and with icu4s
+(`Scripts/bench-numbers.py`'s apps); the data bytes of each for 1 locale and for all. Speed: the PR's own benchmark
+(`Benchmarks/.../BenchmarkNumberFormat.swift`) and the same cases in icu4s's benchmark (creation and per-format time),
+the same inputs, best of 5; reported with ▲ N× faster / ▼ N× slower.
+
+**Rules.** No change to icu4s's library code in this task (an evaluation); no change in any other repository. If the
+PR does not build or the flag cannot be turned on, say why, review by reading, and still do parts 3 and 4 as far as
+possible.
+
+**The report.** `~/Projects/dra8an/Docs/Swift-Foundation-PRs/PR-2515-number-formatting-2026-12-10.md` (a new folder, with
+a README index as the other bug folders): an evaluation on top (one page: how good the PR is, its main problems, how it
+compares with icu4s, what each could take from the other), then the review findings by severity, then the measured
+comparison tables (same/different counts with the classified kinds, size, speed), then the side-by-side of part 3. A
+pointer to it and the summary numbers in the morning summary; the harness's results in
+`Verification/swift-foundation-pr2515/`.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
