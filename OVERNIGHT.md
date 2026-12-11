@@ -21,6 +21,8 @@ after each). Planned end about 04:30.
 - 17:17 started; pre-flight: git clean, not behind origin/main, 1.6 TB free, ICU4C oracle, work/cldr, work/cldr-production
   and the release icu4s-verify present.
 - 17:40 T29 done (25 min of its 1–2 h): the list of who named each public name, `Verification/public-names-audit.md`.
+- 22:58 seed 44 (22:00-22:50): no new kind: usage (solar-mass in stones beyond 64 bits), ranges, units (unit/generic),
+  bidi (5 ltr/rtl texts, all the mark after a paired bracket N0 resolved; checked through compare_bidi.py).
 - 22:08 seed 43 (21:10-22:00): no new kind: usage (earth-mass beyond 64 bits, cup-jp below a power of ten), ranges
   (rounding-mode-unnecessary on doubles both ways, ICU's approximate scaled double), bidi (an ltr and an rtl text: the mark
   after a paired bracket N0 resolved), the known transliteration rule kinds.
