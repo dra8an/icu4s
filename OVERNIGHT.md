@@ -12,16 +12,17 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-10: started 17:17 (the user's /overnight, no end time), planned end about 04:30 (the queue T29, T30, then
 the final checks, the morning summary, the fallback list). caffeinate: task bx0pf9v5d (until about 06:30). Retry job:
 b46d9cde (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-10/.
-Now: T30 running (since 17:41, expected end about 00:45). Working notes: /tmp/overnight-2026-12-10/pr2515/findings.md
-(read it after a context reset). Done: the PR read; harness (debug) built; set s1 run 4 ways; the PR's generator rerun on
-public CLDR 48 (does not reproduce the committed data). Next: more seeds and edge sets, B1-B3 details, the ICU4C scale bug,
-size and speed (release link problem), the report.
+Now: T30 running (since 17:41, expected end about 00:45). Working notes: /tmp/overnight-2026-12-10/pr2515/findings.md.
+Done: review, 3 random seeds + 4 edge sets four ways, attributed runs, speed, size, the PR generator on public CLDR 48, an
+ICU4C bug written up. Now: writing the report (Docs/Swift-Foundation-PRs/), until about 19:00.
 
 ### Run log, 2026-12-10
 
 - 17:17 started; pre-flight: git clean, not behind origin/main, 1.6 TB free, ICU4C oracle, work/cldr, work/cldr-production
   and the release icu4s-verify present.
 - 17:40 T29 done (25 min of its 1–2 h): the list of who named each public name, `Verification/public-names-audit.md`.
+- 18:19 T30: edge sets, seeds 2-3, attributed runs, speed and size measured; ICU4C bug (scale dropped past 34 digits)
+  written up in Docs/ICU4C-bugs; writing the report.
 - 18:01 T30: set s1 compared 4 ways (4.8M lines each); 3 new-path bugs (B1-B3), data not reproducible from public
   CLDR 48 (D1), 4 cases where ICU is wrong and the new path right.
 - 17:41 T30 started: the PR cloned into /tmp (head 69869e69, unchanged); read NumberPatternFormatter, the lookup, the
