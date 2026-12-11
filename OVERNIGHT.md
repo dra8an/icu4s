@@ -624,6 +624,25 @@ In order; each item is small, committed on its own, and can stop at any point.
 | T29 who named each public name | done | `Verification/public-names-audit.md`: 380 public names (234 types, 146 initializer label lists) and the 162 data C types; 327 chosen alone, 256 of them never put to the user: **156 names of my own** (76 types, 80 initializers; the first section, the one to review), 50 only mentioned in a decision about something else, 50 the same name as ICU4X or ICU4C; 34 H3 labels and 33 recorded as chosen alone; the user chose or approved 16 in a decision about the name, named 9, approved 28 with a recommendation; the 108 rows that a decision names read by hand; every ICU4C/ICU4X counterpart checked in the clones; no renames, no suggestions | (this commit) |
 | T30 swift-foundation PR 2515 | done | report: `Docs/Swift-Foundation-PRs/PR-2515-number-formatting-2026-12-10.md`. 14.7M formats per side, 4 ways (PR new path, PR ICU 76 path, ICU4C 80, icu4s), 1,000 locales: the formatting logic matches ICU everywhere but 2 small bugs ("0." for "." with zero integer digits; scale/increment wrong past 38 digits); attributes identical (182k); ▲ 1.1–2.1× faster than its ICU path, close to icu4s (PR ▲ 1.4× on significant digits and scientific, icu4s ▲ 1.3× on integers). High: the committed data is not public CLDR 48 (the PR's generator on public CLDR 48 gives 984 locales, not 1,071, and other values) and changes fr-CH (decimal ".") and syr ("1-"); no test runs the new path; compact returns a placeholder. 4 inputs where ICU is wrong and the PR right. New ICU4C bug written up (scale dropped past 34 digits) | (no commit: the user's rule) |
 
+Nothing parked. **Decided alone** (T29 in `QUESTIONS.md`, "Decided alone during the run"; T30 only here, as the user's
+rule for T30 commits nothing of it):
+- T29: who named a name is read from the records only (first commit, the user's typed messages, decisions); the 108 rows
+  a decision names were read by hand (17 about the name, 29 approved with a recommendation, 62 only mentioned).
+- T30: two test-only changes in the /tmp clone of swift-foundation (the flag from `T30_NEW_PATH`; one buffer slice in
+  `UnlocalizedNumbers.swift` so that main builds with Swift 6.4.2); correctness in a debug build, speed in a release build
+  with `-enable-testing` (the only way it links with 6.4.2); `printfScientific` left out of the cases (it is `package`).
+- T30: the ICU4C bug found (a scale such as 0.5 dropped when the product needs more than 34 digits) is written up in
+  `~/Projects/dra8an/Docs/ICU4C-bugs/numbers/` with a Jira draft and a program; **no row added to
+  `Verification/known-differences.md`** (T30 commits nothing): for the user.
+
+**For the user to decide:**
+- T29: the 156 names of my own never put to you (`Verification/public-names-audit.md`, first section), one by one.
+- T30: whether to send the PR's author any of the report (nothing was posted), and whether to add the ICU4C bug's row to
+  `known-differences.md` and file its Jira report.
+- T30, for icu4s (no action taken): the PR is ▲ 1.4–1.5× faster than icu4s's `NumberOptionsFormatter` for significant
+  digits and scientific notation (it writes into one buffer of computed size) and parses patterns at build time (icu4s:
+  5.3 µs to make a skeleton formatter); icu4s is ▲ 1.25–1.3× faster for integers. Possible overnight work later.
+
 **The run from 2026-12-07 17:03 to 19:30** (the queue T25–T28 and the final checks done; the run log below has the details).
 
 | Task | Status | Numbers | Commit |
