@@ -12,15 +12,18 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-10: started 17:17 (the user's /overnight, no end time), planned end about 04:30 (the queue T29, T30, then
 the final checks, the morning summary, the fallback list). caffeinate: task bx0pf9v5d (until about 06:30). Retry job:
 b46d9cde (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-10/.
-Now: the fallback list, item 2: seed 42 again for units and numbers, then MONKEY_SEED 43..49 in full, one after the other
-(/tmp/overnight-2026-12-10/seeds2.sh, log seeds2.log; each seed's monkey outputs kept in /tmp/overnight-2026-12-10/seedN/; each about 50 min; no new seed after 03:30; results and logs per seed in /tmp, the generated files restored
-after each). Planned end about 04:30.
+Now: the fallback list, item 2: seeds 42-49 done (no new kind); seed 50 in full since 03:02, until about 03:55
+(/tmp/overnight-2026-12-10/seeds3.sh, log seeds2.log, outputs in seed50/). Then: its check, the morning summary, the end
+of the run (retry job and caffeinate stopped). Planned end about 04:30.
 
 ### Run log, 2026-12-10
 
 - 17:17 started; pre-flight: git clean, not behind origin/main, 1.6 TB free, ICU4C oracle, work/cldr, work/cldr-production
   and the release icu4s-verify present.
 - 17:40 T29 done (25 min of its 1–2 h): the list of who named each public name, `Verification/public-names-audit.md`.
+- 03:05 seed 49 (02:12-03:02): no new kind: collation lt dot above, usage (parsec beyond 64 bits), bidi (FSI ended by a
+  paragraph separator 2, the mark after a bracket 3, the angle bracket synonym 1). Seeds 42-49 done; seed 50 started
+  (seeds3.sh, until about 03:55), then the end of the run.
 - 02:14 seed 48 (01:22-02:12): no new kind: collation lt dot above (7 lines), bidi (angle bracket synonym 3 texts, FSI
   ended by a paragraph separator 1, the mark after a bracket 1), usage, ranges, units known.
 - 01:27 seed 47 (00:31-01:22): no new kind: collation numeric after an equal prefix (fullwidth 1 then an untailored
