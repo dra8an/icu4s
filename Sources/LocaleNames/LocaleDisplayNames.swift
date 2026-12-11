@@ -37,9 +37,8 @@ public struct LocaleNamesFormatter: Sendable {
 
     init(languages: TableReader, scripts: TableReader, regions: TableReader, names: TableReader, locale: String, options: DisplayNameOptions) {
         self.options = options
-        var codes = CodeNameLookup(languages: languages, scripts: scripts, regions: regions, locale: locale, options: options)
         // Another form of a code of a language, as ICU4C's Locale gives it.
-        codes.canonical = { LocaleParts($0)?.name }
+        let codes = CodeNameLookup(languages: languages, scripts: scripts, regions: regions, locale: locale, options: options, canonical: { LocaleParts($0)?.name })
         self.codes = codes
         let source = NameSource(names, kind: "names/locales", locale: locale)
         self.names = source
@@ -54,7 +53,7 @@ public struct LocaleNamesFormatter: Sendable {
             (open, replaceOpen, close, replaceClose) = ("(", "[", ")", "]")
         }
         // The context transforms of variants, keys and key values.
-        var flags = codes.capitalize + [false, false, false]
+        var flags = [codes.capitalize.languages, codes.capitalize.scripts, codes.capitalize.regions, false, false, false]
         if options.capitalization == .uiListOrMenu || options.capitalization == .standalone {
             let place = options.capitalization == .uiListOrMenu ? 0 : 1
             for usage in 3..<6 { flags[usage] = source.capital(6 << 28 | 2 * usage + place) }
@@ -65,7 +64,6 @@ public struct LocaleNamesFormatter: Sendable {
     static func number(_ name: String) -> Int { CodeNameLookup.number(name) }
     static func scriptKey(_ code: String) -> Int? { CodeNameLookup.scriptKey(code) }
     static func regionKey(_ code: String) -> Int? { CodeNameLookup.regionKey(code) }
-    static var currentRegions: [String: String] { CodeNameLookup.currentRegions }
 
     func languageName(_ code: String, form: Int) -> String? { codes.languageName(code, form: form) }
     func adjusted(_ text: String, usage: Int) -> String { codes.adjusted(text, capital: capitalize[usage]) }

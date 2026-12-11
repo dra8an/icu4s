@@ -39,7 +39,7 @@ public struct DisplayNameOptions: Sendable {
 }
 
 /// The names of one kind in one locale.
-package struct NameSource: Sendable {
+package final class NameSource: Sendable {
     package let table: TableReader, start: Int?, requested: String, isComplete: Bool
 
     package init(_ table: TableReader, kind: String, locale: String) {
@@ -62,33 +62,34 @@ package struct NameSource: Sendable {
 }
 
 /// The names of languages, scripts and regions in one locale, with settings: what the public values are made of.
-package struct CodeNameLookup: Sendable {
+/// Read-only state in a final class with lets, so that the public values are one reference and have no copy code of
+/// their own (as a struct of 9 fields it cost every app with DisplayNames 2,784 bytes of copy code; 2026-12-10).
+package final class CodeNameLookup: Sendable {
     package let options: DisplayNameOptions
     /// The kinds of names that the value has.
     package let languages: NameSource?, scripts: NameSource?, regions: NameSource?
     /// A capital in the context of the settings: for languages, for scripts, for regions.
-    package let capitalize: [Bool]
+    package let capitalize: (languages: Bool, scripts: Bool, regions: Bool)
     /// The language of the locale of the names, for its rules of capital letters.
     package let language: String
     /// Another form of a code of a language that has no name ("en-GB" as "en_GB"). The product LocaleNames
     /// gives the one of ICU4C; without it, a simple one.
-    package var canonical: (@Sendable (String) -> String?)?
+    package let canonical: (@Sendable (String) -> String?)?
 
-    package init(languages: TableReader? = nil, scripts: TableReader? = nil, regions: TableReader? = nil, locale: String, options: DisplayNameOptions) {
+    package init(languages: TableReader? = nil, scripts: TableReader? = nil, regions: TableReader? = nil, locale: String, options: DisplayNameOptions,
+                 canonical: (@Sendable (String) -> String?)? = nil) {
         self.options = options
-        self.languages = languages.map { NameSource($0, kind: "names/languages", locale: locale) }
-        self.scripts = scripts.map { NameSource($0, kind: "names/scripts", locale: locale) }
-        self.regions = regions.map { NameSource($0, kind: "names/regions", locale: locale) }
+        self.canonical = canonical
+        let languages = languages.map { NameSource($0, kind: "names/languages", locale: locale) }
+        let scripts = scripts.map { NameSource($0, kind: "names/scripts", locale: locale) }
+        let regions = regions.map { NameSource($0, kind: "names/regions", locale: locale) }
+        (self.languages, self.scripts, self.regions) = (languages, scripts, regions)
         language = String(locale.prefix(while: { $0 != "-" && $0 != "_" && $0 != "@" })).lowercased()
         // The context transforms. Each is in the kind of the names that it is for.
-        var flags = [false, false, false]
-        if options.capitalization == .uiListOrMenu || options.capitalization == .standalone {
-            let place = options.capitalization == .uiListOrMenu ? 0 : 1
-            flags[0] = self.languages?.capital(14 << 28 | place) ?? false
-            flags[1] = self.scripts?.capital(14 << 28 | place) ?? false
-            flags[2] = self.regions?.capital(15 << 11 | place) ?? false
-        }
-        capitalize = flags
+        let place = options.capitalization == .uiListOrMenu ? 0 : options.capitalization == .standalone ? 1 : nil
+        capitalize = place.map { place in
+            (languages?.capital(14 << 28 | place) ?? false, scripts?.capital(14 << 28 | place) ?? false, regions?.capital(15 << 11 | place) ?? false)
+        } ?? (false, false, false)
     }
 
     /// The number of a code in a key (the same as name_number28 of DataBuild/tables.py).
@@ -151,7 +152,7 @@ package struct CodeNameLookup: Sendable {
         if options.shortNames, let found = languageName(code, form: 1) { return found }
         if let found = languageName(code, form: 0) { return found }
         // An old code that ICU4C's code knows (uloc_getCurrentLanguageID): the name of the code in its place.
-        if let current = CodeNameLookup.currentLanguages[code], let found = languageName(current, form: 0) { return found }
+        if let current = CodeNameLookup.current(code, CodeNameLookup.oldLanguages), let found = languageName(current, form: 0) { return found }
         // (Locale::createCanonical of ICU4C. Of what it does, 2 things are here: the old codes of CLDR, and the
         // form of the identifier, "en-GB" as "en_GB".)
         if !code.contains("_"), let other = languageName(code, form: 15) ?? (canonical ?? CodeNameLookup.usualForm)(code), other != code {
@@ -163,7 +164,7 @@ package struct CodeNameLookup: Sendable {
 
     package func languageDisplayName(_ code: String) -> String? {
         if code == "root" || code.contains("_") { return code }
-        return localeIdName(code, substitute: options.substitute).map { adjusted($0, capital: capitalize[0]) }
+        return localeIdName(code, substitute: options.substitute).map { adjusted($0, capital: capitalize.languages) }
     }
 
     /// The key of a script. "Latn": a capital and 3 small letters. As in ICU4C, a code in another form has no name.
@@ -189,7 +190,7 @@ package struct CodeNameLookup: Sendable {
     }
 
     package func scriptDisplayName(_ code: String) -> String? {
-        scriptName(code).map { adjusted($0, capital: capitalize[1]) }
+        scriptName(code).map { adjusted($0, capital: capitalize.scripts) }
     }
 
     package func regionName(_ code: String) -> String? {
@@ -198,18 +199,31 @@ package struct CodeNameLookup: Sendable {
         if options.shortNames, let found = find(1, key) { return found }
         if let found = find(0, key) { return found }
         // An old code that ICU4C's code knows (uloc_getCurrentCountryID): the name of the code in its place.
-        if let current = CodeNameLookup.currentRegions[code], let found = find(0, CodeNameLookup.regionKey(current)) { return found }
+        if let current = CodeNameLookup.current(code, CodeNameLookup.oldRegions), let found = find(0, CodeNameLookup.regionKey(current)) { return found }
         return options.substitute ? code : nil
     }
 
     package func regionDisplayName(_ code: String) -> String? {
-        regionName(code).map { adjusted($0, capital: capitalize[2]) }
+        regionName(code).map { adjusted($0, capital: capitalize.regions) }
     }
 
-    /// The old codes that ICU4C has in its code (uloc.cpp), and the codes in their place.
-    package static let currentLanguages = ["in": "id", "iw": "he", "ji": "yi", "jw": "jv", "mo": "ro"]
-    package static let currentRegions = ["AN": "CW", "BU": "MM", "CS": "RS", "DD": "DE", "DY": "BJ", "FX": "FR", "HV": "BF", "NH": "VU", "RH": "ZW", "SU": "RU",
-                                         "TP": "TL", "UK": "GB", "VD": "VN", "YD": "YE", "YU": "RS", "ZR": "CD"]
+    /// The old codes that ICU4C has in its code (uloc.cpp), each followed by the code in its place: "in" is "id", "AN"
+    /// is "CW". As text, not a dictionary: a dictionary cost about 1.9 KB of code and data (2026-12-10).
+    package static let oldLanguages: StaticString = "inidiwhejiyijwjvmoro"
+    package static let oldRegions: StaticString = "ANCWBUMMCSRSDDDEDYBJFXFRHVBFNHVURHZWSURUTPTLUKGBVDVNYDYEYURSZRCD"
+
+    /// The code in place of an old code of 2 letters, from `oldLanguages` or `oldRegions`; nil when the code is not old.
+    package static func current(_ code: String, _ pairs: StaticString) -> String? {
+        let utf8 = code.utf8
+        guard utf8.count == 2, let first = utf8.first, let second = utf8.last else { return nil }
+        let table = UnsafeBufferPointer(start: pairs.utf8Start, count: pairs.utf8CodeUnitCount)
+        var index = 0
+        while index + 4 <= table.count {
+            if table[index] == first && table[index + 1] == second { return String(decoding: table[index + 2 ..< index + 4], as: UTF8.self) }
+            index += 4
+        }
+        return nil
+    }
 }
 
 // The public values: one type for each kind of code, as ICU4X's LanguageDisplayNames, ScriptDisplayNames and
