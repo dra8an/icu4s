@@ -12,14 +12,15 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-10: started 17:17 (the user's /overnight, no end time), planned end about 04:30 (the queue T29, T30, then
 the final checks, the morning summary, the fallback list). caffeinate: task bx0pf9v5d (until about 06:30). Retry job:
 b46d9cde (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-10/.
-Now: the queue is done (T29, T30). Next: the final checks (full swift test, full verify-icu4c.sh), then the fallback list.
+Now: the final checks: full swift test (started 18:26, until about 18:40; log /tmp/overnight-2026-12-10/swift-test.log), then the
+full verify-icu4c.sh (about 50 min), then the fallback list.
 
 ### Run log, 2026-12-10
 
 - 17:17 started; pre-flight: git clean, not behind origin/main, 1.6 TB free, ICU4C oracle, work/cldr, work/cldr-production
   and the release icu4s-verify present.
 - 17:40 T29 done (25 min of its 1–2 h): the list of who named each public name, `Verification/public-names-audit.md`.
-- 18:31 T30 done (50 min of its 5-7 h): the report in Docs/Swift-Foundation-PRs/; the final checks start.
+- 18:24 T30 done (43 min of its 5-7 h): the report in Docs/Swift-Foundation-PRs/; the final checks start.
 - 18:19 T30: edge sets, seeds 2-3, attributed runs, speed and size measured; ICU4C bug (scale dropped past 34 digits)
   written up in Docs/ICU4C-bugs; writing the report.
 - 18:01 T30: set s1 compared 4 ways (4.8M lines each); 3 new-path bugs (B1-B3), data not reproducible from public
@@ -534,7 +535,7 @@ up; each "the user" row has a decision number that says so.
 
 ### T30. swift-foundation PR 2515 (number formatting from CLDR data without ICU): a deep comparison with icu4s, and a review of the PR on its own
 
-- Status: done (18:31): the report `~/Projects/dra8an/Docs/Swift-Foundation-PRs/PR-2515-number-formatting-2026-12-10.md`
+- Status: done (18:24): the report `~/Projects/dra8an/Docs/Swift-Foundation-PRs/PR-2515-number-formatting-2026-12-10.md`
   (with a README index); nothing of it committed (the user's rule); harness and raw results in /tmp/overnight-2026-12-10/pr2515/
 - From: the user, 2026-12-10 17:10: "Compare that to what we did and give me an evaluation. It is different API so we may
   not compare apples to apples, but I still think there are part of code that can compare ... I want extremely deep
