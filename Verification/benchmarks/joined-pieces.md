@@ -93,4 +93,28 @@ ones that cost.
 
 ## The fixes (in the order of what they cost the user)
 
-(below)
+Each measured against the code before T32 (`Tests/Benchmark`, best of 3; size with `Scripts/app-size.py`, a worktree of
+the commit before as the reference), each checked with its component of `Scripts/verify-icu4c.sh` (all as committed).
+
+| Place | What changed | Speed | Size | Kept? |
+|---|---|---|---|---|
+| `NumberRanges` (`range`, `rangePattern`) | the result joined once into a text of its exact size (with Numbers' `copyUTF8`, out of line once), not with `+` step by step; the range pattern looked up without an array and a lazy map | `number.range` ▲ 1.15× (de, en, ja), ▲ 1.03× (ar); now faster than ICU4C in de, en, ja (523–542 ns against 568–575) | number-range app +1,284 (in line at two places it was +3,012) | **yes** (4f3bef90) |
+| `CaseMapper.greekUppercase` | UTF-8 written into a temporary buffer with `encodeUTF8`, as the other languages' fast path does, not a scalar at a time; the body out of line (the buffer's stack and heap paths would each get a copy) | `case.upper.el` ▲ 1.62× (182 → 114 ns; ICU4C 94: was ▼ 1.94×, now ▼ 1.21×) | casemap app +1,232 (+3,740 with the body twice) | **yes** (ec983625) |
+| `Transliteration` (`Chars.string`) | a text of valid scalars made with Core's `string(fromScalars:)` (one pass of UTF-8), not a scalar at a time; a text with surrogates from escapes keeps the old path | `translit.any-latin-ascii` ▲ 1.06–1.12× | about +560 (the app also carries the Greek change); normalization, IDNA, spoof, StringPrep unchanged (extending Core's function for surrogates instead added 120 bytes to each of them for nothing) | **yes** (d394020e) |
+| `icuSimpleFormat` (Core) | walked as bytes twice (the size, then the text written once), with overloads for 1 and 2 values (no array) | units ▲ 1.08–1.12×, zone locations ▲ 1.04–1.11×, short zone names ▲ 1.03–1.06× | **+1.2 KB in every app** (Core's package code ships in all of them; +1.8 KB at first): the reference app, which formats nothing, 57,682 → 58,892 | **no**: decision 190 forbids code in apps that do not use it. Reserving the room before the old appends instead (+168 bytes) gained nothing (▼ 1.01×). For the user |
+| `DatePatternFormatter.format` | (1) the room reserved from the pattern; (2) the pieces written into a 256-byte buffer | (1) ▼ 1.06× (a date that fits a small string was made to allocate); (2) long patterns ▲ 1.02–1.12×, short ones, intervals and zones ▼ 1.02–1.13× | | **no**: slower overall |
+| `NumberWriter.withAffixes` | prefix, number, exponent and suffix written into one buffer (T31's first version) | no measurable gain over appending with room reserved | +1 KB in every number app | **no** (T31) |
+| `MessageFormat.format`, `ZoneNameFormat.text`, `RelativeTimeFormatter.format` | read: they already reserve their room or join 2–4 pieces | | | not changed: the pattern of the fixes above (many tiny pieces, a digit or a scalar at a time) is not there |
+| `CharacterNames.name(of:)` | read: names are already written into a stack buffer; the appends are in the names of the ranges ("CJK UNIFIED IDEOGRAPH-" and hex), a few ns | | | not changed |
+
+**Where else a text is built a scalar at a time** (`String.UnicodeScalarView()`), not in any row's profile, so not
+changed: case mapping's slow paths (by code points: a text that is not contiguous UTF-8) and `fold`, title case of a
+segment, normalization's slow path, the splitting of marked range patterns, the parsing of number patterns and styles
+(made once per formatter), spelled-out rule syntax (made once), StringPrep's spans, person names, display names'
+capitalization, the CJ dictionary's fragments.
+
+**What the survey teaches**: writing once into a text of known size pays where a text is made of many tiny pieces (a
+digit, a scalar at a time: numbers in T31, Greek, transliteration), not where it is a few medium ones (dates, messages,
+zone names), and only when the size is exact (an upper bound above 15 bytes makes short texts allocate). Every such
+change must keep its code out of line once (closures inlined at each use, or on both paths of a temporary buffer, cost
+1–3 KB) and away from Core (its package code is in every app).

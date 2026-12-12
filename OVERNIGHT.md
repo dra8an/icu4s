@@ -12,11 +12,13 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-11: started 17:02 (the user's /overnight, no end time), planned end about 10:00 on 2026-12-12 (the queue
 T33, T31, T32, then the final checks, the morning summary, the fallback list). caffeinate: task beq048j56 (until about
 12:00). Retry job: b3733da1 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-11/.
-Now: T32 running since 18:38: step 1, the survey: every benchmark row slower than ICU4C (by 10% or more) sampled alone, the share of
-its time in building text piece by piece (/tmp/overnight-2026-12-11/t32/survey.py, survey.txt; until about 18:50).
+Now: the final checks, from 19:22: the full swift test (about 4 min), then the full Scripts/verify-icu4c.sh (about 50 min,
+until about 20:20).
 
 ### Run log, 2026-12-11
 
+- 19:22 T32 done (44 min): the survey of 110 rows; 3 fixes kept (ranges ▲ 1.15×, Greek ▲ 1.62×, transliteration ▲ 1.08×),
+  icuSimpleFormat not kept (+1.2 KB in every app, for the user), dates and the affixes not faster. Queue empty: final checks.
 - 18:38 T31 done (47 min of its 4–6 h): number formatting ▲ 1.13–2.36×, faster than the PR on all its cases; number
   apps +3.6 KB (currency near the line).
 - 17:50 T33 done (46 min of its 4–9 h): Hebrew ▲ 1.35–1.80× (▲ 5.2× vs ICU4C), apps −1.8 KB, equal on every day; the
@@ -738,7 +740,9 @@ against ICU4C and against the PR's new path (▲/▼). Each step committed when 
 
 ### T32. Text joined from pieces elsewhere: find it, measure it, fix what pays
 
-- Status: running since 18:38 (survey until about 19:30)
+- Status: done (19:22): survey `Verification/benchmarks/joined-pieces.md`; fixed: number ranges ▲ 1.15× (4f3bef90), Greek upper
+  case ▲ 1.62× (ec983625), transliteration ▲ 1.06–1.12× (d394020e); not kept: icuSimpleFormat (▲ 1.08–1.12× units but +1.2 KB
+  in every app), dates (slower), withAffixes (no gain).
 - From: the user, 2026-12-11: "can you try to find if we are doing the same error with joining pieces elsewhere?"
 - Estimate: the survey about 1–2 h; the fixes timeboxed, about 1 h each, the slowest first
 
@@ -773,12 +777,14 @@ In order; each item is small, committed on its own, and can stop at any point.
 |---|---|---|---|
 | T33 the Hebrew calendar on fast-world-calendars | done | `Verification/benchmarks/hebrew-fast.md`. The port is exact: the same as the old code (your swift-foundation) on all 730,000,001 days of the valid range, the same as ICU4C 80 on 28.2M days up to ICU's year limit. Speed (ns, old → new, ICU4C): day → date 31.1 → 23.0 (▲ 1.35×; ICU4C 119.0, ▲ 5.2×), back 52.2 → 48.5 (▲ 1.08×; ICU4C 90.8), far days 51.8 → 28.8 (▲ 1.80×); a Hebrew date format 328 → 281 ns (▲ 1.17×). Size: apps that link the engines −1.8 KB, others 0. The blog's 2 ICU bugs (ICU-23007): in macOS 27.2's ICU 78.1 (negative years; years from 88,369), not in ICU4C 80, and icu4s never had them. The repo's Gregorian (▲ 2× on 3 ns), time and weekday code: not worth porting (under 1% of a date format) | b99bd025, dcfeb1ea, fba81850 |
 | T31 the PR's number speed-ups | done | `Verification/benchmarks/t31-number-writer.md`. NumberWriter writes a number once into a text of its exact size; the locale looked up once per formatter; a Double's digits by `description`. The PR's cases ▲ 1.23–2.26× (3 significant digits 431 → 213 ns, scientific 341 → 198, Int 200 → 147): faster than the PR's new path in all of them. The corpora's rows: decimal and percent ▲ 1.13–1.28× (now ▲ 1.5–1.6× faster than ICU4C), currency ▲ 1.12–1.15×, skeleton ▲ 1.07–1.16× (still ▼ 1.17× vs ICU4C). Creating a formatter ▲ 1.1–2.1×. Number apps +3.6 KB of code; currency near decision 190's line. Patterns parsed at build time: not taken (3.5% of creating a formatter). `numbers`, `units`, `messageformat` as committed | 58348f8b |
+| T32 text joined from pieces elsewhere | done | `Verification/benchmarks/joined-pieces.md`: every row ≥ 10% slower than ICU4C sampled alone (110 rows); the share in building text piece by piece, by function. Kept: number ranges ▲ 1.15× (now faster than ICU4C in de en ja; range apps +1,284 B), Greek upper case ▲ 1.62× (case apps +1,232 B), transliteration ▲ 1.06–1.12× (about +560 B). Not kept: `icuSimpleFormat` (units ▲ 1.08–1.12×, zones ▲ 1.03–1.11×, but +1.2 KB in every app: Core), dates (slower either way), the affixes in one buffer (no gain). Each with its ICU4C comparison as committed | 4f3bef90, ec983625, d394020e |
 
 **Decided alone** (rows in `QUESTIONS.md`, "Decided alone during the run"):
 - T33: `Hebrew` refuses years beyond ±5,000,000 (the new arithmetic's 32-bit range; the valid range is ±1 million years).
 - T33: the fast Gregorian algorithm not put into `PlainDate`'s engine (your swift-foundation code): ▲ 1.09× only, and a second algorithm beside Foundation's Julian path.
 
 **For the user:**
+- T32: `icuSimpleFormat` written once into a text of exact size makes units ▲ 1.08–1.12× and zone names ▲ 1.03–1.11× faster but adds 1.2 KB to every app (Core's package code is in all of them, even an app that formats nothing). Not taken under decision 190; yours if you want it.
 - T31, decision 190 near the line: the currency formatter gains ▲ 1.13× in formatting (▲ 1.49× in creating) for +3,572 bytes of code (3.7%/KB on formatting); the writer is shared by all number formatters, so it is kept for all. Revert or keep: yours.
 - The fast Gregorian day → date (Ben Joffe, Boost licence) is 1.5 ns against 3.25 ns for Foundation's `_CalendarGregorian.yearMonthDayFromJulianDay`: something for swift-foundation itself, if you want it there.
 
