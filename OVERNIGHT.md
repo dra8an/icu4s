@@ -703,7 +703,7 @@ numbers. The report has a table: algorithm, icu4s's place, before, after, ICU4C,
 
 ### T31. Number formatting: take the speed-ups of swift-foundation PR 2515
 
-- Status: queued (2026-12-11)
+- Status: running since 17:51 (expected end about 23:00)
 - From: the user, 2026-12-11, after T30's report: "lets take anything from them that can speed us up"
 - Estimate: about 4–6 h
 
