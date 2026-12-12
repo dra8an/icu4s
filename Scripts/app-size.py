@@ -190,6 +190,15 @@ print(SpelledOutNumberFormatter(.cardinal, locale: "de")!.format(Int(CommandLine
 let date = try! PlainDate(year: .extended(Int32(CommandLine.arguments.count) + 2023), month: .new(1), day: 5, calendar: Gregorian())
 print(date.weekday, date.dayOfYear)
 ''', []),
+    # Overnight T33: the Hebrew calendar, as a PlainDate and in date formatting.
+    "plaindate-hebrew": (["Dates"], '''import Dates
+let date = PlainDate.fromRataDie(RataDie(Int64(CommandLine.arguments.count) + 739_160), calendar: Hebrew())
+print(date.extendedYear, date.month.ordinal, date.day, date.dayOfYear, date.daysInMonth)
+''', []),
+    "date-hebrew": (["DatePatterns", "Calendars"], '''import DatePatterns
+import Calendars
+print(DatePatternFormatter(date: .long, calendar: .hebrew, locale: "de").format(secondsSince1970: Double(CommandLine.arguments.last!) ?? 1_700_000_000))
+''', []),
     "plaindate-iso": (["Dates", "DateParsing"], '''import Dates
 import DateParsing
 let date = PlainDate(iso8601: CommandLine.arguments.last!, calendar: Gregorian())
