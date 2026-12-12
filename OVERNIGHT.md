@@ -12,11 +12,12 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-11: started 17:02 (the user's /overnight, no end time), planned end about 10:00 on 2026-12-12 (the queue
 T33, T31, T32, then the final checks, the morning summary, the fallback list). caffeinate: task beq048j56 (until about
 12:00). Retry job: b3733da1 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-11/.
-Now: the fallback list, item 2: seeds 51-65 done (one new kind, seed 64, recorded); seed 66 since 08:55, the last (until about
-09:45; /tmp/overnight-2026-12-11/verify-seed66.log). Then the end of the run. Planned end about 10:00.
+Now: **No run in progress.** The run of 2026-12-11 ended 2026-12-12 09:44; the morning summary below.
 
 ### Run log, 2026-12-11
 
+- 09:44 seed 66 (08:55-09:44): no new kind (collation lt dot above; bidi: FSI ended by a paragraph separator 1, angle bracket
+  synonym 1). End of the run: morning summary current, retry job b3733da1 and caffeinate beq048j56 stopped.
 - 08:55 seed 65 (08:03-08:53): no new kind (bidi: FSI ended by a paragraph separator 2, the mark after a bracket 1). Seed 66
   started (the last; until about 09:45), then the end of the run.
 - 08:07 seed 64 (07:13-08:03): **one new kind**: the spoof bidi skeleton of PDF U+05BA RLI U+05C2 U+0637 U+0300 LRE (right to
@@ -809,7 +810,8 @@ In order; each item is small, committed on its own, and can stop at any point.
 
 ## Morning summary
 
-**The run from 2026-12-11 17:02** (running; the run log under "Now" has the details).
+**The run from 2026-12-11 17:02 to 2026-12-12 09:44** (the queue T33, T31, T32, the final checks and the fallback list done;
+the run log has the details).
 
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
