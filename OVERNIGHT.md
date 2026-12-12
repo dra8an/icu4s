@@ -710,6 +710,9 @@ rule for T30 commits nothing of it):
   `~/Projects/dra8an/Docs/ICU4C-bugs/numbers/` with a Jira draft and a program; **no row added to
   `Verification/known-differences.md`** (T30 commits nothing): for the user.
 
+**After the run, in the daytime: first the review of this run, then continue the T29 names review at batch 2** (QUESTIONS.md,
+"Open", first paragraph; `Verification/public-names-audit.md`, "The review with the user").
+
 **For the user to decide:**
 - T29: the names of my own never put to you (`Verification/public-names-audit.md`, first section), one by one: 116 after
   the correction of 2026-12-11 (the first version said 156; 76 names, 40 of them in the first section, come from your icu-swift).

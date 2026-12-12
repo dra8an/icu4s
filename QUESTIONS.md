@@ -823,6 +823,13 @@ If all is done early: q20's dictionaries (3–4 h) and q31's ICU4X oracle (2–3
 
 ## Open, in the order they will be shown
 
+**In progress, continue here in the next daytime session: the review of T29's names list** (`Verification/public-names-audit.md`,
+its section "The review with the user" has the answers so far and where it stopped). Batch 1 done 2026-12-11 (decisions 239, 240);
+**next: batch 2**, shown but not answered: `ConversionCallback`, `ConversionError`, `ConversionEscape`, `ConverterType`,
+`ConverterUnicodeSet`, `UnicodeSetKind`, `PluralOperandsConvertible`, `DateStyle`, `SkeletonOptions` (all needed by public API:
+keep or rename; show it again). Then the first section's other types (DateTimeFormats on), its initializers, then sections 2–11.
+Before offering "make non-public", check that no public API takes or returns the type.
+
 ### U. To check again later (the user, 2026-12-01)
 
 | # | Question | From |
