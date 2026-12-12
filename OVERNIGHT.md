@@ -18,6 +18,12 @@ loop restores the generated files after each seed: no source edits while it runs
 
 ### Run log, 2026-12-11
 
+- 08:07 seed 64 (07:13-08:03): **one new kind**: the spoof bidi skeleton of PDF U+05BA RLI U+05C2 U+0637 U+0300 LRE (right to
+  left), 1 of 80,000 lines: a trailing LRE counted as left-to-right by `Bidi.isMixedDirection` (ICU4C counts an embedding
+  only through the next character's level), so the isolate is written as its own run and NFD reorders the marks.
+  Recorded in known-differences.md (59857304), not fixed (needs the resolver's explicit levels and N0 results). The rest
+  known (bidi: angle bracket synonym 1, the mark after a bracket 3, FSI ended by a paragraph separator 1). The seed loop
+  stopped at 08:06 (seed 65 runs on, done by hand).
 - 07:15 seed 63 (06:23-07:13): no new kind (bidi: angle bracket synonym 3, the mark after a bracket 4, FSI ended by a paragraph
   separator 2).
 - 06:25 seed 62 (05:33-06:23): no new kind (collation lt dot above; bidi: angle bracket synonym 3, FSI ended by a paragraph
