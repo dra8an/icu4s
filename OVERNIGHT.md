@@ -9,10 +9,16 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 
 ## Now
 
-The run of 2026-12-10: started 17:17 (the user's /overnight, no end time), planned end about 04:30 (the queue T29, T30, then
-the final checks, the morning summary, the fallback list). caffeinate: task bx0pf9v5d (until about 06:30). Retry job:
-b46d9cde (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-10/.
-Now: **No run in progress.** The run of 2026-12-10 ended 2026-12-11 03:53; the morning summary below.
+The run of 2026-12-11: started 17:02 (the user's /overnight, no end time), planned end about 10:00 on 2026-12-12 (the queue
+T33, T31, T32, then the final checks, the morning summary, the fallback list). caffeinate: task beq048j56 (until about
+12:00). Retry job: b3733da1 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-11/.
+Now: T33 running since 17:04 (expected end about 22:00 for the Hebrew part, 01:00 with the survey): step 1, cloning
+fast-world-calendars and reading hebrew/.
+
+### Run log, 2026-12-11
+
+- 17:02 started; pre-flight: git clean, main not behind origin/main (243 ahead), 1.6 TB free, ICU4C oracle, work/cldr,
+  work/cldr-production and icu4s-verify present.
 
 ### Run log, 2026-12-10
 
@@ -631,7 +637,7 @@ pointer to it and the summary numbers in the morning summary; the harness's code
 
 ### T33. The Hebrew calendar with the algorithm of benjoffe/fast-world-calendars; the repo's other algorithms for icu4s
 
-- Status: queued (2026-12-11), first in the queue (then T31, T32)
+- Status: running since 17:04 (expected end about 22:00, 01:00 with the survey)
 - From: the user, 2026-12-11: "there is a faster implementation for hebrew calendar. IT is in this github repo
   https://github.com/benjoffe/fast-world-calendars/tree/main ... Specifically here .../hebrew ... that's all CPP, so
   evaluate if this algirithm works for our Swift implementation. If so, just go, implement, test and benchmark our old
