@@ -12,7 +12,8 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-11: started 17:02 (the user's /overnight, no end time), planned end about 10:00 on 2026-12-12 (the queue
 T33, T31, T32, then the final checks, the morning summary, the fallback list). caffeinate: task beq048j56 (until about
 12:00). Retry job: b3733da1 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-11/.
-Now: T32 starting at 18:38 (expected end about 21:00 for the survey): step 1, the survey of joined pieces.
+Now: T32 running since 18:38: step 1, the survey: every benchmark row slower than ICU4C (by 10% or more) sampled alone, the share of
+its time in building text piece by piece (/tmp/overnight-2026-12-11/t32/survey.py, survey.txt; until about 18:50).
 
 ### Run log, 2026-12-11
 
@@ -737,7 +738,7 @@ against ICU4C and against the PR's new path (▲/▼). Each step committed when 
 
 ### T32. Text joined from pieces elsewhere: find it, measure it, fix what pays
 
-- Status: queued (2026-12-11), after T31 (uses what T31 learns)
+- Status: running since 18:38 (survey until about 19:30)
 - From: the user, 2026-12-11: "can you try to find if we are doing the same error with joining pieces elsewhere?"
 - Estimate: the survey about 1–2 h; the fixes timeboxed, about 1 h each, the slowest first
 
