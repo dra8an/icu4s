@@ -629,6 +629,56 @@ comparison tables (same/different counts with the classified kinds, size, speed)
 pointer to it and the summary numbers in the morning summary; the harness's code and raw results stay in
 `/tmp/overnight-<date>/pr2515/` (named in the report).
 
+### T33. The Hebrew calendar with the algorithm of benjoffe/fast-world-calendars; the repo's other algorithms for icu4s
+
+- Status: queued (2026-12-11), first in the queue (then T31, T32)
+- From: the user, 2026-12-11: "there is a faster implementation for hebrew calendar. IT is in this github repo
+  https://github.com/benjoffe/fast-world-calendars/tree/main ... Specifically here .../hebrew ... that's all CPP, so
+  evaluate if this algirithm works for our Swift implementation. If so, just go, implement, test and benchmark our old
+  implementation vs this new vs ICU. ... Also, browse that repo to see if any other calendar can benefit in speed. So,
+  investigate and report". License: MIT, usable (the user asked; answered). Where: "In icu4s directly" (decision 241, an
+  exception to decision 104).
+- Estimate: the Hebrew part about 3–5 h; the survey of the other algorithms about 1–2 h, and any port it finds worth it
+  about 1–2 h each (timeboxed)
+
+**Getting it (read only).** `git clone https://github.com/benjoffe/fast-world-calendars /tmp/overnight-<date>/fast-world-calendars`;
+note the commit. Its blog posts (benjoffe.com) for the reasoning. Nothing posted anywhere.
+
+**1. Evaluate.** Read `hebrew/` (README, `algorithms/`, the tests and benchmarks): which variants exist, which is fastest
+in the repo's own benchmark (build it with CMake in /tmp if it builds without trouble; it fetches Google Benchmark), the
+range of years each is exact for, its integer widths (does it need 128-bit arithmetic: `util/_portable_int128.hpp`),
+its month numbering against icu4s's (civil order, Tishrei = 1; the leap month codes M05L, and Adar II as known in
+`Verification/known-differences.md`). Write in the report whether it fits Swift as it is, and how.
+
+**2. Implement in icu4s** (decision 241). Today `Hebrew` (`Sources/CalendarEngines/CalendarComplex/Hebrew.swift`) runs on
+`Upstream/HebrewArithmetic.swift`, the user's swift-foundation code that `Scripts/sync-calendars.py` writes (not to be
+edited by hand: leave that file as it is). Put the port in a new file of its own (header: "Ported from
+benjoffe/fast-world-calendars, hebrew/... at <commit>", "Copyright (c) 2026 Ben Joffe", and the MIT permission notice) and
+make `Hebrew` use it; find every other place in icu4s that converts Hebrew dates (date formatting's fields through
+`Sources/Calendars`, the parsers, arithmetic) and move them to it too, so there is one Hebrew arithmetic, not two (no code
+duplication). The upstream file stays only as the test oracle (internal: stripped from apps); `sync-calendars.py` keeps
+writing it, with a note that `Hebrew` no longer runs on it (decision 241). No change of public API.
+
+**3. Test.** The new against the old for every day of the range icu4s supports (both directions: day → year, month,
+day and back), month lengths, leap years, months in a year, adding months; the existing tests (`swift test`); the
+components of `Scripts/verify-icu4c.sh` that reach Hebrew (dates, calendars, calendararithmetic, icu4x): all as
+committed.
+
+**4. Benchmark** (a report in `Verification/benchmarks/hebrew-fast.md`): the old (upstream), the new, and ICU4C (its
+Hebrew calendar called as a Swift app would: `ucal_setMillis` and `ucal_get` for the fields, `ucal_set` and
+`ucal_getMillis` back) on the same inputs, both directions, release builds; factors as ▲ N× faster / ▼ N× slower;
+the repo's own C++ numbers as context. Size (decision 190): `Scripts/app-size.py` for an app with Hebrew dates and for
+one without, before and after: at least 5% faster per KB added; nothing added to apps without Hebrew. If the new one is
+not faster in Swift, or not exact, it is not committed: the report says why.
+
+**5. The rest of the repo.** For each of `gregorian/`, `weekday/`, `time/`, `easter/`: where icu4s does the same thing
+(the Gregorian family's day ↔ year, month, day in every date; the weekday; hours, minutes and seconds of a moment in
+date formatting; icu4s has no Easter), measure icu4s's code against the repo's algorithm on the same inputs, and where
+it pays, port it the same way (one place, the MIT header, tests over the whole range, the ICU4C comparison, the size
+rule). The Gregorian family's arithmetic is also upstream code (decision 104): the user's answer for this task was
+"In icu4s directly" (the question named Hebrew and Gregorian); a Gregorian port is listed in "Decided alone" with its
+numbers. The report has a table: algorithm, icu4s's place, before, after, ICU4C, kept or not and why.
+
 ### T31. Number formatting: take the speed-ups of swift-foundation PR 2515
 
 - Status: queued (2026-12-11)
