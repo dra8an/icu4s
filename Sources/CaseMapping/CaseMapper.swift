@@ -206,10 +206,22 @@ public struct CaseMapper: Sendable {
     }
 
     private func greekUppercase(_ values: [UInt32]) -> String {
+        // Written as UTF-8 into a temporary buffer (overnight T32: a scalar view, one append at a time), at most 3 code
+        // points of 4 bytes for each code point of the text. The body is out of line: the buffer has a path on the stack
+        // and one on the heap, and in line it would be written twice.
+        withUnsafeTemporaryAllocation(of: UInt8.self, capacity: values.count * 12 + 16) { buffer in
+            let n = greekUppercase(values, into: buffer.baseAddress!)
+            return String(decoding: UnsafeBufferPointer(start: buffer.baseAddress!, count: n), as: UTF8.self)
+        }
+    }
+
+    /// GreekUpper::toUpper of ICU4C: the text in upper case into `out`; gives the bytes written.
+    @inline(never)
+    private func greekUppercase(_ values: [UInt32], into out: UnsafeMutablePointer<UInt8>) -> Int {
         let afterCased: UInt32 = 1, afterVowelWithCombiningAccent: UInt32 = 2, afterVowelWithPrecomposedAccent: UInt32 = 4
         let hasVowelAndAccent = greekHasVowel | greekHasAccent
         let hasEitherDialytika = greekHasDialytika | greekHasCombiningDialytika
-        var out = String.UnicodeScalarView()
+        var n = 0
         var state: UInt32 = 0
         var i = 0
         while i < values.count {
@@ -254,17 +266,21 @@ public struct CaseMapper: Sendable {
                         data &= ~hasEitherDialytika
                     }
                 }
-                out.append(Unicode.Scalar(upper).unsafelyUnwrapped)
-                if data & hasEitherDialytika != 0 { out.append("\u{308}") }
-                if addTonos { out.append("\u{301}") }
-                for _ in 0..<numYpogegrammeni { out.append("\u{399}") }
+                n = encodeUTF8(upper, out, n)
+                if data & hasEitherDialytika != 0 { n = encodeUTF8(0x308, out, n) }
+                if addTonos { n = encodeUTF8(0x301, out, n) }
+                for _ in 0..<numYpogegrammeni { n = encodeUTF8(0x399, out, n) }
             } else {
-                appendResult(properties.toUpperOrTitle(c, nil, .greek, upper: true), c, to: &out)
+                switch properties.toUpperOrTitle(c, nil, .greek, upper: true) {
+                case .unchanged: n = encodeUTF8(c, out, n)
+                case .code(let value): n = encodeUTF8(value, out, n)
+                case .text(let mapped): for value in mapped { n = encodeUTF8(value, out, n) }
+                }
             }
             i = nextIndex
             state = nextState
         }
-        return String(out)
+        return n
     }
 }
 
