@@ -12,13 +12,12 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-11: started 17:02 (the user's /overnight, no end time), planned end about 10:00 on 2026-12-12 (the queue
 T33, T31, T32, then the final checks, the morning summary, the fallback list). caffeinate: task beq048j56 (until about
 12:00). Retry job: b3733da1 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-11/.
-Now: T31 running since 17:51. Step 1 (one buffer of computed size in NumberWriter: the digits, the exponent, prefix +
-number + exponent + suffix) is written, not committed: the PR's cases ▲ 1.11–1.99× faster, creation unchanged (A/B in
-/tmp/overnight-2026-12-11/t31). Running: verify numbers, units, messageformat (until about 18:05). Next: commit, app sizes,
-bench-numbers.py, then step 2 (patterns parsed once).
+Now: T32 starting at 18:43 (expected end about 21:00 for the survey): step 1, the survey of joined pieces.
 
 ### Run log, 2026-12-11
 
+- 18:43 T31 done (52 min of its 4–6 h): number formatting ▲ 1.13–2.36×, faster than the PR on all its cases; number
+  apps +3.6 KB (currency near the line).
 - 17:50 T33 done (46 min of its 4–9 h): Hebrew ▲ 1.35–1.80× (▲ 5.2× vs ICU4C), apps −1.8 KB, equal on every day; the
   other algorithms of the repo not worth it (numbers in the report).
 - 17:02 started; pre-flight: git clean, main not behind origin/main (243 ahead), 1.6 TB free, ICU4C oracle, work/cldr,
@@ -706,7 +705,10 @@ numbers. The report has a table: algorithm, icu4s's place, before, after, ICU4C,
 
 ### T31. Number formatting: take the speed-ups of swift-foundation PR 2515
 
-- Status: running since 17:51 (expected end about 23:00)
+- Status: done (18:43): 58348f8b, report `Verification/benchmarks/t31-number-writer.md`. One text of exact size in
+  NumberWriter, the locale looked up once, Double digits by description; patterns parsed once not taken (3.5% of creating).
+  Format ▲ 1.13–2.36× (PR's cases ▲ 1.23–2.26×, now faster than the PR everywhere), create ▲ 1.1–2.1×; number apps +3.6 KB;
+  currency near decision 190's line (formatting ▲ 1.13× for +3.6 KB).
 - From: the user, 2026-12-11, after T30's report: "lets take anything from them that can speed us up"
 - Estimate: about 4–6 h
 
@@ -769,12 +771,14 @@ In order; each item is small, committed on its own, and can stop at any point.
 | Task | Status | Numbers | Commit |
 |---|---|---|---|
 | T33 the Hebrew calendar on fast-world-calendars | done | `Verification/benchmarks/hebrew-fast.md`. The port is exact: the same as the old code (your swift-foundation) on all 730,000,001 days of the valid range, the same as ICU4C 80 on 28.2M days up to ICU's year limit. Speed (ns, old → new, ICU4C): day → date 31.1 → 23.0 (▲ 1.35×; ICU4C 119.0, ▲ 5.2×), back 52.2 → 48.5 (▲ 1.08×; ICU4C 90.8), far days 51.8 → 28.8 (▲ 1.80×); a Hebrew date format 328 → 281 ns (▲ 1.17×). Size: apps that link the engines −1.8 KB, others 0. The blog's 2 ICU bugs (ICU-23007): in macOS 27.2's ICU 78.1 (negative years; years from 88,369), not in ICU4C 80, and icu4s never had them. The repo's Gregorian (▲ 2× on 3 ns), time and weekday code: not worth porting (under 1% of a date format) | b99bd025, dcfeb1ea, fba81850 |
+| T31 the PR's number speed-ups | done | `Verification/benchmarks/t31-number-writer.md`. NumberWriter writes a number once into a text of its exact size; the locale looked up once per formatter; a Double's digits by `description`. The PR's cases ▲ 1.23–2.26× (3 significant digits 431 → 213 ns, scientific 341 → 198, Int 200 → 147): faster than the PR's new path in all of them. The corpora's rows: decimal and percent ▲ 1.13–1.28× (now ▲ 1.5–1.6× faster than ICU4C), currency ▲ 1.12–1.15×, skeleton ▲ 1.07–1.16× (still ▼ 1.17× vs ICU4C). Creating a formatter ▲ 1.1–2.1×. Number apps +3.6 KB of code; currency near decision 190's line. Patterns parsed at build time: not taken (3.5% of creating a formatter). `numbers`, `units`, `messageformat` as committed | 58348f8b |
 
 **Decided alone** (rows in `QUESTIONS.md`, "Decided alone during the run"):
 - T33: `Hebrew` refuses years beyond ±5,000,000 (the new arithmetic's 32-bit range; the valid range is ±1 million years).
 - T33: the fast Gregorian algorithm not put into `PlainDate`'s engine (your swift-foundation code): ▲ 1.09× only, and a second algorithm beside Foundation's Julian path.
 
 **For the user:**
+- T31, decision 190 near the line: the currency formatter gains ▲ 1.13× in formatting (▲ 1.49× in creating) for +3,572 bytes of code (3.7%/KB on formatting); the writer is shared by all number formatters, so it is kept for all. Revert or keep: yours.
 - The fast Gregorian day → date (Ben Joffe, Boost licence) is 1.5 ns against 3.25 ns for Foundation's `_CalendarGregorian.yearMonthDayFromJulianDay`: something for swift-foundation itself, if you want it there.
 
 **The run from 2026-12-10 17:17 to 2026-12-11 03:53** (the queue T29, T30, the final checks and the fallback list done; the
