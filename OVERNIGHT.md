@@ -18,6 +18,8 @@ loop restores the generated files after each seed: no source edits while it runs
 
 ### Run log, 2026-12-11
 
+- 22:03 seed 52 (21:10-22:00): no new kind (usage: ar-EG parsec beyond 64 bits, ICU4C's "two metres" in the dual; bidi: angle
+  bracket synonym 5, the mark after a bracket 2, FSI ended by a paragraph separator 2).
 - 21:12 seed 51 (20:20-21:10): no new kind (collation lt dot above; bidi angle bracket synonym, FSI ended by a paragraph
   separator; usage, ranges, units known).
 - 20:20 fallback item 4: the benchmark refreshed (all 303 rows the same as ICU4C; the names.locale row fixed: it used "en_US",
