@@ -12,12 +12,12 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-11: started 17:02 (the user's /overnight, no end time), planned end about 10:00 on 2026-12-12 (the queue
 T33, T31, T32, then the final checks, the morning summary, the fallback list). caffeinate: task beq048j56 (until about
 12:00). Retry job: b3733da1 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-11/.
-Now: the final checks, from 19:22: the full swift test (about 4 min), then the full Scripts/verify-icu4c.sh (about 50 min,
-until about 20:20).
+Now: the final checks, from 19:21: the full swift test (about 4 min), then the full Scripts/verify-icu4c.sh (about 50 min,
+until about 20:15).
 
 ### Run log, 2026-12-11
 
-- 19:22 T32 done (44 min): the survey of 110 rows; 3 fixes kept (ranges ▲ 1.15×, Greek ▲ 1.62×, transliteration ▲ 1.08×),
+- 19:20 T32 done (42 min): the survey of 110 rows; 3 fixes kept (ranges ▲ 1.15×, Greek ▲ 1.62×, transliteration ▲ 1.08×),
   icuSimpleFormat not kept (+1.2 KB in every app, for the user), dates and the affixes not faster. Queue empty: final checks.
 - 18:38 T31 done (47 min of its 4–6 h): number formatting ▲ 1.13–2.36×, faster than the PR on all its cases; number
   apps +3.6 KB (currency near the line).
@@ -740,7 +740,7 @@ against ICU4C and against the PR's new path (▲/▼). Each step committed when 
 
 ### T32. Text joined from pieces elsewhere: find it, measure it, fix what pays
 
-- Status: done (19:22): survey `Verification/benchmarks/joined-pieces.md`; fixed: number ranges ▲ 1.15× (4f3bef90), Greek upper
+- Status: done (19:20): survey `Verification/benchmarks/joined-pieces.md`; fixed: number ranges ▲ 1.15× (4f3bef90), Greek upper
   case ▲ 1.62× (ec983625), transliteration ▲ 1.06–1.12× (d394020e); not kept: icuSimpleFormat (▲ 1.08–1.12× units but +1.2 KB
   in every app), dates (slower), withAffixes (no gain).
 - From: the user, 2026-12-11: "can you try to find if we are doing the same error with joining pieces elsewhere?"
