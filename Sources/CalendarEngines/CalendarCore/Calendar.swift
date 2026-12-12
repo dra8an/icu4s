@@ -62,26 +62,6 @@ public protocol CalendarProtocol: Sendable {
     ///
     /// Returns `nil` for location-independent calendars (the default).
     var location: Location? { get }
-
-    // MARK: - Non-Bijective Date Mapping
-
-    /// The status of this date on its civil day.
-    ///
-    /// Most calendars have a 1:1 mapping between civil days and calendar dates.
-    /// Hindu lunisolar calendars can have:
-    /// - `.repeated`: this tithi also occurred on the previous civil day (adhika tithi)
-    /// - `.skipped`: this civil day consumed an additional date; see `alternativeDate`
-    func dateStatus(_ date: DateInner) -> DateStatus
-
-    /// An alternative date assigned to the same civil day, if any.
-    ///
-    /// In Hindu lunisolar calendars, a kshaya (skipped) tithi starts and ends
-    /// entirely within one sunrise-to-sunrise period. The civil day has two
-    /// Hindu dates: the primary date (from `fromRataDie`) and the alternative
-    /// (the kshaya tithi that was consumed during that day).
-    ///
-    /// Returns `nil` for most calendars and most dates.
-    func alternativeDate(_ date: DateInner) -> DateInner?
 }
 
 // MARK: - Default Implementations
@@ -89,21 +69,4 @@ public protocol CalendarProtocol: Sendable {
 extension CalendarProtocol {
     /// Default: no location dependency.
     public var location: Location? { nil }
-
-    /// Default: normal 1:1 mapping.
-    public func dateStatus(_ date: DateInner) -> DateStatus { .normal }
-
-    /// Default: no alternative date.
-    public func alternativeDate(_ date: DateInner) -> DateInner? { nil }
-}
-
-/// The status of a calendar date on its civil day.
-public enum DateStatus: Sendable {
-    /// Normal 1:1 mapping between civil day and calendar date.
-    case normal
-    /// This date also occurred on the previous civil day (e.g., adhika tithi in Hindu calendar).
-    case repeated
-    /// This civil day consumed an additional date that was skipped (e.g., kshaya tithi).
-    /// Use `alternativeDate` to get the skipped date.
-    case skipped
 }
