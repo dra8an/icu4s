@@ -659,6 +659,18 @@ make `Hebrew` use it; find every other place in icu4s that converts Hebrew dates
 duplication). The upstream file stays only as the test oracle (internal: stripped from apps); `sync-calendars.py` keeps
 writing it, with a note that `Hebrew` no longer runs on it (decision 241). No change of public API.
 
+**Known ICU bugs to keep in mind (the user, 2026-12-11).** The author's blog (https://www.benjoffe.com/fast-hebrew-date): "This
+is due to two bugs in the ICU library ... The bugs manifest only for dates over 80,000 years in the future, and for
+negative years ... the library was documented as being accurate over ±5 million years. These bugs are now fixed in ICU,
+and included in version 79.1, released 22 Oct 2026". So: read the blog's two cases (and the ICU tickets and commits it
+names; the fix in the clone `~/Projects/dra8an/icu`, read only); test far years and negative years on purpose, not only
+the usual range; ICU4C 80 (the comparison's build) has the fix, swift-foundation-icu (ICU 76.1) and the ICU in today's
+OSes do not. Check whether each Hebrew implementation icu4s has or uses (the upstream swift-foundation code, ICU4X's
+port in `Hebrew.swift`, the new port, `Sources/Calendars`) has either bug, and the range each is exact for. A bug in the
+user's swift-foundation code is written up in `~/Projects/dra8an/Docs/Swift-Foundation-bugs/` (its branch's folder), as
+the bug folders' rules say; one in ICU4X, if any, in the report. The benchmark compares like with like (the same years
+for all, inside the range where all are right; the far years separately, labelled).
+
 **3. Test.** The new against the old for every day of the range icu4s supports (both directions: day → year, month,
 day and back), month lengths, leap years, months in a year, adding months; the existing tests (`swift test`); the
 components of `Scripts/verify-icu4c.sh` that reach Hebrew (dates, calendars, calendararithmetic, icu4x): all as
