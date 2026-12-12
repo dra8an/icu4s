@@ -15,6 +15,13 @@ this list are in `/tmp/overnight-2026-12-10/t29/` (not kept).
 76 names (49 types, 27 initializers) that it listed as chosen alone are already there, in your code or your plan, and are now
 in their own section, "From your icu-swift". Of them, 40 had been in the first section ("a name of my own").
 
+## The review with the user (from 2026-12-11)
+
+| Name | The user's answer |
+|---|---|
+| `DateStatus` (from icu-swift) | "I still dont like that name DateStatus" → "delete it": deleted with `dateStatus(_:)` and `alternativeDate(_:)` (decision 239) |
+| `FixedMonthDateInner`, `GregorianDateInner` | kept ("fair enough, keep them"), after the comparison with ICU4X's one stored date type per calendar |
+
 ## How it was made
 
 - **The names**: the compiler's symbol graphs of every module (`swift package dump-symbol-graph --minimum-access-level public`,
