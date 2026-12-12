@@ -21,6 +21,8 @@ in their own section, "From your icu-swift". Of them, 40 had been in the first s
 |---|---|
 | `DateStatus` (from icu-swift) | "I still dont like that name DateStatus" → "delete it": deleted with `dateStatus(_:)` and `alternativeDate(_:)` (decision 239) |
 | `FixedMonthDateInner`, `GregorianDateInner` | kept ("fair enough, keep them"), after the comparison with ICU4X's one stored date type per calendar |
+| `AlphabeticIndex.LabelType`, `BidiDirection`, `DetectedLanguage` | kept |
+| `PlainTime.Error` | hidden: internal (decision 240) |
 
 ## How it was made
 
@@ -147,7 +149,7 @@ Of the 209 names chosen alone, 96 were first committed while you were away (no m
 | Bidi | `BidiDirection` | enum | 98c9113c 2026-11-20 19:15 M1: bidi (UAX #9) in the module Bidi, the kind bidi (decisio |  | 2026-11-20 19:01, 0.2 h before |  | UBiDiDirection | unicode_bidi::Direction (crate unicode-bidi, not ICU4X) |  |
 | CalendarEngines | `FixedMonthDateInner` | struct | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w |  | 2026-11-19 16:29, 0.3 h before |  | none | none (internal) |  |
 | CalendarEngines | `GregorianDateInner` | struct | 4a244c68 2026-11-19 17:05 The Gregorian-based calendars from the user's swift-foundati |  | 2026-11-19 16:29, 0.6 h before |  | none | none (internal) |  |
-| CalendarEngines | `PlainTime.Error` | enum | d0219c5e 2026-11-19 18:23 Field sets, the date and time values, date ranges and relati |  | 2026-11-19 17:41, 0.7 h before |  | none | none (RangeError) |  |
+| CalendarEngines | `PlainTime.Error` (internal, decision 240) | enum | d0219c5e 2026-11-19 18:23 Field sets, the date and time values, date ranges and relati |  | 2026-11-19 17:41, 0.7 h before |  | none | none (RangeError) |  |
 | CharsetDetection | `DetectedLanguage` | enum | 7c973d04 2026-11-23 18:42 CharsetDetection: typed results of plain values (decision 17 |  | 2026-11-23 17:21, 1.4 h before | decisions 172 | none (a language string) | none |  |
 | Converters | `ConversionCallback` | enum | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICUConversionCallback (64c6424a) | 2026-11-16 17:02, 10.6 h before |  | UConverterToUCallback / FromUCallback | none |  |
 | Converters | `ConversionError` | enum | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICUConversionError (64c6424a) | 2026-11-16 17:02, 10.6 h before |  | UErrorCode (U_INVALID_CHAR_FOUND, ...) | none |  |

@@ -12,14 +12,14 @@ public struct PlainTime: Sendable, Hashable, Comparable, CustomStringConvertible
     /// The fraction of the second in nanoseconds, 0 to 999,999,999.
     public let nanosecond: UInt32
 
-    /// Why a time could not be made.
-    public enum Error: Swift.Error, Sendable, Hashable {
-        /// With `.reject`: a field is out of its range (the hour 24, the minute 60, ...).
+    // Why a time could not be made: with `.reject`, a field out of its range (the hour 24, the minute 60, ...).
+    // Not public (decision 240): its one case says no more than the throw itself.
+    enum Error: Swift.Error, Sendable, Hashable {
         case outOfRange
     }
 
     /// A time from its fields, as Temporal's PlainTime.from. With `.constrain` (the default, as in Temporal) a field
-    /// out of range is its largest value (the minute 75 is 59); with `.reject` it is an error.
+    /// out of range is its largest value (the minute 75 is 59); with `.reject` it throws.
     public init(hour: Int, minute: Int = 0, second: Int = 0, nanosecond: Int = 0, overflow: Overflow = .constrain) throws {
         let ranges = [(hour, 0...23), (minute, 0...59), (second, 0...59), (nanosecond, 0...999_999_999)]
         if overflow == .reject, ranges.contains(where: { !$1.contains($0) }) { throw Error.outOfRange }
