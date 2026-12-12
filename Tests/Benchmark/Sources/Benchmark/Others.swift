@@ -55,11 +55,12 @@ func listRows(_ folder: String) {
     }
 }
 
-/// The identifiers whose names are written: languages with and without a script and a region.
+/// The identifiers whose names are written: languages with and without a script and a region. BCP 47 ("-"), as the
+/// library takes them (decision 214); the ICU4C side writes the same ones with "_".
 let nameIdentifiers: [String] = {
     var out: [String] = []
-    for language in ["en", "de", "fr", "zh_Hant", "ja", "ar", "sr_Latn", "pt", "es", "hi"] {
-        for region in ["", "_US", "_AT", "_TW", "_BR", "_419"] { out.append(language + region) }
+    for language in ["en", "de", "fr", "zh-Hant", "ja", "ar", "sr-Latn", "pt", "es", "hi"] {
+        for region in ["", "-US", "-AT", "-TW", "-BR", "-419"] { out.append(language + region) }
     }
     return out
 }()
