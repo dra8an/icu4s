@@ -81,7 +81,7 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
         var currency: (any CurrencyFacts)?
         if case .currency(let code) = options.unit, let makeCurrency { currency = makeCurrency(code) }
         let place = LocaleStart(table: numbers.table, kind: "numbers", identifier: locale)
-        let (system, found) = NumberWriter.system(numbers, locale: locale, requested: options.numberingSystem)
+        let (system, found) = NumberWriter.system(numbers, place: place, locale: locale, requested: options.numberingSystem)
         // A pattern or a style of the locale: its properties become settings (NumberStyle.swift).
         if let resolver = options.resolver {
             var hasCurrency = false
@@ -113,7 +113,7 @@ public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
         request.isCompact = isCompact
         request.groupingAsDecimalFormat = options.groupingAsDecimalFormat
         request.patternGrouping = options.patternGrouping
-        let writer = NumberWriter(numbers: numbers, locale: locale, request)
+        let writer = NumberWriter(numbers: numbers, locale: locale, request, place: place)
         let pattern = writer.pattern
         let patternHasCurrencyName = [pattern.positive.prefix, pattern.positive.suffix, pattern.negative?.prefix ?? "", pattern.negative?.suffix ?? ""]
             .contains(where: { $0.contains("\u{A4}\u{A4}\u{A4}") })

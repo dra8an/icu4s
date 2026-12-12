@@ -28,8 +28,18 @@ package struct NumberWriterRequest: ~Copyable {
     /// The group sizes of a DecimalFormat pattern, and its least digits before a separator (-2: the locale's; -3: the
     /// locale's, at least 2).
     package var patternGrouping: (primary: Int, secondary: Int, minimum: Int)?
-
     package init() {}
+}
+
+/// Copies the UTF-8 of a text to `to` and gives its length. Out of line, so that its code is in an app once, for every
+/// text the writer puts together (overnight T31: in line, each use added the code of `withUTF8` again, 13 KB in all).
+@inline(never)
+private func copyUTF8(_ text: String, to: UnsafeMutablePointer<UInt8>) -> Int {
+    var text = text
+    return text.withUTF8 { bytes in
+        if let base = bytes.baseAddress { to.update(from: base, count: bytes.count) }
+        return bytes.count
+    }
 }
 
 /// Writes numbers in a locale. A class: a formatter that holds one is copied as one reference.
@@ -71,27 +81,37 @@ package final class NumberWriter: Sendable {
          pattern.affixText(prefix: true, .positiveWithSign, symbols), pattern.affixText(prefix: false, .positiveWithSign, symbols),
          pattern.affixText(prefix: true, .negative, symbols), pattern.affixText(prefix: false, .negative, symbols)]
     }
+    /// The UTF-8 that the number is written with, in one array (one allocation): the length of each of the 10 digits,
+    /// the digits `digitStride` bytes apart from `digitStart`, the group separator and the decimal separator of the
+    /// writer (those of money when it has a currency). The number is written as bytes into one text of known size
+    /// (overnight T31, after swift-foundation PR 2515), not appended piece by piece.
+    let bytes: [UInt8]
+    let digitStart: Int
+    let digitStride: Int
+    let group: Range<Int>
+    let decimal: Range<Int>
     /// The table of numbers and where the locale starts in it, for what only some formatters look up (the range pattern).
     package let numbers: NumbersTable
     package let localeStart: Int?
 
     /// The numbering system of a formatter: the caller's, else the keyword nu, else the locale's; a system with no
     /// digits in the data is written with the digits of ASCII.
-    package static func system(_ numbers: NumbersTable, locale: String, requested: String?) -> (name: String, digits: Digits) {
-        let place = LocaleStart(table: numbers.table, kind: "numbers", identifier: locale)
+    package static func system(_ numbers: NumbersTable, place: LocaleStart, locale: String, requested: String?) -> (name: String, digits: Digits) {
         let system = requested ?? numbers.system(keyword: LocaleKeywords(locale)["nu"], from: place.start)
         let found = numbers.digits(of: system, from: place.start)
         return (found.digits == nil && system != "latn" ? "latn" : system, found)
     }
 
-    package init(numbers: NumbersTable, locale: String, _ request: borrowing NumberWriterRequest) {
-        let place = LocaleStart(table: numbers.table, kind: "numbers", identifier: locale)
+    /// `place`: the locale already looked up in the table of numbers, by a caller that has it (nil: the writer looks it up).
+    package init(numbers: NumbersTable, locale: String, _ request: borrowing NumberWriterRequest, place given: LocaleStart? = nil) {
+        let place = given ?? LocaleStart(table: numbers.table, kind: "numbers", identifier: locale)
         requestedLocale = place.requested
         isComplete = place.isComplete
-        let (system, found) = NumberWriter.system(numbers, locale: locale, requested: request.numberingSystem)
+        let (system, found) = NumberWriter.system(numbers, place: place, locale: locale, requested: request.numberingSystem)
         numberingSystem = system
         systemDigits = found
-        digits = found.digits ?? (0...9).map(String.init)
+        let digitTexts = found.digits ?? (0...9).map(String.init)
+        digits = digitTexts
         let currency = request.currency
         hasCurrency = currency != nil
         let defaults = [".", ",", ";", "%", "+", "-", "~", "E", "\u{D7}", "\u{2030}", "\u{221E}", "NaN", ":", ".", ","]
@@ -140,9 +160,28 @@ package final class NumberWriter: Sendable {
             case .thousands: (groupingPrimary, groupingSecondary, minGrouping) = (3, 3, 1)
             }
         }
+        let table = NumberWriter.bytes(digitTexts, group: symbols[hasCurrency ? 14 : 1], decimal: symbols[hasCurrency ? 13 : 0])
+        (bytes, digitStart, digitStride, group, decimal) = (table.bytes, digitTexts.count, table.stride, table.group, table.decimal)
         self.numbers = numbers
         localeStart = place.start
         defaultAffixes = NumberWriter.affixes(pattern, ownAffixSymbols)
+    }
+
+    /// The bytes of `NumberWriter.bytes`: the lengths of the digits, the digits `stride` bytes apart, the group and the
+    /// decimal separator.
+    @inline(never)
+    private static func bytes(_ digits: [String], group: String, decimal: String) -> (bytes: [UInt8], stride: Int, group: Range<Int>, decimal: Range<Int>) {
+        var stride = 1
+        for digit in digits { stride = Swift.max(stride, digit.utf8.count) }
+        let start = digits.count, groupStart = start + digits.count * stride, decimalStart = groupStart + group.utf8.count
+        var bytes = [UInt8](repeating: 0, count: decimalStart + decimal.utf8.count)
+        bytes.withUnsafeMutableBufferPointer { buffer in
+            let base = buffer.baseAddress!
+            for index in 0..<digits.count { base[index] = UInt8(copyUTF8(digits[index], to: base + start + index * stride)) }
+            _ = copyUTF8(group, to: base + groupStart)
+            _ = copyUTF8(decimal, to: base + decimalStart)
+        }
+        return (bytes, stride, groupStart..<decimalStart, decimalStart..<bytes.count)
     }
 
     // ------------------------------------------------------------ the pieces of a number
@@ -167,25 +206,9 @@ package final class NumberWriter: Sendable {
             // ICU4C's kMaxFormattedDigits: an error, and no text.
             tooManyDigits = true
         } else {
-            let upper = value.upperDisplayMagnitude
-            var magnitude = upper
-            while magnitude >= 0 {
-                number += digits[Int(value.digit(magnitude))]
-                // A group separator after the digit at `magnitude`.
-                if magnitude > 0 && groupsAt(magnitude, upper) { number += symbols[hasCurrency ? 14 : 1] }
-                magnitude -= 1
-            }
-            let lower = value.lowerDisplayMagnitude
-            if lower < 0 || decimalSeparatorAlways {
-                // A pattern can have the currency sign in the place of the decimal separator.
-                number += pattern.positive.hasCurrencyDecimal ? affixSymbols.currency[0] : symbols[hasCurrency ? 13 : 0]
-            }
-            magnitude = -1
-            while magnitude >= lower {
-                number += digits[Int(value.digit(magnitude))]
-                magnitude -= 1
-            }
-            if number.isEmpty { number = digits[0] }
+            // A pattern can have the currency sign in the place of the decimal separator.
+            let showDecimal = value.lowerDisplayMagnitude < 0 || decimalSeparatorAlways
+            number = text(of: value, showDecimal: showDecimal, decimal: pattern.positive.hasCurrencyDecimal ? affixSymbols.currency[0] : nil)
         }
         // NaN counts as a zero (Signum of ICU4C): "-NaN" with auto and always, "NaN" with except-zero.
         let sign = NumberPattern.signType(value.plusSign && display == .auto ? .always : display, negative: value.isNegative,
@@ -211,26 +234,79 @@ package final class NumberWriter: Sendable {
         return pieces
     }
 
+    /// The digits of a number with its groups and decimal separator, written once into a text of known size: at most a
+    /// separator after each integer digit, `digitStride` bytes for each digit, and the digit 0 for a number with no digit
+    /// to show. `decimal`: a text in the place of the writer's decimal separator (a currency sign).
+    private func text(of value: DecimalQuantity, showDecimal: Bool, decimal: String?) -> String {
+        let upper = value.upperDisplayMagnitude, lower = value.lowerDisplayMagnitude
+        let integers = Swift.max(upper + 1, 0), fraction = Swift.max(-lower, 0)
+        // The exact size, so that a short number is a small string with no memory of its own (up to 15 bytes); the
+        // digits' size exact when all digits have the same length (always so in CLDR's numbering systems).
+        // The separators that groupsAt puts at the positions primary, primary + secondary, ... up to `upper`.
+        // The count must not be short (the text is written into exactly that room): any other group sizes are counted.
+        var groups = 0
+        if groupingPrimary > 0 && groupingSecondary > 0 {
+            if upper >= groupingPrimary && upper - groupingPrimary + 1 >= minGrouping { groups = 1 + (upper - groupingPrimary) / groupingSecondary }
+        } else if groupingPrimary != -1 && groupingPrimary != 0 && upper > 0 {
+            for magnitude in 1...upper where groupsAt(magnitude, upper) { groups += 1 }
+        }
+        let digits = integers + fraction == 0 && !showDecimal ? 1 : integers + fraction
+        return bytes.withUnsafeBufferPointer { bytes in
+            let decimalCount = !showDecimal ? 0 : decimal?.utf8.count ?? self.decimal.count
+            let capacity = digits * digitStride + groups * group.count + decimalCount
+            return String(unsafeUninitializedCapacity: capacity) { buffer in
+                var at = 0
+                func put(_ range: Range<Int>) {
+                    for i in range { buffer[at] = bytes[i]; at += 1 }
+                }
+                func digit(_ d: Int) {
+                    let start = digitStart + d * digitStride
+                    put(start..<start + Int(bytes[d]))
+                }
+                var magnitude = upper
+                while magnitude >= 0 {
+                    digit(Int(value.digit(magnitude)))
+                    // A group separator after the digit at `magnitude`.
+                    if magnitude > 0 && groupsAt(magnitude, upper) { put(group) }
+                    magnitude -= 1
+                }
+                if showDecimal {
+                    if let decimal { at += copyUTF8(decimal, to: buffer.baseAddress! + at) } else { put(self.decimal) }
+                }
+                magnitude = -1
+                while magnitude >= lower {
+                    digit(Int(value.digit(magnitude)))
+                    magnitude -= 1
+                }
+                if at == 0 { digit(0) }
+                return at
+            }
+        }
+    }
+
     /// One number from its pieces, with padding to a width (Padder::padAndApply of ICU4C) when `padding` is given.
     @usableFromInline
     package func assemble(_ pieces: NumberPieces, padding: (width: Int, text: String, position: Int)? = nil) -> String {
-        var number = pieces.number + pieces.exponent
         let joining = pieces.outerPattern
+        guard let padding else {
+            // The usual case: the prefix, the number, the exponent and the suffix written once into one text.
+            let text = withAffixes(pieces, pieces.number, exponent: pieces.exponent)
+            return joining.map { icuSimpleFormat($0, [text]) } ?? text
+        }
+        var number = pieces.number + pieces.exponent
         // Padding to a width: the width counts the number and what is around it, but not the space between a currency
         // and a digit. Padding next to the number goes in before that space is looked for.
         var before = "", after = ""
-        if let padding {
-            let around = pieces.prefix.unicodeScalars.count + pieces.suffix.unicodeScalars.count
-                + (joining.map { icuSimpleFormat($0, [""]).unicodeScalars.count } ?? 0)
-            let needed = padding.width - around - number.unicodeScalars.count
-            if needed > 0 {
-                let pad = String(repeating: padding.text, count: needed)
-                switch padding.position {
-                case 0: before = pad
-                case 1: number = pad + number
-                case 2: number += pad
-                default: after = pad
-                }
+        let around = pieces.prefix.unicodeScalars.count + pieces.suffix.unicodeScalars.count
+            + (joining.map { icuSimpleFormat($0, [""]).unicodeScalars.count } ?? 0)
+        let needed = padding.width - around - number.unicodeScalars.count
+        if needed > 0 {
+            let pad = String(repeating: padding.text, count: needed)
+            switch padding.position {
+            case 0: before = pad
+            case 1: number = pad + number
+            case 2: number += pad
+            default: after = pad
             }
         }
         var text = withAffixes(pieces, number)
@@ -238,32 +314,42 @@ package final class NumberWriter: Sendable {
         return before.isEmpty && after.isEmpty ? text : before + text + after
     }
 
-    /// The prefix and the suffix around a text, with a space between a currency and a digit when the currency does not
-    /// end with a symbol: "USD 12", but "$12" (CurrencySpacingEnabledModifier of ICU4C; the rule of root in CLDR, which
-    /// no locale changes).
-    package func affixes(_ pieces: NumberPieces, _ inner: String) -> (prefix: String, suffix: String) {
-        var prefix = pieces.prefix, suffix = pieces.suffix
-        if hasCurrency, !inner.isEmpty {
-            if pieces.prefixEndsWithCurrency, let last = prefix.unicodeScalars.last, NumberWriter.isNoSymbolOrSpace(last),
-               let first = inner.unicodeScalars.first, first.properties.generalCategory == .decimalNumber {
-                prefix += "\u{A0}"
-            }
-            if pieces.suffixStartsWithCurrency, let first = suffix.unicodeScalars.first, NumberWriter.isNoSymbolOrSpace(first),
-               let last = inner.unicodeScalars.last, last.properties.generalCategory == .decimalNumber {
-                suffix = "\u{A0}" + suffix
-            }
-        }
-        return (prefix, suffix)
+    /// Whether a no-break space goes after the prefix and before the suffix, around a number whose first and last
+    /// characters are `first` and `last`: between a currency and a digit when the currency does not end with a symbol,
+    /// "USD 12", but "$12" (CurrencySpacingEnabledModifier of ICU4C; the rule of root in CLDR, which no locale changes).
+    private func currencySpaces(_ pieces: NumberPieces, first: Unicode.Scalar?, last: Unicode.Scalar?) -> (afterPrefix: Bool, beforeSuffix: Bool) {
+        guard hasCurrency, let first, let last else { return (false, false) }
+        let afterPrefix = pieces.prefixEndsWithCurrency && (pieces.prefix.unicodeScalars.last.map(NumberWriter.isNoSymbolOrSpace) ?? false)
+            && first.properties.generalCategory == .decimalNumber
+        let beforeSuffix = pieces.suffixStartsWithCurrency && (pieces.suffix.unicodeScalars.first.map(NumberWriter.isNoSymbolOrSpace) ?? false)
+            && last.properties.generalCategory == .decimalNumber
+        return (afterPrefix, beforeSuffix)
     }
 
-    package func withAffixes(_ pieces: NumberPieces, _ inner: String) -> String {
-        let (prefix, suffix) = affixes(pieces, inner)
-        // One text with its room reserved, and nothing joined that is empty (S2, 2026-11-24: two new texts).
-        if prefix.isEmpty { return suffix.isEmpty ? inner : inner + suffix }
-        var text = prefix
-        text.reserveCapacity(prefix.utf8.count + inner.utf8.count + suffix.utf8.count)
-        text += inner
-        text += suffix
+    /// The prefix and the suffix for a text, with the spaces between a currency and a digit (for a range of numbers).
+    package func affixes(_ pieces: NumberPieces, _ inner: String) -> (prefix: String, suffix: String) {
+        let (afterPrefix, beforeSuffix) = currencySpaces(pieces, first: inner.unicodeScalars.first, last: inner.unicodeScalars.last)
+        return (afterPrefix ? pieces.prefix + "\u{A0}" : pieces.prefix, beforeSuffix ? "\u{A0}" + pieces.suffix : pieces.suffix)
+    }
+
+    /// The prefix and the suffix around a text, with the spaces between a currency and a digit.
+    package func withAffixes(_ pieces: NumberPieces, _ inner: String) -> String { withAffixes(pieces, inner, exponent: "") }
+
+    /// The prefix, the number, the exponent and the suffix in one text, its room reserved.
+    private func withAffixes(_ pieces: NumberPieces, _ number: String, exponent: String) -> String {
+        var (afterPrefix, beforeSuffix) = (false, false)
+        if hasCurrency {
+            (afterPrefix, beforeSuffix) = currencySpaces(pieces, first: (number.isEmpty ? exponent : number).unicodeScalars.first,
+                                                         last: (exponent.isEmpty ? number : exponent).unicodeScalars.last)
+        }
+        if pieces.prefix.isEmpty && pieces.suffix.isEmpty && exponent.isEmpty && !afterPrefix && !beforeSuffix { return number }
+        var text = pieces.prefix
+        text.reserveCapacity(pieces.prefix.utf8.count + number.utf8.count + exponent.utf8.count + pieces.suffix.utf8.count + 4)
+        if afterPrefix { text += "\u{A0}" }
+        text += number
+        text += exponent
+        if beforeSuffix { text += "\u{A0}" }
+        text += pieces.suffix
         return text
     }
 
@@ -291,6 +377,30 @@ package final class NumberWriter: Sendable {
     }
 
     // ------------------------------------------------------------ scientific notation
+
+    /// The text of an exponent: the exponent symbol, the sign, and the digits (at least `minDigits`), written once into
+    /// a text of known size. Out of line: the formatters that call `scientific` do not each get its code.
+    @inline(never)
+    private func exponentText(_ exponent: Int, sign display: SignDisplay, minDigits: Int) -> String {
+        let sign = exponent < 0 && display != .never ? symbols[5] : exponent >= 0 && display == .always ? symbols[4] : ""
+        // The digits: at least `minDigits` of them, their bytes counted from the last digit.
+        var left = abs(exponent), count = 0, length = 0
+        while left > 0 || count < minDigits { length += Int(bytes[left % 10]); count += 1; left /= 10 }
+        let symbol = symbols[7]
+        return String(unsafeUninitializedCapacity: symbol.utf8.count + sign.utf8.count + length) { buffer in
+            var at = copyUTF8(symbol, to: buffer.baseAddress!)
+            at += copyUTF8(sign, to: buffer.baseAddress! + at)
+            // From the last digit back to the first.
+            var end = at + length, rest = abs(exponent)
+            for _ in 0..<count {
+                let d = rest % 10, size = Int(bytes[d]), start = digitStart + d * digitStride
+                rest /= 10
+                end -= size
+                for i in 0..<size { buffer[end + i] = bytes[start + i] }
+            }
+            return at + length
+        }
+    }
 
     /// ScientificHandler of ICU4C: moves the number so that it has one digit before the decimal point (1 to 3 digits with
     /// an interval of 3; all of `interval` with `requireMinInteger`), rounds it with `round`, and again when the rounding
@@ -327,14 +437,7 @@ package final class NumberWriter: Sendable {
         // A number that is not finite has no exponent.
         if value.isNaN || value.isInfinite { return "" }
         value.exponent = exponent
-        var text = symbols[7]
-        if exponent < 0 && exponentSign != .never { text += symbols[5] } else if exponent >= 0 && exponentSign == .always { text += symbols[4] }
-        var left = abs(exponent), written: [String] = []
-        while written.count < minExponentDigits || left > 0 {
-            written.append(digits[left % 10])
-            left /= 10
-        }
-        return text + written.reversed().joined()
+        return exponentText(exponent, sign: exponentSign, minDigits: minExponentDigits)
     }
 }
 

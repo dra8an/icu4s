@@ -99,7 +99,9 @@ package struct DecimalQuantity: Sendable {
         if value == 0 { return }
         // The description of a Double in Swift is these digits: "123.456", "1e-05", "1.5e+20".
         // The text read in place (most are small strings, kept without memory of their own: S2, 2026-11-24).
-        let text = "\(value.magnitude)"
+        // `description`, not "\(...)": the interpolation builds its text by appending (overnight T31; the way of
+        // swift-foundation PR 2515).
+        let text = value.magnitude.description
         guard let (digits, scale) = text.utf8.withContiguousStorageIfAvailable({ DecimalQuantity.mantissa($0) })
                 ?? Array(text.utf8).withUnsafeBufferPointer({ DecimalQuantity.mantissa($0) }) else { return }
         (self.digits, self.scale) = (digits, scale)

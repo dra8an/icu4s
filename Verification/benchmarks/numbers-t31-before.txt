@@ -1,0 +1,11 @@
+# The benchmark of number formatting (Scripts/bench-numbers.py) at f8e13704
+# stripped: the app as it ships; text: its machine code; +: less the reference app. create, format: in microseconds.
+case           stripped  +stripped       text      +text     create     format
+reference        118336          0      39956          0          -          -
+decimal          243472     125136     133756      93800       4.53       0.16
+percent          243472     125136     133776      93820       4.02       0.14
+currency         297200     178864     176756     136800       8.38       0.17
+compact          297744     179408     176164     136208      37.19       0.19
+scientific       243488     125152     134508      94552       3.06       0.26
+units            583712     465376     387524     347568       8.69       0.26
+skeleton         429136     310800     273420     233464       6.67       0.29
