@@ -12,11 +12,17 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-11: started 17:02 (the user's /overnight, no end time), planned end about 10:00 on 2026-12-12 (the queue
 T33, T31, T32, then the final checks, the morning summary, the fallback list). caffeinate: task beq048j56 (until about
 12:00). Retry job: b3733da1 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-11/.
-Now: the fallback list, item 4, from 20:16: Tests/Benchmark/run.sh for all rows (about 15 min, until about 20:35), then the
-speed work on the rows over 1.5× ICU4C, each timeboxed (about 1 h), under decision 190. Planned end about 10:00.
+Now: the fallback list, item 2, from 20:20: MONKEY_SEED 51 on, the full verify-icu4c.sh each (about 50 min), one after the
+other (/tmp/overnight-2026-12-11/seeds.sh, log seeds.log; each seed's monkey outputs in seedN/; no new seed after 09:00). The
+loop restores the generated files after each seed: no source edits while it runs. Planned end about 10:00.
 
 ### Run log, 2026-12-11
 
+- 20:20 fallback item 4: the benchmark refreshed (all 303 rows the same as ICU4C; the names.locale row fixed: it used "en_US",
+  which the library refuses since decision 214, and looked 16x faster: 77fde054). Case lowering: CaseLocale per call (4 ns of
+  29; a mapper made for a locale would be new API, for the user). ISO-2022-JP encoding: the kind compared once and more room
+  reserved gave ▲ 1.03× only (reverted); its cost is the converter state made for every call and retains in characterJP:
+  a redesign, not a fallback item. Then item 2: seeds 51 on.
 - 20:15 final checks: swift test passes (1,069 + 242 + 34), the full verify-icu4c.sh as committed. The fallback list: item 4.
 - 19:20 T32 done (42 min): the survey of 110 rows; 3 fixes kept (ranges ▲ 1.15×, Greek ▲ 1.62×, transliteration ▲ 1.08×),
   icuSimpleFormat not kept (+1.2 KB in every app, for the user), dates and the affixes not faster. Queue empty: final checks.
