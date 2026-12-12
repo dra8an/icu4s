@@ -18,6 +18,8 @@ loop restores the generated files after each seed: no source edits while it runs
 
 ### Run log, 2026-12-11
 
+- 21:12 seed 51 (20:20-21:10): no new kind (collation lt dot above; bidi angle bracket synonym, FSI ended by a paragraph
+  separator; usage, ranges, units known).
 - 20:20 fallback item 4: the benchmark refreshed (all 303 rows the same as ICU4C; the names.locale row fixed: it used "en_US",
   which the library refuses since decision 214, and looked 16x faster: 77fde054). Case lowering: CaseLocale per call (4 ns of
   29; a mapper made for a locale would be new API, for the user). ISO-2022-JP encoding: the kind compared once and more room
