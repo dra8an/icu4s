@@ -18,6 +18,8 @@ loop restores the generated files after each seed: no source edits while it runs
 
 ### Run log, 2026-12-11
 
+- 05:36 seed 61 (04:42-05:33): no new kind (collation vi: ợ + circumflex, the Vietnamese canonical-equivalence bug; bidi: FSI
+  ended by a paragraph separator 3, the mark after a bracket 1, angle bracket synonym 1).
 - 04:44 seed 60 (03:52-04:42): no new kind (bidi: angle bracket synonym 4, FSI ended by a paragraph separator 1).
 - 03:54 seed 59 (03:02-03:52): no new kind (collation lt dot above, 3 strings; usage cup-jp floor below a power of ten; bidi: FSI
   ended by a paragraph separator 1, angle bracket synonym 1, the mark after a bracket 3).
