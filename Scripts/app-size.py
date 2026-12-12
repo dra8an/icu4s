@@ -199,6 +199,11 @@ print(date.extendedYear, date.month.ordinal, date.day, date.dayOfYear, date.days
 import Calendars
 print(DatePatternFormatter(date: .long, calendar: .hebrew, locale: "de").format(secondsSince1970: Double(CommandLine.arguments.last!) ?? 1_700_000_000))
 ''', []),
+    # Overnight T32: a range of numbers.
+    "number-range": (["Numbers", "NumberRanges"], '''import Numbers
+import NumberRanges
+print(DecimalFormatter(locale: "de").formatRange(DecimalNumber(CommandLine.arguments.count + 2), DecimalNumber(1234)))
+''', []),
     "plaindate-iso": (["Dates", "DateParsing"], '''import Dates
 import DateParsing
 let date = PlainDate(iso8601: CommandLine.arguments.last!, calendar: Gregorian())

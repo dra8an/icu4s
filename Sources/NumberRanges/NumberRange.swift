@@ -155,7 +155,23 @@ extension NumberPiecesWriter {
             if let pattern = a.outerPattern { one = icuSimpleFormat(pattern, [one]) }
             if let pattern = b.outerPattern { two = icuSimpleFormat(pattern, [two]) }
         }
-        return left + (block ?? one + infix + two + rangeSuffix)
+        if let block { return joined(left, block, "", "", "") }
+        return joined(left, one, infix, two, rangeSuffix)
+    }
+
+    /// Texts joined into one, written once into a text of their total size (overnight T32: joined with +, each step a
+    /// new text).
+    @inline(never)
+    private func joined(_ a: String, _ b: String, _ c: String, _ d: String, _ e: String) -> String {
+        String(unsafeUninitializedCapacity: a.utf8.count + b.utf8.count + c.utf8.count + d.utf8.count + e.utf8.count) { buffer in
+            let base = buffer.baseAddress!
+            var at = copyUTF8(a, to: base)
+            at += copyUTF8(b, to: base + at)
+            at += copyUTF8(c, to: base + at)
+            at += copyUTF8(d, to: base + at)
+            at += copyUTF8(e, to: base + at)
+            return at
+        }
     }
 
     /// The plural form of a range from the forms of its 2 ends; "other" for a pair that the language does not have.
@@ -191,8 +207,10 @@ extension NumberWriter {
     /// The pattern of a range of numbers in the locale ("{0}–{1}"): of the numbering system, else of latn
     /// (NumberRangeDataSink of ICU4C). Looked up here, so that a formatter that writes no ranges does not carry it.
     var rangePattern: String {
-        [numberingSystem, "latn"].lazy.compactMap { name in
-            numberingSystemCode(name).flatMap { self.numbers.table.find(from: self.localeStart, key: $0 << 24 | 5 << 16).map { self.numbers.table.string($0.reference) } }
-        }.first ?? "{0}\u{2013}{1}"
+        // The two names one after the other (overnight T32: an array of them and a lazy map were made for every range).
+        func pattern(_ name: String) -> String? {
+            numberingSystemCode(name).flatMap { numbers.table.find(from: localeStart, key: $0 << 24 | 5 << 16).map { numbers.table.string($0.reference) } }
+        }
+        return pattern(numberingSystem) ?? pattern("latn") ?? "{0}\u{2013}{1}"
     }
 }

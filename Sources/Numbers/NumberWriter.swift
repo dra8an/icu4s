@@ -34,7 +34,7 @@ package struct NumberWriterRequest: ~Copyable {
 /// Copies the UTF-8 of a text to `to` and gives its length. Out of line, so that its code is in an app once, for every
 /// text the writer puts together (overnight T31: in line, each use added the code of `withUTF8` again, 13 KB in all).
 @inline(never)
-private func copyUTF8(_ text: String, to: UnsafeMutablePointer<UInt8>) -> Int {
+package func copyUTF8(_ text: String, to: UnsafeMutablePointer<UInt8>) -> Int {
     var text = text
     return text.withUTF8 { bytes in
         if let base = bytes.baseAddress { to.update(from: base, count: bytes.count) }
