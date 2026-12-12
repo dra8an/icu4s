@@ -4,12 +4,16 @@ For the user's review, one by one (the D4 review, 2026-12-10: `CodeNames` had be
 asked; the user: "I am worried now that you made similar decisions and I didnt catch them"). **No renames and no name suggestions
 here**: the list says who named what, when, and what ICU4C and ICU4X call the same thing.
 
-**In short.** Of the 380 public names (234 types, 146 initializer label lists), **327 were chosen alone** and 256 of those were never
-put to you (156 of them are names of my own, 50 only mentioned in a decision of yours about something else, 50 the same name as
-ICU4X or ICU4C); 34 are H3's labels and 33 were recorded as chosen alone. You chose or approved 16 names in a decision about the
+**In short.** Of the 380 public names (234 types, 146 initializer label lists), **251 were chosen alone** and 183 of those were never
+put to you (116 of them are names of my own, 42 only mentioned in a decision of yours about something else, 25 the same name as
+ICU4X or ICU4C); 34 are H3's labels and 32 were recorded as chosen alone. You chose or approved 16 names in a decision about the
 name, named 9 in your own messages, and approved 28 with a recommendation of mine that had them in it. The first section is
-the one to go through: 156 names of my own (76 types, 80 initializers) that you were never asked about. The scripts that made
+the one to go through: 116 names of my own (63 types, 53 initializers) that you were never asked about. The scripts that made
 this list are in `/tmp/overnight-2026-12-10/t29/` (not kept).
+
+**Corrected 2026-12-11.** The first version (2026-12-10) did not look in your `icu-swift`, where icu4s's calendar code comes from:
+76 names (49 types, 27 initializers) that it listed as chosen alone are already there, in your code or your plan, and are now
+in their own section, "From your icu-swift". Of them, 40 had been in the first section ("a name of my own").
 
 ## How it was made
 
@@ -24,6 +28,11 @@ this list are in `/tmp/overnight-2026-12-10/t29/` (not kept).
   added the new one) to the old name's first commit. **Your last message before it**: from the session's transcript, your own
   typed messages only (732), the time of the last one before the name's first commit, and how long before.
 - **Who**, in this order:
+  0. **from your icu-swift** (added 2026-12-11, after the user found `DateStatus` there): the same declaration (a nested
+     name inside the same parent) or the same initializer label list of the same type in the code of `~/Projects/dra8an/icu-swift`
+     in any of its 59 commits (2026-03-27 to 2026-04-23), or, for three names, in its plan (`Docs/Swift_Implementation_Plan.md`).
+     icu4s took the calendar code from it on 2026-11-16. A name that was otherwise "chosen alone" is listed here instead; a
+     name you named or decided keeps that row, with the icu-swift origin in its records;
   1. **you named it**: one of your messages has the name (an initializer: `Type(firstLabel:`) before the commit that made it
      (check the quote: it may be a question about a name I had proposed, "only DecimalParser?", or the plain word, "Gregorian
      calendar");
@@ -49,78 +58,79 @@ this list are in `/tmp/overnight-2026-12-10/t29/` (not kept).
 
 | Who | Types | Initializers | All |
 |---|---:|---:|---:|
-| chosen alone, never asked (a name of my own) | 76 | 80 | 156 |
-| chosen alone; only mentioned in a decision of yours about something else | 47 | 3 | 50 |
-| chosen alone, never asked (the same name as ICU4X or ICU4C) | 50 | 0 | 50 |
+| chosen alone, never asked (a name of my own) | 63 | 53 | 116 |
+| chosen alone; only mentioned in a decision of yours about something else | 39 | 3 | 42 |
+| chosen alone, never asked (the same name as ICU4X or ICU4C) | 25 | 0 | 25 |
 | chosen alone (H3 labels, decision 187) | 0 | 34 | 34 |
-| chosen alone, recorded as such | 19 | 14 | 33 |
-| chosen alone; you used it later | 2 | 2 | 4 |
+| chosen alone, recorded as such | 18 | 14 | 32 |
+| chosen alone; you used it later | 0 | 2 | 2 |
 | approved by you with a recommendation that named it | 17 | 11 | 28 |
 | in a decision of yours about the name | 16 | 0 | 16 |
 | you named it | 6 | 2 | 8 |
 | you named it (its old name) | 1 | 0 | 1 |
+| from your icu-swift (the same name in its code, or in its plan, before icu4s had it) | 49 | 27 | 76 |
 | **all** | **234** | **146** | **380** |
 
-By module (types and initializers): never asked / chosen alone, recorded (H3 and others) / you used it later / in a decision of yours / you named it.
+By module (types and initializers): never asked / chosen alone, recorded (H3 and others) / you used it later / in a decision of yours / you named it / from your icu-swift.
 
-| Module | never asked | recorded alone | used later | your decision | you named | all |
-|---|---:|---:|---:|---:|---:|---:|
-| AlphabeticIndexes | 2 | 2 | 0 | 0 | 0 | 4 |
-| Bidi | 6 | 0 | 0 | 0 | 0 | 6 |
-| CalendarEngines | 73 | 1 | 2 | 2 | 2 | 80 |
-| CaseMapping | 2 | 3 | 0 | 0 | 0 | 6 |
-| CharsetDetection | 1 | 4 | 0 | 0 | 0 | 5 |
-| Collation | 9 | 2 | 0 | 0 | 0 | 11 |
-| CompactNumbers | 1 | 0 | 0 | 1 | 0 | 2 |
-| Converters | 7 | 0 | 0 | 0 | 0 | 9 |
-| Core | 3 | 0 | 0 | 0 | 0 | 3 |
-| Currencies | 2 | 0 | 0 | 1 | 0 | 3 |
-| CurrencyParsing | 1 | 1 | 0 | 0 | 0 | 2 |
-| DateIntervals | 2 | 2 | 0 | 0 | 0 | 5 |
-| DateParsing | 3 | 0 | 0 | 0 | 0 | 3 |
-| DatePatternParsing | 3 | 1 | 0 | 0 | 0 | 4 |
-| DatePatterns | 6 | 11 | 0 | 0 | 1 | 19 |
-| DateTimeFormats | 18 | 1 | 0 | 2 | 0 | 21 |
-| DateTimeParsing | 1 | 1 | 0 | 0 | 0 | 2 |
-| Dates | 4 | 0 | 0 | 0 | 0 | 4 |
-| DisplayNames | 3 | 0 | 0 | 3 | 0 | 9 |
-| Durations | 2 | 0 | 0 | 0 | 0 | 5 |
-| Genders | 3 | 0 | 0 | 1 | 0 | 5 |
-| IDNA | 4 | 0 | 0 | 0 | 1 | 7 |
-| Lists | 3 | 0 | 0 | 0 | 1 | 4 |
-| LocaleNames | 0 | 1 | 0 | 1 | 0 | 2 |
-| Locales | 3 | 0 | 0 | 0 | 1 | 4 |
-| MeasureUnits | 2 | 1 | 0 | 0 | 0 | 4 |
-| MessageFormats | 1 | 2 | 0 | 0 | 0 | 4 |
-| Normalization | 1 | 2 | 0 | 0 | 0 | 4 |
-| NumberParsing | 3 | 0 | 0 | 0 | 1 | 4 |
-| NumberRanges | 2 | 0 | 0 | 0 | 0 | 2 |
-| NumberSkeletons | 8 | 11 | 0 | 0 | 0 | 21 |
-| Numbers | 11 | 0 | 2 | 4 | 1 | 18 |
-| PersonNames | 9 | 0 | 0 | 0 | 0 | 9 |
-| Plurals | 2 | 1 | 0 | 0 | 0 | 3 |
-| RelativeDateStyles | 1 | 1 | 0 | 0 | 0 | 2 |
-| RelativeDates | 11 | 1 | 0 | 0 | 0 | 12 |
-| Segmentation | 2 | 8 | 0 | 0 | 0 | 11 |
-| SentenceAbbreviations | 1 | 0 | 0 | 0 | 0 | 1 |
-| SpelledOutNumbers | 7 | 0 | 0 | 0 | 0 | 8 |
-| Spoof | 5 | 1 | 0 | 0 | 0 | 6 |
-| SpoofBidi | 0 | 0 | 0 | 0 | 0 | 1 |
-| StringPrep | 1 | 1 | 0 | 0 | 0 | 2 |
-| TableConverters | 3 | 0 | 0 | 0 | 1 | 4 |
-| Transliteration | 7 | 0 | 0 | 0 | 0 | 7 |
-| UnicodeNames | 1 | 1 | 0 | 0 | 0 | 2 |
-| UnicodeProperties | 7 | 0 | 0 | 0 | 0 | 11 |
-| UnicodePropertyNames | 1 | 0 | 0 | 0 | 0 | 2 |
-| UnicodePropertySource | 1 | 1 | 0 | 0 | 0 | 2 |
-| UnicodeSets | 3 | 1 | 0 | 0 | 0 | 5 |
-| UnicodeSetsRegex | 1 | 0 | 0 | 0 | 0 | 1 |
-| Units | 2 | 5 | 0 | 1 | 0 | 8 |
-| ZonedDateParsing | 1 | 0 | 0 | 0 | 0 | 1 |
+| Module | never asked | recorded alone | used later | your decision | you named | your icu-swift | all |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| AlphabeticIndexes | 2 | 2 | 0 | 0 | 0 | 0 | 4 |
+| Bidi | 6 | 0 | 0 | 0 | 0 | 0 | 6 |
+| CalendarEngines | 7 | 0 | 0 | 2 | 2 | 69 | 80 |
+| CaseMapping | 2 | 3 | 0 | 0 | 0 | 0 | 6 |
+| CharsetDetection | 1 | 4 | 0 | 0 | 0 | 0 | 5 |
+| Collation | 9 | 2 | 0 | 0 | 0 | 0 | 11 |
+| CompactNumbers | 1 | 0 | 0 | 1 | 0 | 0 | 2 |
+| Converters | 7 | 0 | 0 | 0 | 0 | 0 | 9 |
+| Core | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
+| Currencies | 2 | 0 | 0 | 1 | 0 | 0 | 3 |
+| CurrencyParsing | 1 | 1 | 0 | 0 | 0 | 0 | 2 |
+| DateIntervals | 2 | 2 | 0 | 0 | 0 | 0 | 5 |
+| DateParsing | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
+| DatePatternParsing | 3 | 1 | 0 | 0 | 0 | 0 | 4 |
+| DatePatterns | 4 | 11 | 0 | 0 | 1 | 2 | 19 |
+| DateTimeFormats | 18 | 1 | 0 | 2 | 0 | 0 | 21 |
+| DateTimeParsing | 1 | 1 | 0 | 0 | 0 | 0 | 2 |
+| Dates | 0 | 0 | 0 | 0 | 0 | 4 | 4 |
+| DisplayNames | 3 | 0 | 0 | 3 | 0 | 0 | 9 |
+| Durations | 2 | 0 | 0 | 0 | 0 | 0 | 5 |
+| Genders | 3 | 0 | 0 | 1 | 0 | 0 | 5 |
+| IDNA | 4 | 0 | 0 | 0 | 1 | 0 | 7 |
+| Lists | 3 | 0 | 0 | 0 | 1 | 0 | 4 |
+| LocaleNames | 0 | 1 | 0 | 1 | 0 | 0 | 2 |
+| Locales | 3 | 0 | 0 | 0 | 1 | 0 | 4 |
+| MeasureUnits | 2 | 1 | 0 | 0 | 0 | 0 | 4 |
+| MessageFormats | 1 | 2 | 0 | 0 | 0 | 0 | 4 |
+| Normalization | 1 | 2 | 0 | 0 | 0 | 0 | 4 |
+| NumberParsing | 3 | 0 | 0 | 0 | 1 | 0 | 4 |
+| NumberRanges | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
+| NumberSkeletons | 8 | 11 | 0 | 0 | 0 | 0 | 21 |
+| Numbers | 11 | 0 | 2 | 4 | 1 | 0 | 18 |
+| PersonNames | 9 | 0 | 0 | 0 | 0 | 0 | 9 |
+| Plurals | 2 | 1 | 0 | 0 | 0 | 0 | 3 |
+| RelativeDateStyles | 1 | 1 | 0 | 0 | 0 | 0 | 2 |
+| RelativeDates | 10 | 1 | 0 | 0 | 0 | 1 | 12 |
+| Segmentation | 2 | 8 | 0 | 0 | 0 | 0 | 11 |
+| SentenceAbbreviations | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| SpelledOutNumbers | 7 | 0 | 0 | 0 | 0 | 0 | 8 |
+| Spoof | 5 | 1 | 0 | 0 | 0 | 0 | 6 |
+| SpoofBidi | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| StringPrep | 1 | 1 | 0 | 0 | 0 | 0 | 2 |
+| TableConverters | 3 | 0 | 0 | 0 | 1 | 0 | 4 |
+| Transliteration | 7 | 0 | 0 | 0 | 0 | 0 | 7 |
+| UnicodeNames | 1 | 1 | 0 | 0 | 0 | 0 | 2 |
+| UnicodeProperties | 7 | 0 | 0 | 0 | 0 | 0 | 11 |
+| UnicodePropertyNames | 1 | 0 | 0 | 0 | 0 | 0 | 2 |
+| UnicodePropertySource | 1 | 1 | 0 | 0 | 0 | 0 | 2 |
+| UnicodeSets | 3 | 1 | 0 | 0 | 0 | 0 | 5 |
+| UnicodeSetsRegex | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| Units | 2 | 5 | 0 | 1 | 0 | 0 | 8 |
+| ZonedDateParsing | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 
-Of the 277 names chosen alone, 97 were first committed while you were away (no message of yours in the hour before).
+Of the 209 names chosen alone, 96 were first committed while you were away (no message of yours in the hour before).
 
-## 1. Chosen alone, never asked (a name of my own) (76 types, 80 initializers)
+## 1. Chosen alone, never asked (a name of my own) (63 types, 53 initializers)
 
 ### Types
 
@@ -128,19 +138,9 @@ Of the 277 names chosen alone, 97 were first committed while you were away (no m
 |---|---|---|---|---|---|---|---|---|---|
 | AlphabeticIndexes | `AlphabeticIndex.LabelType` | enum | 88967eec 2026-11-20 20:06 M5: the alphabetic index in the module AlphabeticIndexes, IC |  | 2026-11-20 19:01, 1.1 h before |  | UAlphabeticIndexLabelType | none |  |
 | Bidi | `BidiDirection` | enum | 98c9113c 2026-11-20 19:15 M1: bidi (UAX #9) in the module Bidi, the kind bidi (decisio |  | 2026-11-20 19:01, 0.2 h before |  | UBiDiDirection | unicode_bidi::Direction (crate unicode-bidi, not ICU4X) |  |
-| CalendarEngines | `CalendarProtocol` | protocol | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | Calendar (abstract class) | Calendar (trait) |  |
-| CalendarEngines | `DateStatus` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none | none |  |
-| CalendarEngines | `EastAsianVariant` | protocol | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none | none (Rules trait) |  |
-| CalendarEngines | `EthiopianAmeteAlem` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | EthiopicAmeteAlemCalendar | Ethiopian (EthiopianEraStyle::AmeteAlem) |  |
 | CalendarEngines | `FixedMonthDateInner` | struct | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w |  | 2026-11-19 16:29, 0.3 h before |  | none | none (internal) |  |
-| CalendarEngines | `GregorianArithmetic` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none | none (calendrical_calculations) |  |
 | CalendarEngines | `GregorianDateInner` | struct | 4a244c68 2026-11-19 17:05 The Gregorian-based calendars from the user's swift-foundati |  | 2026-11-19 16:29, 0.6 h before |  | none | none (internal) |  |
-| CalendarEngines | `IslamicCivil` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | IslamicCivilCalendar | HijriTabular (Friday epoch) |  |
-| CalendarEngines | `IslamicTabular` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | IslamicTBLACalendar (islamic-tbla) | HijriTabular (Thursday epoch) |  |
-| CalendarEngines | `IslamicUmmAlQura` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | IslamicUmalquraCalendar | HijriUmmAlQura |  |
-| CalendarEngines | `JulianArithmetic` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none | none (calendrical_calculations) |  |
 | CalendarEngines | `PlainTime.Error` | enum | d0219c5e 2026-11-19 18:23 Field sets, the date and time values, date ranges and relati |  | 2026-11-19 17:41, 0.7 h before |  | none | none (RangeError) |  |
-| CalendarEngines | `Vietnam` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none | none |  |
 | CharsetDetection | `DetectedLanguage` | enum | 7c973d04 2026-11-23 18:42 CharsetDetection: typed results of plain values (decision 17 |  | 2026-11-23 17:21, 1.4 h before | decisions 172 | none (a language string) | none |  |
 | Converters | `ConversionCallback` | enum | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICUConversionCallback (64c6424a) | 2026-11-16 17:02, 10.6 h before |  | UConverterToUCallback / FromUCallback | none |  |
 | Converters | `ConversionError` | enum | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICUConversionError (64c6424a) | 2026-11-16 17:02, 10.6 h before |  | UErrorCode (U_INVALID_CHAR_FOUND, ...) | none |  |
@@ -150,8 +150,6 @@ Of the 277 names chosen alone, 97 were first committed while you were away (no m
 | Converters | `UnicodeSetKind` | enum | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICUUnicodeSetKind (64c6424a) | 2026-11-18 09:21, 1.2 h before |  | UConverterUnicodeSet | none |  |
 | Core | `PluralOperandsConvertible` | protocol | dc4e7052 2026-11-20 16:23 Split the core: DatePatterns and Plurals out of Core (decisi |  | 2026-11-20 16:17, 0.1 h before | decisions 123 | none | none (Into<PluralOperands>) |  |
 | DatePatterns | `DateStyle` | enum | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICUDateStyle (64c6424a) | 2026-11-16 17:02, 0.5 h before |  | DateFormat::EStyle | none (field set lengths) |  |
-| DatePatterns | `NameContext` | enum | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICUNameContext (64c6424a) | 2026-11-16 17:02, 0.1 h before |  | DateFormatSymbols::DtContextType | none |  |
-| DatePatterns | `NameWidth` | enum | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICUNameWidth (64c6424a) | 2026-11-16 17:02, 0.1 h before |  | DateFormatSymbols::DtWidthType | none |  |
 | DatePatterns | `SkeletonOptions` | struct | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICUSkeletonOptions (64c6424a) | 2026-11-16 17:02, 1.8 h before |  | UDateTimePatternMatchOptions | none |  |
 | DateTimeFormats | `FieldSet` | protocol | d0219c5e 2026-11-19 18:23 Field sets, the date and time values, date ranges and relati |  | 2026-11-19 17:41, 0.7 h before |  | none | DateTimeMarkers (trait) |  |
 | DateTimeFormats | `FieldSetAlignment` | enum | d0219c5e 2026-11-19 18:23 Field sets, the date and time values, date ranges and relati |  | 2026-11-19 17:41, 0.7 h before |  | none | Alignment |  |
@@ -192,7 +190,6 @@ Of the 277 names chosen alone, 97 were first committed while you were away (no m
 | RelativeDates | `RelativeDateTimeUnit` | enum | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICURelativeDateTimeUnit (64c6424a) | 2026-11-18 09:21, 3.6 h before |  | URelativeDateTimeUnit | none |  |
 | RelativeDates | `RelativeDirection` | enum | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICURelativeDirection (64c6424a) | 2026-11-18 09:21, 3.6 h before |  | UDateDirection | none |  |
 | RelativeDates | `RelativeTimeFormatter.Unit` | enum | 15ebde75 2026-11-16 20:55 Number formatting: the core, a port of ICU4C's number format |  | 2026-11-16 17:02, 3.9 h before |  | URelativeDateTimeUnit | none (one constructor per unit) |  |
-| RelativeDates | `RelativeUnit` | enum | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICURelativeUnit (64c6424a) | 2026-11-18 09:21, 3.6 h before |  | UDateRelativeUnit | none |  |
 | Segmentation | `LineSegmenter.Strictness` | enum | 868c0ae5 2026-11-20 17:47 Line breaking: LineSegmenter on ICU4C's line rules (decision |  | 2026-11-20 16:54, 0.9 h before |  | none (the keyword lb=) | LineBreakStrictness |  |
 | SpelledOutNumbers | `SpelledOutNumberFormatter.Capitalization` | enum | dc5997da 2026-12-06 21:25 T23 step 1: the kind numbers/spellout (CLDR's rbnf spell-out |  | 2026-12-06 15:53, 5.5 h before |  | UDisplayContext (capitalization) | none |  |
 | SpelledOutNumbers | `SpelledOutNumberFormatter.Gender` | enum | 61075a75 2026-11-20 20:17 M7: the gender of lists in the module Gender, the kind gende |  | 2026-11-20 19:01, 1.3 h before |  | none (rule set names: %spellout-cardinal-feminine) | none |  |
@@ -208,35 +205,9 @@ Of the 277 names chosen alone, 97 were first committed while you were away (no m
 | Module | Initializer | Forms | First commit | Your last message before | Records |
 |---|---|---:|---|---|---|
 | AlphabeticIndexes | `AlphabeticIndex(addingEnglishLabelsTo:)` | 2 | deeef212 2026-11-23 14:25 AlphabeticIndexes: English labels as data, sections of a lis | 2026-11-23 14:15, 0.2 h before | decisions 155 |
-| CalendarEngines | `Buddhist()` | 1 | 4a244c68 2026-11-19 17:05 The Gregorian-based calendars from the user's swift-foundati | 2026-11-19 16:29, 0.6 h before |  |
-| CalendarEngines | `ChineseCalendar()` | 1 | b8d6c8a1 2026-11-19 16:58 The Chinese, Dangi and Vietnamese calendars from the user's  | 2026-11-19 16:29, 0.5 h before |  |
-| CalendarEngines | `Coptic()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before |  |
-| CalendarEngines | `CyclicYear(yearOfCycle:relatedIso:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before |  |
-| CalendarEngines | `EraYear(era:year:extendedYear:ambiguity:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before |  |
-| CalendarEngines | `Ethiopian()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before |  |
-| CalendarEngines | `EthiopianAmeteAlem()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before |  |
-| CalendarEngines | `Gregorian()` | 1 | 4a244c68 2026-11-19 17:05 The Gregorian-based calendars from the user's swift-foundati | 2026-11-19 16:29, 0.6 h before |  |
-| CalendarEngines | `Hebrew()` | 1 | 1281cec9 2026-11-16 17:10 The package at the root: the library, the data build, and th | 2026-11-16 17:02, 0.1 h before |  |
-| CalendarEngines | `Indian()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before |  |
-| CalendarEngines | `IslamicAstronomical()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before |  |
-| CalendarEngines | `IslamicCivil()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before |  |
-| CalendarEngines | `IslamicTabular()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before |  |
-| CalendarEngines | `IslamicUmmAlQura()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before |  |
-| CalendarEngines | `Iso()` | 1 | 4a244c68 2026-11-19 17:05 The Gregorian-based calendars from the user's swift-foundati | 2026-11-19 16:29, 0.6 h before |  |
-| CalendarEngines | `Japanese()` | 1 | 4a244c68 2026-11-19 17:05 The Gregorian-based calendars from the user's swift-foundati | 2026-11-19 16:29, 0.6 h before |  |
-| CalendarEngines | `Julian()` | 1 | 1281cec9 2026-11-16 17:10 The package at the root: the library, the data build, and th | 2026-11-16 17:02, 0.1 h before |  |
-| CalendarEngines | `Location(latitude:longitude:elevation:utcOffset:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before |  |
-| CalendarEngines | `Month(integerLiteral:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before |  |
-| CalendarEngines | `MonthCode(_:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before |  |
-| CalendarEngines | `MonthCode(number:isLeap:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before |  |
-| CalendarEngines | `MonthInfo(ordinal:month:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before |  |
-| CalendarEngines | `Persian()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before |  |
 | CalendarEngines | `PlainDate(year:month:day:overflow:)` | 1 | b7393e39 2026-11-24 15:37 PlainDate is Gregorian unless the caller names a calendar (d | 2026-11-24 15:34, 0.1 h before |  |
 | CalendarEngines | `PlainDateTime(date:time:)` | 1 | d0219c5e 2026-11-19 18:23 Field sets, the date and time values, date ranges and relati | 2026-11-19 17:41, 0.7 h before |  |
 | CalendarEngines | `PlainTime(hour:minute:second:nanosecond:overflow:)` | 1 | d0219c5e 2026-11-19 18:23 Field sets, the date and time values, date ranges and relati | 2026-11-19 17:41, 0.7 h before |  |
-| CalendarEngines | `RataDie(_:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before |  |
-| CalendarEngines | `Roc()` | 1 | 4a244c68 2026-11-19 17:05 The Gregorian-based calendars from the user's swift-foundati | 2026-11-19 16:29, 0.6 h before |  |
-| CalendarEngines | `YearInput(integerLiteral:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before |  |
 | Collation | `Collator(keyword:)` | 1 | 0b07f576 2026-11-20 18:23 N6: collation from the user's swift-foundation branch, on IC | 2026-11-20 16:54, 1.5 h before |  |
 | Collation | `Collator(strength:ignoresPunctuation:maxVariable:caseFirst:caseLevel:numeric:backwardSecondary:)` | 1 | 0b07f576 2026-11-20 18:23 N6: collation from the user's swift-foundation branch, on IC | 2026-11-20 16:54, 1.5 h before |  |
 | CompactNumbers | `CompactDecimalFormatter(locale:long:)` | 2 | 1c32d526 2026-11-20 13:26 Decision 117: number formatting in 4 modules, so that a form | 2026-11-20 13:10, 0.3 h before |  |
@@ -254,7 +225,6 @@ Of the 277 names chosen alone, 97 were first committed while you were away (no m
 | DateTimeFormats | `ZonedDateTime(_:zone:)` | 2 | 32632c91 2026-11-20 12:45 Decision 116: no ICU prefix on any type | 2026-11-20 12:38, 0.1 h before |  |
 | DateTimeFormats | `ZonedDateTime(secondsSince1970:zone:calendar:)` | 3 | 32632c91 2026-11-20 12:45 Decision 116: no ICU prefix on any type | 2026-11-20 12:38, 0.1 h before |  |
 | DateTimeParsing | `DateTimeParser(_:calendar:locale:twoDigitYearStart:)` | 2 | b6e24c1b 2026-12-06 20:56 T22 step 3: DateTimeParser (DateTimeParsing): the field set' | 2026-12-06 15:53, 5.0 h before |  |
-| Dates | `DateDuration(isNegative:years:months:weeks:days:)` | 1 | d692758c 2026-11-19 16:31 PlainDate and its arithmetic (decisions 102-105), a checkpoi | 2026-11-19 16:29, 0.0 h before |  |
 | DisplayNames | `DisplayNameOptions()` | 1 | 1281cec9 2026-11-16 17:10 The package at the root: the library, the data build, and th | 2026-11-16 17:02, 0.1 h before |  |
 | Durations | `Duration(years:months:weeks:days:hours:minutes:seconds:milliseconds:microseconds:nanoseconds:)` | 1 | 00f8dc59 2026-12-01 23:37 T10: durations (module Durations: Duration, DurationFormatte | 2026-12-01 17:44, 5.9 h before |  |
 | Genders | `ListGender(locale:)` | 2 | e1eb9f5d 2026-11-23 14:46 Genders: the module renamed, ListGender (decision 156, quest | 2026-11-23 14:43, 0.0 h before |  |
@@ -288,7 +258,7 @@ Of the 277 names chosen alone, 97 were first committed while you were away (no m
 | Units | `UnitsFormatter(unit:width:locale:)` | 4 | 042a97e1 2026-11-20 10:10 One form of each call, and fallbacks for data that was not s | 2026-11-20 09:51, 0.3 h before |  |
 | ZonedDateParsing | `ZonedDateTime(rfc9557:calendar:)` | 1 | df44cc6b 2026-12-06 19:33 T20 step 1: DateParsing (PlainDate, PlainTime, PlainDateTime | 2026-12-06 15:53, 3.7 h before | decisions 227 |
 
-## 2. Chosen alone; only mentioned in a decision of yours about something else (47 types, 3 initializers)
+## 2. Chosen alone; only mentioned in a decision of yours about something else (39 types, 3 initializers)
 
 ### Types
 
@@ -298,19 +268,11 @@ Of the 277 names chosen alone, 97 were first committed while you were away (no m
 | Bidi | `BidiResolver` | struct | 98c9113c 2026-11-20 19:15 M1: bidi (UAX #9) in the module Bidi, the kind bidi (decisio |  | 2026-11-20 19:01, 0.2 h before | your decisions 151; decisions 131 | UBiDi (ubidi_setPara) | none (CodePointMapData<BidiClass> as the unicode-bidi crate's BidiDataSource) |  |
 | Bidi | `BidiRun` | struct | 98c9113c 2026-11-20 19:15 M1: bidi (UAX #9) in the module Bidi, the kind bidi (decisio |  | 2026-11-20 19:01, 0.2 h before | your decisions 150 | none (ubidi_getVisualRun) | none |  |
 | Bidi | `BidiText` | class | 98c9113c 2026-11-20 19:15 M1: bidi (UAX #9) in the module Bidi, the kind bidi (decisio |  | 2026-11-20 19:01, 0.2 h before | your decisions 150; decisions 131 | UBiDi | none (unicode-bidi: BidiInfo) |  |
-| CalendarEngines | `Chinese` | typealias | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | your decisions 105, 107, 189, 204; decisions 31, 32, 50, 82; you: 2026-11-20: “A bug in your Chinese calendar code: near the ends of the supported date range (about year ±271,000) - I think” | ChineseCalendar | ChineseTraditional |  |
-| CalendarEngines | `ChineseCalendar` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | your decisions 107 | ChineseCalendar | EastAsianTraditional | ICU4C |
-| CalendarEngines | `Hebrew` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | your decisions 103, 189, 180; decisions 48, 92, 96, 98; you: 2026-12-01: “ 1. I also want to check if my implementation for Hebrew and Amete Alem calendars in swift-foundation have pro” | HebrewCalendar | Hebrew | ICU4X |
-| CalendarEngines | `Japanese` | struct | 17add3e4 2026-11-19 17:22 The Japanese calendar for PlainDate (step A2b) |  | 2026-11-19 17:18, 0.1 h before | your decisions 155, 103, 204; decisions 15, 16, 17, 96 | JapaneseCalendar | Japanese | ICU4X |
-| CalendarEngines | `Julian` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | your decisions 105, 189; decisions 8, 15, 227; you: 2026-11-20: “rote them :))) Foundation's Gregorian switches to Julian before October 1582, as ICU does.  - follow this, not” | none (GregorianCalendar before the change) | Julian | ICU4X |
-| CalendarEngines | `Overflow` | enum | d692758c 2026-11-19 16:31 PlainDate and its arithmetic (decisions 102-105), a checkpoi |  | 2026-11-19 16:29, 0.0 h before | your decisions 103 | none | Overflow | ICU4X |
 | Collation | `Collator` | struct | 0b07f576 2026-11-20 18:23 N6: collation from the user's swift-foundation branch, on IC |  | 2026-11-20 16:54, 1.5 h before | your decisions 164, 165, 166, 179; decisions 129, 169 | Collator / RuleBasedCollator | Collator | ICU4X, ICU4C |
 | Collation | `Collator.Options` | struct | 0b07f576 2026-11-20 18:23 N6: collation from the user's swift-foundation branch, on IC |  | 2026-11-20 16:54, 1.5 h before | your decisions 164; decisions 129 | none (UColAttribute settings) | CollatorOptions |  |
 | Converters | `Converter` | class | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICUConverter (64c6424a) | 2026-11-16 17:02, 10.6 h before | your decisions 211, 213, 221, 222, 223; decisions 54, 58, 59, 62; you: 2026-12-03: “: ConverterTables.table, the whole set, and plain Converter(named:) ships 5.13 MB. It was the same before T11 ” | UConverter | none (encoding_rs, not ICU4X) |  |
 | DateIntervals | `DateRangeFormatter` | struct | d0219c5e 2026-11-19 18:23 Field sets, the date and time values, date ranges and relati |  | 2026-11-19 17:41, 0.7 h before | your decisions 187; decisions 70 | DateIntervalFormat | none |  |
 | DatePatterns | `CalendarNames` | struct | 1281cec9 2026-11-16 17:10 The package at the root: the library, the data build, and th |  | 2026-11-16 17:02, 0.1 h before | your decisions 187 | DateFormatSymbols | none (DateSymbols data) |  |
-| Dates | `DateDuration` | struct | d692758c 2026-11-19 16:31 PlainDate and its arithmetic (decisions 102-105), a checkpoi |  | 2026-11-19 16:29, 0.0 h before | your decisions 103 | none (fields of Calendar::add) | DateDuration | ICU4X |
-| Dates | `DateDurationUnit` | enum | d692758c 2026-11-19 16:31 PlainDate and its arithmetic (decisions 102-105), a checkpoi |  | 2026-11-19 16:29, 0.0 h before | your decisions 103 | UCalendarDateFields | DateDurationUnit | ICU4X |
 | MessageFormats | `MessageFormat` | struct | a13c65af 2026-11-20 20:30 M8: MessageFormat ported from ICU4C in the module MessageFor |  | 2026-11-20 19:01, 1.5 h before | your decisions 148, 157, 209; decisions 139; you: 2026-11-23: “nk MessageFormat2 was introduced because original MessageFormat was not good. Can you research that? If so, wh” | MessageFormat | none | ICU4C |
 | NumberSkeletons | `NumberOptions.CurrencyWidth` | typealias | 3b49b952 2026-11-16 21:43 Amounts of money: currencies, in simple and compact notation |  | 2026-11-16 17:02, 4.7 h before | your decisions 119 | UNumberUnitWidth | none |  |
 | NumberSkeletons | `NumberStyle` | enum | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICUNumberStyle (64c6424a) | 2026-11-16 17:02, 5.4 h before | your decisions 209; decisions 42 | UNumberFormatStyle | none |  |
@@ -350,36 +312,12 @@ Of the 277 names chosen alone, 97 were first committed while you were away (no m
 | CalendarEngines | `PlainDate(year:month:day:calendar:overflow:)` | 1 | d692758c 2026-11-19 16:31 PlainDate and its arithmetic (decisions 102-105), a checkpoi | 2026-11-19 16:29, 0.0 h before | your decisions 103 |
 | Genders | `ListGender(style:)` | 1 | 61075a75 2026-11-20 20:17 M7: the gender of lists in the module Gender, the kind gende | 2026-11-20 19:01, 1.3 h before | your decisions 156 |
 
-## 3. Chosen alone, never asked (the same name as ICU4X or ICU4C) (50 types, 0 initializers)
+## 3. Chosen alone, never asked (the same name as ICU4X or ICU4C) (25 types, 0 initializers)
 
 ### Types
 
 | Module | Type | Kind | First commit | Renamed from | Your last message before | Records | ICU4C | ICU4X | Same name as |
 |---|---|---|---|---|---|---|---|---|---|
-| CalendarEngines | `China` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none | China | ICU4X |
-| CalendarEngines | `ChineseDateInner` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none | ChineseDateInner | ICU4X |
-| CalendarEngines | `Coptic` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | CopticCalendar | Coptic | ICU4X |
-| CalendarEngines | `CyclicYear` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none (UCAL_YEAR in the cycle) | CyclicYear | ICU4X |
-| CalendarEngines | `Dangi` | typealias | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | decisions 188 | DangiCalendar | Dangi (alias) / KoreanTraditional | ICU4X |
-| CalendarEngines | `DateNewError` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none (UErrorCode) | DateNewError | ICU4X |
-| CalendarEngines | `EraYear` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none | EraYear | ICU4X |
-| CalendarEngines | `Ethiopian` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | EthiopicCalendar | Ethiopian | ICU4X |
-| CalendarEngines | `HebrewDateInner` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none | HebrewDateInner | ICU4X |
-| CalendarEngines | `Indian` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | IndianCalendar | Indian | ICU4X |
-| CalendarEngines | `Iso` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | decisions 227 | none (GregorianCalendar with ISO week rules) | Iso | ICU4X |
-| CalendarEngines | `JulianDateInner` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none | JulianDateInner | ICU4X |
-| CalendarEngines | `Korea` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none | Korea | ICU4X |
-| CalendarEngines | `Location` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none (CalendarAstronomer's observer) | Location (calendrical_calculations) | ICU4X, your swift-foundation (port/islamic-family) |
-| CalendarEngines | `Month` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none (UCAL_MONTH) | Month | ICU4X |
-| CalendarEngines | `MonthCode` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none (Calendar::getTemporalMonthCode) | MonthCode | ICU4X |
-| CalendarEngines | `MonthInfo` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none | MonthInfo | ICU4X, your swift-foundation (port/buddhist) |
-| CalendarEngines | `Persian` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | decisions 67, 72, 95, 197 | PersianCalendar | Persian | ICU4X |
-| CalendarEngines | `RataDie` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none (Julian day: UCAL_JULIAN_DAY) | RataDie (calendrical_calculations) | ICU4X |
-| CalendarEngines | `Roc` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | TaiwanCalendar | Roc | ICU4X |
-| CalendarEngines | `Weekday` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | UCalendarDaysOfWeek | Weekday | ICU4X |
-| CalendarEngines | `YearAmbiguity` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none | YearAmbiguity | ICU4X |
-| CalendarEngines | `YearInfo` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none | YearInfo | ICU4X |
-| CalendarEngines | `YearInput` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before |  | none | YearInput | ICU4X |
 | CaseMapping | `TitlecaseMapper.LeadingAdjustment` | enum | 1d9be372 2026-11-20 17:43 Case mapping: ICU4C's case data and a port of ucase.cpp, ust |  | 2026-11-20 16:54, 0.8 h before |  | U_TITLECASE_NO_BREAK_ADJUSTMENT / ADJUST_TO_CASED | LeadingAdjustment | ICU4X |
 | CaseMapping | `TitlecaseMapper.TrailingCase` | enum | 1d9be372 2026-11-20 17:43 Case mapping: ICU4C's case data and a port of ucase.cpp, ust |  | 2026-11-20 16:54, 0.8 h before |  | U_TITLECASE_NO_LOWERCASE | TrailingCase | ICU4X |
 | Collation | `Collator.CollationType` | enum | 0b07f576 2026-11-20 18:23 N6: collation from the user's swift-foundation branch, on IC |  | 2026-11-20 16:54, 1.5 h before |  | none (the keyword co=) | CollationType (a preferences keyword) | ICU4X |
@@ -397,7 +335,6 @@ Of the 277 names chosen alone, 97 were first committed while you were away (no m
 | DateTimeFormats | `TimePrecision` | enum | d0219c5e 2026-11-19 18:23 Field sets, the date and time values, date ranges and relati |  | 2026-11-19 17:41, 0.7 h before |  | none | TimePrecision | ICU4X |
 | DateTimeFormats | `YearStyle` | enum | d0219c5e 2026-11-19 18:23 Field sets, the date and time values, date ranges and relati |  | 2026-11-19 17:41, 0.7 h before |  | none | YearStyle | ICU4X |
 | DateTimeFormats | `ZoneStyle` | enum | d0219c5e 2026-11-19 18:23 Field sets, the date and time values, date ranges and relati |  | 2026-11-19 17:41, 0.7 h before |  | none | builder::ZoneStyle | ICU4X |
-| Dates | `DateAddError` | enum | d692758c 2026-11-19 16:31 PlainDate and its arithmetic (decisions 102-105), a checkpoi |  | 2026-11-19 16:29, 0.0 h before |  | none (UErrorCode) | DateAddError | ICU4X |
 | NumberSkeletons | `NumberOptions.Notation` | enum | 15ebde75 2026-11-16 20:55 Number formatting: the core, a port of ICU4C's number format |  | 2026-11-16 17:02, 3.9 h before |  | number::Notation | none | ICU4C |
 | Numbers | `DecimalNumber.FloatPrecision` | enum | 82ef448f 2026-11-19 17:57 DecimalNumber and the small number formatters (decision 109, |  | 2026-11-19 17:41, 0.3 h before |  | none | FloatPrecision | ICU4X |
 | Numbers | `DecimalNumber.RoundingIncrement` | enum | 82ef448f 2026-11-19 17:57 DecimalNumber and the small number formatters (decision 109, |  | 2026-11-19 17:41, 0.3 h before | decisions 110 | none (Precision::increment) | RoundingIncrement | ICU4X |
@@ -448,14 +385,13 @@ Of the 277 names chosen alone, 97 were first committed while you were away (no m
 | Units | `NumberOptionsFormatter(unitIdentifier:compact:locale:)` | 1 | 542caea0 2026-11-24 16:44 H3 (D): one-form initializers everywhere, the lower layer pa | 2026-11-24 15:54, 0.8 h before |  |
 | Units | `NumberOptionsFormatter(unitIdentifier:usage:_:locale:)` | 2 | 542caea0 2026-11-24 16:44 H3 (D): one-form initializers everywhere, the lower layer pa | 2026-11-24 15:54, 0.8 h before |  |
 
-## 5. Chosen alone, recorded as such (19 types, 14 initializers)
+## 5. Chosen alone, recorded as such (18 types, 14 initializers)
 
 ### Types
 
 | Module | Type | Kind | First commit | Renamed from | Your last message before | Records | ICU4C | ICU4X | Same name as |
 |---|---|---|---|---|---|---|---|---|---|
 | AlphabeticIndexes | `AlphabeticIndex` | struct | 88967eec 2026-11-20 20:06 M5: the alphabetic index in the module AlphabeticIndexes, IC |  | 2026-11-20 19:01, 1.1 h before | decisions 136, 155; you: 2026-11-23: “p, - is this for all apps or only those that uses AlphabeticIndex?” | AlphabeticIndex | none | ICU4C |
-| CalendarEngines | `Vietnamese` | typealias | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | decisions 170, 176, 195 | none | none |  |
 | CaseMapping | `CaseMapper` | struct | 1d9be372 2026-11-20 17:43 Case mapping: ICU4C's case data and a port of ucase.cpp, ust |  | 2026-11-20 16:54, 0.8 h before | decisions 127 | CaseMap (ucasemap) | CaseMapper | ICU4X |
 | CharsetDetection | `CharsetDetector` | class | 36b8d9aa 2026-11-20 20:13 M6: charset detection ported from ICU4C in the module Charse |  | 2026-11-20 19:01, 1.2 h before | decisions 137, 172; you: 2026-11-23: “ok CharsetDetector needs more work. tell me how big is data for this. If I remember correctly it is 3-5MB” | CharsetDetector (ucsdet) | none | ICU4C |
 | CharsetDetection | `CharsetMatch` | struct | 36b8d9aa 2026-11-20 20:13 M6: charset detection ported from ICU4C in the module Charse |  | 2026-11-20 19:01, 1.2 h before | decisions 137, 172 | CharsetMatch (UCharsetMatch) | none | ICU4C |
@@ -493,14 +429,7 @@ Of the 277 names chosen alone, 97 were first committed while you were away (no m
 | UnicodePropertySource | `UnicodeSet(pattern:properties:)` | 1 | f1d48e4c 2026-12-02 18:52 T13: the property queries of UnicodeSet patterns behind a ho | 2026-12-02 18:32, 0.3 h before | decisions 133, 212 |
 | UnicodeSets | `UnicodeSet()` | 1 | a5e83a21 2026-11-20 19:38 M2b: UnicodeSet in the module UnicodeSets (decision 133) | 2026-11-20 19:01, 0.6 h before | decisions 133 |
 
-## 6. Chosen alone; you used it later (2 types, 2 initializers)
-
-### Types
-
-| Module | Type | Kind | First commit | Renamed from | Your last message before | Records | ICU4C | ICU4X | Same name as |
-|---|---|---|---|---|---|---|---|---|---|
-| CalendarEngines | `Buddhist` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | decisions 15, 16, 72, 98; you: 2026-12-02: “have same as ICU4C in the way that  Thai gets the Buddhist calendar, Saudi Arabic the Islamic one?” | BuddhistCalendar | Buddhist | ICU4X |
-| CalendarEngines | `IslamicAstronomical` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | decisions 30, 114; you: 2026-11-20: “in development. My proposal is to leave PlainDate<IslamicAstronomical> out until your version is ready, rather” | IslamicCalendar (ASTRONOMICAL) | HijriSimulated |  |
+## 6. Chosen alone; you used it later (0 types, 2 initializers)
 
 ### Initializers
 
@@ -578,7 +507,7 @@ Of the 277 names chosen alone, 97 were first committed while you were away (no m
 
 | Module | Type | Kind | First commit | Renamed from | Your last message before | Records | ICU4C | ICU4X | Same name as |
 |---|---|---|---|---|---|---|---|---|---|
-| CalendarEngines | `Gregorian` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | your decisions 103, 105, 123, 184, 235; decisions 8, 15, 16, 31; you: 2026-11-16: “hould be able to recognize it only needs data for Gregorian calendar for locale 'de'” | GregorianCalendar | Gregorian | ICU4X |
+| CalendarEngines | `Gregorian` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | your decisions 103, 105, 123, 184, 235; decisions 8, 15, 16, 31; icu-swift fc44b59 2026-03-27, Sources/CalendarSimple/Gregorian.swift; you: 2026-11-16: “hould be able to recognize it only needs data for Gregorian calendar for locale 'de'” | GregorianCalendar | Gregorian | ICU4X |
 | CalendarEngines | `PlainDate` | struct | d692758c 2026-11-19 16:31 PlainDate and its arithmetic (decisions 102-105), a checkpoi |  | 2026-11-19 16:29, 0.0 h before | your decisions 103, 105, 108, 219, 104; decisions 111, 218; you: 2026-11-20: “on, still in development. My proposal is to leave PlainDate<IslamicAstronomical> out until your version is rea” | none (Calendar) | Date |  |
 | IDNA | `DomainNameConverter` | struct | 344a4f7e 2026-11-23 13:51 IDNA: DomainNameConverter, toASCII/toUnicode, a default with | UTS46 (344a4f7e) | 2026-11-20 19:01, 0.8 h before | your decisions 153; decisions 134; you: 2026-11-23: “I like the name DomainNameConverter” | IDNA (UTS46) | none (idna crate, not ICU4X) |  |
 | Lists | `ListPatternFormatter` | struct | b2366677 2026-11-23 17:00 Lists: ListPatternFormatter, sequences, formatToParts (decis | ItemListFormatter (b2366677) | 2026-11-20 16:54, 0.2 h before | your decisions 167, 179; decisions 124; you: 2026-11-24: “I like ListPatternFormatter, build 2 and 3 and commit” | ListFormatter | ListFormatter |  |
@@ -600,7 +529,95 @@ Of the 277 names chosen alone, 97 were first committed while you were away (no m
 |---|---|---|---|---|---|---|---|---|---|
 | DatePatterns | `DatePatternFormatter` | struct | 32632c91 2026-11-20 12:45 Decision 116: no ICU prefix on any type | ICUDateFormatter (32632c91) | 2026-11-16 17:02, 0.5 h before | your decisions 100, 123, 167, 189, 194; decisions 75, 80; you: 2026-11-24: “DatePatternFormatter (styles and patterns) beside DateTimeFormatter (field sets); - explain” | SimpleDateFormat | FixedCalendarDateTimeNames (with a pattern) |  |
 
-## 11. The data C types that an app sees through Core (162)
+## 11. From your icu-swift (the same name in its code, or in its plan, before icu4s had it) (49 types, 27 initializers)
+
+### Types
+
+| Module | Type | Kind | First commit | Renamed from | Your last message before | Records | ICU4C | ICU4X | Same name as |
+|---|---|---|---|---|---|---|---|---|---|
+| CalendarEngines | `Buddhist` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | decisions 15, 16, 72, 98; icu-swift fc44b59 2026-03-27, Sources/CalendarSimple/Buddhist.swift; you: 2026-12-02: “have same as ICU4C in the way that  Thai gets the Buddhist calendar, Saudi Arabic the Islamic one?” | BuddhistCalendar | Buddhist | ICU4X |
+| CalendarEngines | `CalendarProtocol` | protocol | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/Calendar.swift | Calendar (abstract class) | Calendar (trait) |  |
+| CalendarEngines | `China` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift 1b867a2 2026-04-02, Sources/CalendarAstronomical/ChineseCalendar.swift | none | China | ICU4X |
+| CalendarEngines | `Chinese` | typealias | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | your decisions 105, 107, 189, 204; decisions 31, 32, 50, 82; icu-swift 1b867a2 2026-04-02, Sources/CalendarAstronomical/ChineseCalendar.swift; you: 2026-11-20: “A bug in your Chinese calendar code: near the ends of the supported date range (about year ±271,000) - I think” | ChineseCalendar | ChineseTraditional |  |
+| CalendarEngines | `ChineseCalendar` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | your decisions 107; icu-swift 1b867a2 2026-04-02, Sources/CalendarAstronomical/ChineseCalendar.swift | ChineseCalendar | EastAsianTraditional | ICU4C |
+| CalendarEngines | `ChineseDateInner` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift 1b867a2 2026-04-02, Sources/CalendarAstronomical/ChineseCalendar.swift | none | ChineseDateInner | ICU4X |
+| CalendarEngines | `Coptic` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarComplex/Coptic.swift | CopticCalendar | Coptic | ICU4X |
+| CalendarEngines | `CyclicYear` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/YearInfo.swift | none (UCAL_YEAR in the cycle) | CyclicYear | ICU4X |
+| CalendarEngines | `Dangi` | typealias | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | decisions 188; icu-swift 1b867a2 2026-04-02, Sources/CalendarAstronomical/ChineseCalendar.swift | DangiCalendar | Dangi (alias) / KoreanTraditional | ICU4X |
+| CalendarEngines | `DateNewError` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/Errors.swift | none (UErrorCode) | DateNewError | ICU4X |
+| CalendarEngines | `DateStatus` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift d51a8fc 2026-04-03, Sources/CalendarCore/Calendar.swift | none | none |  |
+| CalendarEngines | `EastAsianVariant` | protocol | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift 1b867a2 2026-04-02, Sources/CalendarAstronomical/ChineseCalendar.swift | none | none (Rules trait) |  |
+| CalendarEngines | `EraYear` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/YearInfo.swift | none | EraYear | ICU4X |
+| CalendarEngines | `Ethiopian` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarComplex/Ethiopian.swift | EthiopicCalendar | Ethiopian | ICU4X |
+| CalendarEngines | `EthiopianAmeteAlem` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift f413cae 2026-04-20, Sources/CalendarComplex/EthiopianAmeteAlem.swift | EthiopicAmeteAlemCalendar | Ethiopian (EthiopianEraStyle::AmeteAlem) |  |
+| CalendarEngines | `GregorianArithmetic` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarSimple/GregorianArithmetic.swift | none | none (calendrical_calculations) |  |
+| CalendarEngines | `Hebrew` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | your decisions 103, 189, 180; decisions 48, 92, 96, 98; icu-swift fc44b59 2026-03-27, Sources/CalendarComplex/Hebrew.swift; you: 2026-12-01: “ 1. I also want to check if my implementation for Hebrew and Amete Alem calendars in swift-foundation have pro” | HebrewCalendar | Hebrew | ICU4X |
+| CalendarEngines | `HebrewDateInner` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarComplex/Hebrew.swift | none | HebrewDateInner | ICU4X |
+| CalendarEngines | `Indian` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarComplex/Indian.swift | IndianCalendar | Indian | ICU4X |
+| CalendarEngines | `IslamicAstronomical` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | decisions 30, 114; icu-swift 7fb6b1d 2026-04-20, Sources/CalendarAstronomical/IslamicAstronomical.swift; you: 2026-11-20: “in development. My proposal is to leave PlainDate<IslamicAstronomical> out until your version is ready, rather” | IslamicCalendar (ASTRONOMICAL) | HijriSimulated |  |
+| CalendarEngines | `IslamicCivil` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift a7746d7 2026-04-08, Sources/CalendarAstronomical/IslamicTabular.swift | IslamicCivilCalendar | HijriTabular (Friday epoch) |  |
+| CalendarEngines | `IslamicTabular` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift 1b867a2 2026-04-02, Sources/CalendarAstronomical/IslamicTabular.swift | IslamicTBLACalendar (islamic-tbla) | HijriTabular (Thursday epoch) |  |
+| CalendarEngines | `IslamicUmmAlQura` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift 1023a62 2026-04-10, Sources/CalendarAstronomical/IslamicUmmAlQura.swift | IslamicUmalquraCalendar | HijriUmmAlQura |  |
+| CalendarEngines | `Iso` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | decisions 227; icu-swift fc44b59 2026-03-27, Sources/CalendarSimple/Iso.swift | none (GregorianCalendar with ISO week rules) | Iso | ICU4X |
+| CalendarEngines | `Japanese` | struct | 17add3e4 2026-11-19 17:22 The Japanese calendar for PlainDate (step A2b) |  | 2026-11-19 17:18, 0.1 h before | your decisions 155, 103, 204; decisions 15, 16, 17, 96; icu-swift 12e6128 2026-03-29, Sources/CalendarJapanese/Japanese.swift | JapaneseCalendar | Japanese | ICU4X |
+| CalendarEngines | `Julian` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | your decisions 105, 189; decisions 8, 15, 227; icu-swift fc44b59 2026-03-27, Sources/CalendarSimple/Julian.swift; you: 2026-11-20: “rote them :))) Foundation's Gregorian switches to Julian before October 1582, as ICU does.  - follow this, not” | none (GregorianCalendar before the change) | Julian | ICU4X |
+| CalendarEngines | `JulianArithmetic` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarSimple/JulianArithmetic.swift | none | none (calendrical_calculations) |  |
+| CalendarEngines | `JulianDateInner` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarSimple/Julian.swift | none | JulianDateInner | ICU4X |
+| CalendarEngines | `Korea` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift 1b867a2 2026-04-02, Sources/CalendarAstronomical/ChineseCalendar.swift | none | Korea | ICU4X |
+| CalendarEngines | `Location` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift 1b867a2 2026-04-02, Sources/AstronomicalEngine/Location.swift | none (CalendarAstronomer's observer) | Location (calendrical_calculations) | ICU4X, your swift-foundation (port/islamic-family) |
+| CalendarEngines | `Month` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/Month.swift | none (UCAL_MONTH) | Month | ICU4X |
+| CalendarEngines | `MonthCode` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/Month.swift | none (Calendar::getTemporalMonthCode) | MonthCode | ICU4X |
+| CalendarEngines | `MonthInfo` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/Month.swift | none | MonthInfo | ICU4X, your swift-foundation (port/buddhist) |
+| CalendarEngines | `Overflow` | enum | d692758c 2026-11-19 16:31 PlainDate and its arithmetic (decisions 102-105), a checkpoi |  | 2026-11-19 16:29, 0.0 h before | your decisions 103; icu-swift 86e9b1a 2026-03-29, Sources/DateArithmetic/DateDuration.swift | none | Overflow | ICU4X |
+| CalendarEngines | `Persian` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | decisions 67, 72, 95, 197; icu-swift fc44b59 2026-03-27, Sources/CalendarComplex/Persian.swift | PersianCalendar | Persian | ICU4X |
+| CalendarEngines | `RataDie` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/RataDie.swift | none (Julian day: UCAL_JULIAN_DAY) | RataDie (calendrical_calculations) | ICU4X |
+| CalendarEngines | `Roc` | struct | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarSimple/Roc.swift | TaiwanCalendar | Roc | ICU4X |
+| CalendarEngines | `Vietnam` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift 4d5ab15 2026-04-20, Sources/CalendarAstronomical/ChineseCalendar.swift | none | none |  |
+| CalendarEngines | `Vietnamese` | typealias | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | decisions 170, 176, 195; icu-swift 4d5ab15 2026-04-20, Sources/CalendarAstronomical/ChineseCalendar.swift | none | none |  |
+| CalendarEngines | `Weekday` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/Weekday.swift | UCalendarDaysOfWeek | Weekday | ICU4X |
+| CalendarEngines | `YearAmbiguity` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/YearInfo.swift | none | YearAmbiguity | ICU4X |
+| CalendarEngines | `YearInfo` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/YearInfo.swift | none | YearInfo | ICU4X |
+| CalendarEngines | `YearInput` | enum | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code |  | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/YearInfo.swift | none | YearInput | ICU4X |
+| DatePatterns | `NameContext` | enum | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICUNameContext (64c6424a) | 2026-11-16 17:02, 0.1 h before | icu-swift 49d68dc 2026-03-27, Docs/Swift_Implementation_Plan.md (its plan) | DateFormatSymbols::DtContextType | none |  |
+| DatePatterns | `NameWidth` | enum | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICUNameWidth (64c6424a) | 2026-11-16 17:02, 0.1 h before | icu-swift 49d68dc 2026-03-27, Docs/Swift_Implementation_Plan.md (its plan) | DateFormatSymbols::DtWidthType | none |  |
+| Dates | `DateAddError` | enum | d692758c 2026-11-19 16:31 PlainDate and its arithmetic (decisions 102-105), a checkpoi |  | 2026-11-19 16:29, 0.0 h before | icu-swift 86e9b1a 2026-03-29, Sources/DateArithmetic/DateDuration.swift | none (UErrorCode) | DateAddError | ICU4X |
+| Dates | `DateDuration` | struct | d692758c 2026-11-19 16:31 PlainDate and its arithmetic (decisions 102-105), a checkpoi |  | 2026-11-19 16:29, 0.0 h before | your decisions 103; icu-swift 86e9b1a 2026-03-29, Sources/DateArithmetic/DateDuration.swift | none (fields of Calendar::add) | DateDuration | ICU4X |
+| Dates | `DateDurationUnit` | enum | d692758c 2026-11-19 16:31 PlainDate and its arithmetic (decisions 102-105), a checkpoi |  | 2026-11-19 16:29, 0.0 h before | your decisions 103; icu-swift 86e9b1a 2026-03-29, Sources/DateArithmetic/DateDuration.swift | UCalendarDateFields | DateDurationUnit | ICU4X |
+| RelativeDates | `RelativeUnit` | enum | 64c6424a 2026-11-19 13:29 R2, R3: the type names without the ICU prefix | ICURelativeUnit (64c6424a) | 2026-11-18 09:21, 3.6 h before | icu-swift 49d68dc 2026-03-27, Docs/Swift_Implementation_Plan.md (its plan) | UDateRelativeUnit | none |  |
+
+### Initializers
+
+| Module | Initializer | Forms | First commit | Your last message before | Records |
+|---|---|---:|---|---|---|
+| CalendarEngines | `Buddhist()` | 1 | 4a244c68 2026-11-19 17:05 The Gregorian-based calendars from the user's swift-foundati | 2026-11-19 16:29, 0.6 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarSimple/Buddhist.swift |
+| CalendarEngines | `ChineseCalendar()` | 1 | b8d6c8a1 2026-11-19 16:58 The Chinese, Dangi and Vietnamese calendars from the user's  | 2026-11-19 16:29, 0.5 h before | icu-swift 1b867a2 2026-04-02, Sources/CalendarAstronomical/ChineseCalendar.swift |
+| CalendarEngines | `Coptic()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarComplex/Coptic.swift |
+| CalendarEngines | `CyclicYear(yearOfCycle:relatedIso:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/YearInfo.swift |
+| CalendarEngines | `EraYear(era:year:extendedYear:ambiguity:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/YearInfo.swift |
+| CalendarEngines | `Ethiopian()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarComplex/Ethiopian.swift |
+| CalendarEngines | `EthiopianAmeteAlem()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before | icu-swift f413cae 2026-04-20, Sources/CalendarComplex/EthiopianAmeteAlem.swift |
+| CalendarEngines | `Gregorian()` | 1 | 4a244c68 2026-11-19 17:05 The Gregorian-based calendars from the user's swift-foundati | 2026-11-19 16:29, 0.6 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarSimple/Gregorian.swift |
+| CalendarEngines | `Hebrew()` | 1 | 1281cec9 2026-11-16 17:10 The package at the root: the library, the data build, and th | 2026-11-16 17:02, 0.1 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarComplex/Hebrew.swift |
+| CalendarEngines | `Indian()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarComplex/Indian.swift |
+| CalendarEngines | `IslamicAstronomical()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before | icu-swift 7fb6b1d 2026-04-20, Sources/CalendarAstronomical/IslamicAstronomical.swift |
+| CalendarEngines | `IslamicCivil()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before | icu-swift a7746d7 2026-04-08, Sources/CalendarAstronomical/IslamicTabular.swift |
+| CalendarEngines | `IslamicTabular()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before | icu-swift 1b867a2 2026-04-02, Sources/CalendarAstronomical/IslamicTabular.swift |
+| CalendarEngines | `IslamicUmmAlQura()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before | icu-swift 1023a62 2026-04-10, Sources/CalendarAstronomical/IslamicUmmAlQura.swift |
+| CalendarEngines | `Iso()` | 1 | 4a244c68 2026-11-19 17:05 The Gregorian-based calendars from the user's swift-foundati | 2026-11-19 16:29, 0.6 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarSimple/Iso.swift |
+| CalendarEngines | `Japanese()` | 1 | 4a244c68 2026-11-19 17:05 The Gregorian-based calendars from the user's swift-foundati | 2026-11-19 16:29, 0.6 h before | icu-swift 12e6128 2026-03-29, Sources/CalendarJapanese/Japanese.swift |
+| CalendarEngines | `Julian()` | 1 | 1281cec9 2026-11-16 17:10 The package at the root: the library, the data build, and th | 2026-11-16 17:02, 0.1 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarSimple/Julian.swift |
+| CalendarEngines | `Location(latitude:longitude:elevation:utcOffset:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before | icu-swift 1b867a2 2026-04-02, Sources/AstronomicalEngine/Location.swift |
+| CalendarEngines | `Month(integerLiteral:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/Month.swift |
+| CalendarEngines | `MonthCode(_:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/Month.swift |
+| CalendarEngines | `MonthCode(number:isLeap:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/Month.swift |
+| CalendarEngines | `MonthInfo(ordinal:month:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/Month.swift |
+| CalendarEngines | `Persian()` | 1 | 4bc6574c 2026-11-19 16:44 The fixed-month calendars from the user's swift-foundation w | 2026-11-19 16:29, 0.3 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarComplex/Persian.swift |
+| CalendarEngines | `RataDie(_:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/RataDie.swift |
+| CalendarEngines | `Roc()` | 1 | 4a244c68 2026-11-19 17:05 The Gregorian-based calendars from the user's swift-foundati | 2026-11-19 16:29, 0.6 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarSimple/Roc.swift |
+| CalendarEngines | `YearInput(integerLiteral:)` | 1 | 57238d80 2026-11-16 17:50 9 more calendars for date formatting, with the calendar code | 2026-11-16 17:02, 0.8 h before | icu-swift fc44b59 2026-03-27, Sources/CalendarCore/YearInfo.swift |
+| Dates | `DateDuration(isNegative:years:months:weeks:days:)` | 1 | d692758c 2026-11-19 16:31 PlainDate and its arithmetic (decisions 102-105), a checkpoi | 2026-11-19 16:29, 0.0 h before | icu-swift 86e9b1a 2026-03-29, Sources/DateArithmetic/DateDuration.swift |
+
+## 12. The data C types that an app sees through Core (162)
 
 Named in the data build (`DataBuild/build.py`, `ICU4S_NAME("...")` in `Sources/CData/include/CData.h`). An app sees them because
 Core re-exports CData (D4 question 1, open: hiding them). ICU4C and ICU4X have no type an app holds for its data (ICU4X's nearest

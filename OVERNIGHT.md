@@ -535,6 +535,7 @@ in `known-differences.md`:
 ### T29. Who named each public type and initializer label: a list for the user's review (no renames)
 
 - Status: done (17:42): `Verification/public-names-audit.md`; 156 names of my own never put to the user (76 types, 80 initializers), 50 only mentioned in a decision about something else, 50 the same as ICU4X/ICU4C; the user chose or approved 16, named 9, approved 28 with a recommendation
+  Corrected 2026-12-11: icu-swift had not been checked; 76 names come from it (own section); names of my own 116, not 156.
 - From: the D4 review, 2026-12-10: `CodeNames` had been named alone in the run of 2026-11-17 and never asked (decision
   236); the user: "I am worried now that you made similar decisions and I didnt catch them", then "yes, queue it for
   tonight"
@@ -710,7 +711,8 @@ rule for T30 commits nothing of it):
   `Verification/known-differences.md`** (T30 commits nothing): for the user.
 
 **For the user to decide:**
-- T29: the 156 names of my own never put to you (`Verification/public-names-audit.md`, first section), one by one.
+- T29: the names of my own never put to you (`Verification/public-names-audit.md`, first section), one by one: 116 after
+  the correction of 2026-12-11 (the first version said 156; 76 names, 40 of them in the first section, come from your icu-swift).
 - T30: whether to send the PR's author any of the report (nothing was posted), and whether to add the ICU4C bug's row to
   `known-differences.md` and file its Jira report.
 - T30 found a second new ICU4C bug that **icu4s copies**: with an increment such as 0.3, scientific, engineering and compact
