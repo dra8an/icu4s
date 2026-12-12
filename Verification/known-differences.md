@@ -206,6 +206,19 @@ The comparison with ICU4C's ubidi (`Scripts/verify-icu4c.sh bidi`, 60,000 lines)
   `MONKEY_SEED=20261214`, 1 of 80,000 lines, U+0488 j U+0628 ( U+05E8 ) U+0488 U+20DD in direction L: the marks after
   ")" go with the bracket in icu4s ("... 28 488 20DD 5E8 29 628"), ICU4C keeps them at the end ("... 29 628 488 20DD").
 
+- **A trailing explicit embedding in the bidi skeleton's "mixed" test** (found 2026-12-12 by the spoof monkey with
+  `MONKEY_SEED=64`, 1 of 80,000 lines). ICU4C's ubidi_writeReordered writes a line whose levels all have one parity as
+  one run unless its direction is UBIDI_MIXED, which it decides from flags recalculated in resolveExplicitLevels: there
+  an LRE, RLE, LRO, RLO or PDF adds only a BN flag, and the side of an embedding counts only through the E (or O) flag
+  of the next normal character whose explicit level differs; an N0-resolved bracket counts as its resolved direction.
+  icu4s's `Bidi.isMixedDirection` counts LRE/LRO as left-to-right (and RLE/RLO as right-to-left) on their own. In
+  PDF U+05BA RLI U+05C2 U+0637 U+0300 LRE (right to left) the LRE is last, with nothing after it: ICU4C calls the line
+  not mixed and writes it as one run, so RLI stays between U+0300 and U+05C2 and the skeleton is 637 300 307 307;
+  icu4s calls it mixed, writes the isolate as its own run, and the skeleton's NFD puts U+05C2 (class 25) before U+0300:
+  637 307 300 307. The levels and the visual order of both are the same (the bidi comparison agrees). Not fixed: a
+  faithful port of ICU4C's flags needs the explicit levels and the N0 results of the resolver, which are not kept (for
+  the user: an overnight task).
+
 - **An FSI whose isolate a paragraph separator ends** (found 2026-11-26 with other seeds: 7 lines in 20 seeds, direction `rtl`; with `MONKEY_SEED=20261203` also one text with `ltr`): ICU4C decides the FSI's direction from text after the separator: "FSI , PS a" gives the comma level 2 and "FSI , PS alef" level 1; UAX #9 (P2 on the text up to the end of the paragraph) gives level 2 for both, with no strong letter before the separator, as icu4s does. An ICU4C bug, not copied (`~/Projects/dra8an/Docs/ICU4C-bugs/bidi/FSI-direction-read-past-the-paragraph-end.md`, Jira draft #28).
 
 - **An angle bracket paired a second time with its synonym** (found 2026-12-02 with `MONKEY_SEED=20261203`: 4 lines, 2 texts, `ltr` and `auto`). U+3009 and U+232A are canonically equivalent closing brackets of U+3008 and U+2329. In "U+3008 U+3009 alef U+232A bet" (left to right), U+3008 is closed by U+3009 at once; U+232A has no opening left and is a neutral between two R, level 1 (BD16 pairs an opening bracket once). ICU4C pairs U+232A with U+3008 a second time and gives it level 0: for an opening angle bracket it stacks an entry for each closing synonym, and removes the other entry when N0b or N0c resolves the pair, but not when the pair has no strong type (N0d). An ICU4C bug, not copied (`~/Projects/dra8an/Docs/ICU4C-bugs/bidi/Angle-bracket-synonym-paired-twice-after-an-empty-pair.md`, Jira draft #33); the test `BidiTests.angleBracketSynonymAfterAnEmptyPair`.
