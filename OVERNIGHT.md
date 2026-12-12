@@ -12,11 +12,11 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-11: started 17:02 (the user's /overnight, no end time), planned end about 10:00 on 2026-12-12 (the queue
 T33, T31, T32, then the final checks, the morning summary, the fallback list). caffeinate: task beq048j56 (until about
 12:00). Retry job: b3733da1 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-11/.
-Now: T32 starting at 18:43 (expected end about 21:00 for the survey): step 1, the survey of joined pieces.
+Now: T32 starting at 18:38 (expected end about 21:00 for the survey): step 1, the survey of joined pieces.
 
 ### Run log, 2026-12-11
 
-- 18:43 T31 done (52 min of its 4–6 h): number formatting ▲ 1.13–2.36×, faster than the PR on all its cases; number
+- 18:38 T31 done (47 min of its 4–6 h): number formatting ▲ 1.13–2.36×, faster than the PR on all its cases; number
   apps +3.6 KB (currency near the line).
 - 17:50 T33 done (46 min of its 4–9 h): Hebrew ▲ 1.35–1.80× (▲ 5.2× vs ICU4C), apps −1.8 KB, equal on every day; the
   other algorithms of the repo not worth it (numbers in the report).
@@ -705,7 +705,7 @@ numbers. The report has a table: algorithm, icu4s's place, before, after, ICU4C,
 
 ### T31. Number formatting: take the speed-ups of swift-foundation PR 2515
 
-- Status: done (18:43): 58348f8b, report `Verification/benchmarks/t31-number-writer.md`. One text of exact size in
+- Status: done (18:38): 58348f8b, report `Verification/benchmarks/t31-number-writer.md`. One text of exact size in
   NumberWriter, the locale looked up once, Double digits by description; patterns parsed once not taken (3.5% of creating).
   Format ▲ 1.13–2.36× (PR's cases ▲ 1.23–2.26×, now faster than the PR everywhere), create ▲ 1.1–2.1×; number apps +3.6 KB;
   currency near decision 190's line (formatting ▲ 1.13× for +3.6 KB).
