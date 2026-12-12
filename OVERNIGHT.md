@@ -12,11 +12,11 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-11: started 17:02 (the user's /overnight, no end time), planned end about 10:00 on 2026-12-12 (the queue
 T33, T31, T32, then the final checks, the morning summary, the fallback list). caffeinate: task beq048j56 (until about
 12:00). Retry job: b3733da1 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-11/.
-Now: T31 starting at 17:58 (expected end about 23:00): step 1, measuring where NumberWriter's time goes.
+Now: T31 starting at 17:50 (expected end about 23:00): step 1, measuring where NumberWriter's time goes.
 
 ### Run log, 2026-12-11
 
-- 17:58 T33 done (54 min of its 4–9 h): Hebrew ▲ 1.35–1.80× (▲ 5.2× vs ICU4C), apps −1.8 KB, equal on every day; the
+- 17:50 T33 done (46 min of its 4–9 h): Hebrew ▲ 1.35–1.80× (▲ 5.2× vs ICU4C), apps −1.8 KB, equal on every day; the
   other algorithms of the repo not worth it (numbers in the report).
 - 17:02 started; pre-flight: git clean, main not behind origin/main (243 ahead), 1.6 TB free, ICU4C oracle, work/cldr,
   work/cldr-production and icu4s-verify present.
@@ -638,7 +638,7 @@ pointer to it and the summary numbers in the morning summary; the harness's code
 
 ### T33. The Hebrew calendar with the algorithm of benjoffe/fast-world-calendars; the repo's other algorithms for icu4s
 
-- Status: done (17:58): b99bd025 (the port), dcfeb1ea and the commit after it (the report `Verification/benchmarks/hebrew-fast.md`).
+- Status: done (17:50): b99bd025 (the port), dcfeb1ea and the commit after it (the report `Verification/benchmarks/hebrew-fast.md`).
   Equal to the old code on all 730,000,001 days of the valid range, to ICU4C 80 on 28.2M days; ▲ 1.35–1.80× day → date,
   ▲ 1.08–1.40× back, ▲ 5.2× vs ICU4C; apps −1.8 KB. The system ICU 78.1 has the blog's 2 bugs; icu4s never had them. The
   repo's Gregorian, time and weekday algorithms measured: not worth porting (under 1% of a date format).
@@ -760,6 +760,19 @@ In order; each item is small, committed on its own, and can stop at any point.
 5. Documentation: the overview pages and their examples (`Scripts/check-doc-examples.py`).
 
 ## Morning summary
+
+**The run from 2026-12-11 17:02** (running; the run log under "Now" has the details).
+
+| Task | Status | Numbers | Commit |
+|---|---|---|---|
+| T33 the Hebrew calendar on fast-world-calendars | done | `Verification/benchmarks/hebrew-fast.md`. The port is exact: the same as the old code (your swift-foundation) on all 730,000,001 days of the valid range, the same as ICU4C 80 on 28.2M days up to ICU's year limit. Speed (ns, old → new, ICU4C): day → date 31.1 → 23.0 (▲ 1.35×; ICU4C 119.0, ▲ 5.2×), back 52.2 → 48.5 (▲ 1.08×; ICU4C 90.8), far days 51.8 → 28.8 (▲ 1.80×); a Hebrew date format 328 → 281 ns (▲ 1.17×). Size: apps that link the engines −1.8 KB, others 0. The blog's 2 ICU bugs (ICU-23007): in macOS 27.2's ICU 78.1 (negative years; years from 88,369), not in ICU4C 80, and icu4s never had them. The repo's Gregorian (▲ 2× on 3 ns), time and weekday code: not worth porting (under 1% of a date format) | b99bd025, dcfeb1ea, fba81850 |
+
+**Decided alone** (rows in `QUESTIONS.md`, "Decided alone during the run"):
+- T33: `Hebrew` refuses years beyond ±5,000,000 (the new arithmetic's 32-bit range; the valid range is ±1 million years).
+- T33: the fast Gregorian algorithm not put into `PlainDate`'s engine (your swift-foundation code): ▲ 1.09× only, and a second algorithm beside Foundation's Julian path.
+
+**For the user:**
+- The fast Gregorian day → date (Ben Joffe, Boost licence) is 1.5 ns against 3.25 ns for Foundation's `_CalendarGregorian.yearMonthDayFromJulianDay`: something for swift-foundation itself, if you want it there.
 
 **The run from 2026-12-10 17:17 to 2026-12-11 03:53** (the queue T29, T30, the final checks and the fallback list done; the
 run log has the details).
