@@ -99,4 +99,17 @@ tables) is no longer in an app. Decision 190 is met with room to spare.
 
 ## 5. The rest of the repository
 
-(below)
+Each of the repository's other algorithms against the code icu4s runs for the same thing, on the same inputs (release,
+`swiftc -O`, best of many rounds; the programs are in /tmp/overnight-2026-12-11/greg and timewd, not kept). Results are the
+same on every input checked.
+
+| Algorithm (licence) | icu4s's place | icu4s | The repo's | ICU4C 80 | Kept? |
+|---|---|---:|---:|---:|---|
+| Hebrew, `hebrew/algorithms/benjoffe.hpp` (MIT) | `Hebrew` (every Hebrew date) | 31.1 / 52.2 ns (day → date / back, through `PlainDate`) | 23.0 / 48.5 ns | 119.0 / 90.8 ns | **yes** (sections 1–4) |
+| Gregorian day → date, `gregorian/algorithms/benjoffe_fast32_v2.hpp` (Boost, BSL-1.0) | date formatting (`DatePatterns/Gregorian.swift`, Hinnant's `civil_from_days`) | 3.17 ns | 1.49 ns | | **no**: 1.7 ns of a date format's 180–440 ns (under 1%), and exact only within ±1.5 million years (option C; option A ±284,449), so the formatter, which takes any moment ICU4C takes (±5.8 million years), would keep the old code beside it |
+| the same | `PlainDate`'s Gregorian family (`Upstream/Gregorian.swift`, the user's swift-foundation `_CalendarGregorian`, the Explanatory Supplement's algorithm) | 3.25 ns of `PlainDate.fromRataDie`'s 20.8 (`toRataDie` 36.5) | 1.50 ns | 39.0 / 55.1 ns (`calendar.gregorian.*` rows) | **no**: ▲ about 1.09× for `fromRataDie`, and Foundation's code stays for the Julian days before 1582, so it would add a second Gregorian algorithm under another licence to icu4s's copy of the user's code. Better done in swift-foundation itself (for the user: Foundation's `Calendar` would gain the same ~1.75 ns per conversion; the Boost licence there is the project's call) |
+| Time of day and weekday, `time/algorithms/benjoffe.hpp`, `weekday/algorithms/benjoffe.hpp` (MIT) | date formatting's fields (4 divisions and a floor modulo) | 2.35 ns | 1.6–1.7 ns | | **no**: about 0.7 ns of a date format |
+| Easter, `easter/` (MIT) | none: icu4s has no Easter | | | | — |
+
+`PlainDate`'s Gregorian conversions are already ▲ 1.9× (day → date) and ▲ 1.5× (back) faster than ICU4C's
+`Calendar` (the rows `calendar.gregorian.fromRataDie` and `toRataDie`, added to `Tests/Benchmark` with the Hebrew rows).

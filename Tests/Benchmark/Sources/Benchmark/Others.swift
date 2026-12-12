@@ -191,3 +191,28 @@ func hebrewRows() {
         }
     }
 }
+
+// The Gregorian engine of PlainDate (overnight T33, step 5): the same days as the Hebrew rows, through Foundation's
+// arithmetic (the Julian calendar before 15 October 1582, as ICU4C). The hash adds year × 10,000 + month × 100 + day.
+func gregorianRows() {
+    let days = hebrewDays(far: false)
+    measure("calendar.gregorian.fromRataDie", items: days.count) {
+        var hash: UInt64 = 0
+        for day in days {
+            let date = PlainDate.fromRataDie(RataDie(day), calendar: Gregorian())
+            hash &+= UInt64(bitPattern: Int64(date.extendedYear) * 10_000 + Int64(date.month.number) * 100 + Int64(date.day))
+        }
+        return hash
+    }
+    let fields = days.map { day -> (Int32, UInt8, UInt8) in
+        let date = PlainDate.fromRataDie(RataDie(day), calendar: Gregorian())
+        return (date.extendedYear, date.month.number, date.day)
+    }
+    measure("calendar.gregorian.toRataDie", items: fields.count) {
+        var hash: UInt64 = 0
+        for (year, month, day) in fields {
+            hash &+= UInt64(bitPattern: (try! PlainDate(year: .extended(year), month: .new(month), day: day, calendar: Gregorian())).rataDie.dayNumber)
+        }
+        return hash
+    }
+}

@@ -1034,6 +1034,39 @@ static void hebrewRows() {
     }
 }
 
+static void gregorianRows() {
+    UErrorCode status = U_ZERO_ERROR;
+    std::unique_ptr<Calendar> calendar(Calendar::createInstance(TimeZone::getGMT()->clone(), Locale("en@calendar=gregorian"), status));
+    auto days = hebrewDays(false);
+    row("calendar.gregorian.fromRataDie", (int)days.size(), [&] {
+        uint64_t hash = 0;
+        for (int64_t day : days) {
+            UErrorCode e = U_ZERO_ERROR;
+            calendar->setTime((double)(day - 719163) * 86400000.0, e);
+            hash += (uint64_t)((int64_t)calendar->get(UCAL_EXTENDED_YEAR, e) * 10000 + (calendar->get(UCAL_MONTH, e) + 1) * 100 + calendar->get(UCAL_DATE, e));
+        }
+        return hash;
+    }, nullptr);
+    std::vector<std::array<int32_t, 3>> fields;
+    for (int64_t day : days) {
+        UErrorCode e = U_ZERO_ERROR;
+        calendar->setTime((double)(day - 719163) * 86400000.0, e);
+        fields.push_back({calendar->get(UCAL_EXTENDED_YEAR, e), calendar->get(UCAL_MONTH, e), calendar->get(UCAL_DATE, e)});
+    }
+    row("calendar.gregorian.toRataDie", (int)fields.size(), [&] {
+        uint64_t hash = 0;
+        for (auto &f : fields) {
+            UErrorCode e = U_ZERO_ERROR;
+            calendar->clear();
+            calendar->set(UCAL_EXTENDED_YEAR, f[0]);
+            calendar->set(UCAL_MONTH, f[1]);
+            calendar->set(UCAL_DATE, f[2]);
+            hash += (uint64_t)((int64_t)std::floor(calendar->getTime(e) / 86400000.0) + 719163);
+        }
+        return hash;
+    }, nullptr);
+}
+
 // --- The components that had no rows (S2): number ranges, UnicodeSet, code names, collation search, relative date styles ---
 
 static void numberRangeRows() {
@@ -1222,6 +1255,7 @@ int main(int argc, char **argv) {
     messageRows();
     moreDateRows();
     hebrewRows();
+    gregorianRows();
     numberRangeRows();
     unicodeSetRows(folder);
     codeNameRows();

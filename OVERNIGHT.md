@@ -12,13 +12,12 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-11: started 17:02 (the user's /overnight, no end time), planned end about 10:00 on 2026-12-12 (the queue
 T33, T31, T32, then the final checks, the morning summary, the fallback list). caffeinate: task beq048j56 (until about
 12:00). Retry job: b3733da1 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-11/.
-Now: T33 running since 17:04. Done: the port (b99bd025), equal to the old code for every day of the valid range and to
-ICU4C 80 up to its year limit; the system ICU 78.1 has the blog's two bugs (notes in /tmp/overnight-2026-12-11/hebrew/
-findings.md). Running: verify dates, calendararithmetic, icu4x, dateparse (until about 17:30); the old code's benchmark build
-in the worktree /tmp/overnight-2026-12-11/old (f8e13704). Next: the A/B benchmark, app sizes, then step 5 (the other algorithms).
+Now: T31 starting at 17:58 (expected end about 23:00): step 1, measuring where NumberWriter's time goes.
 
 ### Run log, 2026-12-11
 
+- 17:58 T33 done (54 min of its 4–9 h): Hebrew ▲ 1.35–1.80× (▲ 5.2× vs ICU4C), apps −1.8 KB, equal on every day; the
+  other algorithms of the repo not worth it (numbers in the report).
 - 17:02 started; pre-flight: git clean, main not behind origin/main (243 ahead), 1.6 TB free, ICU4C oracle, work/cldr,
   work/cldr-production and icu4s-verify present.
 
@@ -639,7 +638,10 @@ pointer to it and the summary numbers in the morning summary; the harness's code
 
 ### T33. The Hebrew calendar with the algorithm of benjoffe/fast-world-calendars; the repo's other algorithms for icu4s
 
-- Status: running since 17:04 (expected end about 22:00, 01:00 with the survey)
+- Status: done (17:58): b99bd025 (the port), dcfeb1ea and the commit after it (the report `Verification/benchmarks/hebrew-fast.md`).
+  Equal to the old code on all 730,000,001 days of the valid range, to ICU4C 80 on 28.2M days; ▲ 1.35–1.80× day → date,
+  ▲ 1.08–1.40× back, ▲ 5.2× vs ICU4C; apps −1.8 KB. The system ICU 78.1 has the blog's 2 bugs; icu4s never had them. The
+  repo's Gregorian, time and weekday algorithms measured: not worth porting (under 1% of a date format).
 - From: the user, 2026-12-11: "there is a faster implementation for hebrew calendar. IT is in this github repo
   https://github.com/benjoffe/fast-world-calendars/tree/main ... Specifically here .../hebrew ... that's all CPP, so
   evaluate if this algirithm works for our Swift implementation. If so, just go, implement, test and benchmark our old
