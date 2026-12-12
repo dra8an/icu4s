@@ -12,7 +12,10 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-11: started 17:02 (the user's /overnight, no end time), planned end about 10:00 on 2026-12-12 (the queue
 T33, T31, T32, then the final checks, the morning summary, the fallback list). caffeinate: task beq048j56 (until about
 12:00). Retry job: b3733da1 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-11/.
-Now: T31 starting at 17:50 (expected end about 23:00): step 1, measuring where NumberWriter's time goes.
+Now: T31 running since 17:51. Step 1 (one buffer of computed size in NumberWriter: the digits, the exponent, prefix +
+number + exponent + suffix) is written, not committed: the PR's cases ▲ 1.11–1.99× faster, creation unchanged (A/B in
+/tmp/overnight-2026-12-11/t31). Running: verify numbers, units, messageformat (until about 18:05). Next: commit, app sizes,
+bench-numbers.py, then step 2 (patterns parsed once).
 
 ### Run log, 2026-12-11
 
