@@ -23,14 +23,23 @@ public struct Hebrew: CalendarProtocol, Sendable {
     /// The calendar. It has no settings: a value only names the calendar.
     public init() {}
 
+    // The arithmetic is HebrewFast (decision 241): exact for the days whose R.D. fits an Int32 (about ±5.88 million
+    // years), more than RataDie.validRange. A year beyond ±5,000,000 is refused, so that no date wraps around.
+    private static let years: ClosedRange<Int32> = -5_000_000...5_000_000
+
+    /// The month of HebrewFast (civil order: Adar I is 6 and Elul 13 in a leap year) for a slot of HebrewDateInner.
+    private static func civil(_ slot: UInt8, _ year: Int32) -> UInt32 {
+        slot <= 5 || HebrewFast.isLeapYear(year) ? UInt32(slot) : UInt32(slot) - 1
+    }
+
     public func newDate(year: YearInput, month: Month, day: UInt8) throws -> HebrewDateInner {
         let extYear = try resolveYear(year)
-        let monthCount = HebrewArithmetic.monthsInYear(extYear)
+        guard Self.years.contains(extYear) else { throw DateNewError.invalidYear }
 
         // Resolve month: handle leap month (M05L = Adar I)
-        let civilMonth = try resolveCivilMonth(year: extYear, month: month, monthCount: monthCount)
+        let civilMonth = try resolveCivilMonth(year: extYear, month: month)
 
-        let maxDay = HebrewArithmetic.daysInCivilMonth(year: extYear, civilMonth: civilMonth)
+        let maxDay = UInt8(HebrewFast.daysInMonth(Self.civil(civilMonth, extYear), yearLength: HebrewFast.daysInYear(extYear)))
         guard day >= 1, day <= maxDay else {
             throw DateNewError.invalidDay(max: maxDay)
         }
@@ -39,16 +48,14 @@ public struct Hebrew: CalendarProtocol, Sendable {
     }
 
     public func toRataDie(_ date: HebrewDateInner) -> RataDie {
-        // A date of the engine has a month of its year, so the month has a biblical number (nil: civil month 6, Adar I,
-        // in a year with no leap month).
-        let biblical = HebrewArithmetic.civilToBiblical(year: date.year, civilMonth: date.month)!
-        return RataDie(HebrewArithmetic.fixedFromHebrew(year: date.year, month: biblical, day: date.day))
+        RataDie(Int64(HebrewFast.rataDie(year: date.year, month: Self.civil(date.month, date.year), day: UInt32(date.day))))
     }
 
     public func fromRataDie(_ rd: RataDie) -> HebrewDateInner {
-        let (year, biblicalMonth, day) = HebrewArithmetic.hebrewFromFixed(rd.dayNumber)
-        let civilMonth = HebrewArithmetic.biblicalToCivil(year: year, biblicalMonth: biblicalMonth)
-        return HebrewDateInner(year: year, month: civilMonth, day: day)
+        // A day outside the valid range (RataDie.validRange) is not a date of the engine; it is clamped, not trapped.
+        let (year, month, day) = HebrewFast.date(Int32(clamping: rd.dayNumber))
+        let slot = month <= 5 || HebrewFast.isLeapYear(year) ? UInt8(month) : UInt8(month) + 1
+        return HebrewDateInner(year: year, month: slot, day: UInt8(day))
     }
 
     public func yearInfo(_ date: HebrewDateInner) -> YearInfo {
@@ -64,7 +71,7 @@ public struct Hebrew: CalendarProtocol, Sendable {
         // The month of a date is ICU's slot (the numbering of the user's swift-foundation code): 1-5 are M01-M05, 6 is
         // Adar I (M05L, only in a leap year), 7 is Adar or Adar II (M06), 8-13 are M07-M12. Its position in the year
         // is the slot, but after Adar in a year with no leap month, where slot 6 is missing.
-        let isLeap = HebrewArithmetic.isLeapYear(date.year)
+        let isLeap = HebrewFast.isLeapYear(date.year)
         let month: Month = date.month == 6 ? .leap(5) : .new(date.month <= 5 ? date.month : date.month - 1)
         let ordinal = isLeap || date.month <= 5 ? date.month : date.month - 1
         return MonthInfo(ordinal: ordinal, month: month)
@@ -75,24 +82,23 @@ public struct Hebrew: CalendarProtocol, Sendable {
     }
 
     public func dayOfYear(_ date: HebrewDateInner) -> UInt16 {
-        HebrewArithmetic.daysPrecedingCivilMonth(year: date.year, civilMonth: date.month)
-            + UInt16(date.day)
+        UInt16(HebrewFast.dayOfYear(year: date.year, month: Self.civil(date.month, date.year), day: UInt32(date.day)).dayOfYear)
     }
 
     public func daysInMonth(_ date: HebrewDateInner) -> UInt8 {
-        HebrewArithmetic.daysInCivilMonth(year: date.year, civilMonth: date.month)
+        UInt8(HebrewFast.daysInMonth(Self.civil(date.month, date.year), yearLength: HebrewFast.daysInYear(date.year)))
     }
 
     public func daysInYear(_ date: HebrewDateInner) -> UInt16 {
-        HebrewArithmetic.daysInYear(date.year)
+        UInt16(HebrewFast.daysInYear(date.year))
     }
 
     public func monthsInYear(_ date: HebrewDateInner) -> UInt8 {
-        HebrewArithmetic.monthsInYear(date.year)
+        HebrewFast.isLeapYear(date.year) ? 13 : 12
     }
 
     public func isInLeapYear(_ date: HebrewDateInner) -> Bool {
-        HebrewArithmetic.isLeapYear(date.year)
+        HebrewFast.isLeapYear(date.year)
     }
 
     // MARK: - Private Helpers
@@ -112,11 +118,11 @@ public struct Hebrew: CalendarProtocol, Sendable {
     }
 
     /// The slot of ICU's numbering (see monthInfo) for a month code.
-    private func resolveCivilMonth(year: Int32, month: Month, monthCount: UInt8) throws -> UInt8 {
+    private func resolveCivilMonth(year: Int32, month: Month) throws -> UInt8 {
         if month.isLeap {
             // Only M05L (Adar I), and only in a leap year.
             guard month.number == 5 else { throw DateNewError.monthNotInCalendar }
-            guard HebrewArithmetic.isLeapYear(year) else { throw DateNewError.monthNotInYear }
+            guard HebrewFast.isLeapYear(year) else { throw DateNewError.monthNotInYear }
             return 6
         }
         guard month.number >= 1, month.number <= 12 else { throw DateNewError.monthNotInCalendar }

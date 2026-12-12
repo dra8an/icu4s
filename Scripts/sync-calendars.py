@@ -100,6 +100,8 @@ write("Gregorian.swift", "Calendar_Gregorian.swift", "HEAD",
       "final class _CalendarGregorian: Sendable {\n    " + cutover + "\n    var julianCutoverDay: Int { kDefaultJulianCutoverDay }\n    let gregorianStartYear = 1582\n\n"
       + "\n\n".join(pieces) + "\n}")
 
+# Hebrew (decision 241): the calendar runs on CalendarComplex/HebrewFast.swift (from benjoffe/fast-world-calendars); this
+# file is still written, as the oracle of Tests/LibraryTests/HebrewFastTests.swift. Nothing in the library calls it.
 hebrew = show("HEAD", "Calendar_Hebrew.swift")
 write("HebrewArithmetic.swift", "Calendar_Hebrew.swift", "HEAD",
       "internal import Synchronization\n\n" + block(hebrew, r"^internal enum HebrewArithmetic \{"))
