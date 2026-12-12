@@ -24,6 +24,11 @@ in their own section, "From your icu-swift". Of them, 40 had been in the first s
 | `AlphabeticIndex.LabelType`, `BidiDirection`, `DetectedLanguage` | kept |
 | `PlainTime.Error` | hidden: internal (decision 240) |
 
+Where the review stopped (2026-12-11 17:00): batch 1 of the first section done (AlphabeticIndexes, Bidi, CalendarEngines,
+CharsetDetection); batch 2 shown, not answered: `ConversionCallback`, `ConversionError`, `ConversionEscape`, `ConverterType`,
+`ConverterUnicodeSet`, `UnicodeSetKind`, `PluralOperandsConvertible`, `DateStyle`, `SkeletonOptions` (all needed by public API:
+keep or rename). Then the rest of the first section's types (DateTimeFormats on), its initializers, and sections 2–11.
+
 ## How it was made
 
 - **The names**: the compiler's symbol graphs of every module (`swift package dump-symbol-graph --minimum-access-level public`,
