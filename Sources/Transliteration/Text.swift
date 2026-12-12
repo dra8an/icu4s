@@ -113,7 +113,10 @@ enum Chars {
     /// The code points of a string, and back: lone surrogates (from escapes) become U+FFFD, as ICU4C's toUTF8String.
     static func codePoints(_ text: String) -> [UInt32] { text.unicodeScalars.map(\.value) }
 
+    @inline(never)
     static func string(_ values: [UInt32]) -> String {
+        // The usual text, all valid scalars: its UTF-8 written in one pass (overnight T32: appended a scalar at a time).
+        if !values.contains(where: { $0 & 0xFFFF_F800 == 0xD800 || $0 > 0x10FFFF }) { return Core.string(fromScalars: values) }
         var scalars = String.UnicodeScalarView()
         var i = 0
         while i < values.count {
