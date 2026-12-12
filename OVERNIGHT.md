@@ -18,6 +18,8 @@ loop restores the generated files after each seed: no source edits while it runs
 
 ### Run log, 2026-12-11
 
+- 22:53 seed 53 (22:00-22:51): no new kind (collation lt dot above, 2 strings; bidi: angle bracket synonym 1, the mark after a
+  bracket 2, FSI ended by a paragraph separator 2).
 - 22:03 seed 52 (21:10-22:00): no new kind (usage: ar-EG parsec beyond 64 bits, ICU4C's "two metres" in the dual; bidi: angle
   bracket synonym 5, the mark after a bracket 2, FSI ended by a paragraph separator 2).
 - 21:12 seed 51 (20:20-21:10): no new kind (collation lt dot above; bidi angle bracket synonym, FSI ended by a paragraph
