@@ -12,12 +12,13 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-11: started 17:02 (the user's /overnight, no end time), planned end about 10:00 on 2026-12-12 (the queue
 T33, T31, T32, then the final checks, the morning summary, the fallback list). caffeinate: task beq048j56 (until about
 12:00). Retry job: b3733da1 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-11/.
-Now: the fallback list, item 2, from 20:20: MONKEY_SEED 51 on, the full verify-icu4c.sh each (about 50 min), one after the
-other (/tmp/overnight-2026-12-11/seeds.sh, log seeds.log; each seed's monkey outputs in seedN/; no new seed after 09:00). The
-loop restores the generated files after each seed: no source edits while it runs. Planned end about 10:00.
+Now: the fallback list, item 2: seeds 51-65 done (one new kind, seed 64, recorded); seed 66 since 08:55, the last (until about
+09:45; /tmp/overnight-2026-12-11/verify-seed66.log). Then the end of the run. Planned end about 10:00.
 
 ### Run log, 2026-12-11
 
+- 08:55 seed 65 (08:03-08:53): no new kind (bidi: FSI ended by a paragraph separator 2, the mark after a bracket 1). Seed 66
+  started (the last; until about 09:45), then the end of the run.
 - 08:07 seed 64 (07:13-08:03): **one new kind**: the spoof bidi skeleton of PDF U+05BA RLI U+05C2 U+0637 U+0300 LRE (right to
   left), 1 of 80,000 lines: a trailing LRE counted as left-to-right by `Bidi.isMixedDirection` (ICU4C counts an embedding
   only through the next character's level), so the isolate is written as its own run and NFD reorders the marks.
