@@ -18,6 +18,8 @@ loop restores the generated files after each seed: no source edits while it runs
 
 ### Run log, 2026-12-11
 
+- 03:54 seed 59 (03:02-03:52): no new kind (collation lt dot above, 3 strings; usage cup-jp floor below a power of ten; bidi: FSI
+  ended by a paragraph separator 1, angle bracket synonym 1, the mark after a bracket 3).
 - 03:04 seed 58 (02:12-03:02): no new kind (collation lt dot above; bidi: the mark after a bracket 4, FSI ended by a paragraph
   separator 1).
 - 02:14 seed 57 (01:21-02:12): no new kind (collation lt dot above; bidi: angle bracket synonym 2).
