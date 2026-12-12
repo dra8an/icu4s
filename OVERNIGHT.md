@@ -12,8 +12,10 @@ Statuses: **to do**, **running** (since when, expected end), **done** (commit), 
 The run of 2026-12-11: started 17:02 (the user's /overnight, no end time), planned end about 10:00 on 2026-12-12 (the queue
 T33, T31, T32, then the final checks, the morning summary, the fallback list). caffeinate: task beq048j56 (until about
 12:00). Retry job: b3733da1 (7,37 * * * *). Temporary files: /tmp/overnight-2026-12-11/.
-Now: T33 running since 17:04 (expected end about 22:00 for the Hebrew part, 01:00 with the survey): step 1, cloning
-fast-world-calendars and reading hebrew/.
+Now: T33 running since 17:04. Done: the port (b99bd025), equal to the old code for every day of the valid range and to
+ICU4C 80 up to its year limit; the system ICU 78.1 has the blog's two bugs (notes in /tmp/overnight-2026-12-11/hebrew/
+findings.md). Running: verify dates, calendararithmetic, icu4x, dateparse (until about 17:30); the old code's benchmark build
+in the worktree /tmp/overnight-2026-12-11/old (f8e13704). Next: the A/B benchmark, app sizes, then step 5 (the other algorithms).
 
 ### Run log, 2026-12-11
 

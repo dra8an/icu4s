@@ -151,3 +151,43 @@ func moreDateRows() {
         }
     }
 }
+
+// The Hebrew calendar's conversions (overnight T33): 10,000 days of modern years (every 37th day from R.D. 700,000) and
+// 10,000 days of the whole valid range (a fixed random sequence), the same days on the ICU4C side (bench.cpp). The hash
+// adds year × 10,000 + month × 100 + day, the month as ICU4C's UCAL_MONTH + 1 (Adar I 6, Adar or Adar II 7).
+func hebrewDays(far: Bool) -> [Int64] {
+    if !far { return (0..<10_000).map { 700_000 + Int64($0) * 37 } }
+    var x: UInt64 = 241
+    return (0..<10_000).map { _ in
+        x = x &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
+        return Int64(x >> 33) % 730_000_001 - 365_000_000
+    }
+}
+
+func hebrewValue(_ date: PlainDate<Hebrew>) -> UInt64 {
+    let month = date.month
+    let slot = month.isLeap ? 6 : month.number <= 5 ? Int64(month.number) : Int64(month.number) + 1
+    return UInt64(bitPattern: Int64(date.extendedYear) * 10_000 + slot * 100 + Int64(date.day))
+}
+
+func hebrewRows() {
+    for (name, far) in [("", false), ("far.", true)] {
+        let days = hebrewDays(far: far)
+        measure("calendar.hebrew.\(name)fromRataDie", items: days.count) {
+            var hash: UInt64 = 0
+            for day in days { hash &+= hebrewValue(PlainDate.fromRataDie(RataDie(day), calendar: Hebrew())) }
+            return hash
+        }
+        let fields = days.map { day -> (Int32, Month, UInt8) in
+            let date = PlainDate.fromRataDie(RataDie(day), calendar: Hebrew())
+            return (date.extendedYear, date.month.month, date.day)
+        }
+        measure("calendar.hebrew.\(name)toRataDie", items: fields.count) {
+            var hash: UInt64 = 0
+            for (year, month, day) in fields {
+                hash &+= UInt64(bitPattern: (try! PlainDate(year: .extended(year), month: month, day: day, calendar: Hebrew())).rataDie.dayNumber)
+            }
+            return hash
+        }
+    }
+}

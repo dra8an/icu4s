@@ -8,6 +8,8 @@
 #include "unicode/curramt.h"
 #include "unicode/numfmt.h"
 #include "unicode/parsepos.h"
+#include <array>
+#include <cmath>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
@@ -982,6 +984,56 @@ static void moreDateRows() {
     }
 }
 
+// --- The Hebrew calendar's conversions (overnight T33): the days of the Swift side (Others.swift, hebrewDays). ---
+
+static std::vector<int64_t> hebrewDays(bool far) {
+    std::vector<int64_t> days;
+    uint64_t x = 241;
+    for (int i = 0; i < 10000; i++) {
+        if (!far) { days.push_back(700000 + (int64_t)i * 37); continue; }
+        x = x * 6364136223846793005ULL + 1442695040888963407ULL;
+        days.push_back((int64_t)(x >> 33) % 730000001 - 365000000);
+    }
+    return days;
+}
+
+static void hebrewRows() {
+    UErrorCode status = U_ZERO_ERROR;
+    std::unique_ptr<Calendar> calendar(Calendar::createInstance(TimeZone::getGMT()->clone(), Locale("en@calendar=hebrew"), status));
+    for (bool far : {false, true}) {
+        std::string name = far ? "far." : "";
+        auto days = hebrewDays(far);
+        row("calendar.hebrew." + name + "fromRataDie", (int)days.size(), [&] {
+            uint64_t hash = 0;
+            for (int64_t day : days) {
+                UErrorCode e = U_ZERO_ERROR;
+                calendar->setTime((double)(day - 719163) * 86400000.0, e);
+                int64_t value = (int64_t)calendar->get(UCAL_EXTENDED_YEAR, e) * 10000 + (calendar->get(UCAL_MONTH, e) + 1) * 100 + calendar->get(UCAL_DATE, e);
+                hash += (uint64_t)value;
+            }
+            return hash;
+        }, nullptr);
+        std::vector<std::array<int32_t, 3>> fields;
+        for (int64_t day : days) {
+            UErrorCode e = U_ZERO_ERROR;
+            calendar->setTime((double)(day - 719163) * 86400000.0, e);
+            fields.push_back({calendar->get(UCAL_EXTENDED_YEAR, e), calendar->get(UCAL_MONTH, e), calendar->get(UCAL_DATE, e)});
+        }
+        row("calendar.hebrew." + name + "toRataDie", (int)fields.size(), [&] {
+            uint64_t hash = 0;
+            for (auto &f : fields) {
+                UErrorCode e = U_ZERO_ERROR;
+                calendar->clear();
+                calendar->set(UCAL_EXTENDED_YEAR, f[0]);
+                calendar->set(UCAL_MONTH, f[1]);
+                calendar->set(UCAL_DATE, f[2]);
+                hash += (uint64_t)((int64_t)std::floor(calendar->getTime(e) / 86400000.0) + 719163);
+            }
+            return hash;
+        }, nullptr);
+    }
+}
+
 // --- The components that had no rows (S2): number ranges, UnicodeSet, code names, collation search, relative date styles ---
 
 static void numberRangeRows() {
@@ -1169,6 +1221,7 @@ int main(int argc, char **argv) {
     genderRows();
     messageRows();
     moreDateRows();
+    hebrewRows();
     numberRangeRows();
     unicodeSetRows(folder);
     codeNameRows();
