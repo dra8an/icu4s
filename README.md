@@ -134,7 +134,9 @@ module into `work/docs`.
 ```
 Scripts/get-cldr-production.sh release-49      # CLDR's production files (the form ICU builds from), into work/cldr-production
 Scripts/get-cldr.sh ../cldr release-49          # the files people vote on, into work/cldr (tests and monkeys read them)
-Scripts/get-icu-mappings.sh                     # ICU4C's data files (also get-icu-collation.sh, -properties, -idna, ...; see CLAUDE.md)
+for part in mappings collation properties idna spoof alphaindex translit dictionaries names; do
+    Scripts/get-icu-$part.sh                    # ICU4C's own data files of each part, into work/icu-<part>
+done
 python3 -I -B DataBuild/build.py pack --cldr work/cldr-production/common --out Data/full.pack
 python3 -I -B DataBuild/build.py header --pack Data/full.pack --out Sources/CData/include/CData.h
 ```
