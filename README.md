@@ -1,6 +1,7 @@
 # ICU 4 Swift (icu4s)
 
-**ICU in pure Swift, in pieces: an app ships only the code and the data it uses.**
+icu4s is a Swift implementation of ICU's internationalization features (formatting dates, numbers and currencies,
+sorting, text breaking and more), built so that an app includes only the features and the locale data it actually uses.
 
 [ICU](https://icu.unicode.org) is the library behind dates, numbers, sorting, text breaking and the rest of
 internationalization on most platforms. ICU4C comes as one large library with one large data file (33.8 MB for the full
@@ -133,7 +134,7 @@ module into `work/docs`.
 
 ```
 Scripts/get-cldr-production.sh release-49      # CLDR's production files (the form ICU builds from), into work/cldr-production
-Scripts/get-cldr.sh ../cldr release-49          # the files people vote on, into work/cldr (tests and monkeys read them)
+Scripts/get-cldr.sh <cldr clone> release-49     # the files people vote on (a clone of github.com/unicode-org/cldr), into work/cldr (tests and monkeys read them)
 for part in mappings collation properties idna spoof alphaindex translit dictionaries names; do
     Scripts/get-icu-$part.sh                    # ICU4C's own data files of each part, into work/icu-<part>
 done
@@ -142,8 +143,3 @@ python3 -I -B DataBuild/build.py header --pack Data/full.pack --out Sources/CDat
 ```
 
 The layout of the data is in the first comment of `DataBuild/tables.py`.
-
-## The design
-
-The design documents are outside this repository: "Data management design" and "Data manifest format" (PDF copies in
-`../Docs/Icu4Swift`).
