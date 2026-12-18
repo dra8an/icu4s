@@ -32,7 +32,7 @@ public struct ListPatternFormatter: Sendable {
         case narrow
     }
 
-    /// The patterns, in a final class: a copy of the formatter is one reference (the rule on types in CLAUDE.md).
+    /// The patterns, in a final class: a copy of the formatter is one reference.
     @usableFromInline let patterns: ListPatterns
 
     /// The locale that the caller asked for, in canonical form.

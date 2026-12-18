@@ -438,7 +438,7 @@ def header(args):
         # The documentation comments (`///`, `/** */`): Swift shows them on the imported types (D1, decision 179).
         members = " ".join("/** The table of the kind %s. */ const uint8_t * _Nonnull %s;" % (kind, field) for field, kind in fields)
         symbols = ", ".join(SYMBOLS[kind] for _, kind in fields)
-        # Without the decision numbers: DocC shows the doc comments to an app's developers (CLAUDE.md).
+        # Without the decision numbers: DocC shows the doc comments to an app's developers.
         plain = re.sub(r"; decision \d+|\s*\(decision \d+\)", "", what)
         subject = plain[0].lower() + plain[1:] if plain[1:2].islower() else plain
         kinds = ", ".join(kind for _, kind in fields)

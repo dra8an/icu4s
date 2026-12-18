@@ -8,7 +8,7 @@
 import Core
 import NumberingSystems
 
-/// What a writer is made for, beside its locale. Not copyable (the rule on types in CLAUDE.md): it is only passed into
+/// What a writer is made for, beside its locale. Not copyable: it is only passed into
 /// the writer's initializer, so the compiler writes no copy code for it.
 package struct NumberWriterRequest: ~Copyable {
     /// The numbering system that the caller asks for; nil: the locale's (or its keyword nu).

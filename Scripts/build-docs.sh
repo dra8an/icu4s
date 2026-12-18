@@ -173,7 +173,7 @@ with open("work/docs/index.html", "w") as f:
 print("Verification/docs-coverage.txt: %d modules, %d public symbols, %d with a comment" % (len(rows), total[0], total[1]))
 missing = total[0] - total[1]
 if "all" in before and missing > before["all"]:
-    print("FAILED: %d public symbols without a comment, %d before (CLAUDE.md: every new public symbol gets a /// comment)" % (missing, before["all"]))
+    print("FAILED: %d public symbols without a comment, %d before (every new public symbol gets a /// comment)" % (missing, before["all"]))
     for m, n, a, c in rows:
         if n - a > before.get(m, 0):
             print("  %s: %d without a comment, %d before" % (m, n - a, before.get(m, 0)))

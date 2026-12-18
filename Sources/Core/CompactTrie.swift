@@ -1,7 +1,7 @@
 // A trie of 3 levels for the values of code points, read in place (DataBuild/compact_trie.py): the data of normalization
 // and of title casing. Moved from the module Normalization when title casing needed it too (decision 127).
 //
-// Only pointers and numbers: a copy is a copy of its bytes (the rule on types in CLAUDE.md).
+// Only pointers and numbers: a copy is a copy of its bytes, with no copy code of the type.
 
 /// A trie of the values of code points, and its buffer of UTF-16 units.
 @usableFromInline

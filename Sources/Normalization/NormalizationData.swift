@@ -4,7 +4,7 @@
 // quickDecomp); the layout is a smaller one (a trie of 3 levels, the decompositions in UTF-16), and the data is in the
 // app's data, not a resource file. Decision 125.
 //
-// The structs here hold only pointers and numbers: a copy is a copy of their bytes (the rule on types in CLAUDE.md).
+// The structs here hold only pointers and numbers: a copy is a copy of their bytes, with no copy code of the types.
 
 import Core
 

@@ -32,7 +32,7 @@ which no app does.
 - A package of its own (`Tests/Benchmark/Package.swift`) with icu4s by path, its data written by `icu4s-data update`
   into a data target and linked, built with `swift build -c release`: what an app ships. Not `icu4s-verify` (the loaded
   pack), not a debug build, not `swift test`.
-- No compiler flag that an app cannot have (CLAUDE.md, "measure what ships"; no `-Ounchecked`, no
+- No compiler flag that an app cannot have ("measure what ships": no `-Ounchecked`, no
   `-internalize-at-link`, no unsafe flags).
 - The values that the code takes are known only at run time when an app would take them so (a locale from the command
   line), so that nothing is folded away by the compiler.

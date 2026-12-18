@@ -8,7 +8,7 @@
 // this code only when its data has a dictionary. Chinese and Japanese (T6 step 2) are the product SegmentationDictionariesCJ,
 // which this engine calls through a function that the app's data hands it, only when the data has their dictionary.
 //
-// The structs here hold only pointers and numbers: a copy is a copy of their bytes (the rule on types in CLAUDE.md).
+// The structs here hold only pointers and numbers: a copy is a copy of their bytes, with no copy code of the types.
 // Text positions are offsets in code points; ICU4C counts UTF-16 units, the same for these scripts (all in the BMP).
 
 import CData

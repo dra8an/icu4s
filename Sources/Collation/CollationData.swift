@@ -33,7 +33,7 @@ internal import Synchronization
 
 // @unchecked: the buffer views are immutable after init and their memory is owned by `storage`, which the struct retains.
 // TODO: Keep the buffer views in one Sendable wrapper type for immutable buffers, so that only that type needs @unchecked Sendable and this one can drop it.
-// Decision 129 and the rule of CLAUDE.md.
+// Decision 129.
 /// (icu4s: a final class, not the branch's struct: read-only data is a class of lets, so that an app has no copy code
 /// for it.)
 package final class CollationData: @unchecked Sendable {

@@ -1,6 +1,6 @@
 # Overnight
 
-The queue of work for unattended runs, read by the `/overnight` skill (`~/Projects/dra8an/.claude/skills/overnight/`),
+The queue of work for unattended runs, read by the `/overnight` skill,
 which holds the rules of a run. Each task was decided by the user (its decision number is in "From"); work that needs a
 user's decision of an hour or more is added here, not done while the user watches (CLAUDE.md). Tasks run top to bottom
 unless a task says otherwise. Before 2026-12-01 this list was the "Overnight list" of `QUESTIONS.md`.
@@ -598,7 +598,7 @@ initializer's labels, with:
 2. **who named it**: the user (the decision number, and the user's words where DECISIONS.md or QUESTIONS.md quotes them),
    or **chosen alone** (the run or day, the commit that first has it: `git log -S`, through the renames, e.g. R2/R3
    dropped the ICU prefix; `Verification/public-api-h3.md` for the H3 labels). Where the records do not say, look in the
-   session transcripts (`~/.claude/projects/-Users-draganm5studio-Projects-dra8an/*.jsonl`, read only) for the user's own
+   session transcripts (read only) for the user's own
    message naming it; still unclear: "not recorded", never a guess;
 3. the name of the same thing in ICU4C and in ICU4X (or "none").
 Sorted: chosen alone and not recorded first, by module; then the user's. A count at the top (by module: the user's /

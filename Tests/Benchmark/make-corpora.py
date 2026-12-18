@@ -26,7 +26,7 @@ def main():
         for path in PATHS:
             for node in tree.getroot().findall(path):
                 text = (node.text or "").strip()
-                # The vetting form marks inherited values with ↑↑↑ (CLAUDE.md): not real text.
+                # The vetting form marks inherited values with ↑↑↑: not real text.
                 if not text or "↑↑↑" in text or text in seen:
                     continue
                 seen.add(text)

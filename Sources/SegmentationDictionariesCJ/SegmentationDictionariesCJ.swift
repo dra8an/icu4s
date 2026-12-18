@@ -5,7 +5,7 @@
 // of Thai, Lao, Burmese and Khmer: it needs NFKC (the module Normalization), which an app with only those does not; the
 // engine of SegmentationDictionaries calls it through a function that the app's data hands it, with the dictionary.
 //
-// The structs here hold only pointers and numbers: a copy is a copy of their bytes (the rule on types in CLAUDE.md).
+// The structs here hold only pointers and numbers: a copy is a copy of their bytes, with no copy code of the types.
 
 import CData
 import Core

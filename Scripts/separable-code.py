@@ -4,8 +4,8 @@
 
 It writes one package, work/separable, with one executable for each case (the cases of Scripts/bench-numbers.py and of
 Scripts/dead-code.py, and those below), and builds it twice in release: as it ships, and with
-`-Xfrontend -internalize-at-link`, which lets the linker drop the public code that nothing calls (a measuring aid only,
-CLAUDE.md: swiftc marks every public, package and @usableFromInline symbol "no dead strip"). A function of the first
+`-Xfrontend -internalize-at-link`, which lets the linker drop the public code that nothing calls (a measuring aid only;
+swiftc marks every public, package and @usableFromInline symbol "no dead strip"). A function of the first
 binary that is not in the second is code that the app keeps and never calls: a part that could be separated from what
 the app uses. Each one is found in the object files, so it is counted for its module and source file.
 

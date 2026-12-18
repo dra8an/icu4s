@@ -7,7 +7,7 @@
 // populateDictionary); Chinese and Japanese and a script whose dictionary the data does not have are segmented by the
 // rules alone.
 //
-// The structs here hold only pointers and numbers: a copy is a copy of their bytes (the rule on types in CLAUDE.md).
+// The structs here hold only pointers and numbers: a copy is a copy of their bytes, with no copy code of the types.
 
 import CData
 import Core

@@ -1,7 +1,7 @@
 // A number pattern of CLDR ("#,##0.00 ¤;(#,##0.00 ¤)"), read as ICU4C reads it
 // (i18n/number_patternstring.cpp, i18n/number_affixutils.cpp).
 
-/// A final class (the rule on types in CLAUDE.md): a pattern is made once and then only read, and a copy is one reference.
+/// A final class, with no copy code of the type: a pattern is made once and then only read, and a copy is one reference.
 @usableFromInline
 package final class NumberPattern: Sendable {
     /// One half of a pattern: the part for positive numbers, or the part after ";" for negative numbers.
@@ -245,7 +245,7 @@ public enum SignDisplay: Sendable {
 }
 
 /// The symbols that take the place of the signs of a pattern.
-/// A final class (the rule on types in CLAUDE.md): made once for a writer, and then only read.
+/// A final class, with no copy code of the type: made once for a writer, and then only read.
 @usableFromInline
 package final class NumberAffixSymbols: Sendable {
     package let minus: String

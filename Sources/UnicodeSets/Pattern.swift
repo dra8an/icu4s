@@ -148,7 +148,7 @@ struct PatternParser {
     var ahead: Token? = nil
     var ahead2: Token? = nil
     /// The values of tokens that are not plain numbers, which the tokens name by index, so that a token is plain
-    /// values (no copy code for it: the rule of CLAUDE.md).
+    /// values (no copy code for it).
     var sets: [UnicodeSet] = []
     var strings: [[Unicode.Scalar]] = []
     var failures: [PatternFailure] = []

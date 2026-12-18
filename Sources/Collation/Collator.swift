@@ -220,7 +220,7 @@ public struct Collator: Sendable {
         }
     }
 
-    /// One class reference, so that an app has no copy code for the collator (the rule of CLAUDE.md).
+    /// One class reference, so that an app has no copy code for the collator.
     let state: CollatorState
     package var engine: RootCollator { state.engine }
     package var options: CollationOptions { state.options }

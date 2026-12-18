@@ -116,7 +116,7 @@ enum DatePattern {
 
 /// Formats points in time with one pattern, in one calendar and one locale.
 public struct DatePatternFormatter: Sendable {
-    // Overnight T3, decision 194: the state is one final class of lets (the rule on types in CLAUDE.md), so that a copy
+    // Overnight T3, decision 194: the state is one final class of lets, so that a copy
     // of the formatter is one reference. Setting `capitalization` makes a new state: a set-up, not one for each date.
     @usableFromInline package var state: DatePatternState
 

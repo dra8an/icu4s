@@ -12,7 +12,7 @@ extension AlphabeticIndexData: @unchecked @retroactive Sendable {}
 extension AlphabeticIndexEnglishData: @unchecked @retroactive Sendable {}
 
 /// The index of names of a locale (ICU4C's AlphabeticIndex with its defaults: the labels of the locale, "…" for
-/// underflow, inflow and overflow, at most 99 labels). One class reference: no copy code (the rule of CLAUDE.md).
+/// underflow, inflow and overflow, at most 99 labels). One class reference, so that an app has no copy code for it.
 public struct AlphabeticIndex: Sendable {
     /// What a bucket holds (ICU4C's UAlphabeticIndexLabelType).
     public enum LabelType: Int, Sendable, Hashable {

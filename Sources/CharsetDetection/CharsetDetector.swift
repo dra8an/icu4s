@@ -321,8 +321,8 @@ struct InputText {
 
 /// ICU4C's CharsetDetector (ucsdet_open): the recognizers of ICU4C, in its order. ICU4C's detectAll runs all of them,
 /// also IBM420 and IBM424, which it marks as off by default: the mark only changes the list of detectable charsets.
-// A final class of read-only state: an app copies a reference, with no copy code of the type (the rule on types in
-// CLAUDE.md; decision 172).
+// A final class of read-only state: an app copies a reference, with no copy code of the type
+// (decision 172).
 public final class CharsetDetector: Sendable {
     let tables: DetectionTables
     /// Remove what looks like HTML or XML markup before the detection (ucsdet_enableInputFilter).

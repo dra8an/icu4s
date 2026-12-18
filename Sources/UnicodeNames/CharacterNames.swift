@@ -7,7 +7,7 @@
 // 175). UnicodeSets (\\N{...} in patterns made at run time) and Transliteration (Any-Name, Name-Any) read the names through
 // the hooks of UnicodeProperties that `install()` sets.
 //
-// The struct holds only a pointer and numbers: a copy is a copy of its bytes (the rule on types in CLAUDE.md).
+// The struct holds only a pointer and numbers: a copy is a copy of its bytes, with no copy code of the type.
 
 import Core
 import PropertyTables

@@ -14,7 +14,7 @@ import NumberingSystems
 /// A number formatter with every setting of ICU4C's NumberFormatter (`NumberOptions`), from settings, a number skeleton
 /// ("percent .00") or a DecimalFormat pattern.
 public struct NumberOptionsFormatter: Sendable, NumberPiecesWriter {
-    // Overnight T3, decision 194: the state is one final class of lets (the rule on types in CLAUDE.md), so that a copy
+    // Overnight T3, decision 194: the state is one final class of lets, so that a copy
     // of the formatter is one reference: a large struct was copied wherever it was read from a class outside its methods.
     // The setters below make a new state; they are for the set-up of a formatter (the product Units), not for each number.
     @usableFromInline package var state: NumberOptionsState

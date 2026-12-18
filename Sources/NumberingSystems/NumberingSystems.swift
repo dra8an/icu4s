@@ -241,7 +241,7 @@ private let numberingSystemKeys: [UInt64] = {
 }()
 
 /// The code of a numbering system: its place in the list, from 1. A search of the names as numbers, with no dictionary
-/// (the rule on code size in CLAUDE.md). nil for a name that is not in the list.
+/// (a dictionary would cost more code). nil for a name that is not in the list.
 package func numberingSystemCode(_ name: String) -> Int? {
     var key: UInt64 = 0, shift: UInt64 = 0
     for byte in name.utf8 {
