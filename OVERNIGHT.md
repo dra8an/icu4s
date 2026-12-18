@@ -795,6 +795,69 @@ against ICU4C and against the PR's new path (▲/▼). Each step committed when 
    (▲/▼ against before and against ICU4C) and checked for size (decision 190) and output (the component's comparison).
    A fix that does not pay is reverted and listed with its numbers.
 
+### T34. The bidi skeleton's "mixed" test as ICU4C decides it (the difference of seed 64)
+
+- Status: queued
+- From: the user, 2026-12-18, on the run review of 2026-12-11 ("queue it for overnight"); the difference is in
+  `Verification/known-differences.md`, "A trailing explicit embedding in the bidi skeleton's 'mixed' test"
+- Estimate: about 2–3 h; timebox 5 h
+- Where it stopped: —
+
+**The difference.** The spoof checker's bidi skeleton (ICU4C's `uspoof_getBidiSkeleton`, which reorders with
+`ubidi_writeReordered`) writes a line whose levels all have one parity as one run unless the line's direction is
+UBIDI_MIXED. ICU4C decides that from the direction flags that `resolveExplicitLevels` recalculates (`bidi.cpp`): an LRE,
+RLE, LRO, RLO or PDF adds only a BN flag; the side of an embedding counts only through the E (or O) flag of the next
+normal character whose explicit level differs; a bracket that N0 resolved counts as its resolved direction. icu4s's
+`Bidi.isMixedDirection` (`Sources/Bidi/Bidi.swift`) looks at the classes themselves and counts a trailing LRE as left to
+right, so for `MONKEY_SEED=64`'s text (right to left, ending in an LRE) it calls the line mixed, reorders by runs, and
+two combining marks come out in another order (1 of 80,000 lines).
+
+1. Read ICU4C 80's `resolveExplicitLevels`, `getDirProps`, `checkExplicitLevels` and `directionFromFlags`, and every
+   place the flags change after them (N0's bracket resolution, `ubidi_setLine`'s direction of a line). Write down which
+   flags decide UBIDI_MIXED for a paragraph and for a line.
+2. Keep in the resolver what the port needs (the explicit levels before W1–I2, and the classes N0 gave the brackets) —
+   only as much as the flags need; or compute the flags in the resolver as ICU4C does and keep only them. Replace
+   `isMixedDirection` with the port. No change to the levels or the order the resolver gives.
+3. Checks: the Bidi tests and ICU4C's ported bidi tests; `Scripts/verify-icu4c.sh bidi spoof` as committed, except
+   seed 64's line; the spoof monkey with `MONKEY_SEED=64` (the line now the same) and with seeds 51–66 again (no new
+   difference); the earlier cases this test was made for (the FSI ended by a paragraph separator, 2026-12-03; the
+   combining character at the start of a higher run, 2026-11-26) still the same as ICU4C.
+4. Size: `Scripts/app-size.py` for a bidi app and a spoof app, before and after (decision 190: a correctness fix, but
+   say the bytes; nothing added to apps without Bidi). Speed: the `bidi.*` and `spoof.*` benchmark rows, before and
+   after.
+5. Remove the entry from `known-differences.md` if the line is now the same; a row in the morning summary either way.
+   If the port cannot be made exact within the timebox: park it with what was found.
+
+### T35. The pattern filler out of Core, then its faster version where it pays
+
+- Status: queued
+- From: the user, 2026-12-18, on the run review of 2026-12-11 (T32's `icuSimpleFormat`, option C: "C, queue it for
+  overnight")
+- Estimate: about 1–2 h; timebox 4 h
+- Where it stopped: —
+
+**Why.** `icuSimpleFormat` (`Sources/Core/SimpleFormat.swift`, the `{0} {1}` filler) is package code in Core, so every
+app carries it, even one that fills no pattern. T32's faster version (the text measured, then written once; overloads
+for 1 and 2 values, no array) made units ▲ 1.08–1.12×, zone locations ▲ 1.04–1.11× and short zone names ▲ 1.03–1.06×
+faster, but added 1.2 KB to every app (the reference app 57,682 → 58,892), so decision 190 ruled it out
+(`Verification/benchmarks/joined-pieces.md`, "The fixes").
+
+1. **Move it out of Core**, as `PluralDigits` was (decision 199): a package-only module with the filler, which the
+   modules that fill patterns depend on (today: Numbers, DatePatterns, Units, NumberRanges, TimeZoneNames, Lists,
+   LocaleNames, RelativeDates, RelativeDateStyles, DateIntervals; check with `grep -rl icuSimpleFormat Sources`).
+   The module's name is the user's (public names rule; a package-only module is not public API, but say the name in the
+   morning summary). No change of output. Size before and after (`Scripts/app-size.py`, all cases): the apps that fill
+   no pattern (the reference app, collation, segmentation, bidi, normalization, ...) should get smaller; the others
+   should not change.
+2. **The faster version, in the new module** (T32's code: the same technique as T31, out of line once). Measure the
+   size and speed of each group of apps that uses it (units, zones, number ranges, lists, relative dates, locale names,
+   intervals, plain numbers and dates), and check decision 190 for each group: at least 5% per KB. If some groups pass
+   and others do not, the change is kept only if it passes for every app that carries it; a case near the line goes to
+   the user in the morning summary.
+3. Checks: the tests of the modules that changed; `Scripts/verify-icu4c.sh` for numbers, units, dates, zones, lists,
+   names and messageformat as committed. The known difference "The simple formatter in the core"
+   (`known-differences.md`) still holds or is updated.
+
 ## Fallback (when the queue is empty and the run's window is not over)
 
 In order; each item is small, committed on its own, and can stop at any point.
@@ -832,6 +895,8 @@ the run log has the details).
 - T32: `icuSimpleFormat` written once into a text of exact size makes units ▲ 1.08–1.12× and zone names ▲ 1.03–1.11× faster but adds 1.2 KB to every app (Core's package code is in all of them, even an app that formats nothing). Not taken under decision 190; yours if you want it.
 - T31, decision 190 near the line: the currency formatter gains ▲ 1.13× in formatting (▲ 1.49× in creating) for +3,572 bytes of code (3.7%/KB on formatting); the writer is shared by all number formatters, so it is kept for all. Revert or keep: yours.
 - The fast Gregorian day → date (Ben Joffe, Boost licence) is 1.5 ns against 3.25 ns for Foundation's `_CalendarGregorian.yearMonthDayFromJulianDay`: something for swift-foundation itself, if you want it there.
+
+**The user's answers, 2026-12-18 (decision 242):** seed 64 → T34; the one-locale `CaseMapper` not now; `icuSimpleFormat` → T35 (out of Core first); the currency case kept; the Gregorian note written in `Docs/Swift-Foundation-PRs`; the two choices made alone approved.
 
 **The run from 2026-12-10 17:17 to 2026-12-11 03:53** (the queue T29, T30, the final checks and the fallback list done; the
 run log has the details).
