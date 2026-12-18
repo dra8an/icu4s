@@ -1,154 +1,147 @@
 # ICU 4 Swift (icu4s)
 
-A modular ICU in Swift. An app ships only the data that it uses: the kinds of data (region names, date names, ...), the keys inside a kind (the calendars), and the locales.
+**ICU in pure Swift, in pieces: an app ships only the code and the data it uses.**
 
-**State (2026-11-16):** region names, date names, and date formatting: 14 calendars, date and time styles, patterns, week fields, time zones (offsets and names). Each part is compared with ICU4C for 907 locales; `Verification/results.txt` has the numbers and `Verification/known-differences.md` the differences. See `PROGRESS.md` for what is done and what is next, and `DECISIONS.md` for decisions that wait for a review.
+[ICU](https://icu.unicode.org) is the library behind dates, numbers, sorting, text breaking and the rest of
+internationalization on most platforms. ICU4C comes as one large library with one large data file (33.8 MB for the full
+data of ICU4C 80), and an app that bundles it carries all of it, whatever it calls.
+
+icu4s is a new implementation of ICU's features in Swift, made to be small in an app:
+
+- **One product per feature.** 64 SwiftPM products (dates, numbers, currencies, collation, segmentation, bidi,
+  converters, ...). An app links only the ones it uses, so it carries only their code.
+- **Data cut to the app.** A data tool reads the app's code and writes only the data it names: the kinds of data
+  (month names, number symbols, collation rules, ...), the keys inside a kind (calendars, currencies, zones, units) and
+  the locales. The data is compiled into the app; there is no data file to ship or load.
+- **ICU4C's output is the bar.** Every feature is compared with ICU4C 80 (CLDR 49) for every locale ICU ships, and
+  ICU4C's own tests are ported to Swift. Each difference that remains is written down with its reason.
+- **No dependencies.** The library uses only the Swift standard library and the C library: no Foundation, no ICU.
+
+It is not a wrapper of ICU4C: the code is Swift, ported from ICU4C's algorithms; most of the calendar arithmetic is
+shared with swift-foundation. The API has two layers: simple building blocks (`PlainDate`, `DateTimeFormatter` with
+field sets, `DecimalNumber`, `CurrencyFormatter`, ...) on top of formatters shaped after ICU4C's (`DatePatternFormatter`,
+`NumberOptionsFormatter` with ICU's number skeletons, ...).
+
+## State (2026-12-18)
+
+Not released. Everything below builds and passes its tests, but the public API is still being reviewed and its names
+may change.
+
+**What is there.** Almost all of ICU4C's features:
+
+| Area | Products |
+|---|---|
+| Dates and times | `Dates` (`PlainDate`, `PlainTime`, `ZonedDateTime`, arithmetic), `DateTimeFormats`, `DatePatterns`, `TimeZoneNames`, `Calendars` (with `Core`, all 18 calendars of CLDR), `DateIntervals`, `RelativeDates`, `RelativeDateStyles`, `Durations`; parsing: `DateParsing` (ISO 8601), `ZonedDateParsing` (RFC 9557), `DatePatternParsing`, `DateTimeParsing` |
+| Numbers | `Numbers`, `CompactNumbers`, `Currencies`, `NumberSkeletons`, `NumberRanges`, `RuleNumbers`, `SpelledOutNumbers`, `SpelledOutDecimalNumbers`, `Units`, `MeasureUnits`, `Plurals`; parsing: `NumberParsing`, `CurrencyParsing` |
+| Names and messages | `DisplayNames` (languages, scripts, regions), `LocaleNames`, `Lists`, `PersonNames`, `Genders`, `MessageFormats` |
+| Locales | `Core`, `Locales`, `LocaleTransforms` (likely subtags, canonical form), `LikelySubtags` |
+| Text | `Normalization`, `CaseMapping`, `Titlecasing`, `Segmentation` (with `SegmentationDictionaries`, `SegmentationDictionariesCJ`, `SentenceAbbreviations`), `Collation`, `CollationSearch`, `AlphabeticIndexes`, `Bidi`, `Transliteration` |
+| Unicode data | `UnicodeProperties`, `UnicodePropertyNames`, `UnicodePropertySource`, `UnicodeSets`, `UnicodeSetsRegex` (ICU's sets in Swift's `Regex`), `UnicodeNames` |
+| Identifiers and security | `IDNA` (UTS #46), `StringPrep`, `Spoof` (UTS #39), `SpoofBidi` |
+| Charsets | `Converters`, `UnicodeConverters`, `TableConverters`, `StatefulConverters`, `AllConverters`, `CharsetDetection` |
+
+Not there: the Hindu calendars (on hold), and ICU4C's regular expressions (Swift's own `Regex` serves; decision 143).
+
+**Correctness.** `Scripts/verify-icu4c.sh` compares the library with ICU4C 80 in 27 components, for all 960 locales of
+ICU (907 locales and 53 aliases). The results are in `Verification/results.txt`; each difference from ICU4C has its
+reason in `Verification/known-differences.md` (among them bugs of ICU4C that icu4s does not copy). ICU4C's
+test files are ported to Swift in `Tests/PortedTests`; `Verification/icu4c-tests.md` lists what is ported.
+
+**Size.** The demos in `Demos/` are small apps, one per scenario, measured in `Verification/demos-report.md` (macOS
+arm64, release, stripped, 2 locales unless named). Each figure is the app's code and data together:
+
+| App | Code and data | Of it, data |
+|---|---:|---:|
+| A date and a time in a time zone | 453 KB | 14 KB |
+| Prices: currencies, compact numbers, percent | 224 KB | 7 KB |
+| Right-to-left text in display order | 99 KB | 19 KB |
+| A contact list: collation and the alphabetic index | 872 KB | 625 KB |
+| Nearly every module, 1 locale | 2,937 KB | 1,045 KB |
+
+**Speed.** `Tests/Benchmark` runs the same operations on icu4s and on ICU4C 80 as a Swift app would call it, with the
+conversion between Swift's UTF-8 strings and ICU4C's UTF-16. Of its 303 rows (`Verification/benchmarks/speed-icu4c.txt`,
+2026-12-11), icu4s is faster in 151 and slower in 152, and gives the same output in all of them. It is faster in most of
+collation, calendars, display names, lists, plurals and Unicode properties, and slower in segmentation, IDNA, bidi and
+message formatting.
 
 ## For an app
 
-`Examples/DemoApp` is a complete app. Its code:
+Add the package, and the products the app uses:
 
 ```swift
-import Core           // locales
-import DatePatterns   // date names, date formatting with patterns, time zones
-import DisplayNames   // names of regions, languages, scripts
-
-let regions = RegionDisplayNames(locale: .de)
-regions["JP"]                     // "Japan"
-
-let names = CalendarNames(for: .gregorian, locale: .de)
-names.months()                    // Januar, Februar, März, ...
-
-let formatter = DatePatternFormatter(date: .full, time: .full, calendar: .gregorian, locale: .de)
-let berlin = TimeZoneRules(.europe_berlin)
-formatter.format(secondsSince1970: 1_704_445_623, in: berlin)
-// Freitag, 5. Januar 2024 um 10:07:03 Mitteleuropäische Normalzeit
+.package(url: "https://github.com/dra8an/icu4s.git", branch: "main"),
+...
+.product(name: "DateTimeFormats", package: "icu4s"),
+.product(name: "Currencies", package: "icu4s"),
 ```
 
-The name of the zone comes from the product `TimeZoneNames`, which the app lists in its `Package.swift` (nothing to
-import: the formatters use it when it is there). Without it, a zone is written as its offset ("GMT+01:00") and the app
-ships no names of zones: about 20 KB less code in a date app (overnight T17).
+Call the API:
 
-If your app already has another module named `Core` (from another package, or one of its own), Swift reports
-`multiple similar targets 'Core'`. Give one of them another name in your `Package.swift`, for example:
-`.product(name: "Core", package: "icu4s", moduleAliases: ["Core": "ICUCore"])`, and `import ICUCore` in your code.
+```swift
+import Core
+import DateTimeFormats
+import Numbers
+import Currencies
 
-The app has one more target for its data, with files that a tool writes:
+let now = ZonedDateTime(secondsSince1970: 1_763_904_800, zone: "Europe/Berlin", calendar: Gregorian())
+DateTimeFormatter(DateFieldSet.yearMonthDayWeekday(.long).withTime(), locale: .de).format(now)
+// Sonntag, 23. November 2025 um 14:33
+DateTimeFormatter(DateFieldSet.yearMonthDay(.short).withTime(), locale: .en).format(now)
+// 11/23/25, 2:33 PM
+
+let price = DecimalNumber("1234.5")!.paddedEnd(-2)
+CurrencyFormatter(currency: .eur, locale: .de).format(price)                   // 1.234,50 €
+CurrencyFormatter(currency: .usd, width: .long, locale: .en).format(price)     // 1,234.50 US dollars
+```
+
+Then let the data tool write the app's data into a target of its own, and build:
 
 ```
-swift run --package-path <icu4s> icu4s-data update --package . --data-target DemoAppICUData
+swift run --package-path <icu4s> icu4s-data update --package . --data-target MyAppICUData
 swift build
 ```
 
-`update` compiles the app, reads which kinds, calendars and locales the code names, adds the localizations of the app and the file `icu-data.json`, writes `icu-data.manifest.json`, and writes the data. `check` does the same with no change of a file, for CI. Both are also a SwiftPM command: `swift package --allow-writing-to-package-directory icu-data update`. They also name each icu4s product that a target lists and the app does not use: an app keeps all public code of each module it links, called or not, so an unused product costs its whole module (decision 181; not in the SwiftPM command).
+`USING.md` has the rest: the data tool, values known only at run time (`icu-data.json`), locale identifiers, and the
+products that change what others do. `Demos/` has 14 small apps, one per scenario, and `Examples/DemoApp` is the app
+the data tool is tested on. The API documentation: `bash Scripts/build-docs.sh` (DocC) writes an archive for each
+module into `work/docs`.
 
-Several executables of a package can share one data target, if they link the same products of engines: RuleNumbers, LikelySubtags, SegmentationDictionaries, SegmentationDictionariesCJ, StatefulConverters (or AllConverters), UnicodePropertySource (or Transliteration). The data names the engine of such a product when a target of the package links it, so an executable on the same data target without that product would not link (the linker's "Undefined symbols"). The data tool checks it and says which executable lacks which product: add the product to its dependencies, or give it a data target of its own (the review of 2026-12-02, item 13).
-
-The core module `Core` has the calendars that are built on the Gregorian calendar (Gregorian, ISO 8601, Buddhist, ROC, Japanese). An app that names another calendar (`.hebrew`, `.persian`, `.islamic_umalqura`, ...) adds the product `Calendars` to its dependencies.
-
-The names of languages, scripts and regions are the product `DisplayNames`: `LanguageDisplayNames(locale: .de)["fr"]` for a list of languages (the app then has only the names of languages in its data). The name of a whole locale ("Chinese (Traditional, Taiwan)") is the product `LocaleNames`: `LocaleNamesFormatter(locale: .de).localeDisplayName("zh-Hant-TW")`.
-
-Numbers with a unit of measure are the product `Units` (`NumberOptionsFormatter(unit: .meter, locale: .de)`); units as values with ICU4C's operations on them (`MeasureUnit`: product, reciprocal, prefixes) are the product `MeasureUnits`. Number formatting is the product `Numbers`: an app that formats numbers adds it to its dependencies and writes `import Numbers`. Compact numbers ("1.2K") are the product `CompactNumbers`, amounts of money `Currencies`, and the lower layer's skeletons, patterns and styles `NumberSkeletons`: each is a module of its own, so that an app carries only the code that it uses (decision 117). A formatter is made from settings (`NumberOptions`, or a number skeleton of ICU), from a style of the locale (`formatter(style: .percent, in: .de)`), or from a number pattern (`formatter(pattern: "#,##0.00", in: .de)`). Ranges of numbers ("3–5 kg", "~5") are the product `NumberRanges`: `import NumberRanges` adds `formatRange` to a formatter. The numbering systems that are written by rules (`hant` 一千二百三十四, `armn`, `ethi`, ...) need the product `RuleNumbers` when the app's data has one of them; the data tool says so, and the link fails without it.
-
-The simple building blocks of decisions 108 and 109 sit on top of these formatters, which stay as the lower layer. Each has one form of call, the same for a value written in the code and one known only at run time; the data tool finds what the app needs (decision 112):
-
-```swift
-import Dates            // PlainDate and its arithmetic (added, until)
-import DateTimeFormats  // field sets, DateTimeFormatter, ZonedDateTime
-import Numbers          // DecimalNumber and its small formatters
-
-let day = try PlainDate(year: 2025, month: 1, day: 5)                                  // Gregorian unless named
-DateTimeFormatter(.yearMonthDayWeekday(.long), locale: "de").format(day)                         // Sonntag, 5. Januar 2025
-DateTimeFormatter(.yearMonthDay(.short), locale: userLocale).format(day)                   // a string known only at run time
-let now = ZonedDateTime(secondsSince1970: seconds, zone: "Europe/Berlin", calendar: Gregorian())
-DateTimeFormatter(TimeFieldSet.time().withZone(.genericLong), locale: "de").format(now)
-DecimalFormatter(locale: "de").format(1234.5)                                     // 1.234,5
-CurrencyFormatter(currency: "EUR", locale: "de").format(1234.5)                   // 1.234,50 € (the euro's 2 digits)
-var price = DecimalNumber("1234.5")!
-price.round(at: -2)                                                               // 1234.50
-DecimalFormatter(locale: "de").format(price)                                      // 1.234,50
-```
-
-A field set says which fields to show (`.yearMonthDay`, `.monthDayWeekday`, `.time`, a zone) and how long they are; the locale picks the pattern. The formatter takes only values that have the fields of its set (`PlainDate`, `PlainTime`, `PlainDateTime`, `ZonedDateTime`). Ranges of dates are `DateRangeFormatter` (product `DateIntervals`), relative times of one unit are `RelativeTimeFormatter` (product `RelativeDates`, "in 1.50 days"). The number formatters (`DecimalFormatter`, `PercentFormatter`, `ScientificFormatter`, `CompactDecimalFormatter`, `CurrencyFormatter`, `UnitsFormatter` in product `Units`) take an `Int`, a `Double` (with the fewest digits that give it back) or a `DecimalNumber`, which the caller rounds and pads to choose the digits; `CompactDecimalFormatter` rounds as its notation does, and `CurrencyFormatter` to the currency's digits (2 for the euro, 0 for the yen), as ICU4C and ICU4X do. `PluralRuleSet.category(for:)` sees the zeros that a `DecimalNumber` shows.
-
-The data tool reads the locales of the app's localizations, of its code and of `icu-data.json`. For a currency, a unit or a zone that the code takes at run time, it ships those of the regions of these locales and says so; listing them in `icu-data.json` is an optimization, never a requirement. A value that the data does not have still gives a text (a currency's code, a unit's identifier; a zone whose rules the data does not have is UTC); the data tool's notes at build time say which values the data does not have.
-
-A numbering system written by rules ("hant": 一千二百三十四, "armn", ...) is asked for by a locale's keyword ("zh-u-nu-hant"), which the code cannot name as a value, so its rules ship only when `icu-data.json` lists it: `{"keys": {"numbering-system": ["hant"]}}`, with the product RuleNumbers among the app's dependencies (the tool says so when the app lists RuleNumbers and no system). The formatter of a locale's style uses it (`NumberOptionsFormatter(style: .decimal, locale: "zh-u-nu-hant")`), as ICU4C's NumberFormat; the small formatters write Latin digits, as ICU4C's NumberFormatter.
-
-The region preferences of a locale's keyword rg ("en-US-u-rg-gbzzzz": 24 hours, Monday first) need the preferences of that region: an app that takes locales at run time gets those of all regions (4 KB) unless `icu-data.json` lists some (`{"keys": {"region": ["GB", "US"]}}`), and the tool says so in a note; an app whose locales are all fixed gets none.
-
-An identifier with no region that the data does not have ("dv", "und-Hira", "en-Shaw") takes the week and the hour cycle of the locale it falls back to. ICU4C takes those of its likely region (the Maldives, Japan, the United Kingdom) from the likely subtags of CLDR. An app that wants that asks for them in `icu-data.json`: `{"keys": {"likely-subtags": ["on"]}}` (12.9 KB more).
-
-Locale identifiers are BCP 47 ("de-AT", "sr-Latn-RS", "th-TH-u-ca-buddhist"), as in ICU4X (decision 214). ICU's form ("de_AT", "th_TH@calendar=buddhist") is not read: a formatter made with one has the data of the root, with no error, so the data tool notes each one it finds in the app's code or `icu-data.json` and writes its BCP 47 form. An app that has an identifier from Foundation passes `Locale.identifier(.bcp47)`. Old `.lproj` folders such as `pt_BR.lproj` are still read. The product `Locales` reads an identifier into its parts and checks it (`Locale`); `LocaleTransforms` adds its likely subtags and canonical form (`maximized()`, `minimized()`, `canonicalized()`; decisions 215–217).
-
-The library depends on nothing but the Swift standard library and the C library (decision 114): no Foundation.
-
-The machine forms of the values, ISO 8601 and RFC 9557, are the products `DateParsing` (`PlainDate(iso8601: "2025-01-05", calendar: Gregorian())`, `PlainTime(iso8601:)`, `PlainDateTime(iso8601:calendar:)`) and `ZonedDateParsing` (`ZonedDateTime(rfc9557: "2025-01-05T10:07:03+01:00[Europe/Berlin]", calendar: Gregorian())`). Dates are read back the same way by `DatePatternParsing` (`DatePatternParser(date: .medium, calendar: .gregorian, locale: "en").parse("Jan 5, 2025")`) and `DateTimeParsing` (`DateTimeParser`, the field sets' values). Numbers are read back, strictly as ICU4C reads them, by the products `NumberParsing` (`DecimalParser(locale: "de").parse("1.234,5")`, `PercentParser`) and `CurrencyParsing` (`CurrencyParser(currency: "EUR", locale: "de")`). Relative dates ("in 3 days", "yesterday") are the product `RelativeDates`; the relative styles of the date format ("today, 10:30") are the product `RelativeDateStyles`; date intervals ("Jan 10 – 20, 2007") are the product `DateIntervals` (`DateIntervalSkeletonFormatter(skeleton: "yMMMd", among: [.gregorian], locale: "de")`). Each is a product of its own because the linker keeps all public code of a module that an app links.
-
-Code that names a locale or a calendar that the data does not have does not link. `Verification/example.txt` shows each case.
-
-## The parts
+## The repository
 
 | Path | Content |
 |---|---|
-| `Sources/Core` | the core module `Core`: locales, tables, region names, digits |
-| `Sources/DatePatterns` | date formatting with patterns, the pattern generator, time zones, date names, the Gregorian-based calendars |
-| `Sources/Plurals` | the plural rules |
-| `Sources/Lists` | lists: "a, b, and c" |
-| `Sources/Normalization` | NFC, NFD, NFKC, NFKD, and ICU4C's FCD and FCC; `quickCheck` and `isNormalized` |
-| `Sources/Segmentation` | grapheme clusters, words, sentences, lines (ICU4C's break rules) |
-| `Sources/CaseMapping` | lower, upper and title case, folding |
-| `Sources/Collation` | the order of strings in a language: compare, sort keys (the engine of the user's collation branch, ICU4C's data). An app that does not sort Han text can take ICU4C's smaller root, 400 KB less: `{"keys": {"collation-root": ["implicithan"]}}` in `icu-data.json` (Han in code point order, as ICU4X's default) |
-| `Sources/CollationSearch` | search with a collator, as ICU4C's usearch: `collator.firstRange(of: "muller", in: text)`, `lastRange`, `ranges`, `contains` ("muller" finds "Müller" at primary strength) |
-| `Sources/Bidi` | the bidirectional algorithm (UAX #9): levels, paragraphs, the visual order of a line |
-| `Sources/UnicodeProperties` | the Unicode properties, a data kind for each (ICU4C's values and names) |
-| `Sources/UnicodeSets` | UnicodeSet: sets of code points and strings, ICU4C's patterns |
-| `Sources/UnicodeNames` | the character names of ICU4C (u_charName, u_charFromName): `CharacterNames().name(of: "é")`, `scalar(named: "latin small letter a")`; `install()` gives `\N{...}` in patterns and rules made at run time and Any-Name, Name-Any (338 KB of data, only in apps that make one) |
-| `Sources/UnicodeSetsRegex` | a UnicodeSet as a component of Swift's Regex: `Regex { OneOrMore(try UnicodeSet(pattern: "[[:Greek:]&[:L:]]")) }` (ICU's set syntax and every property in a Swift regex; by code points, as ICU4C's regular expressions) |
-| `Sources/IDNA` | IDNA, UTS #46: domain names to ASCII and Unicode |
-| `Sources/Spoof` | spoof checking, UTS #39: skeletons, confusable identifiers |
-| `Sources/AlphabeticIndexes` | the alphabetic index: the labels of an index of names, and the bucket of a name |
-| `Sources/CharsetDetection` | which charset bytes are in |
-| `Sources/Genders` | the gender of a list of persons in a language (`ListGender`) |
-| `Sources/Transliteration` | ICU4C's transliterators ("Greek-Latin", "Any-Latin; Latin-ASCII", rules), with ICU4C's rules as data |
-| `Sources/StringPrep` | StringPrep (RFC 3454): ICU4C's profiles (nameprep, SASLprep, XMPP, LDAP, NFS4, iSCSI, ...) |
-| `Sources/MessageFormats` | ICU4C's MessageFormat: messages with numbers, plurals, select, choice, dates |
-| `Sources/Calendars` | the functions of the calendars that are not built on the Gregorian calendar |
-| `Sources/CalendarEngines` | the calendar code, a copy from `icu-swift` |
-| `Sources/CData` | the declarations of the data symbols (generated) |
-| `Sources/DataKit` | the data set format, the cut, the manifest |
-| `Sources/icu4s-data` | the tool of an app developer: `update`, `check`, `emit` |
-| `Plugins/DataCommand` | the tool as a SwiftPM command |
-| `Data/full.pack` | the full data: 907 locales (the locales that ICU ships) and ICU's 53 alias locales (`zh-TW` is `zh-Hant-TW`), CLDR 49 |
-| `DataBuild` | the data build, in Python: CLDR XML to `Data/full.pack` and to the C header |
-| `Tests` | the tests (`swift test`), and samples of ICU4C output in `Tests/Golden` |
-| `Verification` | the comparison with ICU4C for every locale, and its last results |
-| `Examples/DemoApp` | an app |
-| `experiments` | the 8 experiments that led here, each with a README of its results |
-| `manifest` | the first implementation of the manifest format, in Python |
-
-The API documentation: `bash Scripts/build-docs.sh` (DocC, from the toolchain) writes an archive for each module into `work/docs` (`python3 -m http.server -d work/docs`, then `index.html`).
+| `Sources/` | the library, one folder per module; `CalendarEngines` is the calendar code from swift-foundation; `CData` the declarations of the data symbols (generated); `DataKit` and `icu4s-data` the data tool; `icu4s-verify` the side of the comparison with ICU4C |
+| `Plugins/DataCommand` | the data tool as a SwiftPM command |
+| `Data/full.pack` | all the data (31 MB) that the tool cuts from: CLDR 49 and ICU4C 80's own data (collation, properties, converters, ...) |
+| `DataBuild/` | the data build, in Python: CLDR and ICU4C's data files to `Data/full.pack` and the C header |
+| `Tests/` | the library's tests, ICU4C's ported tests, the data tool's tests, samples of ICU4C's output (`Golden`), the benchmark |
+| `Verification/` | the comparison with ICU4C: oracles, inputs, results, known differences, size and speed reports |
+| `Demos/`, `Examples/` | small apps, and their size report |
+| `Scripts/` | the checks, the data downloads, size and speed measurements |
+| `experiments/`, `manifest/` | the 8 experiments that led here, and the first manifest format in Python |
+| `PROGRESS.md`, `DECISIONS.md`, `QUESTIONS.md`, `OVERNIGHT.md` | the plan and its log, the numbered decisions, the open questions, the queue of unattended work |
 
 ## The checks
 
 | Command | What it checks | Needs |
 |---|---|---|
-| `swift test` | the format, the cut, the manifest, the library against a second reader of the same bytes, and against samples of ICU4C | nothing |
-| `Scripts/check-example.sh` | the tool on the example app: a new app, code that is ahead of its data, identifiers at run time, the plugin | nothing |
-| `Scripts/verify-icu4c.sh [component...]` | every name of every locale against ICU4C; one component at a time, or all (`--list` shows them) | a build of ICU4C with its full data |
+| `swift test` | the library, ICU4C's ported tests, the data format, the cut, the manifest | nothing |
+| `Scripts/check-example.sh` | the data tool on example apps: a new app, code ahead of its data, identifiers at run time, the plugin | nothing |
+| `Scripts/verify-icu4c.sh [component...]` | the library against ICU4C for every locale; one component at a time, or all (`--list` shows them) | a build of ICU4C 80 with its full data |
 
 ## The data build
 
 ```
 Scripts/get-cldr-production.sh release-49      # CLDR's production files (the form ICU builds from), into work/cldr-production
 Scripts/get-cldr.sh ../cldr release-49          # the files people vote on, into work/cldr (tests and monkeys read them)
-Scripts/get-icu-mappings.sh                     # ICU4C's mapping files of converters, into work/icu-mappings
-python3 DataBuild/build.py pack --cldr work/cldr-production/common --out Data/full.pack
-python3 DataBuild/build.py header --pack Data/full.pack --out Sources/CData/include/CData.h
+Scripts/get-icu-mappings.sh                     # ICU4C's data files (also get-icu-collation.sh, -properties, -idna, ...; see CLAUDE.md)
+python3 -I -B DataBuild/build.py pack --cldr work/cldr-production/common --out Data/full.pack
+python3 -I -B DataBuild/build.py header --pack Data/full.pack --out Sources/CData/include/CData.h
 ```
 
 The layout of the data is in the first comment of `DataBuild/tables.py`.
 
 ## The design
 
-The design documents are outside this repository: "Data management design" and "Data manifest format" (PDF copies in `../Docs/Icu4Swift`).
+The design documents are outside this repository: "Data management design" and "Data manifest format" (PDF copies in
+`../Docs/Icu4Swift`).
