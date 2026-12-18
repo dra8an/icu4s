@@ -95,3 +95,11 @@ digits (2 for the euro, 0 for the yen), as ICU4C and ICU4X do. The small formatt
 If your app already has another module named `Core`, Swift reports `multiple similar targets 'Core'`. Give one of them
 another name in your `Package.swift`, for example
 `.product(name: "Core", package: "icu4s", moduleAliases: ["Core": "ICUCore"])`, and `import ICUCore` in your code.
+
+## Licenses in an app
+
+An app that ships icu4s carries code and data under the licenses of `LICENSE` and `THIRD-PARTY-LICENSES.txt`: the code
+of the products it links, and the data that the data tool writes into it, which is built from CLDR and ICU4C's data.
+The Unicode License v3 asks that its copyright and permission notice appear with copies of the software or data (in
+their documentation); apps usually put such notices on their page of open-source acknowledgements. The Runtime Library
+Exception of swift-foundation's license needs no attribution for its code compiled into an app.

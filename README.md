@@ -143,3 +143,10 @@ python3 -I -B DataBuild/build.py header --pack Data/full.pack --out Sources/CDat
 ```
 
 The layout of the data is in the first comment of `DataBuild/tables.py`.
+
+## License
+
+icu4s is under the Unicode License v3 (`LICENSE`), as ICU4C and ICU4X are. It contains code and data of others: ICU4C
+and CLDR (Unicode License v3, and the licenses of ICU4C's dictionaries and the time zone database), swift-foundation
+(Apache 2.0 with the Runtime Library Exception) and fast-world-calendars (MIT). `THIRD-PARTY-LICENSES.txt` has their
+texts and says which parts of icu4s each one covers.
